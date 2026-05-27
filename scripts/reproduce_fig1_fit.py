@@ -463,8 +463,8 @@ def plot_reproduced_fig1(rot, vert, models, radial_models=None, vertical_plot=No
             "legend.fontsize": 10.5,
         }
     )
-    fig = plt.figure(figsize=(12.2, 9.1))
-    gs = fig.add_gridspec(4, 3, height_ratios=[1.12, 1, 1, 1], hspace=0.18, wspace=0.09, left=0.075, right=0.985, bottom=0.07, top=0.86)
+    fig = plt.figure(figsize=(12.2, 10.2))
+    gs = fig.add_gridspec(4, 3, height_ratios=[2.0, 1, 1, 1], hspace=0.43, wspace=0.09, left=0.075, right=0.985, bottom=0.07, top=0.855)
     ax = fig.add_subplot(gs[0, :])
     obs_band = ax.fill_between(Rrot, vc_obs - sig_v_obs, vc_obs + sig_v_obs, color="#ff9999", alpha=0.35, label="Wang et al. 2026 (Obs. Err.)")
     obs_points = ax.errorbar(Rrot, vc_obs, yerr=sig_v_total, fmt="o", ms=3.6, color="black", ecolor="black", lw=1.0, label="Wang et al. 2026 (Total Err.)")
@@ -477,7 +477,7 @@ def plot_reproduced_fig1(rot, vert, models, radial_models=None, vertical_plot=No
         handles.append(line)
     ax.set_xlim(0, 30)
     ax.set_ylim(145, 265)
-    ax.set_xlabel("")
+    ax.set_xlabel(r"$R$ [kpc]", labelpad=8)
     ax.set_ylabel(r"$v_c$ [km s$^{-1}$]")
     fig.legend(
         handles=[obs_band, obs_points, *handles],
