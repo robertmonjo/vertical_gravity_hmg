@@ -1,14 +1,282 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+\documentclass[fleqn,usenatbib]{mnras}
 
-\title{Vertical gravity with anisotropic HMG}
-\author{Robert Monjo}
-\date{May 2026}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+
+\title[Vertical gravity in HMG]{Radial--vertical gravity decoupling in the Milky Way: a hyperconical-gravity response to the Gaia vertical-potential test}
+
+\author[R. Monjo et al.]{
+Robert Monjo$^{1}$\thanks{E-mail: rmonjo@ucm.es}
+\\
+$^{1}$Department of Applied Mathematics, Universidad Complutense de Madrid, Spain
+}
+
+\date{Draft: \today}
+\pubyear{2026}
 
 \begin{document}
-
+\label{firstpage}
+\pagerange{\pageref{firstpage}--\pageref{lastpage}}
 \maketitle
+
+\begin{abstract}
+Recent Gaia phase-space spiral measurements of the Milky Way vertical
+potential provide a stringent joint test of radial and vertical gravity. In the
+framework analysed by Wang et al., the low-baryon broken-exponential stellar
+disc inferred from mono-abundance populations reduces the Newtonian baryonic
+field enough that universal modified-gravity prescriptions tied rigidly to the
+baryonic acceleration underpredict the Galactic rotation curve while remaining
+constrained by the measured vertical potential. We reconstruct this comparison
+from the published tables and model prescriptions, quantify the remaining
+differences with respect to the original dark-matter fits, and add a
+direction-dependent hyperconical modified gravity (HMG) response. The HMG
+variant allows the effective neighbourhood scale entering the hyperconical
+angular factor to differ between radial and vertical directions, motivated by
+the anisotropic environment of a disc galaxy. Within our reconstructed pipeline
+and using a diagnostic gas normalisation close to the original figure, the
+best HMG curve gives a reduced chi-square of order unity and naturally weakens
+the vertical correction relative to the radial one. The present manuscript is
+a working draft: the dark-matter and HMG curves are fitted consistently within
+our pipeline, whereas the MOND curves are algebraic proxies pending a full
+QUMOND reproduction.
+\end{abstract}
+
+\begin{keywords}
+gravitation -- Galaxy: kinematics and dynamics -- Galaxy: disc -- dark matter
+-- methods: numerical
+\end{keywords}
 
 \section{Introduction}
 
+The vertical gravitational field of the Milky Way disc is a particularly sharp
+test of any theory in which the extra gravitational field is tied to the
+baryonic distribution. Rotation curves alone retain a strong degeneracy
+between baryonic mass and non-baryonic or modified-gravity contributions. A
+measurement of the vertical potential, however, probes the local disc restoring
+force and therefore constrains the same baryons from an orthogonal direction.
+
+Wang et al.~\citep{Wang2026VerticalGravity} used the Gaia phase-space spiral to
+infer the vertical potential $\Phi_z(R,z)$ and combined it with a Milky Way
+rotation curve and a broken-exponential stellar disc model. Their main
+conclusion is that cold dark matter (CDM) haloes can fit the radial and
+vertical constraints simultaneously, while MOND-like and STVG-like models are
+strongly disfavoured.
+
+This result is especially relevant for hyperconical modified gravity (HMG),
+because HMG is not an algebraic MOND interpolation law. Its correction is
+geometric and can be direction dependent in an anisotropic system. The purpose
+of this draft is therefore twofold. First, we reconstruct the Wang et al.
+comparison as faithfully as possible from the public tables and equations.
+Second, we add a minimal anisotropic HMG curve and quantify whether the radial
+enhancement can be retained while suppressing the vertical correction.
+
+\section{Data and reconstructed baryonic model}
+
+We use the tabulated rotation-curve and vertical-potential data provided in
+the source of Wang et al.~\citep{Wang2026VerticalGravity}. The rotation data
+provide $R$, $v_{\rm c}$, observational errors, and total errors. The vertical
+data provide $R_{\rm pot}$, $z$, $\Phi_z$, $\sigma_z$, and
+$\sigma_\Phi$.
+
+The baryonic model follows the supplement of Wang et al. The stellar disc is
+the L22 broken-exponential thin-plus-thick disc, with flat inner profiles and
+flaring vertical scale heights:
+\begin{equation}
+ \rho_{\rm d}(R,z)=\frac{\Sigma(R)}{2h_z(R)}
+ \exp\left[-\frac{|z|}{h_z(R)}\right],
+\end{equation}
+where $h_z(R)=h_{z,\odot}\exp[A_{\rm flare}(R-R_\odot)]$. The gas disc follows
+the McMillan form
+\begin{equation}
+ \rho_{\rm gas}(R,z)=\frac{\Sigma_0}{4z_d}
+ \exp\left(-\frac{R_m}{R}-\frac{R}{R_d}\right)
+ {\rm sech}^2\left(\frac{z}{2z_d}\right).
+\end{equation}
+The bulge is represented by the two-component spherical Gaussian model used by
+Wang et al.
+
+In the production figure of this draft we use a diagnostic gas normalisation
+factor $f_{\rm gas}=1.36$. This choice improves the visual and statistical
+agreement of the reconstructed CDM curves with Wang et al.'s published Fig. 1.
+It should not yet be read as a physical claim: McMillan
+\citep{McMillan2017Mass} explicitly notes that the H I surface density already
+represents the total gas associated with H I, not just hydrogen. The gas
+factor is therefore retained as a diagnostic convention pending access to the
+authors' exact numerical pipeline.
+
+\section{Model definitions}
+
+\subsection{Dark matter haloes}
+
+For CDM we use spherical NFW and Einasto haloes parameterised by the local dark
+matter density at the solar radius. The halo contribution to the rotation
+curve is
+\begin{equation}
+ v_{\rm h}^2(R)=\frac{GM(<R)}{R},
+\end{equation}
+and the vertical halo potential is obtained by integrating the spherical force
+between $R$ and $\sqrt{R^2+z^2}$. The free parameters are the thin- and
+thick-disc density scales plus the halo parameters. These are fitted by
+minimising the same radial-plus-vertical chi-square used for the reported
+statistics.
+
+\subsection{MOND proxies}
+
+The Wang et al. calculation uses QUMOND. Our current figure uses algebraic
+MOND proxies for the Simple, Standard, and RAR interpolating functions. These
+curves are useful for the physical comparison, but they are not yet a full
+reproduction of the authors' QUMOND finite-domain calculation.
+
+The low MOND rotation curves should not be interpreted as a generic statement
+that MOND always fails badly for the Milky Way. The key point is the
+combination of a low-baryon L22 disc and an independent vertical-potential
+constraint. Since
+\begin{equation}
+ v_{\rm flat}^4 \simeq G M_{\rm bar} a_0,
+\end{equation}
+reducing the effective baryonic mass lowers the MOND velocity scale. Raising a
+flat speed from $180$ to $230\,{\rm km\,s^{-1}}$ would require an effective
+baryonic mass increase of roughly $(230/180)^4\simeq 2.7$. The vertical
+potential prevents such an increase: the same baryons that raise the radial
+field also raise $\Phi_z$.
+
+\subsection{STVG}
+
+For STVG we use the effective Yukawa form corresponding to
+\begin{equation}
+ \Phi_{\rm STVG}=(1+\alpha)\Phi_N+\Phi_Y,\qquad
+ (\nabla^2-\mu^2)\Phi_Y=-4\pi G\alpha\rho_b.
+\end{equation}
+The plotted curve uses the Wang et al. total-error parameters. The Yukawa
+kernel is evaluated directly for the extended baryonic density, including an
+extended Gaussian bulge.
+
+\subsection{Anisotropic HMG}
+
+The HMG model introduces a geometric angular factor
+\begin{equation}
+ q(x)=\frac{\cos\gamma(x)}{\gamma(x)},
+\end{equation}
+where
+\begin{equation}
+ \sin^2\gamma=\sin^2\gamma_U+
+ \left(\sin^2\gamma_{\rm cen}-\sin^2\gamma_U\right)
+ \frac{|x^2-1|}{x^2+1}.
+\end{equation}
+The coordinate $x$ is controlled by an effective neighbourhood factor
+$\epsilon_H(s)$,
+\begin{equation}
+ \epsilon_H^2(s)=\frac{\rho_{\rm nei}}{\rho_{\rm vac}}+\frac{1}{6}
+ \simeq \frac{2v_N^2}{s^3 v_H^2}+\frac{1}{6},
+\end{equation}
+with $v_H=R/t_0$. For the radial branch we use $s_R$; for the vertical branch
+we use $s_z$. The interpretation is that the effective neighbourhood sampled
+along the disc plane need not be the same as that sampled perpendicular to the
+disc.
+
+The HMG circular speed is
+\begin{equation}
+ v_{\rm HMG}^2=f_R v_N^2,
+\end{equation}
+where $f_R$ is computed from the radial HMG acceleration factor. The vertical
+potential is modified as
+\begin{equation}
+ \Phi_{z,{\rm HMG}}=
+ \left[1+\lambda_z(R,z)(f_R-1)\right]\Phi_{z,N},
+ \qquad
+ \lambda_z=\frac{q_z}{q_R}.
+\end{equation}
+In the current $f_{\rm gas}=1.36$ figure, the fitted values are
+$s_R=1.655$ and $s_z=12.872$.
+
+\section{Likelihood and goodness of fit}
+
+The reported statistic follows the Wang et al. form:
+\begin{equation}
+ \chi^2_\nu=\frac{\chi^2_{\rm rot}+\chi^2_{\rm vert}}{N-k},
+ \qquad N=78.
+\end{equation}
+For the vertical data, the effective uncertainty is
+\begin{equation}
+ \sigma_{\rm eff}^2=\sigma_\Phi^2+
+ \left[K_{z,{\rm mod}}(R,z)\sigma_z\right]^2,
+ \qquad
+ K_z=-\frac{\partial\Phi_z}{\partial z}.
+\end{equation}
+
+\section{Current reconstructed comparison}
+
+Fig.~\ref{fig:comparison} shows the current reconstructed comparison. The
+values in the legend are the reduced chi-squares computed with the
+paper-style likelihood. The CDM curves remain higher in $\chi^2_\nu$ than the
+official Wang et al. values, even with $f_{\rm gas}=1.36$, indicating that our
+vertical baryonic potential is still not identical to the authors' pipeline.
+
+\begin{figure*}
+ \centering
+ \includegraphics[width=\textwidth]{figures/fig1_vertical_gravity_hmg.png}
+ \caption{Reconstructed radial and vertical Milky Way gravity comparison after
+ Wang et al., with an added anisotropic HMG curve. The production version shown
+ here uses the diagnostic gas normalisation $f_{\rm gas}=1.36$. Black points
+ show the total observational errors; the red shaded band shows the
+ observational error only.}
+ \label{fig:comparison}
+\end{figure*}
+
+\section{Discussion}
+
+The combined radial-plus-vertical test is sharper than a rotation-curve test
+alone because it prevents the baryonic mass from being freely adjusted. In a
+universal MOND-like response, increasing the baryonic disc to fit the radial
+velocity also increases the vertical restoring force. CDM avoids this by
+placing much of the radial support in a quasi-spherical halo. HMG can evade the
+same rigidity if the geometric correction is anisotropic, allowing a strong
+radial enhancement with a weaker vertical correction.
+
+The most important unresolved technical issue is the remaining CDM gap. With
+the published McMillan gas convention, a physically clean reproduction does not
+yet reach the official CDM chi-squares of Wang et al. A gas factor of 1.36
+improves the visual comparison but remains diagnostic; a factor near two would
+nearly reproduce the official CDM values but is not justified by the original
+gas source. This points either to an unreported baryonic convention, a
+different effective vertical potential in the authors' numerical solver, or
+details of the original MCMC/Poisson pipeline not recoverable from the paper
+text alone.
+
+\section{Conclusions}
+
+\begin{enumerate}
+\item We reconstruct the Wang et al. radial-plus-vertical Milky Way comparison
+from the public tables and model prescriptions.
+\item The low MOND rotation curves arise from the low-baryon L22 disc combined
+with the independent Gaia vertical-potential constraint.
+\item A direction-dependent HMG neighbourhood scale provides a natural
+phenomenological mechanism for radial--vertical decoupling.
+\item The present HMG fit is competitive within our reconstructed pipeline,
+but a full publication-grade comparison requires reproducing the authors'
+QUMOND/STVG/CDM cylindrical solver.
+\end{enumerate}
+
+\section*{Data availability}
+
+The scripts, diagnostic tables, and figure used in this draft are included in
+the local project directory. The observational tables are parsed from the
+public source of Wang et al.~\citep{Wang2026VerticalGravity}.
+
+\section*{Acknowledgements}
+
+This is a working draft prepared for internal development of the HMG vertical
+gravity comparison.
+
+\bibliographystyle{mnras}
+\bibliography{references}
+
+\label{lastpage}
 \end{document}
