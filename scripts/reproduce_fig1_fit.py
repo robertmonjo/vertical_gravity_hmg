@@ -452,7 +452,7 @@ def plot_reproduced_fig1(rot, vert, models, radial_models=None, vertical_plot=No
         "STVG": ("#9a32cd", ":", 2.55),
         "CDM NFW": ("#ff8c00", "--", 2.8),
         "CDM Einasto": ("#e41a1c", "--", 2.8),
-        "HMG anisotropic (This Work)": ("#111111", "-", 2.45),
+        "HMG anisotropic (This Work)": ("#238b45", "-", 2.75),
     }
     plt.rcParams.update(
         {
@@ -464,8 +464,10 @@ def plot_reproduced_fig1(rot, vert, models, radial_models=None, vertical_plot=No
         }
     )
     fig = plt.figure(figsize=(12.2, 10.2))
-    gs = fig.add_gridspec(4, 3, height_ratios=[2.0, 1, 1, 1], hspace=0.43, wspace=0.09, left=0.075, right=0.985, bottom=0.07, top=0.855)
-    ax = fig.add_subplot(gs[0, :])
+    gs = fig.add_gridspec(2, 1, height_ratios=[2.0, 3.0], hspace=0.16, left=0.095, right=0.985, bottom=0.07, top=0.855)
+    gs_vert = gs[1].subgridspec(3, 3, hspace=0.19, wspace=0.09)
+    ax = fig.add_subplot(gs[0])
+    fig.text(0.028, 0.32, r"$\Phi_z(z)$ [(km s$^{-1}$)$^2$]", rotation=90, va="center", ha="center", fontsize=14)
     obs_band = ax.fill_between(Rrot, vc_obs - sig_v_obs, vc_obs + sig_v_obs, color="#ff9999", alpha=0.35, label="Wang et al. 2026 (Obs. Err.)")
     obs_points = ax.errorbar(Rrot, vc_obs, yerr=sig_v_total, fmt="o", ms=3.6, color="black", ecolor="black", lw=1.0, label="Wang et al. 2026 (Total Err.)")
     handles = []
@@ -492,7 +494,7 @@ def plot_reproduced_fig1(rot, vert, models, radial_models=None, vertical_plot=No
     ax.tick_params(axis="both", which="major", labelsize=12, width=1.0, length=4.5)
 
     for p, R in enumerate(radii):
-        axp = fig.add_subplot(gs[1 + p // 3, p % 3])
+        axp = fig.add_subplot(gs_vert[p // 3, p % 3])
         idx = np.where(np.abs(Rv - R) < 1e-6)[0]
         order = idx[np.argsort(z_all[idx])]
         z = z_all[order]
@@ -513,8 +515,6 @@ def plot_reproduced_fig1(rot, vert, models, radial_models=None, vertical_plot=No
             axp.tick_params(labelleft=False)
         if p // 3 == 2:
             axp.set_xlabel("z [kpc]")
-        if p % 3 == 0:
-            axp.set_ylabel(r"$\Phi_z(z)$ [(km s$^{-1}$)$^2$]")
     fig.savefig(FIG_DIR / filename, dpi=180)
     plt.close(fig)
 
