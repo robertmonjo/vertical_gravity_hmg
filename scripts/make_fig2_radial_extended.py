@@ -194,6 +194,22 @@ def plot_fig2(rot, r_line, models):
     vc_obs = np.array([row["vc_kms"] for row in rot])
     sig_obs = np.array([row["sigma_total_kms"] for row in rot])
     ax.errorbar(r_obs, vc_obs, yerr=sig_obs, fmt="o", ms=4.0, color="black", ecolor="black", lw=1.0, label="Wang et al. 2026 RC")
+    cepheid_path = ROOT / "data" / "feng2026_cepheid_rotation_curve.csv"
+    if cepheid_path.exists():
+        cep = np.genfromtxt(cepheid_path, delimiter=",", names=True, dtype=None, encoding="utf-8")
+        ax.errorbar(
+            cep["R_kpc"],
+            cep["vc_kms"],
+            yerr=cep["sigma_kms"],
+            fmt="h",
+            ms=5.0,
+            mfc="#f781bf",
+            mec="#7a0177",
+            ecolor="#7a0177",
+            alpha=0.88,
+            lw=0.9,
+            label="Feng et al. 2026 Cepheids",
+        )
 
     m100 = 6.07e11
     dm100 = math.sqrt(0.29**2 + 1.21**2) * 1e11

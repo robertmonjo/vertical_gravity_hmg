@@ -242,8 +242,12 @@ vertical baryonic potential is still not identical to the authors' pipeline.
 As a separate diagnostic, Fig.~\ref{fig:extendedradial} extends the radial
 curves from Fig.~\ref{fig:comparison} to $800\,{\rm kpc}$ without refitting any
 parameter. This is not a continuation of the Gaia disc rotation curve: beyond
-the optical disc, the available Milky Way information comes from inferred mass
-constraints. We therefore show the halo-star estimate
+the optical disc, the available Milky Way information comes mostly from
+inferred mass constraints. In the inner and outer disc we add, as an
+independent original-source check, the Gaia DR3 classical-Cepheid rotation
+curve of \citet{Feng2026CepheidsMWRC}, whose published Table~1 gives the
+binned $R$, $V_{\rm c}$, and $\sigma_{V_{\rm c}}$ values over
+$6<R<18\,{\rm kpc}$. We also show the halo-star estimate
 $M(<100\,{\rm kpc})$ from \citet{Deason2021MWMass100}, converted to an
 equivalent circular speed, and a satellite-dynamical virial-scale constraint
 based on \citet{Callingham2019MWMassSatellites}. The shaded green band is not
@@ -265,8 +269,10 @@ outer-halo velocity.
  \includegraphics[width=\textwidth]{figures/fig2_extended_radial_hmg.png}
  \caption{Extended radial diagnostic using the parameters fitted in
  Fig.~\ref{fig:comparison}, with no additional refit for the published model
- curves. Inner black points are the Wang et al. rotation data. The square and
- diamond show inferred outer Milky Way mass constraints converted to
+ curves. Inner black points are the Wang et al. rotation data; magenta
+ hexagons show the Gaia DR3 Cepheid rotation curve from
+ \citet{Feng2026CepheidsMWRC}. The square and diamond show inferred outer
+ Milky Way mass constraints converted to
  equivalent circular speeds. The green band is an external weak-lensing
  analogue for isolated Milky-Way-mass galaxies, not a direct Milky Way
  measurement. The dot-dashed dark-green curve is a diagnostic environmental
@@ -327,7 +333,9 @@ QUMOND/STVG/CDM cylindrical solver.
 
 The scripts, diagnostic tables, and figure used in this draft are included in
 the local project directory. The observational tables are parsed from the
-public source of Wang et al.~\citep{Wang2026VerticalGravity}.
+public source of Wang et al.~\citep{Wang2026VerticalGravity}. The additional
+Cepheid rotation-curve points used in Fig.~\ref{fig:extendedradial} are taken
+from Table~1 of \citet{Feng2026CepheidsMWRC}.
 
 \section*{Acknowledgements}
 
