@@ -64,6 +64,7 @@ def build_extended_models():
     thin_g = component_grid("thin")
     thick_g = component_grid("thick")
     gas_g = component_grid("gas")
+    bulge_g = component_grid("bulge")
 
     print("precomputing extended radial components")
     thin = cached_arrays("fig2_component_thin_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, thin_g))
@@ -75,15 +76,16 @@ def build_extended_models():
 
     print("computing models without refit")
     stvg = cached_arrays(
-        "fig2_stvg_radial_1_800",
+        "fig2_stvg_radial_1_800_with_bulge",
         lambda: stvg_effective_grid(
             rot_line,
             vert_dummy,
-            [thin_g, thick_g, gas_g],
+            [thin_g, thick_g, gas_g, bulge_g],
             [
                 STVG_THETA[0],
                 STVG_THETA[1],
                 GAS_SCALE,
+                1.0,
             ],
             STVG_THETA[2],
             STVG_THETA[3],
