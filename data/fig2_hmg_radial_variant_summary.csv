@@ -1,0 +1,8 @@
+model,params,chi2_total,chi2_inner,chi2_outer
+constant_s_current,s_R=1.655427,42.398623,0,42.398623
+constant_s_refit,param=1.8304398,37.220538,4.4527478,32.76779
+constant_epsilon,param=64.873882,64.390415,53.838836,10.551579
+fixed_neighbour_radius,param=28.774506,70.714669,60.317615,10.397054
+s_saturated,s_out=7.999995;R_t=143.46578;n_fixed=3,3.7444122,0.056242346,3.6881698
+s_powerlaw_capped,R_t=358.69358;alpha=2;s_max=9.7368538,9.6550087,4.0845848,5.5704239
+environment_density,r_lg=2982.5655;R_t=247.33958;n_fixed=3,6.1309858,1.3719623,4.7590235

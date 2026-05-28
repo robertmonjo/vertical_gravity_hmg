@@ -15,6 +15,7 @@ OUT = ROOT / "outputs"
 M_MW_BAR = 6.0e10
 M_M31_BAR = 1.1e11
 D_M31_KPC = 780.0
+TRANSITION_N = 3.0
 RHO_VAC = 3.0 / (8.0 * math.pi * G * T0_KPC_PER_KMS * T0_KPC_PER_KMS)
 
 
@@ -56,11 +57,11 @@ def fit_environment(r, v2_n):
     obs = constraints()
 
     def chi_from_params(params):
-        log_r_lg, log_r_t, log_n = params
+        log_r_lg, log_r_t = params
         r_lg = math.exp(log_r_lg)
         r_t = math.exp(log_r_t)
-        n = math.exp(log_n)
-        if r_lg <= D_M31_KPC or r_t <= 5 or n <= 0:
+        n = TRANSITION_N
+        if r_lg <= D_M31_KPC or r_t <= 5:
             return 1e30
         vc = hmg_velocity_environment(r, v2_n, r_lg, r_t, n)
         total = 0.0
@@ -72,17 +73,16 @@ def fit_environment(r, v2_n):
         # stellar disc.
         total += ((math.log(r_lg / 1200.0)) / math.log(2.5)) ** 2
         total += max(0.0, (30.0 - r_t) / 20.0) ** 2
-        total += max(0.0, (n - 3.0) / 1.0) ** 2
         return total
 
     bounds = [
         (math.log(800.0), math.log(3500.0)),
         (math.log(25.0), math.log(350.0)),
-        (math.log(0.8), math.log(4.0)),
     ]
     seed = differential_evolution(chi_from_params, bounds, polish=False, tol=1e-4, seed=8)
     res = minimize(chi_from_params, seed.x, method="Nelder-Mead", options={"maxiter": 1000})
-    r_lg, r_t, n = map(math.exp, res.x)
+    r_lg, r_t = map(math.exp, res.x)
+    n = TRANSITION_N
     return r_lg, r_t, n, chi_from_params(res.x)
 
 
