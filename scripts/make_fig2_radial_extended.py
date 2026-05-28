@@ -141,6 +141,14 @@ def write_curves(r_line, models):
     return path
 
 
+def load_environment_hmg(r_line):
+    path = OUT / "fig2_hmg_environment_curve.csv"
+    if not path.exists():
+        return None
+    data = np.genfromtxt(path, delimiter=",", names=True)
+    return np.interp(r_line, data["R_kpc"], data["vc_HMG_environment"])
+
+
 def plot_fig2(rot, r_line, models):
     styles = {
         "Simple MOND": ("#32cd32", "-.", 2.2),
@@ -231,6 +239,16 @@ def plot_fig2(rot, r_line, models):
         if name == "HMG anisotropic":
             label = rf"HMG anisotropic ($s_R={HMG_S_R_FIT:.3f}$, $s_Z={HMG_S_Z_FIT:.2f}$)"
         ax.plot(r_line, y, color=color, linestyle=ls, lw=lw, label=label)
+    env_hmg = load_environment_hmg(r_line)
+    if env_hmg is not None:
+        ax.plot(
+            r_line,
+            env_hmg,
+            color="#005a32",
+            linestyle=(0, (6, 2, 1.5, 2)),
+            lw=2.8,
+            label=r"HMG environmental $\epsilon_H(R)$",
+        )
 
     ax.text(
         95,
