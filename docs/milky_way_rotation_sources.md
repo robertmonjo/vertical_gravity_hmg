@@ -72,8 +72,9 @@ to Fig. 2.
 - DOI: `10.3847/1538-4357/aaf648`.
 - Role: APOGEE/Gaia red-giant circular-velocity curve over roughly
   `5 <= R <= 25 kpc`.
-- Status: identified, high priority for import if a machine-readable table is
-  available.
+- Status: included in Fig. 2 as the published linear summary trend
+  `v_c(R_sun)=229.0 km/s` with slope `-1.7 km/s/kpc`. The full tabulated
+  curve should still be imported from the authors' data release when needed.
 
 ### McGaugh (2019)
 
@@ -91,14 +92,16 @@ to Fig. 2.
 
 - DOI: `10.3847/1538-4357/ab4a11`.
 - Role: high-mass star-forming region parallaxes and Milky Way structure.
-- Status: identified, not yet imported.
+- Status: included in Fig. 2 as the original-source solar-circle summary
+  `R_0=8.15 kpc`, `Theta_0=236 km/s`.
 
 ### Wang et al. (2022)
 
 - DOI listed by Commons: `10.1093/mnras/stac2036`.
 - Role: Milky Way mass from K giants and BHB stars using LAMOST,
   SDSS/SEGUE, and Gaia.
-- Status: identified, not yet imported.
+- Status: included as Bird et al. (2022) virial-mass constraints for the K
+  giant and BHB samples, converted to equivalent circular speed at `R_200`.
 
 ### Wang et al. (2023)
 
@@ -119,7 +122,15 @@ to Fig. 2.
 
 - DOI: `10.3847/1538-4357/ab089f`.
 - Role: Gaia DR2 halo globular-cluster mass estimate.
-- Status: identified, not yet imported.
+- Status: included in Fig. 2 as the enclosed-mass point
+  `M(<39.5 kpc)=0.42e12 Msun`, converted to equivalent circular speed.
+
+### Wang et al. (2020)
+
+- DOI: `10.1007/s11433-019-1541-6`.
+- Role: review of Milky Way mass determinations.
+- Status: cited by the Wikipedia figure but not plotted, because it is a
+  review/synthesis rather than a single independent rotation-curve data set.
 
 ## Working rule
 

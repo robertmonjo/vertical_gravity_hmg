@@ -61,8 +61,8 @@ MOND_FIT_PARAMS = {
     "RAR MOND": {"thin": 0.45826500, "thick": 0.94136890},
 }
 
-HMG_S_R_FIT = 1.655427
-HMG_S_Z_FIT = 12.872163
+HMG_S_R_FIT = 1.65443
+HMG_S_Z_FIT = 30.0
 
 
 def cached_arrays(name, builder):
@@ -358,17 +358,15 @@ def model_arrays_hmg(rot, vert, thin, thick, gas_bulge):
     fR = np.sqrt(1.0 + extra_radial / g)
     vc = np.sqrt(np.maximum(fR * v2_n, 0.0))
 
-    v2_vert = np.interp(Rv, Rrot, v2_n, left=v2_n[0], right=v2_n[-1])
     v_z = np.sqrt(np.maximum(2.0 * ph_n, 1e-12))
     v_h_vert = Rv / T0_KPC_PER_KMS
-    eps2_z = 2.0 * v2_vert / (HMG_S_Z_FIT**3 * v_h_vert * v_h_vert) + 1.0 / 6.0
+    v2_z = v_z * v_z
+    eps2_z = 2.0 * v2_z / (HMG_S_Z_FIT**3 * v_h_vert * v_h_vert) + 1.0 / 6.0
     x_z = np.sqrt(2.0) * v_z / (np.sqrt(eps2_z) * v_h_vert)
-    x_r_vert = np.interp(Rv, Rrot, x_r, left=x_r[0], right=x_r[-1])
-    q_r_vert = hmg_angular_q_from_x(x_r_vert)
     q_z = hmg_angular_q_from_x(x_z)
-    lambda_z = np.clip(q_z / np.maximum(q_r_vert, 1e-12), 0.0, 1.0)
-    fR_vert = np.interp(Rv, Rrot, fR, left=fR[0], right=fR[-1])
-    fz = 1.0 + lambda_z * (fR_vert - 1.0)
+    g_z = np.maximum(v2_z / Rv, 1e-12)
+    extra_vertical = 2.0 * C_KMS / T0_KPC_PER_KMS * q_z
+    fz = np.sqrt(1.0 + extra_vertical / g_z)
     return vc, fz * ph_n
 
 

@@ -46,6 +46,43 @@ def mass_to_vcirc(m_msun, r_kpc):
     return math.sqrt(G * m_msun / r_kpc)
 
 
+def m200_to_r200(m200_msun, h0_km_s_mpc=70.0):
+    h0 = h0_km_s_mpc / 1000.0
+    rho_crit = 3.0 * h0 * h0 / (8.0 * math.pi * G)
+    return (3.0 * m200_msun / (4.0 * math.pi * 200.0 * rho_crit)) ** (1.0 / 3.0)
+
+
+def write_complementary_observations():
+    OUT.mkdir(exist_ok=True)
+    path = OUT / "fig2_complementary_observations.csv"
+    rows = []
+
+    # Eilers et al. (2019): published linear trend from the abstract,
+    # v_c(R_sun)=229.0+-0.2 km/s and slope -1.7+-0.1 km/s/kpc.
+    for r in np.linspace(5.0, 25.0, 21):
+        vc = 229.0 - 1.7 * (r - 8.122)
+        sigma = math.sqrt(0.2**2 + ((r - 8.122) * 0.1) ** 2 + (0.035 * vc) ** 2)
+        rows.append(("Eilers2019_linear_trend", r, vc, sigma, "direct_rotation_summary"))
+
+    rows.append(("Reid2019_solar", 8.15, 236.0, 7.0, "direct_rotation_summary"))
+    rows.append(("Watkins2019_M39p5", 39.5, mass_to_vcirc(0.42e12, 39.5), 0.5 * mass_to_vcirc(0.42e12, 39.5) * 0.065e12 / 0.42e12, "enclosed_mass"))
+
+    for label, mass, sig_minus, sig_plus in [
+        ("Bird2022_KG_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12),
+        ("Bird2022_BHB_M200", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12),
+    ]:
+        r200 = m200_to_r200(mass)
+        vc = mass_to_vcirc(mass, r200)
+        sigma = 0.5 * vc * 0.5 * (sig_minus + sig_plus) / mass
+        rows.append((label, r200, vc, sigma, "virial_mass_m200"))
+
+    with path.open("w", encoding="utf-8") as f:
+        f.write("label,R_kpc,vc_kms,sigma_kms,kind\n")
+        for row in rows:
+            f.write(f"{row[0]},{row[1]:.8g},{row[2]:.8g},{row[3]:.8g},{row[4]}\n")
+    return path
+
+
 def build_extended_models():
     rot, vert = parse_tex_tables()
     r_line = np.geomspace(1.0, 800.0, 280)
@@ -211,6 +248,34 @@ def plot_fig2(rot, r_line, models):
             label="Feng et al. 2026 Cepheids",
         )
 
+    # Additional original-source summaries identified from the Wikipedia
+    # Milky-Way rotation-curve bibliography. These are not refit constraints.
+    eilers_r = np.linspace(5.0, 25.0, 90)
+    eilers_v = 229.0 - 1.7 * (eilers_r - 8.122)
+    eilers_sig = np.sqrt(0.2**2 + ((eilers_r - 8.122) * 0.1) ** 2 + (0.035 * eilers_v) ** 2)
+    ax.fill_between(
+        eilers_r,
+        eilers_v - eilers_sig,
+        eilers_v + eilers_sig,
+        color="#80cdc1",
+        alpha=0.22,
+        lw=0,
+        label="Eilers et al. 2019 trend",
+    )
+    ax.plot(eilers_r, eilers_v, color="#018571", lw=1.6, alpha=0.88)
+    ax.errorbar(
+        [8.15],
+        [236.0],
+        yerr=[7.0],
+        fmt="*",
+        ms=9,
+        mfc="#fee08b",
+        mec="#8c510a",
+        ecolor="#8c510a",
+        lw=1.0,
+        label=r"Reid et al. 2019 $R_0,\Theta_0$",
+    )
+
     m100 = 6.07e11
     dm100 = math.sqrt(0.29**2 + 1.21**2) * 1e11
     v100 = mass_to_vcirc(m100, 100.0)
@@ -248,6 +313,41 @@ def plot_fig2(rot, r_line, models):
         lw=1.0,
         label=r"MW satellite/virial scale",
     )
+
+    v39 = mass_to_vcirc(0.42e12, 39.5)
+    dv39 = 0.5 * v39 * 0.065e12 / 0.42e12
+    ax.errorbar(
+        [39.5],
+        [v39],
+        yerr=[dv39],
+        fmt="v",
+        ms=6.5,
+        mfc="white",
+        mec="#542788",
+        ecolor="#542788",
+        lw=1.0,
+        label=r"Watkins et al. 2019 $M(<39.5\,{\rm kpc})$",
+    )
+
+    for label, mass, sig_minus, sig_plus, color, dx in [
+        (r"Bird et al. 2022 KG $M_{200}$", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, "#b2182b", 0.96),
+        (r"Bird et al. 2022 BHB $M_{200}$", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, "#2166ac", 1.04),
+    ]:
+        rvir = m200_to_r200(mass) * dx
+        vvir = mass_to_vcirc(mass, rvir)
+        dv = 0.5 * vvir * 0.5 * (sig_minus + sig_plus) / mass
+        ax.errorbar(
+            [rvir],
+            [vvir],
+            yerr=[dv],
+            fmt="^",
+            ms=6.2,
+            mfc="white",
+            mec=color,
+            ecolor=color,
+            lw=1.0,
+            label=label,
+        )
 
     for name, y in models.items():
         color, ls, lw = styles[name]
@@ -300,8 +400,10 @@ def plot_fig2(rot, r_line, models):
 def main():
     rot, r_line, models = build_extended_models()
     csv_path = write_curves(r_line, models)
+    obs_path = write_complementary_observations()
     fig_path = plot_fig2(rot, r_line, models)
     print(f"wrote {csv_path}")
+    print(f"wrote {obs_path}")
     print(f"wrote {fig_path}")
 
 
