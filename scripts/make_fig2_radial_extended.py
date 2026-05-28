@@ -1,0 +1,273 @@
+import math
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from reproduce_fig1_fit import (
+    GAS_SCALE,
+    HMG_S_R_FIT,
+    HMG_S_Z_FIT,
+    MOND_FIT_PARAMS,
+    PAPER_TOTAL_PARAMS,
+    cached_arrays,
+    component_grid,
+    component_predictions,
+    model_arrays_cdm,
+    model_arrays_hmg,
+    model_arrays_mond_proxy,
+    stvg_effective_grid,
+)
+from run_comparisons import FIG_DIR, G, bulge_accel_components, parse_tex_tables
+
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "outputs"
+
+NFW_THETA = np.array([1.04977416, 0.97230279, -0.38208838, 0.82011936])
+EINASTO_THETA = np.array([1.04064658, 0.96791221, -0.27432469, 0.86065602, 1.0])
+STVG_THETA = np.array(
+    [
+        PAPER_TOTAL_PARAMS["STVG"]["thin"],
+        PAPER_TOTAL_PARAMS["STVG"]["thick"],
+        PAPER_TOTAL_PARAMS["STVG"]["alpha"],
+        PAPER_TOTAL_PARAMS["STVG"]["mu"],
+    ]
+)
+
+
+def btf_velocity(mbar_msun, a0_m_s2):
+    g_si = 6.67430e-11
+    msun_kg = 1.98847e30
+    return (g_si * mbar_msun * msun_kg * a0_m_s2) ** 0.25 / 1000.0
+
+
+def mass_to_vcirc(m_msun, r_kpc):
+    return math.sqrt(G * m_msun / r_kpc)
+
+
+def build_extended_models():
+    rot, vert = parse_tex_tables()
+    r_line = np.geomspace(1.0, 800.0, 280)
+    rot_line = [
+        {
+            "R_kpc": float(r),
+            "vc_kms": 0.0,
+            "sigma_obs_kms": 1.0,
+            "sigma_total_kms": 1.0,
+        }
+        for r in r_line
+    ]
+    vert_dummy = [{"R_kpc": 8.178, "z_kpc": 0.0, "Phi_kms2": 0.0, "sigma_Phi_kms2": 1.0, "sigma_z_kpc": 0.0}]
+
+    print("building component grids")
+    thin_g = component_grid("thin")
+    thick_g = component_grid("thick")
+    gas_g = component_grid("gas")
+
+    print("precomputing extended radial components")
+    thin = cached_arrays("fig2_component_thin_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, thin_g))
+    thick = cached_arrays("fig2_component_thick_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, thick_g))
+    gas = cached_arrays("fig2_component_gas_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, gas_g))
+
+    bR, _ = bulge_accel_components(r_line, np.zeros_like(r_line))
+    gas_bulge = (GAS_SCALE * gas[0] + np.maximum(r_line * np.abs(bR), 0.0), GAS_SCALE * gas[1])
+
+    print("computing models without refit")
+    stvg = cached_arrays(
+        "fig2_stvg_radial_1_800",
+        lambda: stvg_effective_grid(
+            rot_line,
+            vert_dummy,
+            [thin_g, thick_g, gas_g],
+            [
+                STVG_THETA[0],
+                STVG_THETA[1],
+                GAS_SCALE,
+            ],
+            STVG_THETA[2],
+            STVG_THETA[3],
+        ),
+    )
+
+    models = {
+        "Simple MOND": model_arrays_mond_proxy(
+            rot_line,
+            vert_dummy,
+            thin,
+            thick,
+            gas_bulge,
+            "simple",
+            MOND_FIT_PARAMS["Simple MOND"]["thin"],
+            MOND_FIT_PARAMS["Simple MOND"]["thick"],
+        )[0],
+        "Standard MOND": model_arrays_mond_proxy(
+            rot_line,
+            vert_dummy,
+            thin,
+            thick,
+            gas_bulge,
+            "standard",
+            MOND_FIT_PARAMS["Standard MOND"]["thin"],
+            MOND_FIT_PARAMS["Standard MOND"]["thick"],
+        )[0],
+        "RAR MOND": model_arrays_mond_proxy(
+            rot_line,
+            vert_dummy,
+            thin,
+            thick,
+            gas_bulge,
+            "rar",
+            MOND_FIT_PARAMS["RAR MOND"]["thin"],
+            MOND_FIT_PARAMS["RAR MOND"]["thick"],
+        )[0],
+        "STVG": stvg[0],
+        "CDM NFW": model_arrays_cdm(rot_line, vert_dummy, thin, thick, gas_bulge, "nfw", NFW_THETA)[0],
+        "CDM Einasto": model_arrays_cdm(rot_line, vert_dummy, thin, thick, gas_bulge, "einasto", EINASTO_THETA)[0],
+        "HMG anisotropic": model_arrays_hmg(rot_line, vert_dummy, thin, thick, gas_bulge)[0],
+    }
+    return rot, r_line, models
+
+
+def write_curves(r_line, models):
+    OUT.mkdir(exist_ok=True)
+    path = OUT / "fig2_extended_radial_curves.csv"
+    with path.open("w", encoding="utf-8") as f:
+        f.write("R_kpc," + ",".join(models) + "\n")
+        for i, r in enumerate(r_line):
+            f.write(f"{r:.8g}," + ",".join(f"{models[name][i]:.8g}" for name in models) + "\n")
+    return path
+
+
+def plot_fig2(rot, r_line, models):
+    styles = {
+        "Simple MOND": ("#32cd32", "-.", 2.2),
+        "Standard MOND": ("#00bfff", "-.", 2.2),
+        "RAR MOND": ("#4169e1", "-.", 2.2),
+        "STVG": ("#9a32cd", ":", 2.45),
+        "CDM NFW": ("#ff8c00", "--", 2.55),
+        "CDM Einasto": ("#e41a1c", "--", 2.55),
+        "HMG anisotropic": ("#238b45", "-", 3.0),
+    }
+    plt.rcParams.update(
+        {
+            "font.size": 12,
+            "axes.labelsize": 15,
+            "xtick.labelsize": 12,
+            "ytick.labelsize": 12,
+            "legend.fontsize": 9.5,
+        }
+    )
+
+    fig, ax = plt.subplots(figsize=(11.2, 7.2))
+    ax.set_xscale("log")
+    ax.set_xlim(1.0, 800.0)
+    ax.set_ylim(55.0, 285.0)
+
+    # Weak-lensing analogue for isolated galaxies with Milky-Way-like baryonic mass.
+    v_wl_mid = btf_velocity(6.0e10, 1.63e-10)
+    v_wl_low = btf_velocity(5.0e10, (1.63 - 0.23) * 1e-10)
+    v_wl_high = btf_velocity(8.0e10, (1.63 + 0.23) * 1e-10)
+    wl = ax.fill_between(
+        [80.0, 800.0],
+        [v_wl_low, v_wl_low],
+        [v_wl_high, v_wl_high],
+        color="#b2df8a",
+        alpha=0.24,
+        label="MW-mass weak-lensing analogue",
+        zorder=0,
+    )
+    ax.axvspan(650.0, 800.0, color="0.85", alpha=0.35, lw=0, zorder=0)
+    ax.text(770.0, 70.0, "M31 / Local Group\nnot MW-only", ha="right", va="bottom", fontsize=9.5, color="0.25")
+
+    r_obs = np.array([row["R_kpc"] for row in rot])
+    vc_obs = np.array([row["vc_kms"] for row in rot])
+    sig_obs = np.array([row["sigma_total_kms"] for row in rot])
+    ax.errorbar(r_obs, vc_obs, yerr=sig_obs, fmt="o", ms=4.0, color="black", ecolor="black", lw=1.0, label="Wang et al. 2026 RC")
+
+    m100 = 6.07e11
+    dm100 = math.sqrt(0.29**2 + 1.21**2) * 1e11
+    v100 = mass_to_vcirc(m100, 100.0)
+    dv100 = 0.5 * v100 * dm100 / m100
+    ax.errorbar(
+        [100.0],
+        [v100],
+        xerr=[[0.0], [0.0]],
+        yerr=[[dv100], [dv100]],
+        fmt="s",
+        ms=6,
+        mfc="white",
+        mec="black",
+        ecolor="black",
+        lw=1.0,
+        label=r"Deason et al. 2021 $M(<100\,{\rm kpc})$",
+    )
+
+    r200 = 220.0
+    dr200 = 30.0
+    m200 = 1.17e12
+    dm200 = 0.18e12
+    v200 = mass_to_vcirc(m200, r200)
+    dv200 = 0.5 * v200 * math.sqrt((dm200 / m200) ** 2 + (dr200 / r200) ** 2)
+    ax.errorbar(
+        [r200],
+        [v200],
+        xerr=[[dr200], [dr200]],
+        yerr=[[dv200], [dv200]],
+        fmt="D",
+        ms=6,
+        mfc="white",
+        mec="0.25",
+        ecolor="0.25",
+        lw=1.0,
+        label=r"MW satellite/virial scale",
+    )
+
+    for name, y in models.items():
+        color, ls, lw = styles[name]
+        label = name
+        if name == "HMG anisotropic":
+            label = rf"HMG anisotropic ($s_R={HMG_S_R_FIT:.3f}$, $s_Z={HMG_S_Z_FIT:.2f}$)"
+        ax.plot(r_line, y, color=color, linestyle=ls, lw=lw, label=label)
+
+    ax.text(
+        95,
+        v_wl_high + 4,
+        rf"weak-lensing BTFR analogue: $v_f\simeq{v_wl_mid:.0f}$ km s$^{{-1}}$",
+        color="#33691e",
+        fontsize=9.5,
+    )
+    ax.set_xlabel(r"$R$ [kpc]")
+    ax.set_ylabel(r"$v_c$ [km s$^{-1}$]")
+    ax.set_xticks([1, 3, 10, 30, 100, 300, 800])
+    ax.set_xticklabels(["1", "3", "10", "30", "100", "300", "800"])
+    ax.grid(True, which="major", color="0.88", lw=0.8)
+    ax.grid(True, which="minor", color="0.93", lw=0.5)
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.985),
+        ncol=3,
+        frameon=False,
+        handlelength=3.2,
+        columnspacing=1.3,
+    )
+    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.11, top=0.79)
+    path = FIG_DIR / "fig2_extended_radial_hmg.png"
+    fig.savefig(path, dpi=180)
+    plt.close(fig)
+    return path
+
+
+def main():
+    rot, r_line, models = build_extended_models()
+    csv_path = write_curves(r_line, models)
+    fig_path = plot_fig2(rot, r_line, models)
+    print(f"wrote {csv_path}")
+    print(f"wrote {fig_path}")
+
+
+if __name__ == "__main__":
+    main()
