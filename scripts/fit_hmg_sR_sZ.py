@@ -53,7 +53,48 @@ def epsilon_from_s(v2_n, R, s):
     return np.sqrt(2.0 * v2_n / (s**3 * v_h * v_h) + 1.0 / 6.0)
 
 
-def curves(Rrot, Rv, v2_n, v2_n_vert, phi_n, s_r, s_z):
+def vertical_force_from_phi(phi, Rv, zv):
+    kz = np.zeros_like(phi)
+    for radius in sorted(set(Rv)):
+        idx = np.where(np.abs(Rv - radius) < 1e-8)[0]
+        order = idx[np.argsort(zv[idx])]
+        z = zv[order]
+        p = phi[order]
+        if len(z) < 2:
+            kz[order] = np.maximum(p / np.maximum(z, 1e-6), 1e-12)
+            continue
+        if len(z) and z[0] <= 1e-12:
+            z0 = z
+            p0 = p
+        else:
+            z0 = np.r_[0.0, z]
+            p0 = np.r_[0.0, p]
+        k0 = np.gradient(p0, z0, edge_order=1)
+        kz[order] = np.maximum(k0 if len(z) and z[0] <= 1e-12 else k0[1:], 1e-12)
+    return kz
+
+
+def integrate_delta_force(delta_k, Rv, zv):
+    out = np.zeros_like(delta_k)
+    for radius in sorted(set(Rv)):
+        idx = np.where(np.abs(Rv - radius) < 1e-8)[0]
+        order = idx[np.argsort(zv[idx])]
+        z = zv[order]
+        dk = delta_k[order]
+        if len(z) and z[0] <= 1e-12:
+            z0 = z
+            dk0 = dk
+        else:
+            z0 = np.r_[0.0, z]
+            dk0 = np.r_[dk[0], dk]
+        cumulative = np.zeros_like(z0)
+        for i in range(1, len(z0)):
+            cumulative[i] = cumulative[i - 1] + 0.5 * (dk0[i] + dk0[i - 1]) * (z0[i] - z0[i - 1])
+        out[order] = cumulative if len(z) and z[0] <= 1e-12 else cumulative[1:]
+    return out
+
+
+def curves(Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, s_r, s_z):
     v_n = np.sqrt(np.maximum(v2_n, 1e-12))
     g_n = np.maximum(v2_n / Rrot, 1e-12)
     v_h = Rrot / T0_KPC_PER_KMS
@@ -70,10 +111,10 @@ def curves(Rrot, Rv, v2_n, v2_n_vert, phi_n, s_r, s_z):
     eps_z = epsilon_from_s(v2_n_vert, Rv, s_z)
     x_z = np.sqrt(2.0) * v_z_n / (eps_z * v_h_vert)
     q_z = hmg_angular_q_from_x(x_z)
-    g_z = np.maximum(2.0 * phi_n / Rv, 1e-12)
+    k_z_n = vertical_force_from_phi(phi_n, Rv, zv)
     extra_z = 2.0 * C_KMS / T0_KPC_PER_KMS * q_z
-    f_z = np.sqrt(1.0 + extra_z / g_z)
-    phi = f_z * phi_n
+    f_z = np.sqrt(1.0 + extra_z / k_z_n)
+    phi = phi_n + integrate_delta_force((f_z - 1.0) * k_z_n, Rv, zv)
     return vc, phi, x_r, x_z, f_z
 
 
@@ -103,7 +144,7 @@ def fit_case(bounds_r=(0.3, 10.0), bounds_z=(0.3, 10.0), label="free"):
         s_z = math.exp(theta[1])
         if not (bounds_r[0] <= s_r <= bounds_r[1] and bounds_z[0] <= s_z <= bounds_z[1]):
             return 1e30
-        vc, phi, *_ = curves(Rrot, Rv, v2_n, v2_n_vert, phi_n, s_r, s_z)
+        vc, phi, *_ = curves(Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, s_r, s_z)
         return score(vc, phi, Rv, zv, vc_obs, sig_v, phi_obs, sig_phi, sig_z)[2]
 
     starts = [
@@ -132,7 +173,7 @@ def fit_case(bounds_r=(0.3, 10.0), bounds_z=(0.3, 10.0), label="free"):
             best = res
 
     s_r, s_z = np.exp(best.x)
-    vc, phi, x_r, x_z, f_z = curves(Rrot, Rv, v2_n, v2_n_vert, phi_n, s_r, s_z)
+    vc, phi, x_r, x_z, f_z = curves(Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, s_r, s_z)
     cr, cz, ct = score(vc, phi, Rv, zv, vc_obs, sig_v, phi_obs, sig_phi, sig_z)
     return {
         "case": label,

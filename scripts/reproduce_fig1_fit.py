@@ -1,4 +1,4 @@
-import math
+﻿import math
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -65,6 +65,47 @@ HMG_S_R_FIT = 1.65463
 HMG_S_Z_FIT = 0.01
 
 
+def vertical_force_from_phi(phi, Rv, zv):
+    kz = np.zeros_like(phi)
+    for radius in sorted(set(Rv)):
+        idx = np.where(np.abs(Rv - radius) < 1e-8)[0]
+        order = idx[np.argsort(zv[idx])]
+        z = zv[order]
+        p = phi[order]
+        if len(z) < 2:
+            kz[order] = np.maximum(p / np.maximum(z, 1e-6), 1e-12)
+            continue
+        if len(z) and z[0] <= 1e-12:
+            z0 = z
+            p0 = p
+        else:
+            z0 = np.r_[0.0, z]
+            p0 = np.r_[0.0, p]
+        k0 = np.gradient(p0, z0, edge_order=1)
+        kz[order] = np.maximum(k0 if len(z) and z[0] <= 1e-12 else k0[1:], 1e-12)
+    return kz
+
+
+def integrate_delta_force(delta_k, Rv, zv):
+    out = np.zeros_like(delta_k)
+    for radius in sorted(set(Rv)):
+        idx = np.where(np.abs(Rv - radius) < 1e-8)[0]
+        order = idx[np.argsort(zv[idx])]
+        z = zv[order]
+        dk = delta_k[order]
+        if len(z) and z[0] <= 1e-12:
+            z0 = z
+            dk0 = dk
+        else:
+            z0 = np.r_[0.0, z]
+            dk0 = np.r_[dk[0], dk]
+        cumulative = np.zeros_like(z0)
+        for i in range(1, len(z0)):
+            cumulative[i] = cumulative[i - 1] + 0.5 * (dk0[i] + dk0[i - 1]) * (z0[i] - z0[i - 1])
+        out[order] = cumulative if len(z) and z[0] <= 1e-12 else cumulative[1:]
+    return out
+
+
 def cached_arrays(name, builder):
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / f"{CACHE_VERSION}_{name}.npz"
@@ -120,6 +161,8 @@ def component_grid(component: str):
 def component_predictions(rot, vert, grid, add_bulge=False):
     Rrot = np.array([r["R_kpc"] for r in rot])
     Rv = np.array([r["R_kpc"] for r in vert])
+    zv = np.array([r["z_kpc"] for r in vert])
+    zv = np.array([r["z_kpc"] for r in vert])
     zv = np.array([r["z_kpc"] for r in vert])
     aR = accel_R_midplane(Rrot, grid)
     v2 = np.maximum(Rrot * np.abs(aR), 0.0)
@@ -347,6 +390,7 @@ def model_arrays_hmg(rot, vert, thin, thick, gas_bulge):
     ph_n = thin[1] + thick[1] + gas_bulge[1]
     Rrot = np.array([r["R_kpc"] for r in rot])
     Rv = np.array([r["R_kpc"] for r in vert])
+    zv = np.array([r["z_kpc"] for r in vert])
     vN = np.sqrt(np.maximum(v2_n, 1e-12))
     g = np.maximum(v2_n / Rrot, 1e-12)
 
@@ -364,10 +408,11 @@ def model_arrays_hmg(rot, vert, thin, thick, gas_bulge):
     eps2_z = 2.0 * v2_n_vert / (HMG_S_Z_FIT**3 * v_h_vert * v_h_vert) + 1.0 / 6.0
     x_z = np.sqrt(2.0) * v_z / (np.sqrt(eps2_z) * v_h_vert)
     q_z = hmg_angular_q_from_x(x_z)
-    g_z = np.maximum(2.0 * ph_n / Rv, 1e-12)
+    k_z_n = vertical_force_from_phi(ph_n, Rv, zv)
     extra_vertical = 2.0 * C_KMS / T0_KPC_PER_KMS * q_z
-    fz = np.sqrt(1.0 + extra_vertical / g_z)
-    return vc, fz * ph_n
+    fz = np.sqrt(1.0 + extra_vertical / k_z_n)
+    phi = ph_n + integrate_delta_force((fz - 1.0) * k_z_n, Rv, zv)
+    return vc, phi
 
 
 def write_reproduced_curves(rot, vert, models):
@@ -637,3 +682,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

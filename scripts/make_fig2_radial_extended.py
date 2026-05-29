@@ -23,6 +23,7 @@ from run_comparisons import FIG_DIR, G, bulge_accel_components, parse_tex_tables
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
+EXT = ROOT / "data" / "external"
 
 NFW_THETA = np.array([1.04977416, 0.97230279, -0.38208838, 0.82011936])
 EINASTO_THETA = np.array([1.04064658, 0.96791221, -0.27432469, 0.86065602, 1.0])
@@ -57,12 +58,22 @@ def write_complementary_observations():
     path = OUT / "fig2_complementary_observations.csv"
     rows = []
 
-    # Eilers et al. (2019): published linear trend from the abstract,
-    # v_c(R_sun)=229.0+-0.2 km/s and slope -1.7+-0.1 km/s/kpc.
-    for r in np.linspace(5.0, 25.0, 21):
-        vc = 229.0 - 1.7 * (r - 8.122)
-        sigma = math.sqrt(0.2**2 + ((r - 8.122) * 0.1) ** 2 + (0.035 * vc) ** 2)
-        rows.append(("Eilers2019_linear_trend", r, vc, sigma, "direct_rotation_summary"))
+    q1 = load_two_column(EXT / "mcgaugh2018_RCQ1.dat")
+    q4 = load_two_column(EXT / "mcgaugh2018_RCQ4.dat")
+    for label, arr in [("McClureDickey2016_Q1_terminal", q1), ("McClureDickey2007_Q4_terminal", q4)]:
+        if arr is not None:
+            for r, vc in arr:
+                rows.append((label, r, vc, np.nan, "terminal_velocity_curve"))
+
+    gaia = load_mcgaugh2019_gaia_adjusted()
+    if gaia is not None:
+        for r, _vorig, vc, sig in gaia:
+            rows.append(("Eilers2019_McGaugh2019_Gaia_adjusted", r, vc, sig, "direct_rotation_points"))
+
+    portail = load_mcgaugh2019_portail_inner()
+    if portail is not None:
+        for r, vc in portail:
+            rows.append(("Portail2017_inner_bulge_bar", r, vc, np.nan, "inner_bulge_bar_model"))
 
     rows.append(("Reid2019_solar", 8.15, 236.0, 7.0, "direct_rotation_summary"))
     rows.append(("Watkins2019_M39p5", 39.5, mass_to_vcirc(0.42e12, 39.5), 0.5 * mass_to_vcirc(0.42e12, 39.5) * 0.065e12 / 0.42e12, "enclosed_mass"))
@@ -81,6 +92,46 @@ def write_complementary_observations():
         for row in rows:
             f.write(f"{row[0]},{row[1]:.8g},{row[2]:.8g},{row[3]:.8g},{row[4]}\n")
     return path
+
+
+def load_two_column(path):
+    if not path.exists():
+        return None
+    return np.loadtxt(path, comments="#", dtype=float)
+
+
+def load_mcgaugh2019_section(marker, ncols):
+    path = EXT / "mcgaugh2019_MW2019Fig3.dat"
+    if not path.exists():
+        return None
+    rows = []
+    active = False
+    with path.open("r", encoding="utf-8") as f:
+        for line in f:
+            if marker in line:
+                active = True
+                continue
+            if not active:
+                continue
+            stripped = line.strip()
+            if not stripped:
+                continue
+            if stripped.startswith("#"):
+                if rows:
+                    break
+                continue
+            parts = stripped.split()
+            if len(parts) >= ncols:
+                rows.append([float(x) for x in parts[:ncols]])
+    return np.array(rows, dtype=float) if rows else None
+
+
+def load_mcgaugh2019_gaia_adjusted():
+    return load_mcgaugh2019_section("Gaia data", 4)
+
+
+def load_mcgaugh2019_portail_inner():
+    return load_mcgaugh2019_section("Inner 2.2 kpc box", 2)
 
 
 def build_extended_models():
@@ -202,11 +253,11 @@ def plot_fig2(rot, r_line, models):
             "axes.labelsize": 15,
             "xtick.labelsize": 12,
             "ytick.labelsize": 12,
-            "legend.fontsize": 9.5,
+            "legend.fontsize": 8.2,
         }
     )
 
-    fig, ax = plt.subplots(figsize=(11.2, 7.2))
+    fig, ax = plt.subplots(figsize=(11.4, 7.9))
     ax.set_xscale("log")
     ax.set_xlim(1.0, 800.0)
     ax.set_ylim(55.0, 285.0)
@@ -248,21 +299,57 @@ def plot_fig2(rot, r_line, models):
             label="Feng et al. 2026 Cepheids",
         )
 
-    # Additional original-source summaries identified from the Wikipedia
+    # Additional original-source data identified from the Wikipedia/Commons
     # Milky-Way rotation-curve bibliography. These are not refit constraints.
-    eilers_r = np.linspace(5.0, 25.0, 90)
-    eilers_v = 229.0 - 1.7 * (eilers_r - 8.122)
-    eilers_sig = np.sqrt(0.2**2 + ((eilers_r - 8.122) * 0.1) ** 2 + (0.035 * eilers_v) ** 2)
-    ax.fill_between(
-        eilers_r,
-        eilers_v - eilers_sig,
-        eilers_v + eilers_sig,
-        color="#80cdc1",
-        alpha=0.22,
-        lw=0,
-        label="Eilers et al. 2019 trend",
-    )
-    ax.plot(eilers_r, eilers_v, color="#018571", lw=1.6, alpha=0.88)
+    q1 = load_two_column(EXT / "mcgaugh2018_RCQ1.dat")
+    q4 = load_two_column(EXT / "mcgaugh2018_RCQ4.dat")
+    if q1 is not None:
+        ax.scatter(
+            q1[::18, 0],
+            q1[::18, 1],
+            s=10,
+            marker=".",
+            color="#1b9e77",
+            alpha=0.45,
+            label="McClure-Dickey 2016 Q1 HI",
+        )
+    if q4 is not None:
+        ax.scatter(
+            q4[::18, 0],
+            q4[::18, 1],
+            s=10,
+            marker=".",
+            color="#d95f02",
+            alpha=0.45,
+            label="McClure-Dickey 2007 Q4 HI",
+        )
+
+    gaia = load_mcgaugh2019_gaia_adjusted()
+    if gaia is not None:
+        ax.errorbar(
+            gaia[:, 0],
+            gaia[:, 2],
+            yerr=gaia[:, 3],
+            fmt="s",
+            ms=3.6,
+            mfc="#80cdc1",
+            mec="#01665e",
+            ecolor="#01665e",
+            alpha=0.82,
+            lw=0.7,
+            label="Eilers/McGaugh 2019 Gaia points",
+        )
+
+    portail = load_mcgaugh2019_portail_inner()
+    if portail is not None:
+        ax.plot(
+            portail[:, 0],
+            portail[:, 1],
+            color="#984ea3",
+            lw=1.8,
+            alpha=0.82,
+            label="Portail et al. 2017 inner bar",
+        )
     ax.errorbar(
         [8.15],
         [236.0],
@@ -384,13 +471,14 @@ def plot_fig2(rot, r_line, models):
         handles,
         labels,
         loc="upper center",
-        bbox_to_anchor=(0.5, 0.985),
-        ncol=3,
+        bbox_to_anchor=(0.5, 0.992),
+        ncol=4,
         frameon=False,
-        handlelength=3.2,
-        columnspacing=1.3,
+        handlelength=2.6,
+        columnspacing=0.9,
+        labelspacing=0.45,
     )
-    fig.subplots_adjust(left=0.085, right=0.985, bottom=0.11, top=0.79)
+    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.105, top=0.805)
     path = FIG_DIR / "fig2_extended_radial_hmg.png"
     fig.savefig(path, dpi=180)
     plt.close(fig)

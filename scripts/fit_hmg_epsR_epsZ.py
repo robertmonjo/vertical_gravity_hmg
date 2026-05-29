@@ -27,10 +27,17 @@ def build_curves():
         order = idx[np.argsort(zv[idx])]
         z = zv[order]
         phi = phi_n[order]
-        z0 = np.r_[0.0, z]
-        phi0 = np.r_[0.0, phi]
+        if len(z) < 2:
+            k_z_n[order] = np.maximum(phi / np.maximum(z, 1e-6), 1e-12)
+            continue
+        if len(z) and z[0] <= 1e-12:
+            z0 = z
+            phi0 = phi
+        else:
+            z0 = np.r_[0.0, z]
+            phi0 = np.r_[0.0, phi]
         k0 = np.gradient(phi0, z0, edge_order=1)
-        k_z_n[order] = np.maximum(k0[1:], 1e-12)
+        k_z_n[order] = np.maximum(k0 if len(z) and z[0] <= 1e-12 else k0[1:], 1e-12)
 
     def integrate_delta_k(delta_k):
         out = np.zeros_like(delta_k)
@@ -39,12 +46,16 @@ def build_curves():
             order = idx[np.argsort(zv[idx])]
             z = zv[order]
             dk = delta_k[order]
-            z0 = np.r_[0.0, z]
-            dk0 = np.r_[dk[0], dk]
+            if len(z) and z[0] <= 1e-12:
+                z0 = z
+                dk0 = dk
+            else:
+                z0 = np.r_[0.0, z]
+                dk0 = np.r_[dk[0], dk]
             cumulative = np.zeros_like(z0)
             for i in range(1, len(z0)):
                 cumulative[i] = cumulative[i - 1] + 0.5 * (dk0[i] + dk0[i - 1]) * (z0[i] - z0[i - 1])
-            out[order] = cumulative[1:]
+            out[order] = cumulative if len(z) and z[0] <= 1e-12 else cumulative[1:]
         return out
 
     def curves(eps_r, eps_z):
