@@ -87,7 +87,7 @@ def write_complementary_observations():
             rows.append(("Eilers2019_original_Gaia", r, vorig, sig, "direct_rotation_points"))
             rows.append(("Eilers2019_McGaugh2019_Gaia_adjusted", r, vc, sig, "direct_rotation_points"))
 
-    mcgaugh_model = load_mcgaugh2018_model_line()
+    mcgaugh_model = extend_mcgaugh2018_model_line(800.0)
     if mcgaugh_model is not None:
         for r, vc in mcgaugh_model:
             rows.append(("McGaugh2018_precise_MW_model_line", r, vc, np.nan, "published_model_line"))
@@ -110,16 +110,6 @@ def write_complementary_observations():
         vc = mass_to_vcirc(mass, radius)
         sigma = 0.5 * vc * sigma_mass / mass
         rows.append((label, radius, vc, sigma, "enclosed_mass"))
-
-    for label, mass, sig_minus, sig_plus, rvir in [
-        ("Bird2022_KG_Jeans_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0),
-        ("Bird2022_BHB_Jeans_M200", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0),
-        ("Bird2022_KG_TME_M200", 0.46e12, 0.040e12, 0.043e12, 162.0),
-        ("Bird2022_BHB_TME_M200", 0.67e12, 0.14e12, 0.21e12, 185.0),
-    ]:
-        vc = mass_to_vcirc(mass, rvir)
-        sigma = 0.5 * vc * 0.5 * (sig_minus + sig_plus) / mass
-        rows.append((label, rvir, vc, sigma, "virial_mass_m200"))
 
     for label, radius, mass, sigma_mass in wang2020_enclosed_compilation():
         vc = mass_to_vcirc(mass, radius)
@@ -144,18 +134,36 @@ def wang2020_enclosed_compilation():
     e11 = 1.0e11
     return [
         ("Wang2020_Kafle2012_M60", 60.0, 4.0 * e11, 0.7 * e11),
+        ("Wang2020_Kafle2012_M80", 80.0, 6.9 * e11, 0.5 * (3.0 + 1.2) * e11),
+        ("Wang2020_Kafle2012_M100", 100.0, 6.9 * e11, 1.9 * e11),
+        ("Wang2020_Kafle2012_M200", 200.0, 10.0 * e11, 2.3 * e11),
+        ("Wang2020_Kafle2012_M300", 300.0, 14.1 * e11, 3.1 * e11),
+        ("Wang2020_Zhai2018_M120", 120.0, 5.4 * e11, 0.5 * (2.0 + 1.4) * e11),
         ("Wang2020_Bhattacharjee2014_M50", 50.0, 4.5 * e11, 0.5 * (3.2 + 1.8) * e11),
         ("Wang2020_Bhattacharjee2014_M100", 100.0, 6.7 * e11, 0.5 * (6.1 + 3.0) * e11),
+        ("Wang2020_Deason2012b_M50", 50.0, 4.8 * e11, 0.5 * (1.8 + 1.4) * e11),
+        ("Wang2020_Deason2012b_M100", 100.0, 8.1 * e11, 0.5 * (5.5 + 2.9) * e11),
         ("Wang2020_Huang2016_M50", 50.0, 4.6 * e11, 0.3 * e11),
         ("Wang2020_Huang2016_M100", 100.0, 7.9 * e11, 0.5 * (0.6 + 0.8) * e11),
+        ("Wang2020_Huang2016_M200", 200.0, 12.0 * e11, 1.5 * e11),
         ("Wang2020_Deason2012_M50", 50.0, 8.1 * e11, 0.5 * (1.3 + 1.5) * e11),
         ("Wang2020_Deason2012_M100", 100.0, 16.7 * e11, 4.6 * e11),
+        ("Wang2020_Deason2012_M200", 200.0, 30.0 * e11, 0.5 * (12.0 + 11.0) * e11),
+        ("Wang2020_Watkins2010_M50", 50.0, 5.4 * e11, 0.5 * (0.2 + 3.6) * e11),
+        ("Wang2020_Sakamoto2003_M50", 50.0, 4.2 * e11, 0.4 * e11),
+        ("Wang2020_Eadie2015_M260", 260.0, 13.7 * e11, 0.5 * (1.4 + 1.0) * e11),
+        ("Wang2020_Eadie2016_M125", 125.0, 5.22 * e11, 0.5 * (0.41 + 0.43) * e11),
+        ("Wang2020_Eadie2017_M125", 125.0, 6.3 * e11, 1.1 * e11),
         ("Wang2020_WilliamsEvans2015_M50", 50.0, 5.1 * e11, 0.5 * (1.3 + 1.1) * e11),
         ("Wang2020_EadieJuric2019_M25", 25.0, 2.6 * e11, 0.5 * (1.0 + 0.6) * e11),
         ("Wang2020_EadieJuric2019_M50", 50.0, 3.7 * e11, 0.5 * (1.4 + 0.8) * e11),
         ("Wang2020_EadieJuric2019_M100", 100.0, 5.3 * e11, 0.5 * (2.1 + 1.2) * e11),
         ("Wang2020_Vasiliev2019_M50", 50.0, 5.4 * e11, 0.5 * (1.1 + 0.8) * e11),
         ("Wang2020_Vasiliev2019_M100", 100.0, 8.5 * e11, 0.5 * (3.3 + 2.0) * e11),
+        ("Wang2020_Newberg2010_M50", 50.0, 2.9 * e11, 0.5 * e11),
+        ("Wang2020_Newberg2010_M100", 100.0, 4.1 * e11, 0.7 * e11),
+        ("Wang2020_Hendel2018_M50", 50.0, 3.8 * e11, 0.5 * (0.14 + 0.11) * e11),
+        ("Wang2020_Erkal2019_M50", 50.0, 3.9 * e11, 0.5 * (1.6 + 0.7) * e11),
         ("Wang2020_Fritz2020_M64", 64.0, 5.8 * e11, 0.5 * (1.5 + 1.4) * e11),
         ("Wang2020_Fritz2020_M273", 273.0, 14.3 * e11, 0.5 * (3.5 + 3.2) * e11),
     ]
@@ -199,6 +207,20 @@ def load_mcgaugh2019_gaia_adjusted():
 
 def load_mcgaugh2018_model_line():
     return load_mcgaugh2019_section("model line", 2)
+
+
+def extend_mcgaugh2018_model_line(r_max=800.0):
+    model = load_mcgaugh2018_model_line()
+    if model is None:
+        return None
+    if model[-1, 0] >= r_max:
+        return model
+    r_ext = np.geomspace(model[-1, 0], r_max, 80)[1:]
+    # McGaugh's MOND Milky-Way model has reached its flat asymptotic branch
+    # by the end of the published table; extend with that terminal velocity
+    # rather than imposing an arbitrary linear decline.
+    v_ext = np.full_like(r_ext, model[-1, 1])
+    return np.vstack([model, np.column_stack([r_ext, v_ext])])
 
 
 def load_mcgaugh2019_portail_inner():
@@ -341,6 +363,28 @@ def fit_hmg_radial_variants(r_line, v2_n, rot):
     return "s_R", s_best, s_chi2, len(obs), curve, label
 
 
+def extrapolate_inner_curve(r_line, y, r_min=0.01):
+    inner = np.geomspace(r_min, r_line[0], 120)[:-1]
+    mask = r_line <= 10.0
+    x_fit = np.log1p(r_line[mask])
+    y_fit = y[mask]
+    degree = min(3, len(x_fit) - 1)
+    coeff = np.polyfit(x_fit, y_fit, degree)
+    y_inner = np.polyval(coeff, np.log1p(inner))
+    y_inner = np.clip(y_inner, 0.0, max(350.0, 1.25 * np.nanmax(y_fit)))
+    return np.r_[inner, r_line], np.r_[y_inner, y]
+
+
+def extrapolate_inner_models(r_line, models):
+    out = {}
+    r_out = None
+    for name, y in models.items():
+        r_ext, y_ext = extrapolate_inner_curve(r_line, y)
+        r_out = r_ext
+        out[name] = y_ext
+    return r_out, out
+
+
 def build_extended_models():
     rot, vert = parse_tex_tables()
     r_line = np.geomspace(1.0, 800.0, 280)
@@ -434,7 +478,8 @@ def build_extended_models():
         "HMG epsilon": hmg_epsilon_radial_curve(r_line, v2_n_line),
         hmg_fit_label: hmg_fit_curve,
     }
-    return rot, r_line, models
+    r_plot, models_plot = extrapolate_inner_models(r_line, models)
+    return rot, r_plot, models_plot
 
 
 def write_curves(r_line, models):
@@ -770,8 +815,8 @@ def plot_fig2(rot, r_line, models):
     )
     ax.set_xlabel(r"$R$ [kpc]")
     ax.set_ylabel(r"$v_c$ [km s$^{-1}$]")
-    ax.set_xticks([0, 5, 10, 20, 50, 100, 200, 400, 800])
-    ax.set_xticklabels(["0", "5", "10", "20", "50", "100", "200", "400", "800"])
+    ax.set_xticks([0, 1, 2, 5, 10, 20, 50, 100, 200, 400, 800])
+    ax.set_xticklabels(["0", "1", "2", "5", "10", "20", "50", "100", "200", "400", "800"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
     ax.grid(True, which="minor", color="0.93", lw=0.5)
     obs_leg = fig.legend(
