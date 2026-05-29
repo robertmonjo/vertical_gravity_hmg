@@ -1,0 +1,118 @@
+import math
+from pathlib import Path
+
+import numpy as np
+from scipy.optimize import minimize
+
+import fit_hmg_sR_sZ as base
+from reproduce_fig1_fit import hmg_angular_q_from_x
+from run_comparisons import C_KMS, T0_KPC_PER_KMS
+
+
+OUT = Path(__file__).resolve().parent / "outputs"
+
+
+def build_curves():
+    inputs = base.build_inputs()
+    _rot, _vert, Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, vc_obs, sig_v, phi_obs, sig_phi, sig_z = inputs
+    v_n = np.sqrt(np.maximum(v2_n, 1e-12))
+    v_h = Rrot / T0_KPC_PER_KMS
+    g_n = np.maximum(v2_n / Rrot, 1e-12)
+    v_n_z = np.sqrt(np.maximum(v2_n_vert, 1e-12))
+    v_h_z = Rv / T0_KPC_PER_KMS
+    g_z = np.maximum(2.0 * phi_n / Rv, 1e-12)
+
+    def curves(eps_r, eps_z):
+        x_r = np.sqrt(2.0) * v_n / (eps_r * v_h)
+        q_r = hmg_angular_q_from_x(x_r)
+        extra_r = 2.0 * C_KMS / T0_KPC_PER_KMS * q_r
+        f_r = np.sqrt(1.0 + extra_r / g_n)
+        vc = np.sqrt(np.maximum(f_r * v2_n, 0.0))
+
+        x_z = np.sqrt(2.0) * v_n_z / (eps_z * v_h_z)
+        q_z = hmg_angular_q_from_x(x_z)
+        extra_z = 2.0 * C_KMS / T0_KPC_PER_KMS * q_z
+        f_z = np.sqrt(1.0 + extra_z / g_z)
+        phi = f_z * phi_n
+        return vc, phi, x_r, x_z, f_z
+
+    def score(eps_r, eps_z):
+        vc, phi, *_ = curves(eps_r, eps_z)
+        return base.score(vc, phi, Rv, zv, vc_obs, sig_v, phi_obs, sig_phi, sig_z)
+
+    return curves, score
+
+
+def fit_case(label, bounds_r, bounds_z):
+    curves, score = build_curves()
+
+    def objective(theta):
+        eps_r, eps_z = np.exp(theta)
+        if not (bounds_r[0] <= eps_r <= bounds_r[1] and bounds_z[0] <= eps_z <= bounds_z[1]):
+            return 1e40
+        return score(eps_r, eps_z)[2]
+
+    starts = []
+    for eps_r in [1.0, 10.0, 50.0, 100.0, 300.0, 1000.0, 5000.0]:
+        for eps_z in [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0]:
+            starts.append((eps_r, eps_z))
+
+    best = None
+    for eps_r0, eps_z0 in starts:
+        eps_r0 = min(max(eps_r0, bounds_r[0] * 1.001), bounds_r[1] / 1.001)
+        eps_z0 = min(max(eps_z0, bounds_z[0] * 1.001), bounds_z[1] / 1.001)
+        res = minimize(
+            objective,
+            np.log([eps_r0, eps_z0]),
+            method="Nelder-Mead",
+            options={"maxiter": 900, "xatol": 1e-8, "fatol": 1e-5},
+        )
+        if best is None or res.fun < best.fun:
+            best = res
+
+    eps_r, eps_z = np.exp(best.x)
+    chi_r, chi_z, chi_t = score(eps_r, eps_z)
+    _vc, _phi, x_r, x_z, f_z = curves(eps_r, eps_z)
+    return {
+        "case": label,
+        "epsilon_H_R": eps_r,
+        "epsilon_H_Z": eps_z,
+        "chi2_radial": chi_r,
+        "chi2_vertical": chi_z,
+        "chi2_total": chi_t,
+        "chi2_nu": chi_t / 76.0,
+        "median_xR": float(np.median(x_r)),
+        "median_xZ": float(np.median(x_z)),
+        "median_fZ": float(np.median(f_z)),
+    }
+
+
+def main():
+    rows = [
+        fit_case("wide", (0.01, 1e5), (0.01, 1e5)),
+        fit_case("epsilon_Z_lt_1", (0.01, 1e5), (0.01, 1.0)),
+        fit_case("epsilon_Z_ge_1", (0.01, 1e5), (1.0, 1e5)),
+        fit_case("moderate", (0.1, 1e3), (0.1, 1e3)),
+    ]
+
+    OUT.mkdir(exist_ok=True)
+    path = OUT / "hmg_epsR_epsZ_fit_summary.csv"
+    with path.open("w", encoding="utf-8") as f:
+        f.write("case,epsilon_H_R,epsilon_H_Z,chi2_radial,chi2_vertical,chi2_total,chi2_nu,median_xR,median_xZ,median_fZ\n")
+        for row in rows:
+            f.write(
+                f"{row['case']},{row['epsilon_H_R']:.10g},{row['epsilon_H_Z']:.10g},"
+                f"{row['chi2_radial']:.10g},{row['chi2_vertical']:.10g},"
+                f"{row['chi2_total']:.10g},{row['chi2_nu']:.10g},"
+                f"{row['median_xR']:.10g},{row['median_xZ']:.10g},{row['median_fZ']:.10g}\n"
+            )
+            print(
+                f"{row['case']}: epsR={row['epsilon_H_R']:.6g} epsZ={row['epsilon_H_Z']:.6g} "
+                f"chi2_nu={row['chi2_nu']:.4f} "
+                f"chi2=({row['chi2_radial']:.2f}+{row['chi2_vertical']:.2f})"
+            )
+    print(path)
+
+
+if __name__ == "__main__":
+    main()
