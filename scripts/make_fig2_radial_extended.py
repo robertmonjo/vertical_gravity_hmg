@@ -5,14 +5,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from reproduce_fig1_fit import (
+    C_KMS,
     GAS_SCALE,
     HMG_S_R_FIT,
     HMG_S_Z_FIT,
     MOND_FIT_PARAMS,
     PAPER_TOTAL_PARAMS,
+    T0_KPC_PER_KMS,
     cached_arrays,
     component_grid,
     component_predictions,
+    hmg_angular_q_from_x,
     model_arrays_cdm,
     model_arrays_hmg,
     model_arrays_mond_proxy,
@@ -25,8 +28,10 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
 EXT = ROOT / "data" / "external"
 
-NFW_THETA = np.array([1.04977416, 0.97230279, -0.38208838, 0.82011936])
-EINASTO_THETA = np.array([1.04064658, 0.96791221, -0.27432469, 0.86065602, 1.0])
+NFW_THETA = np.array([1.1850782, 1.0224564, -0.37468182, 0.78071171])
+EINASTO_THETA = np.array([1.1738783, 1.0169669, -0.26358025, 0.84646772, 1.0])
+HMG_EPSILON_R = 436.6754547678551
+HMG_EPSILON_Z = math.sqrt(1.0 / 6.0)
 STVG_THETA = np.array(
     [
         PAPER_TOTAL_PARAMS["STVG"]["thin"],
@@ -64,11 +69,19 @@ def write_complementary_observations():
         if arr is not None:
             for r, vc in arr:
                 rows.append((label, r, vc, np.nan, "terminal_velocity_curve"))
+            for r, vc, sig, n in bin_terminal_velocities(arr):
+                rows.append((label + "_binned_dispersion", r, vc, sig, f"terminal_velocity_binned_n{int(n)}"))
 
     gaia = load_mcgaugh2019_gaia_adjusted()
     if gaia is not None:
-        for r, _vorig, vc, sig in gaia:
+        for r, vorig, vc, sig in gaia:
+            rows.append(("Eilers2019_original_Gaia", r, vorig, sig, "direct_rotation_points"))
             rows.append(("Eilers2019_McGaugh2019_Gaia_adjusted", r, vc, sig, "direct_rotation_points"))
+
+    mcgaugh_model = load_mcgaugh2018_model_line()
+    if mcgaugh_model is not None:
+        for r, vc in mcgaugh_model:
+            rows.append(("McGaugh2018_precise_MW_model_line", r, vc, np.nan, "published_model_line"))
 
     portail = load_mcgaugh2019_portail_inner()
     if portail is not None:
@@ -130,8 +143,45 @@ def load_mcgaugh2019_gaia_adjusted():
     return load_mcgaugh2019_section("Gaia data", 4)
 
 
+def load_mcgaugh2018_model_line():
+    return load_mcgaugh2019_section("model line", 2)
+
+
 def load_mcgaugh2019_portail_inner():
     return load_mcgaugh2019_section("Inner 2.2 kpc box", 2)
+
+
+def bin_terminal_velocities(arr, bin_width=0.35, min_count=6):
+    if arr is None or len(arr) == 0:
+        return np.empty((0, 4))
+    r = arr[:, 0]
+    v = arr[:, 1]
+    edges = np.arange(np.floor(r.min() / bin_width) * bin_width, r.max() + 2 * bin_width, bin_width)
+    rows = []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        mask = (r >= lo) & (r < hi)
+        if int(mask.sum()) < min_count:
+            continue
+        rr = r[mask]
+        vv = v[mask]
+        sigma = float(np.std(vv, ddof=1)) if len(vv) > 1 else 0.0
+        # The original compiled files do not provide per-point uncertainties.
+        # Use intra-bin dispersion as an empirical terminal-velocity scatter
+        # and impose a small floor to avoid pretending perfect precision.
+        sigma = max(sigma, 3.0)
+        rows.append((float(np.mean(rr)), float(np.mean(vv)), sigma, float(mask.sum())))
+    return np.array(rows, dtype=float)
+
+
+def hmg_epsilon_radial_curve(r_line, v2_n):
+    v_n = np.sqrt(np.maximum(v2_n, 1e-12))
+    g_n = np.maximum(v2_n / r_line, 1e-12)
+    v_h = r_line / T0_KPC_PER_KMS
+    x_r = np.sqrt(2.0) * v_n / (HMG_EPSILON_R * v_h)
+    q_r = hmg_angular_q_from_x(x_r)
+    extra = 2.0 * C_KMS / T0_KPC_PER_KMS * q_r
+    f_r = np.sqrt(1.0 + extra / g_n)
+    return np.sqrt(np.maximum(f_r * v2_n, 0.0))
 
 
 def build_extended_models():
@@ -215,6 +265,7 @@ def build_extended_models():
         "CDM NFW": model_arrays_cdm(rot_line, vert_dummy, thin, thick, gas_bulge, "nfw", NFW_THETA)[0],
         "CDM Einasto": model_arrays_cdm(rot_line, vert_dummy, thin, thick, gas_bulge, "einasto", EINASTO_THETA)[0],
         "HMG anisotropic": model_arrays_hmg(rot_line, vert_dummy, thin, thick, gas_bulge)[0],
+        "HMG epsilon": hmg_epsilon_radial_curve(r_line, thin[0] + thick[0] + gas_bulge[0]),
     }
     return rot, r_line, models
 
@@ -246,6 +297,7 @@ def plot_fig2(rot, r_line, models):
         "CDM NFW": ("#ff8c00", "--", 2.55),
         "CDM Einasto": ("#e41a1c", "--", 2.55),
         "HMG anisotropic": ("#238b45", "-", 3.0),
+        "HMG epsilon": ("#005a32", (0, (6, 2, 1.5, 2)), 2.8),
     }
     plt.rcParams.update(
         {
@@ -305,27 +357,67 @@ def plot_fig2(rot, r_line, models):
     q4 = load_two_column(EXT / "mcgaugh2018_RCQ4.dat")
     if q1 is not None:
         ax.scatter(
-            q1[::18, 0],
-            q1[::18, 1],
+            q1[::24, 0],
+            q1[::24, 1],
             s=10,
             marker=".",
             color="#1b9e77",
-            alpha=0.45,
-            label="McClure-Dickey 2016 Q1 HI",
+            alpha=0.28,
+            label="McClure-Dickey 2016 Q1 HI raw",
+        )
+        q1b = bin_terminal_velocities(q1)
+        ax.errorbar(
+            q1b[:, 0],
+            q1b[:, 1],
+            yerr=q1b[:, 2],
+            fmt="o",
+            ms=3.0,
+            mfc="#1b9e77",
+            mec="#006d2c",
+            ecolor="#006d2c",
+            alpha=0.82,
+            lw=0.7,
+            label="McClure-Dickey 2016 Q1 HI binned",
         )
     if q4 is not None:
         ax.scatter(
-            q4[::18, 0],
-            q4[::18, 1],
+            q4[::24, 0],
+            q4[::24, 1],
             s=10,
             marker=".",
             color="#d95f02",
-            alpha=0.45,
-            label="McClure-Dickey 2007 Q4 HI",
+            alpha=0.28,
+            label="McClure-Dickey 2007 Q4 HI raw",
+        )
+        q4b = bin_terminal_velocities(q4)
+        ax.errorbar(
+            q4b[:, 0],
+            q4b[:, 1],
+            yerr=q4b[:, 2],
+            fmt="o",
+            ms=3.0,
+            mfc="#d95f02",
+            mec="#8c2d04",
+            ecolor="#8c2d04",
+            alpha=0.82,
+            lw=0.7,
+            label="McClure-Dickey 2007 Q4 HI binned",
         )
 
     gaia = load_mcgaugh2019_gaia_adjusted()
     if gaia is not None:
+        ax.errorbar(
+            gaia[:, 0],
+            gaia[:, 1],
+            yerr=gaia[:, 3],
+            fmt="x",
+            ms=3.4,
+            color="0.35",
+            ecolor="0.55",
+            alpha=0.55,
+            lw=0.6,
+            label="Eilers et al. 2019 Gaia original",
+        )
         ax.errorbar(
             gaia[:, 0],
             gaia[:, 2],
@@ -338,6 +430,17 @@ def plot_fig2(rot, r_line, models):
             alpha=0.82,
             lw=0.7,
             label="Eilers/McGaugh 2019 Gaia points",
+        )
+
+    mcgaugh_model = load_mcgaugh2018_model_line()
+    if mcgaugh_model is not None:
+        ax.plot(
+            mcgaugh_model[:, 0],
+            mcgaugh_model[:, 1],
+            color="0.25",
+            lw=1.4,
+            alpha=0.72,
+            label="McGaugh 2018 MW model line",
         )
 
     portail = load_mcgaugh2019_portail_inner()
@@ -441,17 +544,9 @@ def plot_fig2(rot, r_line, models):
         label = name
         if name == "HMG anisotropic":
             label = rf"HMG anisotropic ($s_R={HMG_S_R_FIT:.3f}$, $s_Z={HMG_S_Z_FIT:.2f}$)"
+        elif name == "HMG epsilon":
+            label = rf"HMG $\epsilon$ physical ($\epsilon_R={HMG_EPSILON_R:.0f}$, $\epsilon_Z=\sqrt{{1/6}}$)"
         ax.plot(r_line, y, color=color, linestyle=ls, lw=lw, label=label)
-    env_hmg = load_environment_hmg(r_line)
-    if env_hmg is not None:
-        ax.plot(
-            r_line,
-            env_hmg,
-            color="#005a32",
-            linestyle=(0, (6, 2, 1.5, 2)),
-            lw=2.8,
-            label=r"HMG environmental $\epsilon_H(R)$",
-        )
 
     ax.text(
         95,
