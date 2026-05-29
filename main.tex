@@ -41,9 +41,9 @@ variant allows the effective neighbourhood scale entering the hyperconical
 angular factor to differ between radial and vertical directions, motivated by
 the anisotropic environment of a disc galaxy. In the implementation used here,
 the vertical branch keeps the same Newtonian circular-speed scale $v_N(R)$ as
-the radial branch, but allows an independent neighbourhood scale $s_z$. The
-vertical sector nevertheless remains too strongly coupled unless an additional
-environmental dependence of $\epsilon_H$ is introduced. The present manuscript is a working draft: the
+the radial branch, but allows an independent neighbourhood scale $s_z$ and
+applies the correction to the vertical force before reconstructing the
+potential. A direct anisotropic $\epsilon_H$ fit is also tested. The present manuscript is a working draft: the
 dark-matter and HMG curves are fitted consistently within our pipeline, whereas
 the MOND curves are algebraic proxies pending a full QUMOND reproduction.
 \end{abstract}
@@ -200,19 +200,31 @@ circular-speed factor is
  \qquad
  v_{\rm HMG}^2=f_R v_N^2,
 \end{equation}
-while the vertical analogue is
+while the vertical analogue is applied to the vertical force,
 \begin{equation}
- f_z(R,z)=\left[1+\frac{2c\,q(x_z)/t_0}{g_{z,N}(R,z)}\right]^{1/2},
+ f_z(R,z)=\left[1+\frac{2c\,q(x_z)/t_0}{K_{z,N}(R,z)}\right]^{1/2},
  \qquad
- \Phi_{z,{\rm HMG}}=f_z\Phi_{z,N}.
+ K_{z,{\rm HMG}}=f_zK_{z,N}.
+\end{equation}
+The observable vertical potential is then obtained by integrating only the
+excess force above the Newtonian prediction,
+\begin{equation}
+ \Phi_{z,{\rm HMG}}(R,z)=\Phi_{z,N}(R,z)+
+ \int_0^z\left[f_z(R,z')-1\right]K_{z,N}(R,z')\,{\rm d}z'.
 \end{equation}
 This replaces both an earlier diagnostic ansatz based on an explicit
 $q_z/q_R$ multiplier and a trial in which the vertical speed scale was
-$\sqrt{2\Phi_{z,N}}$. In the current $f_{\rm gas}=1.36$ model, imposing
+$\sqrt{2\Phi_{z,N}}$. It also replaces an incorrect intermediate
+implementation in which $f_z$ was multiplied directly into
+$\Phi_{z,N}$; that prescription overcorrected the vertical potential and
+artificially produced very large HMG chi-squares. In the current
+$f_{\rm gas}=1.36$ model, imposing
 $s_R\geq 1$ gives $s_R=1.655$ and drives $s_z$ to the lower tested bound,
-$s_z=0.01$, with $\chi^2_\nu\simeq 90.0$. This remains a useful negative
-result: a direction-dependent neighbourhood scale alone is insufficient, and
-the environmental dependence of $\epsilon_H$ must be modelled explicitly.
+$s_z=0.01$, with $\chi^2_\nu=3.107$. A direct two-parameter environmental
+fit gives $\epsilon_{H,R}=483.6$, $\epsilon_{H,z}=0.01$, and
+$\chi^2_\nu=2.983$. Thus the corrected HMG vertical branch is MOND-like in
+quality, not catastrophically bad, but it still does not yet match the best
+CDM reconstructions in this implementation.
 \section{Likelihood and goodness of fit}
 
 The reported statistic follows the Wang et al. form:
@@ -258,13 +270,21 @@ independent original-source check, the Gaia DR3 classical-Cepheid rotation
 curve of \citet{Feng2026CepheidsMWRC}, whose published Table~1 gives the
 binned $R$, $V_{\rm c}$, and $\sigma_{V_{\rm c}}$ values over
 $6<R<18\,{\rm kpc}$. We also add complementary original-source constraints
-identified from the Milky Way rotation-curve bibliography: the APOGEE/Gaia
-red-giant circular-speed trend of \citet{Eilers2019MWCircularVelocity}, the
-solar-circle summary point of \citet{Reid2019ParallaxesMW}, the globular
-cluster enclosed-mass estimate of \citet{Watkins2019MWGlobularClusters}, and
-the K-giant and blue-horizontal-branch virial-mass estimates of
-\citet{Bird2022MWMassKGBHB}. The latter mass measurements are converted to
+identified from the Milky Way rotation-curve bibliography: the first- and
+fourth-quadrant H I terminal-velocity curves of
+\citet{McClureDickey2016TerminalQ1} and
+\citet{McClureDickey2007TerminalQ4}, the APOGEE/Gaia circular-speed points of
+\citet{Eilers2019MWCircularVelocity} as tabulated with the adjustment of
+\citet{McGaugh2019MWSpiralArms}, the inner-bar dynamical model of
+\citet{Portail2017BulgeBar}, the solar-circle summary point of
+\citet{Reid2019ParallaxesMW}, the globular-cluster enclosed-mass estimate of
+\citet{Watkins2019MWGlobularClusters}, and the K-giant and
+blue-horizontal-branch virial-mass estimates of \citet{Bird2022MWMassKGBHB}.
+The latter mass measurements are converted to
 equivalent circular speeds, $v_c=\sqrt{GM(<R)/R}$, for visual comparison only.
+We use \citet{Wang2020MWMassReview} as a review source for the outer Milky Way
+mass literature, but do not plot it as an independent point because it is a
+meta-analysis rather than a single measurement.
 We also show the halo-star estimate $M(<100\,{\rm kpc})$ from
 \citet{Deason2021MWMass100}, converted in the same way, and a
 satellite-dynamical virial-scale constraint based on
@@ -302,16 +322,18 @@ outer-halo velocity.
  Fig.~\ref{fig:comparison}, with no additional refit for the published model
  curves. Inner black points are the Wang et al. rotation data; magenta
  hexagons show the Gaia DR3 Cepheid rotation curve from
- \citet{Feng2026CepheidsMWRC}; the teal band and gold star show the
- \citet{Eilers2019MWCircularVelocity} and \citet{Reid2019ParallaxesMW}
- circular-speed summaries. Open symbols show inferred outer Milky Way mass
- constraints converted to equivalent circular speeds, including
+ \citet{Feng2026CepheidsMWRC}; the H I terminal-velocity points follow
+ \citet{McClureDickey2016TerminalQ1} and
+ \citet{McClureDickey2007TerminalQ4}; the teal squares show the adjusted
+ APOGEE/Gaia points from \citet{Eilers2019MWCircularVelocity} as tabulated by
+ \citet{McGaugh2019MWSpiralArms}; and the purple curve shows the inner-bar
+ model of \citet{Portail2017BulgeBar}. Open symbols show inferred outer Milky
+ Way mass constraints converted to equivalent circular speeds, including
  \citet{Watkins2019MWGlobularClusters} and \citet{Bird2022MWMassKGBHB}. The
  green band is an external weak-lensing analogue for isolated Milky-Way-mass
  galaxies, not a direct Milky Way measurement. The dot-dashed dark-green curve
- is a diagnostic environmental
- HMG variant in which $\epsilon_H(R)$ is computed from an effective
- neighbourhood density.}
+ is a diagnostic environmental HMG variant in which $\epsilon_H(R)$ is
+ computed from an effective neighbourhood density.}
  \label{fig:extendedradial}
 \end{figure*}
 
@@ -357,9 +379,10 @@ from the public tables and model prescriptions.
 \item The low MOND rotation curves arise from the low-baryon L22 disc combined
 with the independent Gaia vertical-potential constraint.
 \item A direction-dependent HMG neighbourhood scale is a natural
-phenomenological mechanism for radial--vertical decoupling, but keeping
-$v_N(R)$ as the speed scale in both branches and fitting only $s_z$ is not
-sufficient by itself.
+phenomenological mechanism for radial--vertical decoupling. With the vertical
+correction applied to $K_z$ and integrated back to $\Phi_z$, the present
+constant-$(s_R,s_z)$ implementation reaches $\chi^2_\nu=3.107$; a direct
+$(\epsilon_{H,R},\epsilon_{H,z})$ fit reaches $\chi^2_\nu=2.983$.
 \item The extended radial diagnostic favours an explicitly environmental
 $\epsilon_H(R)$ if the model is required to approach the Newtonian regime in
 the outer Milky Way and Local-Group transition region.
@@ -375,7 +398,10 @@ the local project directory. The observational tables are parsed from the
 public source of Wang et al.~\citep{Wang2026VerticalGravity}. The additional
 Cepheid rotation-curve points used in Fig.~\ref{fig:extendedradial} are taken
 from Table~1 of \citet{Feng2026CepheidsMWRC}. The complementary Fig. 2
-summaries are recorded in
+summaries include the H I terminal-velocity tables and the McGaugh-adjusted
+Gaia and inner-bar points from the public files at
+\url{https://astroweb.case.edu/ssm/models/}; the plotted summary table is
+recorded in
 \texttt{data/fig2\_complementary\_observations.csv}.
 
 \section*{Acknowledgements}
