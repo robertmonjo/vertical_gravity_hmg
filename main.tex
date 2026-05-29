@@ -293,11 +293,14 @@ $f_{\rm gas}$ & HMG $\epsilon$ & HMG $s>1$ & NFW & Einasto\\
 As a separate diagnostic, Fig.~\ref{fig:extendedradial} extends the radial
 curves from Fig.~\ref{fig:comparison} to $800\,{\rm kpc}$. The abscissa uses a
 $\log(1+R)$ mapping, following the visual convention of the Milky-Way
-rotation-curve compilation, so that the axis can start at $R=0$ without
-compressing the inner Galaxy into a singular logarithmic origin. This is not a
-continuation of the Gaia disc rotation curve: beyond
-the optical disc, the available Milky Way information comes mostly from
-inferred mass constraints. In the inner and outer disc we add, as an
+rotation-curve compilation. We show the range
+$1\le R\le800\,{\rm kpc}$: below $\sim1\,{\rm kpc}$ the circular-speed
+interpretation is strongly model-dependent, and the present HMG calculation is
+not a self-consistent nuclear/bar-region solution. The model curves are
+therefore densely interpolated over $1<R<10\,{\rm kpc}$, rather than
+extrapolated to a formal origin. This is not a continuation of the Gaia disc
+rotation curve: beyond the optical disc, the available Milky Way information
+comes mostly from inferred mass constraints. In the inner and outer disc we add, as an
 independent original-source check, the Gaia DR3 classical-Cepheid rotation
 curve of \citet{Feng2026CepheidsMWRC}, whose published Table~1 gives the
 binned $R$, $V_{\rm c}$, and $\sigma_{V_{\rm c}}$ values over
@@ -314,10 +317,18 @@ fourth-quadrant H I terminal-velocity curves of
 blue-horizontal-branch enclosed-mass and virial-mass estimates of
 \citet{Bird2022MWMassKGBHB}. The latter mass measurements are converted to
 equivalent circular speeds, $v_c=\sqrt{GM(<R)/R}$, for visual comparison only.
-From the literature compilation of \citet{Wang2020MWMassReview}, we plot only
-Table-A1 entries that provide both an explicit tracer radius and a mass
-uncertainty; the previous broad $M_{200}$ review band has been removed because
-it was a meta-summary rather than a point-like kinematic constraint.
+From the literature compilation of \citet{Wang2020MWMassReview}, we plot
+selected Table-A1 entries that provide both an explicit tracer radius and a
+mass uncertainty. Wang et al.'s Table~A1 gives the original reference for each
+measurement, so these points are traceable to the underlying literature rather
+than digitized from a secondary figure. Because many estimates are quoted at
+standard radii such as 50 and $100\,{\rm kpc}$, small horizontal offsets are
+applied only for plotting, following the convention used by Wang et al. in
+their own compilation figure. These compiled points are shown as a
+heterogeneous literature comparison but are not included in the HMG radial
+refit, to avoid overweighting repeated-radius mass estimates. The previous
+broad $M_{200}$ review band has been removed because it was a meta-summary
+rather than a point-like kinematic constraint.
 We also show the halo-star estimate $M(<100\,{\rm kpc})$ from
 \citet{Deason2021MWMass100}, converted in the same way, and a
 satellite-dynamical virial-scale constraint based on
@@ -335,9 +346,9 @@ We also add a purely radial HMG refit to all plotted Milky-Way observational
 constraints, using the same baryonic Newtonian curve as in Fig.~\ref{fig:comparison}
 and fitting either a constant direct $\epsilon_{H,R}$ or a constant
 neighbourhood scale $s_R$. The direct-$\epsilon$ option is preferred by this
-heterogeneous radial diagnostic, giving $\epsilon_{H,R}=484.1$ with
-$\chi^2=2522$ for 177 plotted constraints, whereas the best constant-$s_R$
-variant gives $s_R=0.766$ with $\chi^2=5337$. This comparison is diagnostic,
+heterogeneous radial diagnostic, giving $\epsilon_{H,R}=489.2$ with
+$\chi^2=2262$ for 162 fitted constraints, whereas the best constant-$s_R$
+variant gives $s_R=0.766$ with $\chi^2=5176$. This comparison is diagnostic,
 not a replacement for the radial-plus-vertical fit: it shows that a single
 constant $s_R>1$ neighbourhood parameter cannot simultaneously absorb the disc
 and halo-scale radial information, while a direct $\epsilon_{H,R}$ can trace
@@ -349,7 +360,9 @@ the data more closely but loses the clean neighbourhood interpretation.
  \caption{Extended radial diagnostic. Published model curves use the
  parameters fitted in Fig.~\ref{fig:comparison}; the solid dark-green curve is
  an additional HMG radial-only refit to all plotted Milky-Way observational
- constraints. The $x$-axis uses a $\log(1+R)$ mapping and starts at $R=0$.
+ constraints. The $x$-axis uses a $\log(1+R)$ mapping, is shown over
+ $1\le R\le800\,{\rm kpc}$, and uses a denser interpolation over
+ $1<R<10\,{\rm kpc}$.
  Inner black points are the Wang et al. rotation data; magenta
  hexagons show the Gaia DR3 Cepheid rotation curve from
  \citet{Feng2026CepheidsMWRC}; the H I terminal-velocity points follow
@@ -361,11 +374,14 @@ the data more closely but loses the clean neighbourhood interpretation.
  model of \citet{Portail2017BulgeBar}. Open symbols show inferred outer Milky
  Way mass constraints converted to equivalent circular speeds, including
  \citet{Watkins2019MWGlobularClusters}, \citet{Bird2022MWMassKGBHB}, and
- selected explicit-radius entries compiled by \citet{Wang2020MWMassReview}.
+ selected explicit-radius entries compiled by \citet{Wang2020MWMassReview};
+ the latter are visually offset at repeated radii and are not used in the HMG
+ radial refit.
  The green band is an external weak-lensing analogue for isolated
  Milky-Way-mass galaxies, not a direct Milky Way measurement. The grey McGaugh
  curve is the MOND Milky-Way model of \citet{McGaugh2018PreciseMWRC}, included
- only as a published model reference.}
+ only as a published model reference and extended to $800\,{\rm kpc}$ using
+ its asymptotic outer branch.}
  \label{fig:extendedradial}
 \end{figure*}
 
@@ -437,8 +453,10 @@ from Table~1 of \citet{Feng2026CepheidsMWRC}. The complementary Fig. 2
 summaries include the H I terminal-velocity tables and the McGaugh-adjusted
 Gaia, inner-bar, and McGaugh MOND-model reference curves from the public files
 at \url{https://astroweb.case.edu/ssm/models/}; selected explicit-radius mass
-constraints are taken from the compilation table of
-\citet{Wang2020MWMassReview}. The plotted summary table is recorded in
+constraints are taken from Table~A1 of \citet{Wang2020MWMassReview}, whose
+reference column identifies the original source of each estimate. Repeated
+Wang et al. radii are offset only in the plotting layer. The plotted summary
+table is recorded in
 \texttt{data/fig2\_complementary\_observations.csv}.
 
 \section*{Acknowledgements}
