@@ -20,7 +20,32 @@ def build_curves():
     g_n = np.maximum(v2_n / Rrot, 1e-12)
     v_n_z = np.sqrt(np.maximum(v2_n_vert, 1e-12))
     v_h_z = Rv / T0_KPC_PER_KMS
-    g_z = np.maximum(2.0 * phi_n / Rv, 1e-12)
+
+    k_z_n = np.zeros_like(phi_n)
+    for radius in sorted(set(Rv)):
+        idx = np.where(np.abs(Rv - radius) < 1e-8)[0]
+        order = idx[np.argsort(zv[idx])]
+        z = zv[order]
+        phi = phi_n[order]
+        z0 = np.r_[0.0, z]
+        phi0 = np.r_[0.0, phi]
+        k0 = np.gradient(phi0, z0, edge_order=1)
+        k_z_n[order] = np.maximum(k0[1:], 1e-12)
+
+    def integrate_delta_k(delta_k):
+        out = np.zeros_like(delta_k)
+        for radius in sorted(set(Rv)):
+            idx = np.where(np.abs(Rv - radius) < 1e-8)[0]
+            order = idx[np.argsort(zv[idx])]
+            z = zv[order]
+            dk = delta_k[order]
+            z0 = np.r_[0.0, z]
+            dk0 = np.r_[dk[0], dk]
+            cumulative = np.zeros_like(z0)
+            for i in range(1, len(z0)):
+                cumulative[i] = cumulative[i - 1] + 0.5 * (dk0[i] + dk0[i - 1]) * (z0[i] - z0[i - 1])
+            out[order] = cumulative[1:]
+        return out
 
     def curves(eps_r, eps_z):
         x_r = np.sqrt(2.0) * v_n / (eps_r * v_h)
@@ -32,8 +57,8 @@ def build_curves():
         x_z = np.sqrt(2.0) * v_n_z / (eps_z * v_h_z)
         q_z = hmg_angular_q_from_x(x_z)
         extra_z = 2.0 * C_KMS / T0_KPC_PER_KMS * q_z
-        f_z = np.sqrt(1.0 + extra_z / g_z)
-        phi = f_z * phi_n
+        f_z = np.sqrt(1.0 + extra_z / k_z_n)
+        phi = phi_n + integrate_delta_k((f_z - 1.0) * k_z_n)
         return vc, phi, x_r, x_z, f_z
 
     def score(eps_r, eps_z):

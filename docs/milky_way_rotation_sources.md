@@ -144,3 +144,12 @@ For publication-quality comparison, Fig. 2 should distinguish:
 Only class 1 is a true rotation curve. Classes 2 and 3 are useful diagnostics
 for the large-radius HMG behaviour, but they should not be fitted together
 with the disc rotation curve unless the likelihood is reformulated.
+
+## HMG radial-scale convention
+
+The local scale parameter `s` is not treated as a radial function. Fits may use
+constant anisotropic values `s_R` and `s_Z`, because the disc environment can
+be sampled differently in the radial and vertical directions. Any radial
+variation must instead enter through the environmental neighbourhood density,
+or equivalently through an explicitly modelled `epsilon_H(R)`, not through an
+ad hoc `s(R)`.
