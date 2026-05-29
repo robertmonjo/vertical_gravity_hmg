@@ -111,10 +111,21 @@ def write_complementary_observations():
         sigma = 0.5 * vc * sigma_mass / mass
         rows.append((label, radius, vc, sigma, "enclosed_mass"))
 
+    for label, mass, sig_minus, sig_plus, rvir, drvir in [
+        ("Bird2022_KG_Jeans_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0),
+        ("Bird2022_BHB_Jeans_M200", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0, 38.0),
+        ("Bird2022_KG_TME_M200", 0.46e12, 0.040e12, 0.043e12, 162.0, 5.0),
+        ("Bird2022_BHB_TME_M200", 0.67e12, 0.14e12, 0.21e12, 185.0, 17.0),
+    ]:
+        vc = mass_to_vcirc(mass, rvir)
+        sig_mass = 0.5 * (sig_minus + sig_plus)
+        sigma = mass_error_to_v_error(mass, sig_mass, rvir, drvir)
+        rows.append((label, rvir, vc, sigma, "virial_mass_m200"))
+
     for label, radius, mass, sigma_mass in wang2020_enclosed_compilation():
         vc = mass_to_vcirc(mass, radius)
         sigma = mass_error_to_v_error(mass, sigma_mass, radius)
-        rows.append((label, radius, vc, sigma, "wang2020_compiled_enclosed_mass"))
+        rows.append((label, radius, vc, sigma, "wang2020_compilation_not_fit"))
 
     with path.open("w", encoding="utf-8") as f:
         f.write("label,R_kpc,vc_kms,sigma_kms,kind\n")
@@ -167,6 +178,18 @@ def wang2020_enclosed_compilation():
         ("Wang2020_Fritz2020_M64", 64.0, 5.8 * e11, 0.5 * (1.5 + 1.4) * e11),
         ("Wang2020_Fritz2020_M273", 273.0, 14.3 * e11, 0.5 * (3.5 + 3.2) * e11),
     ]
+
+
+def offset_repeated_radii(radii, frac_step=0.045):
+    radii = np.asarray(radii, dtype=float)
+    shifted = radii.copy()
+    for r0 in sorted(set(np.round(radii, 8))):
+        idx = np.where(np.abs(radii - r0) < 1e-8)[0]
+        if len(idx) <= 1:
+            continue
+        offsets = (np.arange(len(idx)) - 0.5 * (len(idx) - 1)) * frac_step
+        shifted[idx] = radii[idx] * (1.0 + offsets)
+    return shifted
 
 
 def load_two_column(path):
@@ -300,7 +323,6 @@ def collect_radial_fit_constraints(rot):
     for label, radius, mass, sigma_mass in [
         ("Watkins2019_M39p5", 39.5, 0.42e12, 0.065e12),
         ("Deason2021_M100", 100.0, 6.07e11, math.sqrt(0.29**2 + 1.21**2) * 1e11),
-        *wang2020_enclosed_compilation(),
     ]:
         rows.append((radius, mass_to_vcirc(mass, radius), mass_error_to_v_error(mass, sigma_mass, radius), label))
 
@@ -311,6 +333,11 @@ def collect_radial_fit_constraints(rot):
         ("Bird2022_BHB_TME_M52", 52.0, 3.6e11, math.sqrt(1.6**2 + 0.5**2) * 1e11),
     ]:
         rows.append((radius, mass_to_vcirc(mass, radius), mass_error_to_v_error(mass, sigma_mass, radius), label))
+
+    # Wang et al. (2020) Table A1 is a secondary compilation at repeated
+    # standard radii. We write and plot it for comparison, but do not use it in
+    # the HMG radial refit to avoid overweighting heterogeneous literature
+    # estimates at R=50/100 kpc.
 
     for label, mass, sig_minus, sig_plus, rvir, drvir in [
         ("Bird2022_KG_Jeans_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0),
@@ -363,26 +390,12 @@ def fit_hmg_radial_variants(r_line, v2_n, rot):
     return "s_R", s_best, s_chi2, len(obs), curve, label
 
 
-def extrapolate_inner_curve(r_line, y, r_min=0.01):
-    inner = np.geomspace(r_min, r_line[0], 120)[:-1]
-    mask = r_line <= 10.0
-    x_fit = np.log1p(r_line[mask])
-    y_fit = y[mask]
-    degree = min(3, len(x_fit) - 1)
-    coeff = np.polyfit(x_fit, y_fit, degree)
-    y_inner = np.polyval(coeff, np.log1p(inner))
-    y_inner = np.clip(y_inner, 0.0, max(350.0, 1.25 * np.nanmax(y_fit)))
-    return np.r_[inner, r_line], np.r_[y_inner, y]
-
-
-def extrapolate_inner_models(r_line, models):
+def densify_inner_models(r_line, models):
+    r_dense = np.unique(np.r_[np.geomspace(1.0, 10.0, 260), np.geomspace(10.0, 800.0, 260)])
     out = {}
-    r_out = None
     for name, y in models.items():
-        r_ext, y_ext = extrapolate_inner_curve(r_line, y)
-        r_out = r_ext
-        out[name] = y_ext
-    return r_out, out
+        out[name] = np.interp(r_dense, r_line, y)
+    return r_dense, out
 
 
 def build_extended_models():
@@ -478,7 +491,7 @@ def build_extended_models():
         "HMG epsilon": hmg_epsilon_radial_curve(r_line, v2_n_line),
         hmg_fit_label: hmg_fit_curve,
     }
-    r_plot, models_plot = extrapolate_inner_models(r_line, models)
+    r_plot, models_plot = densify_inner_models(r_line, models)
     return rot, r_plot, models_plot
 
 
@@ -523,8 +536,8 @@ def plot_fig2(rot, r_line, models):
 
     fig, ax = plt.subplots(figsize=(11.4, 7.9))
     ax.set_xscale("function", functions=(np.log1p, np.expm1))
-    ax.set_xlim(0.0, 800.0)
-    ax.set_ylim(55.0, 285.0)
+    ax.set_xlim(1.0, 800.0)
+    ax.set_ylim(0.0, 300.0)
 
     # Weak-lensing analogue for isolated galaxies with Milky-Way-like baryonic mass.
     v_wl_mid = btf_velocity(6.0e10, 1.63e-10)
@@ -777,18 +790,19 @@ def plot_fig2(rot, r_line, models):
 
     wang_points = wang2020_enclosed_compilation()
     wang_r = np.array([p[1] for p in wang_points])
+    wang_plot_r = offset_repeated_radii(wang_r)
     wang_v = np.array([mass_to_vcirc(p[2], p[1]) for p in wang_points])
     wang_sig = np.array([mass_error_to_v_error(p[2], p[3], p[1]) for p in wang_points])
     h = ax.errorbar(
-        wang_r,
+        wang_plot_r,
         wang_v,
         yerr=wang_sig,
         fmt=".",
-        ms=5.2,
-        color="#525252",
-        ecolor="#737373",
-        alpha=0.7,
-        lw=0.7,
+        ms=4.6,
+        color="#595959",
+        ecolor="#8c8c8c",
+        alpha=0.52,
+        lw=0.55,
         label="Wang et al. 2020 compiled masses",
     )
     obs_handles.append(h)
@@ -815,8 +829,8 @@ def plot_fig2(rot, r_line, models):
     )
     ax.set_xlabel(r"$R$ [kpc]")
     ax.set_ylabel(r"$v_c$ [km s$^{-1}$]")
-    ax.set_xticks([0, 1, 2, 5, 10, 20, 50, 100, 200, 400, 800])
-    ax.set_xticklabels(["0", "1", "2", "5", "10", "20", "50", "100", "200", "400", "800"])
+    ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400, 800])
+    ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400", "800"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
     ax.grid(True, which="minor", color="0.93", lw=0.5)
     obs_leg = fig.legend(
