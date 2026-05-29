@@ -153,3 +153,53 @@ be sampled differently in the radial and vertical directions. Any radial
 variation must instead enter through the environmental neighbourhood density,
 or equivalently through an explicitly modelled `epsilon_H(R)`, not through an
 ad hoc `s(R)`.
+
+## Corrected vertical speed diagnostic
+
+After correcting the HMG vertical implementation so that the geometric
+correction is applied to the vertical force `K_z` and only then integrated
+back to `Phi_z`, we tested whether the vertical branch should use a vertical
+speed scale rather than the baryonic Newtonian circular speed `v_N(R)`.
+
+The compared choices were:
+
+- `v_Z = v_N(R)`;
+- `v_Z = sqrt(2 Phi_z,N)`, an energy-like vertical speed;
+- `v_Z = sqrt(z K_z,N)`, a local force-like vertical speed.
+
+With free constant anisotropic neighbourhood parameters, all three choices
+fall to the same lower bound `s_Z=0.01` and give the same fit:
+
+| vertical speed | mode | best vertical parameter | chi2_nu |
+| --- | --- | ---: | ---: |
+| `v_N(R)` | `s_R,s_Z` | `s_Z=0.01` | 3.1067 |
+| `sqrt(2 Phi_z,N)` | `s_R,s_Z` | `s_Z=0.01` | 3.1067 |
+| `sqrt(z K_z,N)` | `s_R,s_Z` | `s_Z=0.01` | 3.1067 |
+| `v_N(R)` | `epsilon_R,epsilon_Z` | `epsilon_Z=0.01001` | 2.9835 |
+| `sqrt(2 Phi_z,N)` | `epsilon_R,epsilon_Z` | `epsilon_Z=0.01` | 2.9836 |
+| `sqrt(z K_z,N)` | `epsilon_R,epsilon_Z` | `epsilon_Z=0.01` | 2.9836 |
+
+This near-degeneracy occurs because, at very small `s_Z` or `epsilon_Z`, the
+HMG angular factor enters a saturated regime where the detailed vertical speed
+definition barely changes the vertical force multiplier.
+
+The decisive test is therefore the physically restricted case `s_Z >= 1` (or
+`epsilon_Z >= 1`). In that regime the vertical-speed substitutions make the
+fit worse:
+
+| constraint | vertical speed | best vertical parameter | chi2_nu |
+| --- | --- | ---: | ---: |
+| `s_Z >= 1` | `v_N(R)` | `s_Z=300` | 3.1074 |
+| `s_Z >= 1` | `sqrt(2 Phi_z,N)` | `s_Z=300` | 3.3452 |
+| `s_Z >= 1` | `sqrt(z K_z,N)` | `s_Z=300` | 3.3762 |
+| `epsilon_Z >= 1` | `v_N(R)` | `epsilon_Z=1` | 2.9984 |
+| `epsilon_Z >= 1` | `sqrt(2 Phi_z,N)` | `epsilon_Z=1` | 4.4707 |
+| `epsilon_Z >= 1` | `sqrt(z K_z,N)` | `epsilon_Z=1` | 4.6627 |
+
+Conclusion: within the corrected force-based implementation, replacing
+`v_N(R)` by a literal vertical speed does not improve the vertical gravity
+fit. The more consistent interpretation is that `v_N(R)` sets the radial
+background/environmental HMG scale at the given Galactic radius, while the
+anisotropy is encoded in `s_Z` or `epsilon_{H,Z}`. The vertical speed
+definitions remain useful diagnostics, but they are not preferred by the
+current data/likelihood.
