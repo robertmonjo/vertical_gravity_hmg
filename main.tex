@@ -109,14 +109,14 @@ the McMillan form
 The bulge is represented by the two-component spherical Gaussian model used by
 Wang et al.
 
-In the production figure of this draft we use a diagnostic gas normalisation
-factor $f_{\rm gas}=1.36$. This choice improves the visual and statistical
-agreement of the reconstructed CDM curves with Wang et al.'s published Fig. 1.
-It should not yet be read as a physical claim: McMillan
-\citep{McMillan2017Mass} explicitly notes that the H I surface density already
-represents the total gas associated with H I, not just hydrogen. The gas
-factor is therefore retained as a diagnostic convention pending access to the
-authors' exact numerical pipeline.
+In the production figures of this draft we use $f_{\rm gas}=1$. This appears
+to be the closest literal implementation of the gas convention described by
+Wang et al. and by the underlying McMillan gas model. We nevertheless keep
+$f_{\rm gas}=1.36$ as a sensitivity diagnostic, because it makes the
+reconstructed CDM curves visually and statistically closer to Wang et al.'s
+published Fig. 1. We do not adopt it as the baseline, since
+\citet{McMillan2017Mass} notes that the H I surface density already represents
+the total gas associated with H I, not just hydrogen.
 
 \section{Model definitions}
 
@@ -217,14 +217,21 @@ $q_z/q_R$ multiplier and a trial in which the vertical speed scale was
 $\sqrt{2\Phi_{z,N}}$. It also replaces an incorrect intermediate
 implementation in which $f_z$ was multiplied directly into
 $\Phi_{z,N}$; that prescription overcorrected the vertical potential and
-artificially produced very large HMG chi-squares. In the current
-$f_{\rm gas}=1.36$ model, imposing
-$s_R\geq 1$ gives $s_R=1.655$ and drives $s_z$ to the lower tested bound,
-$s_z=0.01$, with $\chi^2_\nu=3.107$. A direct two-parameter environmental
-fit gives $\epsilon_{H,R}=483.6$, $\epsilon_{H,z}=0.01$, and
-$\chi^2_\nu=2.983$. Thus the corrected HMG vertical branch is MOND-like in
-quality, not catastrophically bad, but it still does not yet match the best
-CDM reconstructions in this implementation.
+artificially produced very large HMG chi-squares. With the baseline
+$f_{\rm gas}=1$ model, the physically motivated neighbourhood fit imposes
+$s_R>1$ and $s_z>1$ and gives
+$s_R=1.587$, $s_z=300$ (the upper edge of the tested range), with
+$\chi^2_\nu=1.664$. The likelihood is nearly flat in $s_z$ once the vertical
+branch is placed far from the angular peak, so the value $s_z=300$ should be
+read as a lower bound on the required anisotropy rather than as a measured
+scale. A direct two-parameter environmental fit gives
+$\epsilon_{H,R}=436.7$, $\epsilon_{H,z}=\sqrt{1/6}=0.408$, and
+$\chi^2_\nu=1.589$. This is the best numerical HMG fit, but the
+$s_R,s_z>1$ version is the cleaner neighbourhood interpretation. The lower
+bound on $\epsilon_H$ follows from
+$\epsilon_H^2=\rho_{\rm nei}/\rho_{\rm vac}+1/6$ with non-negative
+neighbourhood density; hence $\epsilon_H$ may be below unity but not below
+$\sqrt{1/6}$ in this parametrisation.
 \section{Likelihood and goodness of fit}
 
 The reported statistic follows the Wang et al. form:
@@ -244,18 +251,40 @@ For the vertical data, the effective uncertainty is
 
 Fig.~\ref{fig:comparison} shows the current reconstructed comparison. The
 values in the legend are the reduced chi-squares computed with the
-paper-style likelihood. The CDM curves remain higher in $\chi^2_\nu$ than the
-official Wang et al. values, even with $f_{\rm gas}=1.36$, indicating that our
-vertical baryonic potential is still not identical to the authors' pipeline.
+paper-style likelihood. With the literal $f_{\rm gas}=1$ convention, the HMG
+neighbourhood fit is the best curve in our present reconstruction, while the
+CDM curves remain higher in $\chi^2_\nu$ than the official Wang et al. values.
+The gas-normalisation sensitivity in Table~\ref{tab:gassensitivity} shows why
+we keep both conventions in view: $f_{\rm gas}=1.36$ improves the reproduced
+CDM values, but substantially worsens the HMG vertical fit.
+
+\begin{table}
+\centering
+\footnotesize
+\caption{Sensitivity of the reduced chi-square to the gas normalisation. The
+baseline figures use $f_{\rm gas}=1$, while $f_{\rm gas}=1.36$ is retained as a
+diagnostic because it moves the reconstructed CDM curves closer to the Wang et
+al. published values.}
+\label{tab:gassensitivity}
+\begin{tabular}{ccccc}
+\hline
+$f_{\rm gas}$ & HMG $\epsilon$ & HMG $s>1$ & NFW & Einasto\\
+\hline
+1.00 & 1.589 & 1.664 & 2.395 & 2.326\\
+1.36 & 2.986 & 3.107 & 1.924 & 1.857\\
+\hline
+\end{tabular}
+\end{table}
 
 \begin{figure*}
  \centering
  \includegraphics[width=\textwidth]{figures/fig1_vertical_gravity_hmg.png}
  \caption{Reconstructed radial and vertical Milky Way gravity comparison after
  Wang et al., with an added anisotropic HMG curve. The production version shown
- here uses the diagnostic gas normalisation $f_{\rm gas}=1.36$. Black points
- show the total observational errors; the red shaded band shows the
- observational error only.}
+ here uses the literal gas normalisation $f_{\rm gas}=1$. Black points show the
+ total observational errors; the red shaded band shows the observational error
+ only. The plotted HMG curve uses the neighbourhood fit with $s_R=1.587$ and
+ $s_z=300$, both above unity.}
  \label{fig:comparison}
 \end{figure*}
 
@@ -348,10 +377,10 @@ same rigidity if the geometric correction is anisotropic, allowing a strong
 radial enhancement with a weaker vertical correction.
 
 The most important unresolved technical issue is the remaining CDM gap. With
-the published McMillan gas convention, a physically clean reproduction does not
-yet reach the official CDM chi-squares of Wang et al. A gas factor of 1.36
-improves the visual comparison but remains diagnostic; a factor near two would
-nearly reproduce the official CDM values but is not justified by the original
+$f_{\rm gas}=1$, which is our preferred literal reading of the published gas
+convention, the reproduced CDM curves do not reach the official Wang et al.
+chi-squares. A gas factor of 1.36 improves the CDM visual comparison and
+reduced chi-squares, but it is not justified as the baseline by the original
 gas source. This points either to an unreported baryonic convention, a
 different effective vertical potential in the authors' numerical solver, or
 details of the original MCMC/Poisson pipeline not recoverable from the paper
@@ -379,10 +408,11 @@ from the public tables and model prescriptions.
 \item The low MOND rotation curves arise from the low-baryon L22 disc combined
 with the independent Gaia vertical-potential constraint.
 \item A direction-dependent HMG neighbourhood scale is a natural
-phenomenological mechanism for radial--vertical decoupling. With the vertical
-correction applied to $K_z$ and integrated back to $\Phi_z$, the present
-constant-$(s_R,s_z)$ implementation reaches $\chi^2_\nu=3.107$; a direct
-$(\epsilon_{H,R},\epsilon_{H,z})$ fit reaches $\chi^2_\nu=2.983$.
+phenomenological mechanism for radial--vertical decoupling. With
+$f_{\rm gas}=1$ and the vertical correction applied to $K_z$ before integration,
+the constant-$(s_R,s_z)$ neighbourhood implementation with $s_R,s_z>1$ reaches
+$\chi^2_\nu=1.664$; a direct physical
+$(\epsilon_{H,R},\epsilon_{H,z})$ fit reaches $\chi^2_\nu=1.589$.
 \item The extended radial diagnostic favours an explicitly environmental
 $\epsilon_H(R)$ if the model is required to approach the Newtonian regime in
 the outer Milky Way and Local-Group transition region.

@@ -36,7 +36,7 @@ from run_comparisons import (
 
 OUT = Path(__file__).resolve().parent / "outputs"
 CACHE = OUT / "cache"
-GAS_SCALE = 1.36
+GAS_SCALE = 1.0
 CACHE_VERSION = f"v4_dense_vertical_gas{GAS_SCALE:g}"
 
 PAPER_TOTAL_PARAMS = {
@@ -54,15 +54,26 @@ PAPER_TOTAL_PARAMS = {
 }
 
 MOND_FIT_PARAMS = {
-    # Refitted algebraic MOND proxy scales for GAS_SCALE = 1.36 from
+    # Refitted algebraic MOND proxy scales for GAS_SCALE = 1.0 from
     # outputs/gas_refit_sensitivity.csv.
-    "Simple MOND": {"thin": 0.42961658, "thick": 0.92963898},
-    "Standard MOND": {"thin": 0.87126091, "thick": 1.0749024},
-    "RAR MOND": {"thin": 0.45826500, "thick": 0.94136890},
+    "Simple MOND": {"thin": 0.63398457, "thick": 0.96243634},
+    "Standard MOND": {"thin": 1.0563551, "thick": 1.1163572},
+    "RAR MOND": {"thin": 0.6621264, "thick": 0.97434168},
 }
 
-HMG_S_R_FIT = 1.65463
-HMG_S_Z_FIT = 0.01
+HMG_S_R_FIT = 1.5869471479719204
+HMG_S_Z_FIT = 300.0
+
+PREFIT_CDM_BY_GAS = {
+    1.0: {
+        "nfw": np.array([1.1850782, 1.0224564, -0.37468182, 0.78071171]),
+        "einasto": np.array([1.1738783, 1.0169669, -0.26358025, 0.84646772, 1.0]),
+    },
+    1.36: {
+        "nfw": np.array([1.0497742, 0.97230279, -0.38208838, 0.82011936]),
+        "einasto": np.array([1.0406466, 0.96791221, -0.27432469, 0.86065602, 1.0]),
+    },
+}
 
 
 def vertical_force_from_phi(phi, Rv, zv):
@@ -583,16 +594,20 @@ def main():
     gas_bulge = (GAS_SCALE * gas[0] + v2_b, GAS_SCALE * gas[1] + ph_b)
     base = (rot, vert, thin, thick, gas_bulge)
 
-    for model in ("nfw", "einasto"):
-        res, chi = fit_cdm_model(model, base)
-        print(model, res.fun, res.x)
-        if model == "nfw":
-            nfw_res = res
-        else:
-            ein_res = res
-
-    nfw_theta = nfw_res.x
-    ein_theta = ein_res.x
+    if GAS_SCALE in PREFIT_CDM_BY_GAS:
+        nfw_theta = PREFIT_CDM_BY_GAS[GAS_SCALE]["nfw"]
+        ein_theta = PREFIT_CDM_BY_GAS[GAS_SCALE]["einasto"]
+        print("using prefit CDM parameters for gas", GAS_SCALE)
+    else:
+        for model in ("nfw", "einasto"):
+            res, chi = fit_cdm_model(model, base)
+            print(model, res.fun, res.x)
+            if model == "nfw":
+                nfw_res = res
+            else:
+                ein_res = res
+        nfw_theta = nfw_res.x
+        ein_theta = ein_res.x
     stvg_theta = np.array([
         PAPER_TOTAL_PARAMS["STVG"]["thin"],
         PAPER_TOTAL_PARAMS["STVG"]["thick"],
