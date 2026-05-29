@@ -3,6 +3,8 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 from reproduce_fig1_fit import (
     C_KMS,
@@ -32,6 +34,9 @@ NFW_THETA = np.array([1.1850782, 1.0224564, -0.37468182, 0.78071171])
 EINASTO_THETA = np.array([1.1738783, 1.0169669, -0.26358025, 0.84646772, 1.0])
 HMG_EPSILON_R = 436.6754547678551
 HMG_EPSILON_Z = math.sqrt(1.0 / 6.0)
+HMG_RADIAL_FIT_KIND = "epsilon"
+HMG_RADIAL_FIT_EPSILON_R = 71.0
+HMG_RADIAL_FIT_S_R = 3.0
 STVG_THETA = np.array(
     [
         PAPER_TOTAL_PARAMS["STVG"]["thin"],
@@ -50,6 +55,12 @@ def btf_velocity(mbar_msun, a0_m_s2):
 
 def mass_to_vcirc(m_msun, r_kpc):
     return math.sqrt(G * m_msun / r_kpc)
+
+
+def mass_error_to_v_error(m_msun, dm_msun, r_kpc, dr_kpc=0.0):
+    vc = mass_to_vcirc(m_msun, r_kpc)
+    rel = math.sqrt((dm_msun / max(m_msun, 1e-30)) ** 2 + (dr_kpc / max(r_kpc, 1e-30)) ** 2)
+    return 0.5 * vc * rel
 
 
 def m200_to_r200(m200_msun, h0_km_s_mpc=70.0):
@@ -110,11 +121,44 @@ def write_complementary_observations():
         sigma = 0.5 * vc * 0.5 * (sig_minus + sig_plus) / mass
         rows.append((label, rvir, vc, sigma, "virial_mass_m200"))
 
+    for label, radius, mass, sigma_mass in wang2020_enclosed_compilation():
+        vc = mass_to_vcirc(mass, radius)
+        sigma = mass_error_to_v_error(mass, sigma_mass, radius)
+        rows.append((label, radius, vc, sigma, "wang2020_compiled_enclosed_mass"))
+
     with path.open("w", encoding="utf-8") as f:
         f.write("label,R_kpc,vc_kms,sigma_kms,kind\n")
         for row in rows:
             f.write(f"{row[0]},{row[1]:.8g},{row[2]:.8g},{row[3]:.8g},{row[4]}\n")
     return path
+
+
+def wang2020_enclosed_compilation():
+    """Selected enclosed-mass entries from Wang et al. (2020), Table A1.
+
+    The review table is a heterogeneous literature compilation. We only use
+    rows that provide an explicit radius and mass uncertainty, so each point can
+    be converted to an equivalent circular speed without digitizing a figure.
+    Masses are total enclosed masses in Msun.
+    """
+    e11 = 1.0e11
+    return [
+        ("Wang2020_Kafle2012_M60", 60.0, 4.0 * e11, 0.7 * e11),
+        ("Wang2020_Bhattacharjee2014_M50", 50.0, 4.5 * e11, 0.5 * (3.2 + 1.8) * e11),
+        ("Wang2020_Bhattacharjee2014_M100", 100.0, 6.7 * e11, 0.5 * (6.1 + 3.0) * e11),
+        ("Wang2020_Huang2016_M50", 50.0, 4.6 * e11, 0.3 * e11),
+        ("Wang2020_Huang2016_M100", 100.0, 7.9 * e11, 0.5 * (0.6 + 0.8) * e11),
+        ("Wang2020_Deason2012_M50", 50.0, 8.1 * e11, 0.5 * (1.3 + 1.5) * e11),
+        ("Wang2020_Deason2012_M100", 100.0, 16.7 * e11, 4.6 * e11),
+        ("Wang2020_WilliamsEvans2015_M50", 50.0, 5.1 * e11, 0.5 * (1.3 + 1.1) * e11),
+        ("Wang2020_EadieJuric2019_M25", 25.0, 2.6 * e11, 0.5 * (1.0 + 0.6) * e11),
+        ("Wang2020_EadieJuric2019_M50", 50.0, 3.7 * e11, 0.5 * (1.4 + 0.8) * e11),
+        ("Wang2020_EadieJuric2019_M100", 100.0, 5.3 * e11, 0.5 * (2.1 + 1.2) * e11),
+        ("Wang2020_Vasiliev2019_M50", 50.0, 5.4 * e11, 0.5 * (1.1 + 0.8) * e11),
+        ("Wang2020_Vasiliev2019_M100", 100.0, 8.5 * e11, 0.5 * (3.3 + 2.0) * e11),
+        ("Wang2020_Fritz2020_M64", 64.0, 5.8 * e11, 0.5 * (1.5 + 1.4) * e11),
+        ("Wang2020_Fritz2020_M273", 273.0, 14.3 * e11, 0.5 * (3.5 + 3.2) * e11),
+    ]
 
 
 def load_two_column(path):
@@ -183,15 +227,118 @@ def bin_terminal_velocities(arr, bin_width=0.15, min_count=3):
     return np.array(rows, dtype=float)
 
 
-def hmg_epsilon_radial_curve(r_line, v2_n):
+def hmg_epsilon_radial_curve(r_line, v2_n, epsilon_r=HMG_EPSILON_R):
     v_n = np.sqrt(np.maximum(v2_n, 1e-12))
     g_n = np.maximum(v2_n / r_line, 1e-12)
     v_h = r_line / T0_KPC_PER_KMS
-    x_r = np.sqrt(2.0) * v_n / (HMG_EPSILON_R * v_h)
+    x_r = np.sqrt(2.0) * v_n / (epsilon_r * v_h)
     q_r = hmg_angular_q_from_x(x_r)
     extra = 2.0 * C_KMS / T0_KPC_PER_KMS * q_r
     f_r = np.sqrt(1.0 + extra / g_n)
     return np.sqrt(np.maximum(f_r * v2_n, 0.0))
+
+
+def hmg_s_radial_curve(r_line, v2_n, s_r):
+    v_n = np.sqrt(np.maximum(v2_n, 1e-12))
+    g_n = np.maximum(v2_n / r_line, 1e-12)
+    v_h = r_line / T0_KPC_PER_KMS
+    eps2 = 2.0 * v2_n / (s_r**3 * v_h * v_h) + 1.0 / 6.0
+    x_r = np.sqrt(2.0) * v_n / (np.sqrt(eps2) * v_h)
+    q_r = hmg_angular_q_from_x(x_r)
+    extra = 2.0 * C_KMS / T0_KPC_PER_KMS * q_r
+    f_r = np.sqrt(1.0 + extra / g_n)
+    return np.sqrt(np.maximum(f_r * v2_n, 0.0))
+
+
+def collect_radial_fit_constraints(rot):
+    rows = []
+    for row in rot:
+        rows.append((row["R_kpc"], row["vc_kms"], row["sigma_total_kms"], "Wang2026_RC"))
+
+    cepheid_path = ROOT / "data" / "feng2026_cepheid_rotation_curve.csv"
+    if cepheid_path.exists():
+        cep = np.genfromtxt(cepheid_path, delimiter=",", names=True, dtype=None, encoding="utf-8")
+        for r, vc, sig in zip(cep["R_kpc"], cep["vc_kms"], cep["sigma_kms"]):
+            rows.append((float(r), float(vc), float(sig), "Feng2026_Cepheids"))
+
+    for arr, label in [
+        (load_two_column(EXT / "mcgaugh2018_RCQ1.dat"), "McClureDickey2016_Q1"),
+        (load_two_column(EXT / "mcgaugh2018_RCQ4.dat"), "McClureDickey2007_Q4"),
+    ]:
+        if arr is not None:
+            for r, vc, sig, _ in bin_terminal_velocities(arr):
+                rows.append((float(r), float(vc), float(sig), label))
+
+    gaia = load_mcgaugh2019_gaia_adjusted()
+    if gaia is not None:
+        for r, _, vc, sig in gaia:
+            rows.append((float(r), float(vc), float(sig), "EilersMcGaugh2019_Gaia"))
+
+    rows.append((8.15, 236.0, 7.0, "Reid2019_solar"))
+    for label, radius, mass, sigma_mass in [
+        ("Watkins2019_M39p5", 39.5, 0.42e12, 0.065e12),
+        ("Deason2021_M100", 100.0, 6.07e11, math.sqrt(0.29**2 + 1.21**2) * 1e11),
+        *wang2020_enclosed_compilation(),
+    ]:
+        rows.append((radius, mass_to_vcirc(mass, radius), mass_error_to_v_error(mass, sigma_mass, radius), label))
+
+    for label, radius, mass, sigma_mass in [
+        ("Bird2022_KG_Jeans_M73", 73.0, 4.3e11, math.sqrt(0.95**2 + 0.6**2) * 1e11),
+        ("Bird2022_BHB_Jeans_M52", 52.0, 4.1e11, math.sqrt(1.2**2 + 0.6**2) * 1e11),
+        ("Bird2022_KG_TME_M73", 73.0, 4.3e11, math.sqrt(1.1**2 + 0.6**2) * 1e11),
+        ("Bird2022_BHB_TME_M52", 52.0, 3.6e11, math.sqrt(1.6**2 + 0.5**2) * 1e11),
+    ]:
+        rows.append((radius, mass_to_vcirc(mass, radius), mass_error_to_v_error(mass, sigma_mass, radius), label))
+
+    for label, mass, sig_minus, sig_plus, rvir, drvir in [
+        ("Bird2022_KG_Jeans_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0),
+        ("Bird2022_BHB_Jeans_M200", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0, 38.0),
+        ("Bird2022_KG_TME_M200", 0.46e12, 0.040e12, 0.043e12, 162.0, 5.0),
+        ("Bird2022_BHB_TME_M200", 0.67e12, 0.14e12, 0.21e12, 185.0, 17.0),
+    ]:
+        vc = mass_to_vcirc(mass, rvir)
+        sig_mass = 0.5 * (sig_minus + sig_plus)
+        sig_v = mass_error_to_v_error(mass, sig_mass, rvir, drvir)
+        rows.append((rvir, vc, sig_v, label))
+
+    out = np.array([(r, v, max(sig, 3.0)) for r, v, sig, _ in rows if 1.0 <= r <= 800.0], dtype=float)
+    return out, rows
+
+
+def fit_hmg_radial_variants(r_line, v2_n, rot):
+    obs, rows = collect_radial_fit_constraints(rot)
+    rr, vv, ss = obs[:, 0], obs[:, 1], obs[:, 2]
+
+    def chi2_curve(curve):
+        pred = np.interp(rr, r_line, curve)
+        return float(np.sum(((pred - vv) / ss) ** 2))
+
+    eps_grid = np.geomspace(math.sqrt(1.0 / 6.0), 5000.0, 900)
+    eps_scores = [(chi2_curve(hmg_epsilon_radial_curve(r_line, v2_n, eps)), eps) for eps in eps_grid]
+    eps_chi2, eps_best = min(eps_scores, key=lambda item: item[0])
+
+    s_grid = np.geomspace(0.25, 300.0, 900)
+    s_scores = [(chi2_curve(hmg_s_radial_curve(r_line, v2_n, s)), s) for s in s_grid]
+    s_chi2, s_best = min(s_scores, key=lambda item: item[0])
+
+    OUT.mkdir(exist_ok=True)
+    with (OUT / "fig2_hmg_radial_all_observed_fit_summary.csv").open("w", encoding="utf-8") as f:
+        f.write("kind,best_parameter,chi2,n_points,chi2_nu\n")
+        f.write(f"epsilon,{eps_best:.8g},{eps_chi2:.8g},{len(obs)},{eps_chi2 / max(len(obs) - 1, 1):.8g}\n")
+        f.write(f"s_R,{s_best:.8g},{s_chi2:.8g},{len(obs)},{s_chi2 / max(len(obs) - 1, 1):.8g}\n")
+    with (OUT / "fig2_hmg_radial_fit_constraints.csv").open("w", encoding="utf-8") as f:
+        f.write("R_kpc,vc_kms,sigma_kms,label\n")
+        for r, v, sig, label in rows:
+            if 1.0 <= r <= 800.0:
+                f.write(f"{r:.8g},{v:.8g},{max(sig, 3.0):.8g},{label}\n")
+
+    if eps_chi2 <= s_chi2:
+        label = rf"HMG radial fit ($\epsilon_R={eps_best:.1f}$)"
+        curve = hmg_epsilon_radial_curve(r_line, v2_n, eps_best)
+        return "epsilon", eps_best, eps_chi2, len(obs), curve, label
+    label = rf"HMG radial fit ($s_R={s_best:.2f}$)"
+    curve = hmg_s_radial_curve(r_line, v2_n, s_best)
+    return "s_R", s_best, s_chi2, len(obs), curve, label
 
 
 def build_extended_models():
@@ -240,6 +387,15 @@ def build_extended_models():
         ),
     )
 
+    v2_n_line = thin[0] + thick[0] + gas_bulge[0]
+    hmg_fit_kind, hmg_fit_param, hmg_fit_chi2, hmg_fit_n, hmg_fit_curve, hmg_fit_label = fit_hmg_radial_variants(
+        r_line, v2_n_line, rot
+    )
+    print(
+        f"HMG all-observed radial fit: {hmg_fit_kind}={hmg_fit_param:.6g}, "
+        f"chi2={hmg_fit_chi2:.3g}, n={hmg_fit_n}"
+    )
+
     models = {
         "Simple MOND": model_arrays_mond_proxy(
             rot_line,
@@ -275,7 +431,8 @@ def build_extended_models():
         "CDM NFW": model_arrays_cdm(rot_line, vert_dummy, thin, thick, gas_bulge, "nfw", NFW_THETA)[0],
         "CDM Einasto": model_arrays_cdm(rot_line, vert_dummy, thin, thick, gas_bulge, "einasto", EINASTO_THETA)[0],
         "HMG anisotropic": model_arrays_hmg(rot_line, vert_dummy, thin, thick, gas_bulge)[0],
-        "HMG epsilon": hmg_epsilon_radial_curve(r_line, thin[0] + thick[0] + gas_bulge[0]),
+        "HMG epsilon": hmg_epsilon_radial_curve(r_line, v2_n_line),
+        hmg_fit_label: hmg_fit_curve,
     }
     return rot, r_line, models
 
@@ -300,14 +457,14 @@ def load_environment_hmg(r_line):
 
 def plot_fig2(rot, r_line, models):
     styles = {
-        "Simple MOND": ("#32cd32", "-.", 2.2),
-        "Standard MOND": ("#00bfff", "-.", 2.2),
-        "RAR MOND": ("#4169e1", "-.", 2.2),
-        "STVG": ("#9a32cd", ":", 2.45),
-        "CDM NFW": ("#ff8c00", "--", 2.55),
-        "CDM Einasto": ("#e41a1c", "--", 2.55),
-        "HMG anisotropic": ("#238b45", "-", 3.0),
-        "HMG epsilon": ("#005a32", (0, (6, 2, 1.5, 2)), 2.8),
+        "Simple MOND": ("#70d66b", "-.", 1.75, 0.58),
+        "Standard MOND": ("#55c7e8", "-.", 1.75, 0.58),
+        "RAR MOND": ("#7188df", "-.", 1.75, 0.58),
+        "STVG": ("#b06ad5", ":", 1.9, 0.58),
+        "CDM NFW": ("#f2a444", "--", 2.0, 0.58),
+        "CDM Einasto": ("#ef6f6f", "--", 2.0, 0.58),
+        "HMG anisotropic": ("#3f9b62", "-", 2.25, 0.64),
+        "HMG epsilon": ("#2a7f52", (0, (6, 2, 1.5, 2)), 2.15, 0.64),
     }
     plt.rcParams.update(
         {
@@ -315,13 +472,13 @@ def plot_fig2(rot, r_line, models):
             "axes.labelsize": 15,
             "xtick.labelsize": 12,
             "ytick.labelsize": 12,
-            "legend.fontsize": 8.2,
+            "legend.fontsize": 7.0,
         }
     )
 
     fig, ax = plt.subplots(figsize=(11.4, 7.9))
-    ax.set_xscale("log")
-    ax.set_xlim(1.0, 800.0)
+    ax.set_xscale("function", functions=(np.log1p, np.expm1))
+    ax.set_xlim(0.0, 800.0)
     ax.set_ylim(55.0, 285.0)
 
     # Weak-lensing analogue for isolated galaxies with Milky-Way-like baryonic mass.
@@ -340,14 +497,22 @@ def plot_fig2(rot, r_line, models):
     ax.axvspan(650.0, 800.0, color="0.85", alpha=0.35, lw=0, zorder=0)
     ax.text(770.0, 70.0, "M31 / Local Group\nnot MW-only", ha="right", va="bottom", fontsize=9.5, color="0.25")
 
+    obs_handles = []
+    model_handles = [
+        Patch(facecolor="#b2df8a", edgecolor="none", alpha=0.24, label="MW-mass weak-lensing analogue"),
+        Line2D([], [], color="0.25", lw=1.1, alpha=0.55, label="McGaugh 2018 MOND MW model"),
+        Line2D([], [], color="#984ea3", lw=1.8, alpha=0.82, label="Portail et al. 2017 inner bar"),
+    ]
+
     r_obs = np.array([row["R_kpc"] for row in rot])
     vc_obs = np.array([row["vc_kms"] for row in rot])
     sig_obs = np.array([row["sigma_total_kms"] for row in rot])
-    ax.errorbar(r_obs, vc_obs, yerr=sig_obs, fmt="o", ms=4.0, color="black", ecolor="black", lw=1.0, label="Wang et al. 2026 RC")
+    h = ax.errorbar(r_obs, vc_obs, yerr=sig_obs, fmt="o", ms=4.0, color="black", ecolor="black", lw=1.0, label="Wang et al. 2026 RC")
+    obs_handles.append(h)
     cepheid_path = ROOT / "data" / "feng2026_cepheid_rotation_curve.csv"
     if cepheid_path.exists():
         cep = np.genfromtxt(cepheid_path, delimiter=",", names=True, dtype=None, encoding="utf-8")
-        ax.errorbar(
+        h = ax.errorbar(
             cep["R_kpc"],
             cep["vc_kms"],
             yerr=cep["sigma_kms"],
@@ -360,6 +525,7 @@ def plot_fig2(rot, r_line, models):
             lw=0.9,
             label="Feng et al. 2026 Cepheids",
         )
+        obs_handles.append(h)
 
     # Additional original-source data identified from the Wikipedia/Commons
     # Milky-Way rotation-curve bibliography. These are not refit constraints.
@@ -367,7 +533,7 @@ def plot_fig2(rot, r_line, models):
     q4 = load_two_column(EXT / "mcgaugh2018_RCQ4.dat")
     if q1 is not None:
         q1b = bin_terminal_velocities(q1)
-        ax.errorbar(
+        h = ax.errorbar(
             q1b[:, 0],
             q1b[:, 1],
             yerr=q1b[:, 2],
@@ -380,9 +546,10 @@ def plot_fig2(rot, r_line, models):
             lw=0.7,
             label="McClure-Dickey 2016 Q1 HI binned",
         )
+        obs_handles.append(h)
     if q4 is not None:
         q4b = bin_terminal_velocities(q4)
-        ax.errorbar(
+        h = ax.errorbar(
             q4b[:, 0],
             q4b[:, 1],
             yerr=q4b[:, 2],
@@ -395,10 +562,11 @@ def plot_fig2(rot, r_line, models):
             lw=0.7,
             label="McClure-Dickey 2007 Q4 HI binned",
         )
+        obs_handles.append(h)
 
     gaia = load_mcgaugh2019_gaia_adjusted()
     if gaia is not None:
-        ax.errorbar(
+        h = ax.errorbar(
             gaia[:, 0],
             gaia[:, 1],
             yerr=gaia[:, 3],
@@ -410,7 +578,8 @@ def plot_fig2(rot, r_line, models):
             lw=0.6,
             label="Eilers et al. 2019 Gaia original",
         )
-        ax.errorbar(
+        obs_handles.append(h)
+        h = ax.errorbar(
             gaia[:, 0],
             gaia[:, 2],
             yerr=gaia[:, 3],
@@ -423,6 +592,7 @@ def plot_fig2(rot, r_line, models):
             lw=0.7,
             label="Eilers/McGaugh 2019 Gaia points",
         )
+        obs_handles.append(h)
 
     mcgaugh_model = load_mcgaugh2018_model_line()
     if mcgaugh_model is not None:
@@ -445,7 +615,7 @@ def plot_fig2(rot, r_line, models):
             alpha=0.82,
             label="Portail et al. 2017 inner bar",
         )
-    ax.errorbar(
+    h = ax.errorbar(
         [8.15],
         [236.0],
         yerr=[7.0],
@@ -457,12 +627,13 @@ def plot_fig2(rot, r_line, models):
         lw=1.0,
         label=r"Reid et al. 2019 $R_0,\Theta_0$",
     )
+    obs_handles.append(h)
 
     m100 = 6.07e11
     dm100 = math.sqrt(0.29**2 + 1.21**2) * 1e11
     v100 = mass_to_vcirc(m100, 100.0)
     dv100 = 0.5 * v100 * dm100 / m100
-    ax.errorbar(
+    h = ax.errorbar(
         [100.0],
         [v100],
         xerr=[[0.0], [0.0]],
@@ -475,6 +646,7 @@ def plot_fig2(rot, r_line, models):
         lw=1.0,
         label=r"Deason et al. 2021 $M(<100\,{\rm kpc})$",
     )
+    obs_handles.append(h)
 
     r200 = 220.0
     dr200 = 30.0
@@ -482,7 +654,7 @@ def plot_fig2(rot, r_line, models):
     dm200 = 0.18e12
     v200 = mass_to_vcirc(m200, r200)
     dv200 = 0.5 * v200 * math.sqrt((dm200 / m200) ** 2 + (dr200 / r200) ** 2)
-    ax.errorbar(
+    h = ax.errorbar(
         [r200],
         [v200],
         xerr=[[dr200], [dr200]],
@@ -495,10 +667,11 @@ def plot_fig2(rot, r_line, models):
         lw=1.0,
         label=r"MW satellite/virial scale",
     )
+    obs_handles.append(h)
 
     v39 = mass_to_vcirc(0.42e12, 39.5)
     dv39 = 0.5 * v39 * 0.065e12 / 0.42e12
-    ax.errorbar(
+    h = ax.errorbar(
         [39.5],
         [v39],
         yerr=[dv39],
@@ -510,6 +683,7 @@ def plot_fig2(rot, r_line, models):
         lw=1.0,
         label=r"Watkins et al. 2019 $M(<39.5\,{\rm kpc})$",
     )
+    obs_handles.append(h)
 
     for label, radius, mass, sigma_mass, color, marker in [
         (r"Bird 2022 KG Jeans $M(<73)$", 73.0, 4.3e11, math.sqrt(0.95**2 + 0.6**2) * 1e11, "#b2182b", "o"),
@@ -519,7 +693,7 @@ def plot_fig2(rot, r_line, models):
     ]:
         v = mass_to_vcirc(mass, radius)
         dv = 0.5 * v * sigma_mass / mass
-        ax.errorbar(
+        h = ax.errorbar(
             [radius],
             [v],
             yerr=[dv],
@@ -531,6 +705,7 @@ def plot_fig2(rot, r_line, models):
             lw=1.0,
             label=label,
         )
+        obs_handles.append(h)
 
     for label, mass, sig_minus, sig_plus, rvir, drvir, color, marker in [
         (r"Bird 2022 KG Jeans $M_{200}$", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0, "#b2182b", "^"),
@@ -540,7 +715,7 @@ def plot_fig2(rot, r_line, models):
     ]:
         vvir = mass_to_vcirc(mass, rvir)
         dv = 0.5 * vvir * math.sqrt((0.5 * (sig_minus + sig_plus) / mass) ** 2 + (drvir / rvir) ** 2)
-        ax.errorbar(
+        h = ax.errorbar(
             [rvir],
             [vvir],
             xerr=[drvir],
@@ -553,29 +728,38 @@ def plot_fig2(rot, r_line, models):
             lw=1.0,
             label=label,
         )
+        obs_handles.append(h)
 
-    wang_m_min, wang_m_max = 0.5e12, 2.0e12
-    wang_r_min, wang_r_max = m200_to_r200(wang_m_min), m200_to_r200(wang_m_max)
-    wang_v_min = mass_to_vcirc(wang_m_min, wang_r_min)
-    wang_v_max = mass_to_vcirc(wang_m_max, wang_r_max)
-    ax.plot(
-        [wang_r_min, wang_r_max],
-        [wang_v_min, wang_v_max],
-        color="#4d4d4d",
-        lw=5.0,
-        alpha=0.18,
-        solid_capstyle="round",
-        label=r"Wang et al. 2020 $M_{200}$ review range",
+    wang_points = wang2020_enclosed_compilation()
+    wang_r = np.array([p[1] for p in wang_points])
+    wang_v = np.array([mass_to_vcirc(p[2], p[1]) for p in wang_points])
+    wang_sig = np.array([mass_error_to_v_error(p[2], p[3], p[1]) for p in wang_points])
+    h = ax.errorbar(
+        wang_r,
+        wang_v,
+        yerr=wang_sig,
+        fmt=".",
+        ms=5.2,
+        color="#525252",
+        ecolor="#737373",
+        alpha=0.7,
+        lw=0.7,
+        label="Wang et al. 2020 compiled masses",
     )
+    obs_handles.append(h)
 
     for name, y in models.items():
-        color, ls, lw = styles[name]
+        if name.startswith("HMG radial fit"):
+            color, ls, lw, alpha = ("#006d2c", "-", 2.8, 0.9)
+        else:
+            color, ls, lw, alpha = styles[name]
         label = name
         if name == "HMG anisotropic":
             label = rf"HMG anisotropic ($s_R={HMG_S_R_FIT:.3f}$, $s_Z={HMG_S_Z_FIT:.2f}$)"
         elif name == "HMG epsilon":
             label = rf"HMG $\epsilon$ physical ($\epsilon_R={HMG_EPSILON_R:.0f}$, $\epsilon_Z=\sqrt{{1/6}}$)"
-        ax.plot(r_line, y, color=color, linestyle=ls, lw=lw, label=label)
+        line, = ax.plot(r_line, y, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
+        model_handles.append(line)
 
     ax.text(
         95,
@@ -586,23 +770,37 @@ def plot_fig2(rot, r_line, models):
     )
     ax.set_xlabel(r"$R$ [kpc]")
     ax.set_ylabel(r"$v_c$ [km s$^{-1}$]")
-    ax.set_xticks([1, 3, 10, 30, 100, 300, 800])
-    ax.set_xticklabels(["1", "3", "10", "30", "100", "300", "800"])
+    ax.set_xticks([0, 5, 10, 20, 50, 100, 200, 400, 800])
+    ax.set_xticklabels(["0", "5", "10", "20", "50", "100", "200", "400", "800"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
     ax.grid(True, which="minor", color="0.93", lw=0.5)
-    handles, labels = ax.get_legend_handles_labels()
-    fig.legend(
-        handles,
-        labels,
-        loc="upper center",
-        bbox_to_anchor=(0.5, 0.992),
-        ncol=4,
+    obs_leg = fig.legend(
+        handles=obs_handles,
+        labels=[h.get_label() for h in obs_handles],
+        title="Observed data",
+        loc="upper left",
+        bbox_to_anchor=(0.035, 0.995),
+        ncol=2,
+        frameon=False,
+        handlelength=2.3,
+        columnspacing=0.8,
+        labelspacing=0.38,
+    )
+    obs_leg._legend_box.align = "left"
+    model_leg = fig.legend(
+        handles=model_handles,
+        labels=[h.get_label() for h in model_handles],
+        title="Fitted models",
+        loc="upper right",
+        bbox_to_anchor=(0.995, 0.995),
+        ncol=2,
         frameon=False,
         handlelength=2.6,
-        columnspacing=0.9,
-        labelspacing=0.45,
+        columnspacing=0.8,
+        labelspacing=0.38,
     )
-    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.105, top=0.805)
+    model_leg._legend_box.align = "left"
+    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.105, top=0.705)
     path = FIG_DIR / "fig2_extended_radial_hmg.png"
     fig.savefig(path, dpi=180)
     plt.close(fig)

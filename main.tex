@@ -291,8 +291,11 @@ $f_{\rm gas}$ & HMG $\epsilon$ & HMG $s>1$ & NFW & Einasto\\
 \subsection{Extended radial extrapolation}
 
 As a separate diagnostic, Fig.~\ref{fig:extendedradial} extends the radial
-curves from Fig.~\ref{fig:comparison} to $800\,{\rm kpc}$ without refitting any
-parameter. This is not a continuation of the Gaia disc rotation curve: beyond
+curves from Fig.~\ref{fig:comparison} to $800\,{\rm kpc}$. The abscissa uses a
+$\log(1+R)$ mapping, following the visual convention of the Milky-Way
+rotation-curve compilation, so that the axis can start at $R=0$ without
+compressing the inner Galaxy into a singular logarithmic origin. This is not a
+continuation of the Gaia disc rotation curve: beyond
 the optical disc, the available Milky Way information comes mostly from
 inferred mass constraints. In the inner and outer disc we add, as an
 independent original-source check, the Gaia DR3 classical-Cepheid rotation
@@ -308,12 +311,13 @@ fourth-quadrant H I terminal-velocity curves of
 \citet{Portail2017BulgeBar}, the solar-circle summary point of
 \citet{Reid2019ParallaxesMW}, the globular-cluster enclosed-mass estimate of
 \citet{Watkins2019MWGlobularClusters}, and the K-giant and
-blue-horizontal-branch virial-mass estimates of \citet{Bird2022MWMassKGBHB}.
-The latter mass measurements are converted to
+blue-horizontal-branch enclosed-mass and virial-mass estimates of
+\citet{Bird2022MWMassKGBHB}. The latter mass measurements are converted to
 equivalent circular speeds, $v_c=\sqrt{GM(<R)/R}$, for visual comparison only.
-We use \citet{Wang2020MWMassReview} as a review source for the outer Milky Way
-mass literature, but do not plot it as an independent point because it is a
-meta-analysis rather than a single measurement.
+From the literature compilation of \citet{Wang2020MWMassReview}, we plot only
+Table-A1 entries that provide both an explicit tracer radius and a mass
+uncertainty; the previous broad $M_{200}$ review band has been removed because
+it was a meta-summary rather than a point-like kinematic constraint.
 We also show the halo-star estimate $M(<100\,{\rm kpc})$ from
 \citet{Deason2021MWMass100}, converted in the same way, and a
 satellite-dynamical virial-scale constraint based on
@@ -323,46 +327,45 @@ isolated galaxies with Milky-Way-like baryonic masses, motivated by
 \citet{Mistele2024WeakLensingFlat} and the HMG comparison of
 \citet{Monjo2025WeakLensingHMG}. The grey region marks the transition to the
 M31/Local-Group regime, where a one-body Milky Way circular-velocity
-interpretation is no longer appropriate. We also show a first environmental
-HMG variant in which $\epsilon_H(R)$ is computed from
-\begin{equation}
- r_{\rm nei}(R)=s_RR+\left(r_{\rm LG}-s_RR\right)
- \frac{R^3}{R^3+R_t^3},
-\end{equation}
-and
-\begin{equation}
- \epsilon_{H,{\rm env}}^2(R)=
- \frac{3\left(M_{\rm MW}+w_{\rm M31}M_{\rm M31}\right)}
- {4\pi r_{\rm nei}^3(R)\rho_{\rm vac}}+\frac{1}{6}.
-\end{equation}
-The transition exponent is fixed to $n=3$, so that the weighting follows the
-physically required volume scaling; only the Local-Group neighbourhood scale
-and transition radius are adjusted. The current fit gives
-$r_{\rm LG}=2.87\,{\rm Mpc}$ and
-$R_t=235\,{\rm kpc}$, with $\chi^2=5.68$ for the external radial diagnostic
-constraints. This curve is diagnostic: it demonstrates how a non-constant
-neighbourhood density can preserve the inner-disc fit while reducing the
-outer-halo velocity.
+interpretation is no longer appropriate.
+
+The grey McGaugh curve is a published MOND Milky-Way model line, not an
+independent observation. We therefore keep it with the model/reference curves.
+We also add a purely radial HMG refit to all plotted Milky-Way observational
+constraints, using the same baryonic Newtonian curve as in Fig.~\ref{fig:comparison}
+and fitting either a constant direct $\epsilon_{H,R}$ or a constant
+neighbourhood scale $s_R$. The direct-$\epsilon$ option is preferred by this
+heterogeneous radial diagnostic, giving $\epsilon_{H,R}=484.1$ with
+$\chi^2=2522$ for 177 plotted constraints, whereas the best constant-$s_R$
+variant gives $s_R=0.766$ with $\chi^2=5337$. This comparison is diagnostic,
+not a replacement for the radial-plus-vertical fit: it shows that a single
+constant $s_R>1$ neighbourhood parameter cannot simultaneously absorb the disc
+and halo-scale radial information, while a direct $\epsilon_{H,R}$ can trace
+the data more closely but loses the clean neighbourhood interpretation.
 
 \begin{figure*}
  \centering
  \includegraphics[width=\textwidth]{figures/fig2_extended_radial_hmg.png}
- \caption{Extended radial diagnostic using the parameters fitted in
- Fig.~\ref{fig:comparison}, with no additional refit for the published model
- curves. Inner black points are the Wang et al. rotation data; magenta
+ \caption{Extended radial diagnostic. Published model curves use the
+ parameters fitted in Fig.~\ref{fig:comparison}; the solid dark-green curve is
+ an additional HMG radial-only refit to all plotted Milky-Way observational
+ constraints. The $x$-axis uses a $\log(1+R)$ mapping and starts at $R=0$.
+ Inner black points are the Wang et al. rotation data; magenta
  hexagons show the Gaia DR3 Cepheid rotation curve from
  \citet{Feng2026CepheidsMWRC}; the H I terminal-velocity points follow
  \citet{McClureDickey2016TerminalQ1} and
- \citet{McClureDickey2007TerminalQ4}; the teal squares show the adjusted
+ \citet{McClureDickey2007TerminalQ4} and are binned in $0.15\,{\rm kpc}$ bins,
+ with the intra-bin dispersion used as an empirical error bar; the teal squares show the adjusted
  APOGEE/Gaia points from \citet{Eilers2019MWCircularVelocity} as tabulated by
  \citet{McGaugh2019MWSpiralArms}; and the purple curve shows the inner-bar
  model of \citet{Portail2017BulgeBar}. Open symbols show inferred outer Milky
  Way mass constraints converted to equivalent circular speeds, including
- \citet{Watkins2019MWGlobularClusters} and \citet{Bird2022MWMassKGBHB}. The
- green band is an external weak-lensing analogue for isolated Milky-Way-mass
- galaxies, not a direct Milky Way measurement. The dot-dashed dark-green curve
- is a diagnostic environmental HMG variant in which $\epsilon_H(R)$ is
- computed from an effective neighbourhood density.}
+ \citet{Watkins2019MWGlobularClusters}, \citet{Bird2022MWMassKGBHB}, and
+ selected explicit-radius entries compiled by \citet{Wang2020MWMassReview}.
+ The green band is an external weak-lensing analogue for isolated
+ Milky-Way-mass galaxies, not a direct Milky Way measurement. The grey McGaugh
+ curve is the MOND Milky-Way model of \citet{McGaugh2018PreciseMWRC}, included
+ only as a published model reference.}
  \label{fig:extendedradial}
 \end{figure*}
 
@@ -413,9 +416,12 @@ $f_{\rm gas}=1$ and the vertical correction applied to $K_z$ before integration,
 the constant-$(s_R,s_z)$ neighbourhood implementation with $s_R,s_z>1$ reaches
 $\chi^2_\nu=1.664$; a direct physical
 $(\epsilon_{H,R},\epsilon_{H,z})$ fit reaches $\chi^2_\nu=1.589$.
-\item The extended radial diagnostic favours an explicitly environmental
-$\epsilon_H(R)$ if the model is required to approach the Newtonian regime in
-the outer Milky Way and Local-Group transition region.
+\item The extended radial diagnostic favours a direct radial $\epsilon_{H,R}$
+over a constant neighbourhood $s_R$ when all plotted disc and halo constraints
+are fitted at once. However, that success is phenomenological: recovering a
+clean Newtonian return in the outer Milky Way and Local-Group transition still
+requires an explicitly environmental $\epsilon_H(R)$ or equivalent
+neighbourhood prescription.
 \item A full publication-grade comparison still requires reproducing the
 authors' QUMOND/STVG/CDM cylindrical solver and importing the remaining
 rotation-curve data releases from their primary sources.
@@ -429,9 +435,10 @@ public source of Wang et al.~\citep{Wang2026VerticalGravity}. The additional
 Cepheid rotation-curve points used in Fig.~\ref{fig:extendedradial} are taken
 from Table~1 of \citet{Feng2026CepheidsMWRC}. The complementary Fig. 2
 summaries include the H I terminal-velocity tables and the McGaugh-adjusted
-Gaia and inner-bar points from the public files at
-\url{https://astroweb.case.edu/ssm/models/}; the plotted summary table is
-recorded in
+Gaia, inner-bar, and McGaugh MOND-model reference curves from the public files
+at \url{https://astroweb.case.edu/ssm/models/}; selected explicit-radius mass
+constraints are taken from the compilation table of
+\citet{Wang2020MWMassReview}. The plotted summary table is recorded in
 \texttt{data/fig2\_complementary\_observations.csv}.
 
 \section*{Acknowledgements}
