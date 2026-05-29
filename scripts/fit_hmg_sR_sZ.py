@@ -31,7 +31,21 @@ def build_inputs():
     phi_obs = np.array([r["Phi_kms2"] for r in vert])
     sig_phi = np.array([r["sigma_Phi_kms2"] for r in vert])
     sig_z = np.array([r["sigma_z_kpc"] for r in vert])
-    return rot, vert, Rrot, Rv, zv, v2_n, phi_n, vc_obs, sig_v, phi_obs, sig_phi, sig_z
+    rot_v = [
+        {
+            "R_kpc": float(r),
+            "vc_kms": 0.0,
+            "sigma_obs_kms": 1.0,
+            "sigma_total_kms": 1.0,
+        }
+        for r in Rv
+    ]
+    thin_v = component_predictions(rot_v, vert, thin_g)
+    thick_v = component_predictions(rot_v, vert, thick_g)
+    gas_v = component_predictions(rot_v, vert, gas_g)
+    bR_v, _ = bulge_accel_components(Rv, np.zeros_like(Rv))
+    v2_n_vert = thin_v[0] + thick_v[0] + GAS_SCALE * gas_v[0] + np.maximum(Rv * np.abs(bR_v), 0.0)
+    return rot, vert, Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, vc_obs, sig_v, phi_obs, sig_phi, sig_z
 
 
 def epsilon_from_s(v2_n, R, s):
@@ -39,7 +53,7 @@ def epsilon_from_s(v2_n, R, s):
     return np.sqrt(2.0 * v2_n / (s**3 * v_h * v_h) + 1.0 / 6.0)
 
 
-def curves(Rrot, Rv, v2_n, phi_n, s_r, s_z):
+def curves(Rrot, Rv, v2_n, v2_n_vert, phi_n, s_r, s_z):
     v_n = np.sqrt(np.maximum(v2_n, 1e-12))
     g_n = np.maximum(v2_n / Rrot, 1e-12)
     v_h = Rrot / T0_KPC_PER_KMS
@@ -52,12 +66,11 @@ def curves(Rrot, Rv, v2_n, phi_n, s_r, s_z):
     vc = np.sqrt(np.maximum(f_r * v2_n, 0.0))
 
     v_h_vert = Rv / T0_KPC_PER_KMS
-    v_z_n = np.sqrt(np.maximum(2.0 * phi_n, 1e-12))
-    v2_z = v_z_n * v_z_n
-    eps_z = epsilon_from_s(v2_z, Rv, s_z)
+    v_z_n = np.sqrt(np.maximum(v2_n_vert, 1e-12))
+    eps_z = epsilon_from_s(v2_n_vert, Rv, s_z)
     x_z = np.sqrt(2.0) * v_z_n / (eps_z * v_h_vert)
     q_z = hmg_angular_q_from_x(x_z)
-    g_z = np.maximum(v2_z / Rv, 1e-12)
+    g_z = np.maximum(2.0 * phi_n / Rv, 1e-12)
     extra_z = 2.0 * C_KMS / T0_KPC_PER_KMS * q_z
     f_z = np.sqrt(1.0 + extra_z / g_z)
     phi = f_z * phi_n
@@ -83,17 +96,28 @@ def score(vc, phi, Rv, zv, vc_obs, sig_v, phi_obs, sig_phi, sig_z):
 
 def fit_case(bounds_r=(0.3, 10.0), bounds_z=(0.3, 10.0), label="free"):
     inputs = build_inputs()
-    _rot, _vert, Rrot, Rv, zv, v2_n, phi_n, vc_obs, sig_v, phi_obs, sig_phi, sig_z = inputs
+    _rot, _vert, Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, vc_obs, sig_v, phi_obs, sig_phi, sig_z = inputs
 
     def objective(theta):
         s_r = math.exp(theta[0])
         s_z = math.exp(theta[1])
         if not (bounds_r[0] <= s_r <= bounds_r[1] and bounds_z[0] <= s_z <= bounds_z[1]):
             return 1e30
-        vc, phi, *_ = curves(Rrot, Rv, v2_n, phi_n, s_r, s_z)
+        vc, phi, *_ = curves(Rrot, Rv, v2_n, v2_n_vert, phi_n, s_r, s_z)
         return score(vc, phi, Rv, zv, vc_obs, sig_v, phi_obs, sig_phi, sig_z)[2]
 
-    starts = [(1.0, 1.0), (1.0, 3.0), (3.0, 1.0), (3.0, 3.0), (0.7, 2.0)]
+    starts = [
+        (1.0, 0.01),
+        (1.0, 0.03),
+        (1.0, 0.3),
+        (1.0, 1.0),
+        (1.0, 3.0),
+        (1.0, 100.0),
+        (3.0, 1.0),
+        (3.0, 30.0),
+        (0.7, 0.03),
+        (0.7, 2.0),
+    ]
     best = None
     for sr0, sz0 in starts:
         sr0 = min(max(sr0, bounds_r[0] * 1.001), bounds_r[1] / 1.001)
@@ -108,7 +132,7 @@ def fit_case(bounds_r=(0.3, 10.0), bounds_z=(0.3, 10.0), label="free"):
             best = res
 
     s_r, s_z = np.exp(best.x)
-    vc, phi, x_r, x_z, f_z = curves(Rrot, Rv, v2_n, phi_n, s_r, s_z)
+    vc, phi, x_r, x_z, f_z = curves(Rrot, Rv, v2_n, v2_n_vert, phi_n, s_r, s_z)
     cr, cz, ct = score(vc, phi, Rv, zv, vc_obs, sig_v, phi_obs, sig_phi, sig_z)
     return {
         "case": label,
@@ -125,9 +149,9 @@ def fit_case(bounds_r=(0.3, 10.0), bounds_z=(0.3, 10.0), label="free"):
 
 def main():
     rows = [
-        fit_case((0.3, 10.0), (0.3, 30.0), "free_0.3_30"),
-        fit_case((1.0, 10.0), (1.0, 30.0), "both_ge_1"),
-        fit_case((1.0, 2.0), (1.0, 30.0), "sR_near_1_sZ_ge_1"),
+        fit_case((0.3, 10.0), (0.01, 300.0), "free_0.01_300_vN_vertical"),
+        fit_case((1.0, 10.0), (0.01, 300.0), "sR_ge_1_vN_vertical"),
+        fit_case((1.0, 2.0), (0.01, 300.0), "sR_near_1_vN_vertical"),
     ]
     OUT.mkdir(exist_ok=True)
     with (OUT / "hmg_sR_sZ_fit_summary.csv").open("w", encoding="utf-8") as f:

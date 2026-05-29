@@ -39,10 +39,11 @@ differences with respect to the original dark-matter fits, and add a
 direction-dependent hyperconical modified gravity (HMG) response. The HMG
 variant allows the effective neighbourhood scale entering the hyperconical
 angular factor to differ between radial and vertical directions, motivated by
-the anisotropic environment of a disc galaxy. In the literal implementation used here, with $v_N$ in the radial branch and
-$v_z=\sqrt{2\Phi_{z,N}}$ in the vertical branch, the vertical sector remains
-too strongly coupled unless an additional environmental dependence of
-$\epsilon_H$ is introduced. The present manuscript is a working draft: the
+the anisotropic environment of a disc galaxy. In the implementation used here,
+the vertical branch keeps the same Newtonian circular-speed scale $v_N(R)$ as
+the radial branch, but allows an independent neighbourhood scale $s_z$. The
+vertical sector nevertheless remains too strongly coupled unless an additional
+environmental dependence of $\epsilon_H$ is introduced. The present manuscript is a working draft: the
 dark-matter and HMG curves are fitted consistently within our pipeline, whereas
 the MOND curves are algebraic proxies pending a full QUMOND reproduction.
 \end{abstract}
@@ -187,13 +188,13 @@ with
  \frac{\rho_{{\rm nei},i}}{\rho_{\rm vac}}+\frac{1}{6}
  \simeq \frac{2v_i^2}{s_i^3 v_H^2}+\frac{1}{6}.
 \end{equation}
-For the radial branch $i=R$ we set $v_R=v_N$ and $s_i=s_R$. For the vertical
-branch $i=z$ we set
+For the radial branch $i=R$ we set $v_R=v_N(R)$ and $s_i=s_R$. For the vertical
+branch $i=z$ we keep the same radial Newtonian speed scale,
 \begin{equation}
- v_z(R,z)=\sqrt{2\Phi_{z,N}(R,z)}
+ v_z(R,z)\equiv v_N(R),
 \end{equation}
-and replace only $s_R\rightarrow s_z$ and $v_N\rightarrow v_z$ in the same HMG
-expression. Thus the circular-speed factor is
+but replace $s_R\rightarrow s_z$ in the neighbourhood factor. Thus the
+circular-speed factor is
 \begin{equation}
  f_R(R)=\left[1+\frac{2c\,q(x_R)/t_0}{g_N(R)}\right]^{1/2},
  \qquad
@@ -205,10 +206,11 @@ while the vertical analogue is
  \qquad
  \Phi_{z,{\rm HMG}}=f_z\Phi_{z,N}.
 \end{equation}
-This replaces an earlier diagnostic ansatz based on an explicit
-$q_z/q_R$ multiplier. In the current $f_{\rm gas}=1.36$ literal model the
-best constrained fit gives $s_R=1.654$ and drives $s_z$ to the upper tested
-bound, $s_z=30$, with $\chi^2_\nu\simeq 94.7$. This is a useful negative
+This replaces both an earlier diagnostic ansatz based on an explicit
+$q_z/q_R$ multiplier and a trial in which the vertical speed scale was
+$\sqrt{2\Phi_{z,N}}$. In the current $f_{\rm gas}=1.36$ model, imposing
+$s_R\geq 1$ gives $s_R=1.655$ and drives $s_z$ to the lower tested bound,
+$s_z=0.01$, with $\chi^2_\nu\simeq 90.0$. This remains a useful negative
 result: a direction-dependent neighbourhood scale alone is insufficient, and
 the environmental dependence of $\epsilon_H$ must be modelled explicitly.
 \section{Likelihood and goodness of fit}
@@ -355,8 +357,9 @@ from the public tables and model prescriptions.
 \item The low MOND rotation curves arise from the low-baryon L22 disc combined
 with the independent Gaia vertical-potential constraint.
 \item A direction-dependent HMG neighbourhood scale is a natural
-phenomenological mechanism for radial--vertical decoupling, but the literal
-$v_N\rightarrow v_z$ implementation is not sufficient by itself.
+phenomenological mechanism for radial--vertical decoupling, but keeping
+$v_N(R)$ as the speed scale in both branches and fitting only $s_z$ is not
+sufficient by itself.
 \item The extended radial diagnostic favours an explicitly environmental
 $\epsilon_H(R)$ if the model is required to approach the Newtonian regime in
 the outer Milky Way and Local-Group transition region.
@@ -385,4 +388,5 @@ gravity comparison.
 
 \label{lastpage}
 \end{document}
+
 
