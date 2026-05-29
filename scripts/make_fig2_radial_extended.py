@@ -67,8 +67,6 @@ def write_complementary_observations():
     q4 = load_two_column(EXT / "mcgaugh2018_RCQ4.dat")
     for label, arr in [("McClureDickey2016_Q1_terminal", q1), ("McClureDickey2007_Q4_terminal", q4)]:
         if arr is not None:
-            for r, vc in arr:
-                rows.append((label, r, vc, np.nan, "terminal_velocity_curve"))
             for r, vc, sig, n in bin_terminal_velocities(arr):
                 rows.append((label + "_binned_dispersion", r, vc, sig, f"terminal_velocity_binned_n{int(n)}"))
 
@@ -91,14 +89,26 @@ def write_complementary_observations():
     rows.append(("Reid2019_solar", 8.15, 236.0, 7.0, "direct_rotation_summary"))
     rows.append(("Watkins2019_M39p5", 39.5, mass_to_vcirc(0.42e12, 39.5), 0.5 * mass_to_vcirc(0.42e12, 39.5) * 0.065e12 / 0.42e12, "enclosed_mass"))
 
-    for label, mass, sig_minus, sig_plus in [
-        ("Bird2022_KG_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12),
-        ("Bird2022_BHB_M200", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12),
+    bird_enclosed = [
+        ("Bird2022_KG_Jeans_M73", 73.0, 4.3e11, math.sqrt(0.95**2 + 0.6**2) * 1e11),
+        ("Bird2022_BHB_Jeans_M52", 52.0, 4.1e11, math.sqrt(1.2**2 + 0.6**2) * 1e11),
+        ("Bird2022_KG_TME_M73", 73.0, 4.3e11, math.sqrt(1.1**2 + 0.6**2) * 1e11),
+        ("Bird2022_BHB_TME_M52", 52.0, 3.6e11, math.sqrt(1.6**2 + 0.5**2) * 1e11),
+    ]
+    for label, radius, mass, sigma_mass in bird_enclosed:
+        vc = mass_to_vcirc(mass, radius)
+        sigma = 0.5 * vc * sigma_mass / mass
+        rows.append((label, radius, vc, sigma, "enclosed_mass"))
+
+    for label, mass, sig_minus, sig_plus, rvir in [
+        ("Bird2022_KG_Jeans_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0),
+        ("Bird2022_BHB_Jeans_M200", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0),
+        ("Bird2022_KG_TME_M200", 0.46e12, 0.040e12, 0.043e12, 162.0),
+        ("Bird2022_BHB_TME_M200", 0.67e12, 0.14e12, 0.21e12, 185.0),
     ]:
-        r200 = m200_to_r200(mass)
-        vc = mass_to_vcirc(mass, r200)
+        vc = mass_to_vcirc(mass, rvir)
         sigma = 0.5 * vc * 0.5 * (sig_minus + sig_plus) / mass
-        rows.append((label, r200, vc, sigma, "virial_mass_m200"))
+        rows.append((label, rvir, vc, sigma, "virial_mass_m200"))
 
     with path.open("w", encoding="utf-8") as f:
         f.write("label,R_kpc,vc_kms,sigma_kms,kind\n")
@@ -151,7 +161,7 @@ def load_mcgaugh2019_portail_inner():
     return load_mcgaugh2019_section("Inner 2.2 kpc box", 2)
 
 
-def bin_terminal_velocities(arr, bin_width=0.35, min_count=6):
+def bin_terminal_velocities(arr, bin_width=0.15, min_count=3):
     if arr is None or len(arr) == 0:
         return np.empty((0, 4))
     r = arr[:, 0]
@@ -356,15 +366,6 @@ def plot_fig2(rot, r_line, models):
     q1 = load_two_column(EXT / "mcgaugh2018_RCQ1.dat")
     q4 = load_two_column(EXT / "mcgaugh2018_RCQ4.dat")
     if q1 is not None:
-        ax.scatter(
-            q1[::24, 0],
-            q1[::24, 1],
-            s=10,
-            marker=".",
-            color="#1b9e77",
-            alpha=0.28,
-            label="McClure-Dickey 2016 Q1 HI raw",
-        )
         q1b = bin_terminal_velocities(q1)
         ax.errorbar(
             q1b[:, 0],
@@ -380,15 +381,6 @@ def plot_fig2(rot, r_line, models):
             label="McClure-Dickey 2016 Q1 HI binned",
         )
     if q4 is not None:
-        ax.scatter(
-            q4[::24, 0],
-            q4[::24, 1],
-            s=10,
-            marker=".",
-            color="#d95f02",
-            alpha=0.28,
-            label="McClure-Dickey 2007 Q4 HI raw",
-        )
         q4b = bin_terminal_velocities(q4)
         ax.errorbar(
             q4b[:, 0],
@@ -438,9 +430,9 @@ def plot_fig2(rot, r_line, models):
             mcgaugh_model[:, 0],
             mcgaugh_model[:, 1],
             color="0.25",
-            lw=1.4,
-            alpha=0.72,
-            label="McGaugh 2018 MW model line",
+            lw=1.1,
+            alpha=0.55,
+            label="McGaugh 2018 MOND MW model",
         )
 
     portail = load_mcgaugh2019_portail_inner()
@@ -519,18 +511,41 @@ def plot_fig2(rot, r_line, models):
         label=r"Watkins et al. 2019 $M(<39.5\,{\rm kpc})$",
     )
 
-    for label, mass, sig_minus, sig_plus, color, dx in [
-        (r"Bird et al. 2022 KG $M_{200}$", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, "#b2182b", 0.96),
-        (r"Bird et al. 2022 BHB $M_{200}$", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, "#2166ac", 1.04),
+    for label, radius, mass, sigma_mass, color, marker in [
+        (r"Bird 2022 KG Jeans $M(<73)$", 73.0, 4.3e11, math.sqrt(0.95**2 + 0.6**2) * 1e11, "#b2182b", "o"),
+        (r"Bird 2022 BHB Jeans $M(<52)$", 52.0, 4.1e11, math.sqrt(1.2**2 + 0.6**2) * 1e11, "#2166ac", "s"),
+        (r"Bird 2022 KG TME $M(<73)$", 73.0, 4.3e11, math.sqrt(1.1**2 + 0.6**2) * 1e11, "#ef8a62", "o"),
+        (r"Bird 2022 BHB TME $M(<52)$", 52.0, 3.6e11, math.sqrt(1.6**2 + 0.5**2) * 1e11, "#67a9cf", "s"),
     ]:
-        rvir = m200_to_r200(mass) * dx
+        v = mass_to_vcirc(mass, radius)
+        dv = 0.5 * v * sigma_mass / mass
+        ax.errorbar(
+            [radius],
+            [v],
+            yerr=[dv],
+            fmt=marker,
+            ms=5.6,
+            mfc="white",
+            mec=color,
+            ecolor=color,
+            lw=1.0,
+            label=label,
+        )
+
+    for label, mass, sig_minus, sig_plus, rvir, drvir, color, marker in [
+        (r"Bird 2022 KG Jeans $M_{200}$", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0, "#b2182b", "^"),
+        (r"Bird 2022 BHB Jeans $M_{200}$", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0, 38.0, "#2166ac", "^"),
+        (r"Bird 2022 KG TME $M_{200}$", 0.46e12, 0.040e12, 0.043e12, 162.0, 5.0, "#ef8a62", "P"),
+        (r"Bird 2022 BHB TME $M_{200}$", 0.67e12, 0.14e12, 0.21e12, 185.0, 17.0, "#67a9cf", "P"),
+    ]:
         vvir = mass_to_vcirc(mass, rvir)
-        dv = 0.5 * vvir * 0.5 * (sig_minus + sig_plus) / mass
+        dv = 0.5 * vvir * math.sqrt((0.5 * (sig_minus + sig_plus) / mass) ** 2 + (drvir / rvir) ** 2)
         ax.errorbar(
             [rvir],
             [vvir],
+            xerr=[drvir],
             yerr=[dv],
-            fmt="^",
+            fmt=marker,
             ms=6.2,
             mfc="white",
             mec=color,
@@ -538,6 +553,20 @@ def plot_fig2(rot, r_line, models):
             lw=1.0,
             label=label,
         )
+
+    wang_m_min, wang_m_max = 0.5e12, 2.0e12
+    wang_r_min, wang_r_max = m200_to_r200(wang_m_min), m200_to_r200(wang_m_max)
+    wang_v_min = mass_to_vcirc(wang_m_min, wang_r_min)
+    wang_v_max = mass_to_vcirc(wang_m_max, wang_r_max)
+    ax.plot(
+        [wang_r_min, wang_r_max],
+        [wang_v_min, wang_v_max],
+        color="#4d4d4d",
+        lw=5.0,
+        alpha=0.18,
+        solid_capstyle="round",
+        label=r"Wang et al. 2020 $M_{200}$ review range",
+    )
 
     for name, y in models.items():
         color, ls, lw = styles[name]
