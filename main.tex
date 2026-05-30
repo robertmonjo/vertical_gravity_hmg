@@ -352,9 +352,14 @@ one-body Milky Way circular-velocity interpretation is no longer appropriate.
 
 The grey McGaugh curve is a published MOND Milky-Way model line, not an
 independent observation. We therefore keep it with the model/reference curves.
-The plotted extension to $800\,{\rm kpc}$ uses the terminal asymptotic MOND
-branch of the tabulated McGaugh model, rather than fitting a new outer-halo
-law.
+We checked that the public McGaugh component table \texttt{MW2018model.dat}
+reproduces the published line when the radial-acceleration relation is applied
+to $V_{\rm bar}^2=V_{\rm bulge}^2+V_{\rm disk}^2+V_{\rm gas}|V_{\rm gas}|$:
+the rms difference is $0.025\,{\rm km\,s^{-1}}$ over
+$1<R<152\,{\rm kpc}$ and $0.018\,{\rm km\,s^{-1}}$ over
+$1<R<10\,{\rm kpc}$. The plotted extension to $800\,{\rm kpc}$ uses the
+terminal asymptotic MOND branch of that reproduced public model, rather than
+fitting a new outer-halo law.
 For HMG we show only two anisotropic families: a direct
 $(\epsilon_{H,R},\epsilon_{H,z})$ variant and a neighbourhood
 $(s_R,s_z)$ variant. In Fig.~\ref{fig:extendedradial} only the radial
@@ -429,38 +434,34 @@ Wang et al. 2020 compilation & \citet{Wang2020MWMassReview} & explicit-radius ma
 
 \subsection{Joint radial--vertical diagnostic}
 
-Figure~\ref{fig:jointdiagnostic} combines the extended radial view of
+Figure~\ref{fig:jointdiagnostic} combines the radial prediction table of
 Fig.~\ref{fig:extendedradial} with the vertical-potential panels of
 Fig.~\ref{fig:comparison}. This is a cached joint diagnostic rather than a new
-full MCMC exploration: the radial curves are the Fig.~\ref{fig:extendedradial}
-predictions, the vertical curves are the Fig.~\ref{fig:comparison}
-predictions, and the quoted $\chi_\nu^2$ values are recomputed on the combined
-data vector. This keeps the comparison transparent while avoiding a costly
-re-optimisation of every halo and modified-gravity parameter at this stage.
+full MCMC exploration: the radial curves are read directly from
+Fig.~\ref{fig:extendedradial}, the vertical curves are the
+Fig.~\ref{fig:comparison} predictions, and the quoted $\chi_\nu^2$ values are
+recomputed on the enlarged radial-plus-vertical data vector. This keeps the
+comparison transparent while avoiding a costly re-optimisation of every halo
+and modified-gravity parameter at this stage.
 The McGaugh curve is treated differently from the fitted families: its radial
 curve is the fixed bibliographic MOND Milky-Way model of
 \citet{McGaugh2018PreciseMWRC}. For the vertical panels we propagate that
 fixed radial enhancement to the Newtonian baryonic vertical potential, so the
 result is a prediction from the published radial model rather than a new fit.
 
-The vertical contribution to the diagnostic has two parts. The first is the
-Wang et al. vertical potential, evaluated with the same effective uncertainty
-$\sigma_\Phi^2+(K_z\sigma_z)^2$ used in Fig.~\ref{fig:comparison}. The second
-uses the independent Gaia DR3 Jeans measurements of
-\citet{LopezCorredoira2025VerticalGaiaDR3}. Those data are not potential
-measurements; they are surface densities at $z=1.05\,{\rm kpc}$, converted to
-vertical force through $K_z=2\pi G\Sigma$. We therefore include them in a
-separate $K_z$ panel and in a separate $\chi^2$ contribution. The adopted
-values are $\Sigma=39\pm18\,{\rm M_\odot\,pc^{-2}}$ at $R_\odot$, and
-$28.7\pm9.6$, $23.0\pm5.7$, $16.9\pm5.8$, and
-$11.4\pm6.6\,{\rm M_\odot\,pc^{-2}}$ at $R=10,13,16,19\,{\rm kpc}$,
-respectively.
+The vertical contribution is the Wang et al. vertical potential, evaluated
+with the same effective uncertainty $\sigma_\Phi^2+(K_z\sigma_z)^2$ used in
+Fig.~\ref{fig:comparison}. The independent Gaia DR3 Jeans measurements of
+\citet{LopezCorredoira2025VerticalGaiaDR3} are not added to the plotted
+panels because they are surface-density or vertical-force constraints at
+$z=1.05\,{\rm kpc}$, not direct $\Phi_z(z)$ points. Including them in the same
+nine potential panels would require an extra integration or local force model.
 
 With the present cached predictions, the joint diagnostic gives
-$\chi_\nu^2=121.3$ for Simple MOND, $203.6$ for Standard MOND, $128.4$ for
-RAR MOND, $68.7$ for STVG, $5.42$ for CDM NFW, $13.29$ for CDM Einasto,
-$9.60$ for the fixed McGaugh MOND model, and $34.65$ for the current
-anisotropic HMG curve. These large values should not be read as final model
+$\chi_\nu^2=124.2$ for Simple MOND, $208.6$ for Standard MOND, $131.4$ for
+RAR MOND, $70.3$ for STVG, $5.52$ for CDM NFW, $13.60$ for CDM Einasto,
+$9.51$ for the fixed McGaugh MOND model, and $11.62$ for the current
+anisotropic HMG $\epsilon$ curve. These large values should not be read as final model
 evidences, because the radial data vector now includes many additional
 outer-disc and halo-scale constraints. They are useful, however, in separating
 failure modes: McGaugh's published MOND radial curve performs relatively well
@@ -471,14 +472,14 @@ radial re-adjustment over the extended halo range.
 \begin{figure*}
  \centering
  \includegraphics[width=\textwidth]{figures/fig3_joint_radial_vertical_hmg.png}
- \caption{Cached joint radial--vertical diagnostic. The upper panel repeats
- the extended radial comparison over $1\le R\le800\,{\rm kpc}$; lower panels
- show the Wang et al. vertical-potential constraints at the Gaia radii, plus a
- separate López-Corredoira et al. Gaia DR3 $K_z(z=1.05\,{\rm kpc})$ panel.
- Legend values are recomputed joint $\chi_\nu^2$ values using the radial
- constraints, the Wang et al. $\Phi_z$ points, and the López-Corredoira et al.
- $K_z$ points. The McGaugh curve is fixed by the published radial MOND model
- and is not re-fitted.}
+ \caption{Cached joint radial--vertical diagnostic. The upper panel uses the
+ Fig.~\ref{fig:extendedradial} radial prediction table over
+ $1\le R\le800\,{\rm kpc}$; lower panels reproduce the Wang et al.
+ vertical-potential constraints at the same nine Gaia radii used in
+ Fig.~\ref{fig:comparison}. Legend values are recomputed joint
+ $\chi_\nu^2$ values using the enlarged radial data vector and the Wang et al.
+ $\Phi_z$ points. The McGaugh curve is fixed by the published radial MOND
+ model and is not re-fitted.}
  \label{fig:jointdiagnostic}
 \end{figure*}
 
