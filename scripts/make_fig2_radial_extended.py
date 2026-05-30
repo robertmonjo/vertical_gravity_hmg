@@ -4,7 +4,6 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.patches import Patch
 
 from reproduce_fig1_fit import (
     C_KMS,
@@ -32,8 +31,8 @@ EXT = ROOT / "data" / "external"
 
 NFW_THETA = np.array([1.1850782, 1.0224564, -0.37468182, 0.78071171])
 EINASTO_THETA = np.array([1.1738783, 1.0169669, -0.26358025, 0.84646772, 1.0])
-HMG_EPSILON_R = 436.6754547678551
-HMG_EPSILON_Z = math.sqrt(1.0 / 6.0)
+HMG_EPSILON_Z_FIG2 = 0.01
+HMG_S_Z_FIG2 = 0.01
 HMG_RADIAL_FIT_KIND = "epsilon"
 HMG_RADIAL_FIT_EPSILON_R = 71.0
 HMG_RADIAL_FIT_S_R = 3.0
@@ -47,12 +46,6 @@ STVG_THETA = np.array(
 )
 
 
-def btf_velocity(mbar_msun, a0_m_s2):
-    g_si = 6.67430e-11
-    msun_kg = 1.98847e30
-    return (g_si * mbar_msun * msun_kg * a0_m_s2) ** 0.25 / 1000.0
-
-
 def mass_to_vcirc(m_msun, r_kpc):
     return math.sqrt(G * m_msun / r_kpc)
 
@@ -61,6 +54,48 @@ def mass_error_to_v_error(m_msun, dm_msun, r_kpc, dr_kpc=0.0):
     vc = mass_to_vcirc(m_msun, r_kpc)
     rel = math.sqrt((dm_msun / max(m_msun, 1e-30)) ** 2 + (dr_kpc / max(r_kpc, 1e-30)) ** 2)
     return 0.5 * vc * rel
+
+
+def bird2022_digitized_fig6_points():
+    """Approximate points digitized from Bird et al. (2022), Fig. 6.
+
+    The arXiv source includes the figure as `rgc-vcirc-lamost-sdss-Wang2020.pdf`
+    but does not provide the plotted binned profile points in a machine-readable
+    table. These values are therefore explicitly flagged as digitized.
+    """
+    return [
+        # dataset, tracer, method, R_kpc, vc_kms, sigma_v_kms, marker_role
+        ("Bird2022_digitized_KG_Jeans_R11", "K giants", "digitized Fig. 6 Jeans", 11.0, 213.0, 19.0, "digitized"),
+        ("Bird2022_digitized_KG_Jeans_R19", "K giants", "digitized Fig. 6 Jeans", 19.0, 207.0, 17.0, "digitized"),
+        ("Bird2022_digitized_KG_Jeans_R29", "K giants", "digitized Fig. 6 Jeans", 29.0, 201.0, 15.0, "digitized"),
+        ("Bird2022_digitized_KG_Jeans_R39", "K giants", "digitized Fig. 6 Jeans", 39.0, 195.0, 18.0, "digitized"),
+        ("Bird2022_digitized_KG_Jeans_R49", "K giants", "digitized Fig. 6 Jeans", 49.0, 171.0, 20.0, "digitized"),
+        ("Bird2022_digitized_KG_Jeans_R59", "K giants", "digitized Fig. 6 Jeans", 59.0, 159.0, 19.0, "digitized"),
+        ("Bird2022_digitized_KG_Jeans_R73", "K giants", "digitized Fig. 6 Jeans", 73.0, 157.0, 19.0, "digitized"),
+        ("Bird2022_digitized_KG_TME_R9", "K giants", "digitized Fig. 6 TME", 9.0, 240.0, 14.0, "digitized"),
+        ("Bird2022_digitized_KG_TME_R19", "K giants", "digitized Fig. 6 TME", 19.0, 218.0, 15.0, "digitized"),
+        ("Bird2022_digitized_KG_TME_R29", "K giants", "digitized Fig. 6 TME", 29.0, 199.0, 17.0, "digitized"),
+        ("Bird2022_digitized_KG_TME_R39", "K giants", "digitized Fig. 6 TME", 39.0, 180.0, 18.0, "digitized"),
+        ("Bird2022_digitized_KG_TME_R49", "K giants", "digitized Fig. 6 TME", 49.0, 147.0, 15.0, "digitized"),
+        ("Bird2022_digitized_KG_TME_R59", "K giants", "digitized Fig. 6 TME", 59.0, 134.0, 16.0, "digitized"),
+        ("Bird2022_digitized_BHB_Jeans_R6", "BHB stars", "digitized Fig. 6 Jeans", 6.0, 218.0, 25.0, "digitized"),
+        ("Bird2022_digitized_BHB_Jeans_R8", "BHB stars", "digitized Fig. 6 Jeans", 8.0, 217.0, 29.0, "digitized"),
+        ("Bird2022_digitized_BHB_Jeans_R11", "BHB stars", "digitized Fig. 6 Jeans", 11.0, 212.0, 24.0, "digitized"),
+        ("Bird2022_digitized_BHB_Jeans_R16", "BHB stars", "digitized Fig. 6 Jeans", 16.0, 204.0, 20.0, "digitized"),
+        ("Bird2022_digitized_BHB_Jeans_R22", "BHB stars", "digitized Fig. 6 Jeans", 22.0, 198.0, 19.0, "digitized"),
+        ("Bird2022_digitized_BHB_Jeans_R33", "BHB stars", "digitized Fig. 6 Jeans", 33.0, 178.0, 25.0, "digitized"),
+        ("Bird2022_digitized_BHB_Jeans_R38", "BHB stars", "digitized Fig. 6 Jeans", 38.0, 214.0, 26.0, "digitized"),
+        ("Bird2022_digitized_BHB_Jeans_R46", "BHB stars", "digitized Fig. 6 Jeans", 46.0, 188.0, 22.0, "digitized"),
+        ("Bird2022_digitized_BHB_Jeans_R52", "BHB stars", "digitized Fig. 6 Jeans", 52.0, 181.0, 48.0, "digitized"),
+        ("Bird2022_digitized_BHB_TME_R6", "BHB stars", "digitized Fig. 6 TME", 6.0, 236.0, 20.0, "digitized"),
+        ("Bird2022_digitized_BHB_TME_R8", "BHB stars", "digitized Fig. 6 TME", 8.0, 240.0, 19.0, "digitized"),
+        ("Bird2022_digitized_BHB_TME_R10", "BHB stars", "digitized Fig. 6 TME", 10.0, 238.0, 18.0, "digitized"),
+        ("Bird2022_digitized_BHB_TME_R16", "BHB stars", "digitized Fig. 6 TME", 16.0, 222.0, 16.0, "digitized"),
+        ("Bird2022_digitized_BHB_TME_R22", "BHB stars", "digitized Fig. 6 TME", 22.0, 213.0, 24.0, "digitized"),
+        ("Bird2022_digitized_BHB_TME_R27", "BHB stars", "digitized Fig. 6 TME", 27.0, 211.0, 16.0, "digitized"),
+        ("Bird2022_digitized_BHB_TME_R38", "BHB stars", "digitized Fig. 6 TME", 38.0, 218.0, 24.0, "digitized"),
+        ("Bird2022_digitized_BHB_TME_R52", "BHB stars", "digitized Fig. 6 TME", 52.0, 171.0, 38.0, "digitized"),
+    ]
 
 
 def m200_to_r200(m200_msun, h0_km_s_mpc=70.0):
@@ -206,6 +241,9 @@ def write_observational_catalog():
         vc = mass_to_vcirc(mass, radius)
         sig = mass_error_to_v_error(mass, sigma_mass, radius, 0.0 if not np.isfinite(radius_err) else radius_err)
         add_catalog_row(rows, dataset, "Bird et al. 2022", tracer, method, radius, vc, sig, "bird2022_mass", mass, sigma_mass, radius_err, used_in_fit=method in ("Jeans M(<R)", "TME M(<R)"), note="Only summary table values are used; the full binned Fig. 6 profile is not tabulated in the article text.")
+
+    for dataset, tracer, method, radius, vc, sig, _ in bird2022_digitized_fig6_points():
+        add_catalog_row(rows, dataset, "Bird et al. 2022 Fig. 6", tracer, method, radius, vc, sig, "bird2022_digitized_fig6", used_in_fit=False, note="Approximate digitization from arXiv source figure rgc-vcirc-lamost-sdss-Wang2020.pdf; not a published numeric table.")
 
     for label, radius, mass, sigma_mass in wang2020_enclosed_compilation():
         vc = mass_to_vcirc(mass, radius)
@@ -371,7 +409,7 @@ def bin_terminal_velocities(arr, bin_width=0.15, min_count=3):
     return np.array(rows, dtype=float)
 
 
-def hmg_epsilon_radial_curve(r_line, v2_n, epsilon_r=HMG_EPSILON_R):
+def hmg_epsilon_radial_curve(r_line, v2_n, epsilon_r=483.6151076):
     v_n = np.sqrt(np.maximum(v2_n, 1e-12))
     g_n = np.maximum(v2_n / r_line, 1e-12)
     v_h = r_line / T0_KPC_PER_KMS
@@ -480,13 +518,20 @@ def fit_hmg_radial_variants(r_line, v2_n, rot):
             if 1.0 <= r <= 800.0:
                 f.write(f"{r:.8g},{v:.8g},{max(sig, 3.0):.8g},{label}\n")
 
-    if eps_chi2 <= s_chi2:
-        label = rf"HMG radial fit ($\epsilon_R={eps_best:.1f}$)"
-        curve = hmg_epsilon_radial_curve(r_line, v2_n, eps_best)
-        return "epsilon", eps_best, eps_chi2, len(obs), curve, label
-    label = rf"HMG radial fit ($s_R={s_best:.2f}$)"
-    curve = hmg_s_radial_curve(r_line, v2_n, s_best)
-    return "s_R", s_best, s_chi2, len(obs), curve, label
+    return {
+        "epsilon": {
+            "best": eps_best,
+            "chi2": eps_chi2,
+            "n": len(obs),
+            "curve": hmg_epsilon_radial_curve(r_line, v2_n, eps_best),
+        },
+        "s_R": {
+            "best": s_best,
+            "chi2": s_chi2,
+            "n": len(obs),
+            "curve": hmg_s_radial_curve(r_line, v2_n, s_best),
+        },
+    }
 
 
 def densify_inner_models(r_line, models):
@@ -544,12 +589,11 @@ def build_extended_models():
     )
 
     v2_n_line = thin[0] + thick[0] + gas_bulge[0]
-    hmg_fit_kind, hmg_fit_param, hmg_fit_chi2, hmg_fit_n, hmg_fit_curve, hmg_fit_label = fit_hmg_radial_variants(
-        r_line, v2_n_line, rot
-    )
+    hmg_fits = fit_hmg_radial_variants(r_line, v2_n_line, rot)
     print(
-        f"HMG all-observed radial fit: {hmg_fit_kind}={hmg_fit_param:.6g}, "
-        f"chi2={hmg_fit_chi2:.3g}, n={hmg_fit_n}"
+        f"HMG all-observed radial fit: epsilon={hmg_fits['epsilon']['best']:.6g}, "
+        f"chi2={hmg_fits['epsilon']['chi2']:.3g}, n={hmg_fits['epsilon']['n']}; "
+        f"s_R={hmg_fits['s_R']['best']:.6g}, chi2={hmg_fits['s_R']['chi2']:.3g}"
     )
 
     models = {
@@ -586,9 +630,8 @@ def build_extended_models():
         "STVG": stvg[0],
         "CDM NFW": model_arrays_cdm(rot_line, vert_dummy, thin, thick, gas_bulge, "nfw", NFW_THETA)[0],
         "CDM Einasto": model_arrays_cdm(rot_line, vert_dummy, thin, thick, gas_bulge, "einasto", EINASTO_THETA)[0],
-        "HMG anisotropic": model_arrays_hmg(rot_line, vert_dummy, thin, thick, gas_bulge)[0],
-        "HMG epsilon": hmg_epsilon_radial_curve(r_line, v2_n_line),
-        hmg_fit_label: hmg_fit_curve,
+        rf"HMG anis. $\epsilon_R={hmg_fits['epsilon']['best']:.1f}$, $\epsilon_Z={HMG_EPSILON_Z_FIG2:g}$": hmg_fits["epsilon"]["curve"],
+        rf"HMG anis. $s_R={hmg_fits['s_R']['best']:.3f}$, $s_Z={HMG_S_Z_FIG2:g}$": hmg_fits["s_R"]["curve"],
     }
     r_plot, models_plot = densify_inner_models(r_line, models)
     return rot, r_plot, models_plot
@@ -620,8 +663,6 @@ def plot_fig2(rot, r_line, models):
         "STVG": ("#b06ad5", ":", 1.45, 0.30),
         "CDM NFW": ("#f2a444", "--", 1.45, 0.30),
         "CDM Einasto": ("#ef6f6f", "--", 1.45, 0.30),
-        "HMG anisotropic": ("#3f9b62", "-", 1.55, 0.30),
-        "HMG epsilon": ("#2a7f52", (0, (6, 2, 1.5, 2)), 1.55, 0.30),
     }
     plt.rcParams.update(
         {
@@ -638,25 +679,11 @@ def plot_fig2(rot, r_line, models):
     ax.set_xlim(1.0, 800.0)
     ax.set_ylim(0.0, 300.0)
 
-    # Weak-lensing analogue for isolated galaxies with Milky-Way-like baryonic mass.
-    v_wl_mid = btf_velocity(6.0e10, 1.63e-10)
-    v_wl_low = btf_velocity(5.0e10, (1.63 - 0.23) * 1e-10)
-    v_wl_high = btf_velocity(8.0e10, (1.63 + 0.23) * 1e-10)
-    wl = ax.fill_between(
-        [80.0, 800.0],
-        [v_wl_low, v_wl_low],
-        [v_wl_high, v_wl_high],
-        color="#b2df8a",
-        alpha=0.24,
-        label="MW-mass weak-lensing analogue",
-        zorder=0,
-    )
     ax.axvspan(650.0, 800.0, color="0.85", alpha=0.35, lw=0, zorder=0)
     ax.text(770.0, 70.0, "M31 / Local Group\nnot MW-only", ha="right", va="bottom", fontsize=9.5, color="0.25")
 
     obs_handles = []
     model_handles = [
-        Patch(facecolor="#b2df8a", edgecolor="none", alpha=0.24, label="MW-mass weak-lensing analogue"),
         Line2D([], [], color="0.25", lw=1.35, alpha=0.32, label="McGaugh 2018 MOND MW model"),
         Line2D([], [], color="#984ea3", lw=1.35, alpha=0.42, label="Portail et al. 2017 inner bar"),
     ]
@@ -868,6 +895,31 @@ def plot_fig2(rot, r_line, models):
         if legend_label != "_nolegend_":
             obs_handles.append(h)
 
+    bird_digitized_seen = set()
+    for dataset, tracer, method, radius, vc, sig, _ in bird2022_digitized_fig6_points():
+        group = "KG" if tracer == "K giants" else "BHB"
+        is_tme = "TME" in method
+        color = "#d8a027" if group == "KG" else "#2ca25f"
+        marker = "o" if group == "KG" else "s"
+        mfc = "white" if is_tme else color
+        label = f"Bird et al. 2022 {group} digitized Fig. 6" if group not in bird_digitized_seen else "_nolegend_"
+        bird_digitized_seen.add(group)
+        h = ax.errorbar(
+            [radius],
+            [vc],
+            yerr=[sig],
+            fmt=marker,
+            ms=4.2,
+            mfc=mfc,
+            mec=color,
+            ecolor=color,
+            alpha=0.62,
+            lw=0.55,
+            label=label,
+        )
+        if label != "_nolegend_":
+            obs_handles.append(h)
+
     for label, group, mass, sig_minus, sig_plus, rvir, drvir, color, marker in [
         ("Jeans M200", "KG", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0, "#d8a027", "^"),
         ("Jeans M200", "BHB", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0, 38.0, "#2ca25f", "^"),
@@ -895,40 +947,49 @@ def plot_fig2(rot, r_line, models):
     wang_plot_r = offset_repeated_radii(wang_r)
     wang_v = np.array([mass_to_vcirc(p[2], p[1]) for p in wang_points])
     wang_sig = np.array([mass_error_to_v_error(p[2], p[3], p[1]) for p in wang_points])
-    h = ax.errorbar(
-        wang_plot_r,
-        wang_v,
-        yerr=wang_sig,
-        fmt=".",
-        ms=4.6,
-        color="#595959",
-        ecolor="#8c8c8c",
-        alpha=0.52,
-        lw=0.55,
-        label="Wang et al. 2020 compiled masses",
-    )
-    obs_handles.append(h)
+    is_deason2012 = np.array(["Deason2012_" in p[0] for p in wang_points])
+    if np.any(~is_deason2012):
+        h = ax.errorbar(
+            wang_plot_r[~is_deason2012],
+            wang_v[~is_deason2012],
+            yerr=wang_sig[~is_deason2012],
+            fmt=".",
+            ms=4.6,
+            color="#08306b",
+            ecolor="#2171b5",
+            alpha=0.62,
+            lw=0.55,
+            label="Wang et al. 2020 compiled masses",
+        )
+        obs_handles.append(h)
+    if np.any(is_deason2012):
+        h = ax.errorbar(
+            wang_plot_r[is_deason2012],
+            wang_v[is_deason2012],
+            yerr=wang_sig[is_deason2012],
+            fmt="^",
+            ms=5.4,
+            mfc="#006d2c",
+            mec="#00441b",
+            ecolor="#006d2c",
+            alpha=0.78,
+            lw=0.7,
+            label="Deason et al. 2012 via Wang 2020",
+        )
+        obs_handles.append(h)
 
     for name, y in models.items():
-        if name.startswith("HMG radial fit"):
-            color, ls, lw, alpha = ("#2a7f52", "-", 1.55, 0.30)
+        if name.startswith("HMG anis."):
+            if "epsilon" in name or "\\epsilon" in name:
+                color, ls, lw, alpha = ("0.50", "-", 3.0, 0.34)
+            else:
+                color, ls, lw, alpha = ("0.62", (0, (7, 2.5)), 3.0, 0.34)
         else:
             color, ls, lw, alpha = styles[name]
         label = name
-        if name == "HMG anisotropic":
-            label = rf"HMG anisotropic ($s_R={HMG_S_R_FIT:.3f}$, $s_Z={HMG_S_Z_FIT:.2f}$)"
-        elif name == "HMG epsilon":
-            label = rf"HMG $\epsilon$ physical ($\epsilon_R={HMG_EPSILON_R:.0f}$, $\epsilon_Z=\sqrt{{1/6}}$)"
         line, = ax.plot(r_line, y, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
         model_handles.append(line)
 
-    ax.text(
-        95,
-        v_wl_high + 4,
-        rf"weak-lensing BTFR analogue: $v_f\simeq{v_wl_mid:.0f}$ km s$^{{-1}}$",
-        color="#33691e",
-        fontsize=9.5,
-    )
     ax.set_xlabel(r"$R$ [kpc]")
     ax.set_ylabel(r"$v_c$ [km s$^{-1}$]")
     ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400, 800])
