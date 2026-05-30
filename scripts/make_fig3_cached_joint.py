@@ -3,10 +3,13 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from PIL import Image
+from matplotlib.lines import Line2D
 from scipy.interpolate import PchipInterpolator
+from scipy.optimize import minimize_scalar
 
 from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line
+from fit_hmg_epsR_epsZ import build_curves as build_hmg_eps_curves
+from fit_hmg_sR_sZ import build_inputs as build_hmg_s_inputs, curves as hmg_s_curves
 from reproduce_fig1_fit import GAS_SCALE, cached_arrays, component_grid, component_predictions, vertical_force_from_phi
 from run_comparisons import FIG_DIR, G, R_SUN, bulge_accel_components, bulge_potential, parse_tex_tables
 
@@ -23,6 +26,8 @@ MODELS = [
     "CDM Einasto",
     "McGaugh 2018 MOND",
     "HMG anis. epsilon",
+    "HMG anis. s",
+    "HMG anis. s>1",
 ]
 
 STYLES = {
@@ -34,6 +39,8 @@ STYLES = {
     "CDM Einasto": ("#e41a1c", "--", 2.0, 0.74),
     "McGaugh 2018 MOND": ("#238b45", "-", 1.8, 0.62),
     "HMG anis. epsilon": ("0.50", "-", 3.0, 0.55),
+    "HMG anis. s": ("0.64", (0, (7, 2.5)), 3.0, 0.55),
+    "HMG anis. s>1": ("0.42", (0, (1.4, 2.2)), 2.3, 0.50),
 }
 
 
@@ -109,6 +116,117 @@ def chi2_summary(rot, vert, radial_curves, vertical_curves):
     return rows
 
 
+def fit_parameter(kind):
+    data = read_table(OUT / "fig2_hmg_radial_all_observed_fit_summary.csv")
+    for row in data:
+        if row["kind"] == kind:
+            return float(row["best_parameter"])
+    raise KeyError(kind)
+
+
+def plot_radial_panel(ax, rot, radial_curves, chi):
+    def as_float(values):
+        out = []
+        for value in values:
+            text = str(value).strip()
+            out.append(float(text) if text and text.lower() != "nan" else np.nan)
+        return np.asarray(out, dtype=float)
+
+    ax.set_xscale("function", functions=(np.log1p, np.expm1))
+    ax.set_xlim(1.0, 850.0)
+    ax.set_ylim(0.0, 300.0)
+    ax.axvspan(650.0, 800.0, color="0.85", alpha=0.35, lw=0, zorder=0)
+    ax.text(770.0, 70.0, "M31 / Local Group\nnot MW-only", ha="right", va="bottom", fontsize=8.3, color="0.25")
+
+    obs_handles = []
+    baryon_path = OUT / "fig2_hybrid_baryonic_vn.csv"
+    if baryon_path.exists():
+        bary = read_table(baryon_path)
+        line, = ax.plot(bary["R_kpc"], bary["vN_kms"], color="#3182bd", lw=2.8, alpha=0.22, label=r"Observed baryonic mass ($v_N$)")
+        obs_handles.append(line)
+
+    r_obs = np.array([row["R_kpc"] for row in rot])
+    vc_obs = np.array([row["vc_kms"] for row in rot])
+    sig_obs = np.array([row["sigma_obs_kms"] for row in rot])
+    sig_total = np.array([row["sigma_total_kms"] for row in rot])
+    order = np.argsort(r_obs)
+    band = ax.fill_between(
+        r_obs[order],
+        vc_obs[order] - sig_obs[order],
+        vc_obs[order] + sig_obs[order],
+        color="#ff9999",
+        alpha=0.32,
+        lw=0,
+        label="Wang et al. 2026 (Obs. Err.)",
+    )
+    obs_handles.append(band)
+    obs_handles.append(ax.errorbar(r_obs, vc_obs, yerr=sig_total, fmt="o", ms=3.3, color="black", ecolor="black", lw=0.8, label="Wang et al. 2026 RC"))
+
+    cat_path = OUT / "fig2_observational_catalog.csv"
+    if cat_path.exists():
+        cat = read_table(cat_path)
+        group_style = [
+            ("Feng2026", "dataset", "h", "#f781bf", "Feng et al. 2026 Cepheids"),
+            ("McClureDickey2016", "dataset", "o", "#009e73", "McClure-Dickey 2016 Q1 H I binned"),
+            ("McClureDickey2007", "dataset", "o", "#b54f12", "McClure-Dickey 2007 Q4 H I binned"),
+            ("Eilers2019_McGaugh2019_adjusted", "dataset", "s", "#1b9e9a", "Eilers/McGaugh 2019 Gaia points"),
+            ("Watkins2019", "dataset", "v", "#7b3fb2", r"Watkins et al. 2019 $M(<39.5\,{\rm kpc})$"),
+            ("Deason2021", "dataset", "s", "black", r"Deason et al. 2021 $M(<100\,{\rm kpc})$"),
+            ("Wang2020_Deason2012_", "dataset", "^", "#006d2c", "Deason et al. 2012 via Wang 2020"),
+            ("Wang2020_", "dataset", "o", "#08306b", "Wang et al. 2020 compiled masses"),
+            ("Bird2022_digitized_KG_Jeans", "dataset", "o", "#d8a72e", "Bird et al. 2022 KG Jeans"),
+            ("Bird2022_digitized_KG_TME", "dataset", "o", "#d8a72e", "Bird et al. 2022 KG TME"),
+            ("Bird2022_digitized_BHB_Jeans", "dataset", "s", "#2ca25f", "Bird et al. 2022 BHB Jeans"),
+            ("Bird2022_digitized_BHB_TME", "dataset", "s", "#2ca25f", "Bird et al. 2022 BHB TME"),
+        ]
+        for key, column, marker, color, label in group_style:
+            mask = np.array([(key in str(x)) for x in cat[column]])
+            if key == "Wang2020_":
+                mask &= np.array([("Deason2012" not in str(x)) for x in cat["dataset"]])
+            if not np.any(mask):
+                continue
+            rr = as_float(cat["R_kpc"][mask])
+            vv = as_float(cat["vc_kms"][mask])
+            ss = as_float(cat["sigma_v_kms"][mask])
+            finite = np.isfinite(rr) & np.isfinite(vv)
+            if not np.any(finite):
+                continue
+            filled = "TME" in label or "compiled" in label or "Deason et al. 2012" in label
+            h = ax.errorbar(
+                rr[finite],
+                vv[finite],
+                yerr=ss[finite] if np.any(np.isfinite(ss[finite])) else None,
+                fmt=marker,
+                ms=4.0 if marker != "*" else 7.0,
+                mfc=color if filled else "white",
+                mec=color,
+                ecolor=color,
+                alpha=0.72,
+                lw=0.7,
+                label=label,
+            )
+            obs_handles.append(h)
+
+    model_handles = []
+    for model in MODELS:
+        if model == "RAR MOND":
+            continue
+        color, ls, lw, alpha = STYLES[model]
+        rr, vv = radial_curves[model]
+        label = rf"{model} ($\chi_\nu^2={chi[model]:.2f}$)"
+        line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
+        model_handles.append(line)
+
+    ax.set_xlabel(r"$R$ [kpc]", labelpad=7)
+    ax.set_ylabel(r"$v_c$ [km s$^{-1}$]")
+    ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400, 800])
+    ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400", "800"])
+    ax.grid(True, which="major", color="0.88", lw=0.8)
+    obs_leg = ax.legend(handles=obs_handles, loc="upper left", bbox_to_anchor=(-0.01, 1.55), ncol=3, frameon=False, title="Observed data", fontsize=7.6, title_fontsize=10.0, handlelength=1.45, columnspacing=1.05)
+    ax.add_artist(obs_leg)
+    ax.legend(handles=model_handles, loc="upper right", bbox_to_anchor=(1.00, 1.55), ncol=1, frameon=False, title="Fitted models", fontsize=7.6, title_fontsize=10.0, handlelength=2.2)
+
+
 def main():
     rot, vert = parse_tex_tables()
     fig2 = read_table(OUT / "fig2_extended_radial_curves.csv")
@@ -122,9 +240,38 @@ def main():
         "CDM NFW": (r2, fig2["CDM_NFW"]),
         "CDM Einasto": (r2, fig2["CDM_Einasto"]),
         "HMG anis. epsilon": (r2, fig2["HMG_anis_epsilon"]),
+        "HMG anis. s": (r2, fig2["HMG_anis_s"]),
     }
+    s_ge1_curve = read_table(OUT / "fig2_hmg_s_ge1_radial_curve.csv")
+    radial_curves["HMG anis. s>1"] = (s_ge1_curve["R_kpc"], s_ge1_curve["vc_HMG_s_ge1_kms"])
     mc = extend_mcgaugh2018_model_line(800.0)
     radial_curves["McGaugh 2018 MOND"] = (mc[:, 0], mc[:, 1])
+
+    eps_r = fit_parameter("epsilon")
+    s_r = fit_parameter("s_R")
+    s_r_ge1 = fit_parameter("s_R_ge_1")
+    eps_curves, _eps_score = build_hmg_eps_curves()
+    _vc_eps, phi_eps, *_ = eps_curves(eps_r, math.sqrt(1.0 / 6.0))
+    s_inputs = build_hmg_s_inputs()
+    _rot_s, _vert_s, Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, *_ = s_inputs
+    _vc_s, phi_s, *_ = hmg_s_curves(Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, s_r, 0.01)
+    phi_obs_tmp = np.array([v["Phi_kms2"] for v in vert])
+    sig_phi_tmp = np.array([v["sigma_Phi_kms2"] for v in vert])
+    sig_z_tmp = np.array([v["sigma_z_kpc"] for v in vert])
+
+    def vertical_chi_for_sz(log_sz):
+        sz = math.exp(log_sz)
+        _vc_tmp, phi_tmp, *_ = hmg_s_curves(Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, s_r_ge1, sz)
+        kz_tmp = vertical_force_from_phi(phi_tmp, Rv_s, zv_s)
+        sig_eff_tmp = np.sqrt(sig_phi_tmp * sig_phi_tmp + (kz_tmp * sig_z_tmp) ** 2)
+        return float(np.sum(((phi_tmp - phi_obs_tmp) / sig_eff_tmp) ** 2))
+
+    sz_ge1_res = minimize_scalar(vertical_chi_for_sz, bounds=(math.log(1.0), math.log(300.0)), method="bounded", options={"xatol": 1e-5})
+    s_z_ge1 = math.exp(sz_ge1_res.x)
+    _vc_s_ge1, phi_s_ge1, *_ = hmg_s_curves(Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, s_r_ge1, s_z_ge1)
+    with (OUT / "fig3_hmg_s_ge1_vertical_summary.csv").open("w", encoding="utf-8") as f:
+        f.write("s_R_ge1,s_Z_ge1,chi2_vertical\n")
+        f.write(f"{s_r_ge1:.8g},{s_z_ge1:.8g},{sz_ge1_res.fun:.8g}\n")
 
     vertical_curves = {
         "Simple MOND": fig1v["Simple_MOND"],
@@ -133,7 +280,9 @@ def main():
         "STVG": fig1v["STVG"],
         "CDM NFW": fig1v["CDM_NFW"],
         "CDM Einasto": fig1v["CDM_Einasto"],
-        "HMG anis. epsilon": fig1v["HMG_anisotropic_This_Work"],
+        "HMG anis. epsilon": phi_eps,
+        "HMG anis. s": phi_s,
+        "HMG anis. s>1": phi_s_ge1,
     }
     vertical_curves["McGaugh 2018 MOND"] = mcgaugh_vertical(rot, vert)
 
@@ -163,16 +312,9 @@ def main():
     )
     gs_vert = gs[2].subgridspec(3, 3, hspace=0.32, wspace=0.12)
     ax = fig.add_subplot(gs[0])
-    ax.imshow(Image.open(FIG_DIR / "fig2_extended_radial_hmg.png"))
-    ax.axis("off")
-    chi_handles = []
-    for model in MODELS:
-        color, ls, lw, alpha = STYLES[model]
-        line, = ax.plot([], [], color=color, linestyle=ls, lw=lw, alpha=alpha, label=rf"{model} ($\chi_\nu^2={chi[model]:.2f}$)")
-        chi_handles.append(line)
+    plot_radial_panel(ax, rot, radial_curves, chi)
     ax_stats = fig.add_subplot(gs[1])
     ax_stats.axis("off")
-    ax_stats.legend(handles=chi_handles, ncol=4, loc="center", frameon=False, fontsize=8.0)
 
     rv = fig1v["R_kpc"]
     zv = fig1v["z_kpc"]
@@ -194,7 +336,7 @@ def main():
             pbase = np.r_[0.0, vertical_curves[model][order]]
             zdense = np.linspace(0.0, 1.1, 100)
             pdense = PchipInterpolator(zbase, pbase, extrapolate=True)(zdense)
-            axp.plot(zdense, pdense, color=color, linestyle=ls, lw=1.15 if model != "HMG anis. epsilon" else 1.55, alpha=alpha)
+            axp.plot(zdense, pdense, color=color, linestyle=ls, lw=1.15 if not model.startswith("HMG") else 1.55, alpha=alpha)
         axp.set_title(rf"$R={radius:.2f}$", pad=2)
         axp.set_xlim(0, 1.12)
         axp.set_ylim(0, 1500)

@@ -34,7 +34,7 @@ EXT = ROOT / "data" / "external"
 
 NFW_THETA = np.array([1.1850782, 1.0224564, -0.37468182, 0.78071171])
 EINASTO_THETA = np.array([1.1738783, 1.0169669, -0.26358025, 0.84646772, 1.0])
-HMG_EPSILON_Z_FIG2 = 0.01
+HMG_EPSILON_Z_FIG2 = math.sqrt(1.0 / 6.0)
 HMG_S_Z_FIG2 = 0.01
 HMG_RADIAL_FIT_KIND = "epsilon"
 HMG_RADIAL_FIT_EPSILON_R = 71.0
@@ -629,37 +629,71 @@ def fit_hmg_radial_variants(r_line, v2_n, rot):
         pred = np.interp(rr, r_line, curve)
         return float(np.sum(((pred - vv) / ss) ** 2))
 
-    eps_grid = np.geomspace(math.sqrt(1.0 / 6.0), 5000.0, 900)
-    eps_scores = [(chi2_curve(hmg_epsilon_radial_curve(r_line, v2_n, eps)), eps) for eps in eps_grid]
-    eps_chi2, eps_best = min(eps_scores, key=lambda item: item[0])
+    eps_min = math.sqrt(1.0 / 6.0)
 
-    s_grid = np.geomspace(0.25, 300.0, 900)
-    s_scores = [(chi2_curve(hmg_s_radial_curve(r_line, v2_n, s)), s) for s in s_grid]
-    s_chi2, s_best = min(s_scores, key=lambda item: item[0])
+    def fit_positive_scalar(curve_func, lo, hi):
+        grid = np.linspace(math.log(lo), math.log(hi), 1400)
+        scores = np.array([chi2_curve(curve_func(math.exp(x))) for x in grid])
+        i = int(np.argmin(scores))
+        if i == 0 or i == len(grid) - 1:
+            best = math.exp(grid[i])
+            return float(scores[i]), best
+        lo_ref, hi_ref = grid[i - 1], grid[i + 1]
+        res = minimize_scalar(
+            lambda logp: chi2_curve(curve_func(math.exp(logp))),
+            bounds=(lo_ref, hi_ref),
+            method="bounded",
+            options={"xatol": 1e-7},
+        )
+        best = math.exp(res.x)
+        return float(res.fun), best
+
+    eps_chi2, eps_best = fit_positive_scalar(lambda eps: hmg_epsilon_radial_curve(r_line, v2_n, eps), eps_min, 1.0e5)
+    s_chi2, s_best = fit_positive_scalar(lambda s: hmg_s_radial_curve(r_line, v2_n, s), 0.25, 300.0)
+    s_ge1_chi2, s_ge1_best = fit_positive_scalar(lambda s: hmg_s_radial_curve(r_line, v2_n, s), 1.0, 300.0)
 
     OUT.mkdir(exist_ok=True)
     with (OUT / "fig2_hmg_radial_all_observed_fit_summary.csv").open("w", encoding="utf-8") as f:
         f.write("kind,best_parameter,chi2,n_points,chi2_nu\n")
         f.write(f"epsilon,{eps_best:.8g},{eps_chi2:.8g},{len(obs)},{eps_chi2 / max(len(obs) - 1, 1):.8g}\n")
         f.write(f"s_R,{s_best:.8g},{s_chi2:.8g},{len(obs)},{s_chi2 / max(len(obs) - 1, 1):.8g}\n")
+        f.write(f"s_R_ge_1,{s_ge1_best:.8g},{s_ge1_chi2:.8g},{len(obs)},{s_ge1_chi2 / max(len(obs) - 1, 1):.8g}\n")
     with (OUT / "fig2_hmg_radial_fit_constraints.csv").open("w", encoding="utf-8") as f:
         f.write("R_kpc,vc_kms,sigma_kms,label\n")
         for r, v, sig, label in rows:
             if 1.0 <= r <= 800.0:
                 f.write(f"{r:.8g},{v:.8g},{max(sig, 3.0):.8g},{label}\n")
+    eps_curve = hmg_epsilon_radial_curve(r_line, v2_n, eps_best)
+    s_ge1_curve = hmg_s_radial_curve(r_line, v2_n, s_ge1_best)
+    eps_pred = np.interp(rr, r_line, eps_curve)
+    with (OUT / "fig2_hmg_epsilon_radial_residuals.csv").open("w", encoding="utf-8") as f:
+        f.write("R_kpc,vc_obs_kms,sigma_kms,vc_hmg_epsilon_kms,residual_sigma,chi2,label\n")
+        for r, v, sig, pred, label in zip(rr, vv, ss, eps_pred, [row[3] for row in rows]):
+            pull = (pred - v) / sig
+            f.write(f"{r:.8g},{v:.8g},{sig:.8g},{pred:.8g},{pull:.8g},{pull * pull:.8g},{label}\n")
+    with (OUT / "fig2_hmg_s_ge1_radial_curve.csv").open("w", encoding="utf-8") as f:
+        f.write("R_kpc,vc_HMG_s_ge1_kms\n")
+        for r, pred in zip(r_line, s_ge1_curve):
+            f.write(f"{r:.8g},{pred:.8g}\n")
 
     return {
         "epsilon": {
             "best": eps_best,
             "chi2": eps_chi2,
             "n": len(obs),
-            "curve": hmg_epsilon_radial_curve(r_line, v2_n, eps_best),
+            "curve": eps_curve,
         },
         "s_R": {
             "best": s_best,
             "chi2": s_chi2,
             "n": len(obs),
             "curve": hmg_s_radial_curve(r_line, v2_n, s_best),
+        },
+        "s_R_ge_1": {
+            "best": s_ge1_best,
+            "chi2": s_ge1_chi2,
+            "n": len(obs),
+            "curve": s_ge1_curve,
         },
     }
 
@@ -769,7 +803,13 @@ def build_extended_models():
     }
     r_plot, models_plot = densify_inner_models(r_line, models)
     baryon_plot = PchipInterpolator(r_line, np.sqrt(np.maximum(v2_n_line, 0.0)), extrapolate=True)(r_plot)
-    return rot, r_plot, models_plot, baryon_plot
+    l22_plot = PchipInterpolator(r_line, np.sqrt(np.maximum(v2_l22_line, 0.0)), extrapolate=True)(r_plot)
+    mc = mcgaugh_rar_from_components()
+    if mc is None:
+        mc_plot = np.full_like(r_plot, np.nan)
+    else:
+        mc_plot = np.interp(r_plot, mc[:, 0], mc[:, 2], left=mc[0, 2], right=mc[-1, 2])
+    return rot, r_plot, models_plot, baryon_plot, mc_plot, l22_plot
 
 
 def write_curves(r_line, models):
@@ -805,6 +845,19 @@ def write_baryonic_curve(r_line, baryon_vn):
     return path
 
 
+def write_baryonic_baseline_comparison(r_line, mcgaugh_vn, l22_vn, hybrid_vn):
+    sample_r = np.array([1, 2, 3, 5, 8, 10, 15, 20, 25, 30, 35, 45, 60, 100, 200, 400, 800], dtype=float)
+    mc = np.interp(sample_r, r_line, mcgaugh_vn)
+    l22 = np.interp(sample_r, r_line, l22_vn)
+    hyb = np.interp(sample_r, r_line, hybrid_vn)
+    path = OUT / "fig2_baryonic_baseline_comparison.csv"
+    with path.open("w", encoding="utf-8") as f:
+        f.write("R_kpc,McGaugh2018_vN_kms,L22_vN_kms,adopted_hybrid_vN_kms\n")
+        for r, a, b, c in zip(sample_r, mc, l22, hyb):
+            f.write(f"{r:.8g},{a:.8g},{b:.8g},{c:.8g}\n")
+    return path
+
+
 def load_environment_hmg(r_line):
     path = OUT / "fig2_hmg_environment_curve.csv"
     if not path.exists():
@@ -827,13 +880,13 @@ def plot_fig2(rot, r_line, models, baryon_vn):
             "axes.labelsize": 15,
             "xtick.labelsize": 12,
             "ytick.labelsize": 12,
-            "legend.fontsize": 8.4,
+            "legend.fontsize": 10.2,
         }
     )
 
     fig, ax = plt.subplots(figsize=(12.6, 7.6))
     ax.set_xscale("function", functions=(np.log1p, np.expm1))
-    ax.set_xlim(1.0, 800.0)
+    ax.set_xlim(1.0, 850.0)
     ax.set_ylim(0.0, 300.0)
 
     ax.axvspan(650.0, 800.0, color="0.85", alpha=0.35, lw=0, zorder=0)
@@ -848,7 +901,8 @@ def plot_fig2(rot, r_line, models, baryon_vn):
 
     r_obs = np.array([row["R_kpc"] for row in rot])
     vc_obs = np.array([row["vc_kms"] for row in rot])
-    sig_obs = np.array([row["sigma_total_kms"] for row in rot])
+    sig_obs = np.array([row["sigma_obs_kms"] for row in rot])
+    sig_total = np.array([row["sigma_total_kms"] for row in rot])
     order_obs = np.argsort(r_obs)
     band = ax.fill_between(
         r_obs[order_obs],
@@ -860,7 +914,7 @@ def plot_fig2(rot, r_line, models, baryon_vn):
         label="Wang et al. 2026 (Obs. Err.)",
     )
     obs_handles.append(band)
-    h = ax.errorbar(r_obs, vc_obs, yerr=sig_obs, fmt="o", ms=4.0, color="black", ecolor="black", lw=1.0, label="Wang et al. 2026 RC")
+    h = ax.errorbar(r_obs, vc_obs, yerr=sig_total, fmt="o", ms=4.0, color="black", ecolor="black", lw=1.0, label="Wang et al. 2026 RC")
     obs_handles.append(h)
     cepheid_path = ROOT / "data" / "feng2026_cepheid_rotation_curve.csv"
     if cepheid_path.exists():
@@ -1163,7 +1217,7 @@ def plot_fig2(rot, r_line, models, baryon_vn):
         borderaxespad=0.0,
     )
     model_leg._legend_box.align = "left"
-    fig.subplots_adjust(left=0.075, right=0.99, bottom=0.105, top=0.73)
+    fig.subplots_adjust(left=0.075, right=0.965, bottom=0.105, top=0.70)
     path = FIG_DIR / "fig2_extended_radial_hmg.png"
     fig.savefig(path, dpi=180)
     plt.close(fig)
@@ -1171,14 +1225,16 @@ def plot_fig2(rot, r_line, models, baryon_vn):
 
 
 def main():
-    rot, r_line, models, baryon_vn = build_extended_models()
+    rot, r_line, models, baryon_vn, mcgaugh_vn, l22_vn = build_extended_models()
     csv_path = write_curves(r_line, models)
     baryon_path = write_baryonic_curve(r_line, baryon_vn)
+    baryon_compare_path = write_baryonic_baseline_comparison(r_line, mcgaugh_vn, l22_vn, baryon_vn)
     obs_path = write_complementary_observations()
     catalog_path = write_observational_catalog()
     fig_path = plot_fig2(rot, r_line, models, baryon_vn)
     print(f"wrote {csv_path}")
     print(f"wrote {baryon_path}")
+    print(f"wrote {baryon_compare_path}")
     print(f"wrote {obs_path}")
     print(f"wrote {catalog_path}")
     print(f"wrote {fig_path}")

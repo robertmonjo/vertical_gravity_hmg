@@ -456,8 +456,8 @@ only as a published model reference and extended to $800\,{\rm kpc}$ using
 
 \subsection{Joint radial--vertical diagnostic}
 
-Figure~\ref{fig:jointdiagnostic} embeds the generated
-Fig.~\ref{fig:extendedradial} PNG unchanged as its upper panel and combines it
+Figure~\ref{fig:jointdiagnostic} redraws the Fig.~\ref{fig:extendedradial}
+radial data and model curves natively in its upper panel and combines them
 with the vertical-potential panels of Fig.~\ref{fig:comparison}. This is a
 cached joint diagnostic rather than a new
 full MCMC exploration: the radial curves are read directly from
@@ -483,20 +483,23 @@ nine potential panels would require an extra integration or local force model.
 With the present cached predictions, the joint diagnostic gives
 $\chi_\nu^2=3.29$ for Simple MOND, $29.59$ for Standard MOND, $2.96$ for
 RAR MOND, $58.31$ for STVG, $3.04$ for CDM NFW, $2.49$ for CDM Einasto,
-$9.51$ for the fixed McGaugh MOND model, and $23.01$ for the current
-anisotropic HMG $\epsilon$ curve. These values should not be read as final model
+$9.51$ for the fixed McGaugh MOND model, $23.01$ for the current anisotropic
+HMG $\epsilon$ curve, $3.55$ for the best constant-$s_R$ HMG curve, and
+$3.64$ for the constrained $s_R>1,s_z>1$ HMG curve. These values should not be read as final model
 evidences, because the radial data vector now includes many additional
 outer-disc and halo-scale constraints. They are useful, however, in separating
 failure modes: McGaugh's published MOND radial curve performs relatively well
-radially but gives a large vertical penalty in this propagation test, whereas
-the current HMG anisotropic curve remains vertically mild but still needs a
-radial re-adjustment over the extended halo range.
+radially but gives a large vertical penalty in this propagation test. It only
+beats the direct HMG-$\epsilon$ branch because that one-parameter radial branch
+fits the extended radial data poorly. Once the neighbourhood HMG branch is
+used, HMG is better than McGaugh in the joint statistic.
 
 \begin{figure*}
  \centering
  \includegraphics[width=\textwidth]{figures/fig3_joint_radial_vertical_hmg.png}
- \caption{Cached joint radial--vertical diagnostic. The upper panel is the
- generated Fig.~\ref{fig:extendedradial} PNG embedded unchanged over
+ \caption{Cached joint radial--vertical diagnostic. The upper panel redraws
+ the same radial data and cached radial model curves used in
+ Fig.~\ref{fig:extendedradial} over
  $1\le R\le800\,{\rm kpc}$; lower panels reproduce the Wang et al.
  vertical-potential constraints at the same nine Gaia radii used in
  Fig.~\ref{fig:comparison}, extend every model curve over the full displayed
@@ -555,12 +558,13 @@ $f_{\rm gas}=1$ and the vertical correction applied to $K_z$ before integration,
 the constant-$(s_R,s_z)$ neighbourhood implementation with $s_R,s_z>1$ reaches
 $\chi^2_\nu=1.664$; a direct physical
 $(\epsilon_{H,R},\epsilon_{H,z})$ fit reaches $\chi^2_\nu=1.589$.
-\item The extended radial diagnostic favours a direct radial $\epsilon_{H,R}$
-over a constant neighbourhood $s_R$ when all plotted disc and halo constraints
-are fitted at once. However, that success is phenomenological: recovering a
-clean Newtonian return in the outer Milky Way and Local-Group transition still
-requires an explicitly environmental $\epsilon_H(R)$ or equivalent
-neighbourhood prescription.
+\item The extended radial diagnostic disfavors a single constant
+$\epsilon_{H,R}$ branch, but a constant neighbourhood branch gives
+$\chi_\nu^2\simeq3.55$ jointly and remains competitive with the CDM curves.
+The fully constrained $s_R>1,s_z>1$ version gives $\chi_\nu^2\simeq3.64$.
+Recovering a clean Newtonian return in the outer Milky Way and Local-Group
+transition still requires an explicitly environmental $\epsilon_H$ or
+equivalent neighbourhood prescription.
 \item A full publication-grade comparison still requires reproducing the
 authors' QUMOND/STVG/CDM cylindrical solver and importing the remaining
 rotation-curve data releases from their primary sources.
@@ -587,7 +591,11 @@ diagnostic is generated from the cached Fig. 1/Fig. 2 predictions by
 \texttt{scripts/make\_fig3\_cached\_joint.py}; its chi-square decomposition
 and the López-Corredoira et al. $K_z$ conversion are stored in
 \texttt{data/fig3\_cached\_joint\_chi2\_summary.csv} and
-\texttt{data/fig3\_lopez\_corredoira\_2025\_kz.csv}.
+\texttt{data/fig3\_lopez\_corredoira\_2025\_kz.csv}. The adopted hybrid
+baryonic radial baseline is stored in
+\texttt{data/fig2\_hybrid\_baryonic\_vn.csv}, with representative comparisons
+against the McGaugh and L22/Wang baselines in
+\texttt{data/fig2\_baryonic\_baseline\_comparison.csv}.
 
 \section*{Acknowledgements}
 
