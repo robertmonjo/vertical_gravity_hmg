@@ -29,19 +29,18 @@ $^{1}$Department of Applied Mathematics, Universidad Complutense de Madrid, Spai
 Gaia phase-space spiral measurements of the Milky Way vertical potential
 provide a stringent joint test of radial and vertical gravity. We reconstruct
 the comparison of Wang et al. from their public tables and model
-prescriptions, extend the radial audit with original-source Milky Way
-kinematic and enclosed-mass constraints, and add an anisotropic
-hyperconical-modified-gravity (HMG) response. The HMG implementation allows
-the effective neighbourhood scale entering the hyperconical angular factor
-to differ between radial and vertical directions. Its vertical correction is
-applied to the Newtonian restoring force before the potential is
-reconstructed. The final summary figure compares the same radial and vertical
-data layers for all displayed models. The enlarged-vector reduced chi-squares
-are reported as audit statistics rather than as new global fits, because most
-vertical curves retain their local reconstruction while radial branches are
-evaluated or refitted on the extended data vector. The manuscript remains a
-working reconstruction: a publication-grade comparison requires the original
-QUMOND, STVG, and CDM numerical solvers.
+prescriptions and extend the radial audit with original-source Milky Way
+kinematic and enclosed-mass constraints. We formulate the requirements for
+an axisymmetric hyperconical-modified-gravity (HMG) calculation. Published
+HMG work provides a radial acceleration law for approximately central
+systems, but not yet a unique disc potential $\Phi_{\rm HMG}(R,z)$. We
+therefore separate published predictions, numerical reconstructions,
+algebraic proxies, and exploratory anisotropic diagnostics. We also
+distinguish direct kinematic constraints from enclosed-mass summaries
+obtained through tracer modelling. The enlarged-vector reduced chi-squares
+are audit statistics rather than model-selection results. A
+publication-grade comparison requires common axisymmetric solvers and a
+likelihood evaluated at the level of the underlying observables.
 \end{abstract}
 
 \begin{keywords}
@@ -68,11 +67,13 @@ can remain compatible when tracer-systematic uncertainties are treated
 conservatively.
 
 HMG is relevant to this discussion because its correction is geometric
-rather than a universal local interpolation law. A disc galaxy can naturally
-motivate different effective neighbourhood factors in radial and vertical
-directions. Our aim is to test a minimal anisotropic implementation while
-keeping a careful distinction between reproduced calculations, refitted
-diagnostics, and bibliographic reference curves.
+rather than a universal local interpolation law. A disc galaxy motivates
+asking whether radial and vertical responses can differ. However, an
+anisotropic force prescription is physically admissible only if it derives
+from a common potential or from a complete covariant field solution. Our aim
+is therefore twofold: to audit existing radial--vertical comparisons and to
+state precisely what remains to be derived before HMG can be tested against
+the Gaia vertical-potential data.
 
 \section{Data and baryonic baseline}
 
@@ -228,34 +229,44 @@ and the neighbourhood parametrisation is
  \frac{\rho_{{\rm nei},i}}{\rho_{\rm vac}}+\frac{1}{6}
  \simeq \frac{2v_i^2}{s_i^3v_H^2}+\frac{1}{6}.
 \end{equation}
-The radial branch uses $v_R=v_N(R)$ and $s_R$. The vertical branch keeps the
-same Newtonian circular-speed scale, $v_z(R,z)\equiv v_N(R)$, but allows an
-independent $s_z$. The radial factor is
+For a central approximately spherical system, the published HMG derivation
+gives the radial centrifugal acceleration
 \begin{equation}
- f_R(R)=\left[1+\frac{2c\,q(x_R)/t_0}{g_N(R)}\right]^{1/2},
- \qquad v_{\rm HMG}^2=f_Rv_N^2.
+ a_{\rm C}(r)\simeq
+ \left[a_N^2(r)+a_N(r)\frac{2c}{\gamma_0(r)t_0}\right]^{1/2},
+ \qquad
+ \gamma_0^{-1}(r)=q[x(r)].
 \end{equation}
-The vertical correction is applied to the magnitude of the Newtonian
-vertical-potential gradient.  To avoid introducing an unnecessary auxiliary
-symbol, we write the regular form directly as
+The corresponding circular-speed prediction follows only after applying
+$a_{\rm C}=v_c^2/r$:
 \begin{equation}
- \left|\frac{\partial\Phi_{z,{\rm HMG}}}{\partial z}\right|=
- \left[
- \left|\frac{\partial\Phi_{z,N}}{\partial z}\right|^2+
- \frac{2c\,q(x_z)}{t_0}
- \left|\frac{\partial\Phi_{z,N}}{\partial z}\right|
- \right]^{1/2}.
+ v_{\rm HMG}^2(r)=r\,a_{\rm C}(r).
 \end{equation}
-This is a force-gradient equation, not an identification of the force with
-the potential itself.  The potential is reconstructed by integration:
+
+The Milky Way vertical-gravity problem is more demanding.  A rigorous
+axisymmetric implementation must first define a single scalar potential
+$\Phi_{\rm HMG}(R,z)$ and only then calculate both observables:
 \begin{equation}
- \Phi_{z,{\rm HMG}}=\Phi_{z,N}+
- \int_0^{|z|}
- \left[
- \left|\frac{\partial\Phi_{z,{\rm HMG}}}{\partial z'}\right|-
- \left|\frac{\partial\Phi_{z,N}}{\partial z'}\right|
- \right]\,{\rm d}z'.
+ v_c^2(R)=
+ R\left.\frac{\partial\Phi_{\rm HMG}}{\partial R}\right|_{z=0},
+ \qquad
+ K_z(R,z)=\frac{\partial\Phi_{\rm HMG}}{\partial z}.
 \end{equation}
+
+The published radial derivation does not yet provide this
+$\Phi_{\rm HMG}(R,z)$ for a flattened disc.  In particular, applying
+independent multiplicative corrections to the radial and vertical forces is
+not sufficient: the resulting vector field must satisfy the integrability
+condition
+\begin{equation}
+ \frac{\partial K_z}{\partial R}=
+ \frac{\partial}{\partial z}
+ \left(\frac{\partial\Phi_{\rm HMG}}{\partial R}\right).
+\end{equation}
+Consequently, the exploratory $s_R$--$s_z$ curves discussed below are
+phenomenological anisotropic diagnostics, not yet a relativistic
+axisymmetric HMG solution.  They must not be used as a definitive vertical
+fit until a common potential has been derived.
 
 \section{Likelihood}
 
