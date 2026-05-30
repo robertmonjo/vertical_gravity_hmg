@@ -10,7 +10,7 @@ from scipy.optimize import minimize_scalar
 from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line
 from fit_hmg_sR_sZ import build_inputs as build_hmg_s_inputs, curves as hmg_s_curves
 from reproduce_fig1_fit import GAS_SCALE, cached_arrays, component_grid, component_predictions, vertical_force_from_phi
-from run_comparisons import A0_KMS2_PER_KPC, FIG_DIR, G, R_SUN, bulge_accel_components, bulge_potential, nu_mond, parse_tex_tables
+from run_comparisons import FIG_DIR, G, R_SUN, bulge_accel_components, bulge_potential, parse_tex_tables
 
 
 ROOT = Path(__file__).resolve().parent
@@ -86,40 +86,6 @@ def mcgaugh_vertical(rot, vert):
     return np.interp(rv, rrot, factor, left=factor[0], right=factor[-1]) * phi_n
 
 
-def fit_simple_mond_joint(rot, vert, r_line):
-    bary = read_table(OUT / "fig2_hybrid_baryonic_vn.csv")
-    v2_n = np.interp(r_line, bary["R_kpc"], bary["vN_kms"]) ** 2
-    radial_obs, _ = collect_radial_fit_constraints(rot)
-    r_obs, vc_obs, sig_v = radial_obs[:, 0], radial_obs[:, 1], radial_obs[:, 2]
-    rv = np.array([v["R_kpc"] for v in vert])
-    zv = np.array([v["z_kpc"] for v in vert])
-    phi_obs = np.array([v["Phi_kms2"] for v in vert])
-    sig_phi = np.array([v["sigma_Phi_kms2"] for v in vert])
-    sig_z = np.array([v["sigma_z_kpc"] for v in vert])
-    _, phi_n = build_newtonian_phi(rot, vert)
-
-    def curves(log_eta):
-        eta = math.exp(log_eta)
-        g_n = np.maximum(eta * v2_n / r_line, 1e-12)
-        nu = nu_mond(g_n / A0_KMS2_PER_KPC, "simple")
-        vc = np.sqrt(np.maximum(nu * eta * v2_n, 0.0))
-        phi = np.interp(rv, r_line, nu, left=nu[0], right=nu[-1]) * eta * phi_n
-        return eta, vc, phi
-
-    def score(log_eta):
-        _, vc, phi = curves(log_eta)
-        vc_fit = np.interp(r_obs, r_line, vc)
-        chi_r = float(np.sum(((vc_fit - vc_obs) / sig_v) ** 2))
-        kz = vertical_force_from_phi(phi, rv, zv)
-        sig_eff = np.sqrt(sig_phi * sig_phi + (kz * sig_z) ** 2)
-        chi_z = float(np.sum(((phi - phi_obs) / sig_eff) ** 2))
-        return chi_r + chi_z
-
-    res = minimize_scalar(score, bounds=(math.log(0.1), math.log(3.0)), method="bounded")
-    eta, vc, phi = curves(res.x)
-    return eta, vc, phi
-
-
 def chi2_summary(rot, vert, radial_curves, vertical_curves):
     radial_obs, _ = collect_radial_fit_constraints(rot)
     r_obs, vc_obs, sig_v = radial_obs[:, 0], radial_obs[:, 1], radial_obs[:, 2]
@@ -129,7 +95,7 @@ def chi2_summary(rot, vert, radial_curves, vertical_curves):
     sig_phi = np.array([v["sigma_Phi_kms2"] for v in vert])
     sig_z = np.array([v["sigma_z_kpc"] for v in vert])
     n = len(r_obs) + len(vert)
-    k_map = {"Simple MOND": 1, "CDM NFW": 4, "CDM Einasto": 5, "McGaugh 2018 MOND": 0}
+    k_map = {"CDM NFW": 4, "CDM Einasto": 5, "McGaugh 2018 MOND": 0}
     rows = []
     for model in MODELS:
         rr, vv = radial_curves[model]
@@ -244,7 +210,11 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
             continue
         color, ls, lw, alpha = STYLES[model]
         rr, vv = radial_curves[model]
-        display_model = "McGaugh 2018 MOND [radial fixed]" if model == "McGaugh 2018 MOND" else model
+        display_model = {
+            "McGaugh 2018 MOND": "McGaugh 2018 MOND [radial fixed]",
+            "HMG anis. s": r"HMG radial $s$; $K_z=K_{z,N}$",
+            "HMG anis. s>1": r"HMG radial $s>1$; $K_z=K_{z,N}$",
+        }.get(model, model)
         label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"
         line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
         model_handles.append(line)
@@ -282,24 +252,20 @@ def main():
     s_r_ge1 = fit_parameter("s_R_ge_1")
     s_inputs = build_hmg_s_inputs()
     _rot_s, _vert_s, Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, *_ = s_inputs
-    _vc_s, phi_s, *_ = hmg_s_curves(Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, s_r, 0.01)
+    # The published HMG term used for rotation curves is a centrifugal
+    # effective acceleration, not a derived axisymmetric vertical potential.
+    # Until a common Phi_HMG(R,z) is available, the conservative vertical
+    # prediction keeps the Newtonian baryonic restoring potential.
+    phi_s = phi_n_s.copy()
     phi_obs_tmp = np.array([v["Phi_kms2"] for v in vert])
     sig_phi_tmp = np.array([v["sigma_Phi_kms2"] for v in vert])
     sig_z_tmp = np.array([v["sigma_z_kpc"] for v in vert])
 
-    def vertical_chi_for_sz(log_sz):
-        sz = math.exp(log_sz)
-        _vc_tmp, phi_tmp, *_ = hmg_s_curves(Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, s_r_ge1, sz)
-        kz_tmp = vertical_force_from_phi(phi_tmp, Rv_s, zv_s)
-        sig_eff_tmp = np.sqrt(sig_phi_tmp * sig_phi_tmp + (kz_tmp * sig_z_tmp) ** 2)
-        return float(np.sum(((phi_tmp - phi_obs_tmp) / sig_eff_tmp) ** 2))
-
-    sz_ge1_res = minimize_scalar(vertical_chi_for_sz, bounds=(math.log(1.0), math.log(300.0)), method="bounded", options={"xatol": 1e-5})
-    s_z_ge1 = math.exp(sz_ge1_res.x)
-    _vc_s_ge1, phi_s_ge1, *_ = hmg_s_curves(Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, s_r_ge1, s_z_ge1)
+    s_z_ge1 = float("nan")
+    phi_s_ge1 = phi_n_s.copy()
     with (OUT / "fig3_hmg_s_ge1_vertical_summary.csv").open("w", encoding="utf-8") as f:
         f.write("s_R_ge1,s_Z_ge1,chi2_vertical\n")
-        f.write(f"{s_r_ge1:.8g},{s_z_ge1:.8g},{sz_ge1_res.fun:.8g}\n")
+        f.write(f"{s_r_ge1:.8g},not_applied,not_applied\n")
 
     vertical_curves = {
         "Simple MOND": fig1v["Simple_MOND"],
@@ -312,13 +278,6 @@ def main():
         "HMG anis. s>1": phi_s_ge1,
     }
     vertical_curves["McGaugh 2018 MOND"] = mcgaugh_vertical(rot, vert)
-    simple_eta, simple_vc, simple_phi = fit_simple_mond_joint(rot, vert, r2)
-    radial_curves["Simple MOND"] = (r2, simple_vc)
-    vertical_curves["Simple MOND"] = simple_phi
-    with (OUT / "fig3_simple_mond_joint_fit_summary.csv").open("w", encoding="utf-8") as f:
-        f.write("eta_bar\n")
-        f.write(f"{simple_eta:.8g}\n")
-
     rows = chi2_summary(rot, vert, radial_curves, vertical_curves)
     OUT.mkdir(exist_ok=True)
     with (OUT / "fig3_cached_joint_chi2_summary.csv").open("w", encoding="utf-8") as f:
