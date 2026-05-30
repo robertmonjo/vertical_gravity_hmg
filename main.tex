@@ -317,6 +317,12 @@ fourth-quadrant H I terminal-velocity curves of
 blue-horizontal-branch enclosed-mass and virial-mass estimates of
 \citet{Bird2022MWMassKGBHB}. The latter mass measurements are converted to
 equivalent circular speeds, $v_c=\sqrt{GM(<R)/R}$, for visual comparison only.
+In the plot, the Bird et al. points are grouped by tracer population (KG and
+BHB), while the machine-readable catalogue keeps the Jeans, tracer-mass
+estimator (TME), enclosed-mass, and $M_{200}$ entries separate. Bird et al.'s
+Fig.~6 contains additional binned profile markers for KG and BHB stars, but
+these binned values are not provided as a numerical table in the article text;
+we therefore do not digitize them here.
 From the literature compilation of \citet{Wang2020MWMassReview}, we plot
 selected Table-A1 entries that provide both an explicit tracer radius and a
 mass uncertainty. Wang et al.'s Table~A1 gives the original reference for each
@@ -326,7 +332,9 @@ standard radii such as 50 and $100\,{\rm kpc}$, small horizontal offsets are
 applied only for plotting, following the convention used by Wang et al. in
 their own compilation figure. These compiled points are shown as a
 heterogeneous literature comparison but are not included in the HMG radial
-refit, to avoid overweighting repeated-radius mass estimates. The previous
+refit, to avoid overweighting repeated-radius mass estimates. Three of the
+grey Wang-compiled points above $250\,{\rm km\,s^{-1}}$ are the Deason et al.
+(2012) entries in Table~A1, not new Wang et al. measurements. The previous
 broad $M_{200}$ review band has been removed because it was a meta-summary
 rather than a point-like kinematic constraint.
 We also show the halo-star estimate $M(<100\,{\rm kpc})$ from
@@ -342,6 +350,9 @@ interpretation is no longer appropriate.
 
 The grey McGaugh curve is a published MOND Milky-Way model line, not an
 independent observation. We therefore keep it with the model/reference curves.
+The plotted extension to $800\,{\rm kpc}$ uses the terminal asymptotic MOND
+branch of the tabulated McGaugh model, rather than fitting a new outer-halo
+law.
 We also add a purely radial HMG refit to all plotted Milky-Way observational
 constraints, using the same baryonic Newtonian curve as in Fig.~\ref{fig:comparison}
 and fitting either a constant direct $\epsilon_{H,R}$ or a constant
@@ -353,6 +364,29 @@ not a replacement for the radial-plus-vertical fit: it shows that a single
 constant $s_R>1$ neighbourhood parameter cannot simultaneously absorb the disc
 and halo-scale radial information, while a direct $\epsilon_{H,R}$ can trace
 the data more closely but loses the clean neighbourhood interpretation.
+
+\begin{table*}
+\centering
+\caption{Canonical observational groups used in Fig.~\ref{fig:extendedradial}.
+The full row-level catalogue is stored in
+\texttt{data/fig2\_observational\_catalog.csv}.}
+\label{tab:fig2catalog}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\hline
+Plot group & Primary source & Quantity plotted & Fit role\\
+\hline
+Wang et al. 2026 RC & \citet{Wang2026VerticalGravity} & $v_c(R)$ & HMG radial diagnostic\\
+H I terminal velocities & \citet{McClureDickey2007TerminalQ4}; \citet{McClureDickey2016TerminalQ1} & binned $v_c(R)$ & HMG radial diagnostic\\
+Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWSpiralArms} & $v_c(R)$ & adjusted series only\\
+Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$ & comparison only\\
+KG and BHB halo stars & \citet{Bird2022MWMassKGBHB} & $M(<R)$ and $M_{200}$ converted to $v_c$ & summary $M(<R)$ only\\
+Wang et al. 2020 compilation & \citet{Wang2020MWMassReview} & explicit-radius masses converted to $v_c$ & comparison only\\
+Weak-lensing analogue & \citet{Mistele2024WeakLensingFlat}; \citet{Monjo2025WeakLensingHMG} & BTFR-like $v_f$ band & external reference\\
+\hline
+\end{tabular}
+}
+\end{table*}
 
 \begin{figure*}
  \centering
@@ -512,7 +546,9 @@ constraints are taken from Table~A1 of \citet{Wang2020MWMassReview}, whose
 reference column identifies the original source of each estimate. Repeated
 Wang et al. radii are offset only in the plotting layer. The plotted summary
 table is recorded in
-\texttt{data/fig2\_complementary\_observations.csv}. The joint Fig. 3
+\texttt{data/fig2\_complementary\_observations.csv}; the row-level Fig. 2
+catalogue, including source, tracer, method, plotted status, and fit status,
+is recorded in \texttt{data/fig2\_observational\_catalog.csv}. The joint Fig. 3
 diagnostic is generated from the cached Fig. 1/Fig. 2 predictions by
 \texttt{scripts/make\_fig3\_cached\_joint.py}; its chi-square decomposition
 and the López-Corredoira et al. $K_z$ conversion are stored in

@@ -69,6 +69,27 @@ def m200_to_r200(m200_msun, h0_km_s_mpc=70.0):
     return (3.0 * m200_msun / (4.0 * math.pi * 200.0 * rho_crit)) ** (1.0 / 3.0)
 
 
+def add_catalog_row(rows, dataset, source, tracer, method, radius, vc, sigma_v, kind, mass=np.nan, sigma_mass=np.nan, radius_err=np.nan, plotted=True, used_in_fit=False, note=""):
+    rows.append(
+        {
+            "dataset": dataset,
+            "source_paper": source,
+            "tracer": tracer,
+            "method": method,
+            "R_kpc": float(radius),
+            "R_err_kpc": float(radius_err) if np.isfinite(radius_err) else np.nan,
+            "vc_kms": float(vc),
+            "sigma_v_kms": float(sigma_v) if np.isfinite(sigma_v) else np.nan,
+            "mass_msun": float(mass) if np.isfinite(mass) else np.nan,
+            "sigma_mass_msun": float(sigma_mass) if np.isfinite(sigma_mass) else np.nan,
+            "kind": kind,
+            "plotted": bool(plotted),
+            "used_in_fit": bool(used_in_fit),
+            "note": note,
+        }
+    )
+
+
 def write_complementary_observations():
     OUT.mkdir(exist_ok=True)
     path = OUT / "fig2_complementary_observations.csv"
@@ -131,6 +152,84 @@ def write_complementary_observations():
         f.write("label,R_kpc,vc_kms,sigma_kms,kind\n")
         for row in rows:
             f.write(f"{row[0]},{row[1]:.8g},{row[2]:.8g},{row[3]:.8g},{row[4]}\n")
+    return path
+
+
+def write_observational_catalog():
+    OUT.mkdir(exist_ok=True)
+    rows = []
+    rot, _ = parse_tex_tables()
+    for row in rot:
+        add_catalog_row(rows, "Wang2026_rotation_curve", "Wang et al. 2026", "Gaia phase-space spiral", "circular-speed inference", row["R_kpc"], row["vc_kms"], row["sigma_total_kms"], "direct_rotation", used_in_fit=True, note="Original Fig. 1 radial data; total uncertainty used in fits.")
+
+    q1 = load_two_column(EXT / "mcgaugh2018_RCQ1.dat")
+    q4 = load_two_column(EXT / "mcgaugh2018_RCQ4.dat")
+    for dataset, source, arr in [
+        ("McClureDickey2016_Q1_terminal", "McClure-Griffiths & Dickey 2016", q1),
+        ("McClureDickey2007_Q4_terminal", "McClure-Griffiths & Dickey 2007", q4),
+    ]:
+        if arr is not None:
+            for r, vc, sig, n in bin_terminal_velocities(arr):
+                add_catalog_row(rows, dataset, source, "H I terminal velocities", f"binned terminal curve; n={int(n)}", r, vc, sig, "direct_rotation", used_in_fit=True)
+
+    gaia = load_mcgaugh2019_gaia_adjusted()
+    if gaia is not None:
+        for r, vorig, vc, sig in gaia:
+            add_catalog_row(rows, "Eilers2019_original_Gaia", "Eilers et al. 2019", "APOGEE/Gaia giants", "published circular speed", r, vorig, sig, "direct_rotation", used_in_fit=False)
+            add_catalog_row(rows, "Eilers2019_McGaugh2019_adjusted", "Eilers et al. 2019; McGaugh 2019", "APOGEE/Gaia giants", "McGaugh-adjusted circular speed", r, vc, sig, "direct_rotation", used_in_fit=True)
+
+    cepheid_path = ROOT / "data" / "feng2026_cepheid_rotation_curve.csv"
+    if cepheid_path.exists():
+        cep = np.genfromtxt(cepheid_path, delimiter=",", names=True, dtype=None, encoding="utf-8")
+        for row in cep:
+            add_catalog_row(rows, "Feng2026_Cepheids", "Feng et al. 2026", "Gaia DR3 classical Cepheids", "binned circular speed", row["R_kpc"], row["vc_kms"], row["sigma_kms"], "direct_rotation", used_in_fit=False)
+
+    for dataset, source, radius, mass, sigma_mass, tracer, used in [
+        ("Watkins2019_M39p5", "Watkins et al. 2019", 39.5, 0.42e12, 0.065e12, "globular clusters", True),
+        ("Deason2021_M100", "Deason et al. 2021", 100.0, 6.07e11, math.sqrt(0.29**2 + 1.21**2) * 1e11, "halo stars", False),
+    ]:
+        vc = mass_to_vcirc(mass, radius)
+        sig = mass_error_to_v_error(mass, sigma_mass, radius)
+        add_catalog_row(rows, dataset, source, tracer, "enclosed mass converted to circular speed", radius, vc, sig, "enclosed_mass", mass, sigma_mass, used_in_fit=used)
+
+    bird_rows = [
+        ("Bird2022_KG_Jeans_M73", "K giants", "Jeans M(<R)", 73.0, 4.3e11, math.sqrt(0.95**2 + 0.6**2) * 1e11, np.nan),
+        ("Bird2022_BHB_Jeans_M52", "BHB stars", "Jeans M(<R)", 52.0, 4.1e11, math.sqrt(1.2**2 + 0.6**2) * 1e11, np.nan),
+        ("Bird2022_KG_TME_M73", "K giants", "TME M(<R)", 73.0, 4.3e11, math.sqrt(1.1**2 + 0.6**2) * 1e11, np.nan),
+        ("Bird2022_BHB_TME_M52", "BHB stars", "TME M(<R)", 52.0, 3.6e11, math.sqrt(1.6**2 + 0.5**2) * 1e11, np.nan),
+        ("Bird2022_KG_Jeans_M200", "K giants", "Jeans M200 converted at r200", 173.0, 0.55e12, 0.5 * (math.sqrt(0.11**2 + 0.083**2) + math.sqrt(0.15**2 + 0.083**2)) * 1e12, 13.0),
+        ("Bird2022_BHB_Jeans_M200", "BHB stars", "Jeans M200 converted at r200", 211.0, 1.00e12, 0.5 * (math.sqrt(0.33**2 + 0.15**2) + math.sqrt(0.67**2 + 0.15**2)) * 1e12, 38.0),
+        ("Bird2022_KG_TME_M200", "K giants", "TME M200 converted at r200", 162.0, 0.46e12, 0.5 * (0.040 + 0.043) * 1e12, 5.0),
+        ("Bird2022_BHB_TME_M200", "BHB stars", "TME M200 converted at r200", 185.0, 0.67e12, 0.5 * (0.14 + 0.21) * 1e12, 17.0),
+    ]
+    for dataset, tracer, method, radius, mass, sigma_mass, radius_err in bird_rows:
+        vc = mass_to_vcirc(mass, radius)
+        sig = mass_error_to_v_error(mass, sigma_mass, radius, 0.0 if not np.isfinite(radius_err) else radius_err)
+        add_catalog_row(rows, dataset, "Bird et al. 2022", tracer, method, radius, vc, sig, "bird2022_mass", mass, sigma_mass, radius_err, used_in_fit=method in ("Jeans M(<R)", "TME M(<R)"), note="Only summary table values are used; the full binned Fig. 6 profile is not tabulated in the article text.")
+
+    for label, radius, mass, sigma_mass in wang2020_enclosed_compilation():
+        vc = mass_to_vcirc(mass, radius)
+        sig = mass_error_to_v_error(mass, sigma_mass, radius)
+        note = "High-v point (>250 km/s); original source is the named literature entry compiled in Wang et al. 2020 Table A1." if vc > 250.0 else "Secondary compilation; original source encoded in label and in Wang et al. 2020 Table A1."
+        add_catalog_row(rows, label, "Wang et al. 2020 Table A1", "heterogeneous literature compilation", "enclosed mass converted to circular speed", radius, vc, sig, "wang2020_compilation_not_fit", mass, sigma_mass, used_in_fit=False, note=note)
+
+    path = OUT / "fig2_observational_catalog.csv"
+    header = ["dataset", "source_paper", "tracer", "method", "R_kpc", "R_err_kpc", "vc_kms", "sigma_v_kms", "mass_msun", "sigma_mass_msun", "kind", "plotted", "used_in_fit", "note"]
+    with path.open("w", encoding="utf-8") as f:
+        f.write(",".join(header) + "\n")
+        for row in rows:
+            vals = []
+            for key in header:
+                val = row[key]
+                if isinstance(val, str):
+                    vals.append('"' + val.replace('"', '""') + '"')
+                elif isinstance(val, bool):
+                    vals.append("true" if val else "false")
+                elif isinstance(val, float) and np.isfinite(val):
+                    vals.append(f"{val:.8g}")
+                else:
+                    vals.append("")
+            f.write(",".join(vals) + "\n")
     return path
 
 
@@ -515,14 +614,14 @@ def load_environment_hmg(r_line):
 
 def plot_fig2(rot, r_line, models):
     styles = {
-        "Simple MOND": ("#70d66b", "-.", 1.75, 0.58),
-        "Standard MOND": ("#55c7e8", "-.", 1.75, 0.58),
-        "RAR MOND": ("#7188df", "-.", 1.75, 0.58),
-        "STVG": ("#b06ad5", ":", 1.9, 0.58),
-        "CDM NFW": ("#f2a444", "--", 2.0, 0.58),
-        "CDM Einasto": ("#ef6f6f", "--", 2.0, 0.58),
-        "HMG anisotropic": ("#3f9b62", "-", 2.25, 0.64),
-        "HMG epsilon": ("#2a7f52", (0, (6, 2, 1.5, 2)), 2.15, 0.64),
+        "Simple MOND": ("#70d66b", "-.", 1.35, 0.30),
+        "Standard MOND": ("#55c7e8", "-.", 1.35, 0.30),
+        "RAR MOND": ("#7188df", "-.", 1.35, 0.30),
+        "STVG": ("#b06ad5", ":", 1.45, 0.30),
+        "CDM NFW": ("#f2a444", "--", 1.45, 0.30),
+        "CDM Einasto": ("#ef6f6f", "--", 1.45, 0.30),
+        "HMG anisotropic": ("#3f9b62", "-", 1.55, 0.30),
+        "HMG epsilon": ("#2a7f52", (0, (6, 2, 1.5, 2)), 1.55, 0.30),
     }
     plt.rcParams.update(
         {
@@ -558,8 +657,8 @@ def plot_fig2(rot, r_line, models):
     obs_handles = []
     model_handles = [
         Patch(facecolor="#b2df8a", edgecolor="none", alpha=0.24, label="MW-mass weak-lensing analogue"),
-        Line2D([], [], color="0.25", lw=1.1, alpha=0.55, label="McGaugh 2018 MOND MW model"),
-        Line2D([], [], color="#984ea3", lw=1.8, alpha=0.82, label="Portail et al. 2017 inner bar"),
+        Line2D([], [], color="0.25", lw=1.35, alpha=0.32, label="McGaugh 2018 MOND MW model"),
+        Line2D([], [], color="#984ea3", lw=1.35, alpha=0.42, label="Portail et al. 2017 inner bar"),
     ]
 
     r_obs = np.array([row["R_kpc"] for row in rot])
@@ -652,14 +751,14 @@ def plot_fig2(rot, r_line, models):
         )
         obs_handles.append(h)
 
-    mcgaugh_model = load_mcgaugh2018_model_line()
+    mcgaugh_model = extend_mcgaugh2018_model_line(800.0)
     if mcgaugh_model is not None:
         ax.plot(
             mcgaugh_model[:, 0],
             mcgaugh_model[:, 1],
             color="0.25",
-            lw=1.1,
-            alpha=0.55,
+            lw=1.35,
+            alpha=0.32,
             label="McGaugh 2018 MOND MW model",
         )
 
@@ -669,8 +768,8 @@ def plot_fig2(rot, r_line, models):
             portail[:, 0],
             portail[:, 1],
             color="#984ea3",
-            lw=1.8,
-            alpha=0.82,
+            lw=1.35,
+            alpha=0.42,
             label="Portail et al. 2017 inner bar",
         )
     h = ax.errorbar(
@@ -743,14 +842,17 @@ def plot_fig2(rot, r_line, models):
     )
     obs_handles.append(h)
 
-    for label, radius, mass, sigma_mass, color, marker in [
-        (r"Bird 2022 KG Jeans $M(<73)$", 73.0, 4.3e11, math.sqrt(0.95**2 + 0.6**2) * 1e11, "#b2182b", "o"),
-        (r"Bird 2022 BHB Jeans $M(<52)$", 52.0, 4.1e11, math.sqrt(1.2**2 + 0.6**2) * 1e11, "#2166ac", "s"),
-        (r"Bird 2022 KG TME $M(<73)$", 73.0, 4.3e11, math.sqrt(1.1**2 + 0.6**2) * 1e11, "#ef8a62", "o"),
-        (r"Bird 2022 BHB TME $M(<52)$", 52.0, 3.6e11, math.sqrt(1.6**2 + 0.5**2) * 1e11, "#67a9cf", "s"),
+    bird_seen = set()
+    for label, group, radius, mass, sigma_mass, color, marker in [
+        ("Jeans M(<73)", "KG", 73.0, 4.3e11, math.sqrt(0.95**2 + 0.6**2) * 1e11, "#d8a027", "o"),
+        ("Jeans M(<52)", "BHB", 52.0, 4.1e11, math.sqrt(1.2**2 + 0.6**2) * 1e11, "#2ca25f", "s"),
+        ("TME M(<73)", "KG", 73.0, 4.3e11, math.sqrt(1.1**2 + 0.6**2) * 1e11, "#d8a027", "D"),
+        ("TME M(<52)", "BHB", 52.0, 3.6e11, math.sqrt(1.6**2 + 0.5**2) * 1e11, "#2ca25f", "P"),
     ]:
         v = mass_to_vcirc(mass, radius)
         dv = 0.5 * v * sigma_mass / mass
+        legend_label = f"Bird et al. 2022 {group}" if group not in bird_seen else "_nolegend_"
+        bird_seen.add(group)
         h = ax.errorbar(
             [radius],
             [v],
@@ -761,15 +863,16 @@ def plot_fig2(rot, r_line, models):
             mec=color,
             ecolor=color,
             lw=1.0,
-            label=label,
+            label=legend_label,
         )
-        obs_handles.append(h)
+        if legend_label != "_nolegend_":
+            obs_handles.append(h)
 
-    for label, mass, sig_minus, sig_plus, rvir, drvir, color, marker in [
-        (r"Bird 2022 KG Jeans $M_{200}$", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0, "#b2182b", "^"),
-        (r"Bird 2022 BHB Jeans $M_{200}$", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0, 38.0, "#2166ac", "^"),
-        (r"Bird 2022 KG TME $M_{200}$", 0.46e12, 0.040e12, 0.043e12, 162.0, 5.0, "#ef8a62", "P"),
-        (r"Bird 2022 BHB TME $M_{200}$", 0.67e12, 0.14e12, 0.21e12, 185.0, 17.0, "#67a9cf", "P"),
+    for label, group, mass, sig_minus, sig_plus, rvir, drvir, color, marker in [
+        ("Jeans M200", "KG", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0, "#d8a027", "^"),
+        ("Jeans M200", "BHB", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0, 38.0, "#2ca25f", "^"),
+        ("TME M200", "KG", 0.46e12, 0.040e12, 0.043e12, 162.0, 5.0, "#d8a027", "v"),
+        ("TME M200", "BHB", 0.67e12, 0.14e12, 0.21e12, 185.0, 17.0, "#2ca25f", "v"),
     ]:
         vvir = mass_to_vcirc(mass, rvir)
         dv = 0.5 * vvir * math.sqrt((0.5 * (sig_minus + sig_plus) / mass) ** 2 + (drvir / rvir) ** 2)
@@ -784,9 +887,8 @@ def plot_fig2(rot, r_line, models):
             mec=color,
             ecolor=color,
             lw=1.0,
-            label=label,
+            label="_nolegend_",
         )
-        obs_handles.append(h)
 
     wang_points = wang2020_enclosed_compilation()
     wang_r = np.array([p[1] for p in wang_points])
@@ -809,7 +911,7 @@ def plot_fig2(rot, r_line, models):
 
     for name, y in models.items():
         if name.startswith("HMG radial fit"):
-            color, ls, lw, alpha = ("#006d2c", "-", 2.8, 0.9)
+            color, ls, lw, alpha = ("#2a7f52", "-", 1.55, 0.30)
         else:
             color, ls, lw, alpha = styles[name]
         label = name
@@ -870,9 +972,11 @@ def main():
     rot, r_line, models = build_extended_models()
     csv_path = write_curves(r_line, models)
     obs_path = write_complementary_observations()
+    catalog_path = write_observational_catalog()
     fig_path = plot_fig2(rot, r_line, models)
     print(f"wrote {csv_path}")
     print(f"wrote {obs_path}")
+    print(f"wrote {catalog_path}")
     print(f"wrote {fig_path}")
 
 
