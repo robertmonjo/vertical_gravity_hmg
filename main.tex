@@ -1,0 +1,474 @@
+\documentclass[fleqn,usenatbib]{mnras}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+
+\title[Vertical gravity in HMG]{Radial--vertical gravity decoupling in the Milky Way: a hyperconical-gravity response to the Gaia vertical-potential test}
+
+\author[R. Monjo et al.]{
+Robert Monjo$^{1}$\thanks{E-mail: rmonjo@ucm.es}
+\\
+$^{1}$Department of Applied Mathematics, Universidad Complutense de Madrid, Spain
+}
+
+\date{Draft: \today}
+\pubyear{2026}
+
+\begin{document}
+\label{firstpage}
+\pagerange{\pageref{firstpage}--\pageref{lastpage}}
+\maketitle
+
+\begin{abstract}
+Gaia phase-space spiral measurements of the Milky Way vertical potential
+provide a stringent joint test of radial and vertical gravity. We reconstruct
+the comparison of Wang et al. from their public tables and model
+prescriptions, extend the radial audit with original-source Milky Way
+kinematic and enclosed-mass constraints, and add an anisotropic
+hyperconical-modified-gravity (HMG) response. The HMG implementation allows
+the effective neighbourhood scale entering the hyperconical angular factor
+to differ between radial and vertical directions. Its vertical correction is
+applied to the Newtonian restoring force before the potential is
+reconstructed. The final summary figure compares the same radial and vertical
+data layers for all displayed models. In that enlarged diagnostic, the
+constant-neighbourhood HMG branches give reduced chi-squares of 3.55 and
+3.64, compared with 2.49 for CDM Einasto, 3.04 for CDM NFW, and 3.04 for a
+simultaneously refitted Simple-MOND algebraic proxy. The manuscript remains a
+working reconstruction: a publication-grade comparison requires the original
+QUMOND, STVG, and CDM numerical solvers.
+\end{abstract}
+
+\begin{keywords}
+gravitation -- Galaxy: kinematics and dynamics -- Galaxy: disc -- dark matter
+-- methods: numerical
+\end{keywords}
+
+\section{Introduction}
+
+The vertical gravitational field of the Milky Way disc constrains the same
+baryonic distribution that contributes to the rotation curve, but from an
+orthogonal direction. It therefore provides a sharp test of theories in which
+the extra radial acceleration is tied rigidly to the local baryonic field.
+
+\citet{Wang2026VerticalGravity} inferred the vertical potential
+$\Phi_z(R,z)$ from the Gaia phase-space spiral and combined it with a Milky
+Way rotation curve and a broken-exponential stellar disc. Their main result
+is that CDM haloes can fit the radial and vertical constraints simultaneously,
+whereas MOND-like and STVG-like prescriptions are strongly disfavoured.
+Complementary Jeans-based analyses remain less exclusive:
+\citet{LopezCorredoira2025VerticalGaiaDR3} found that spherical haloes,
+MOND-like phenomenology, and even a no-dark-matter Newtonian interpretation
+can remain compatible when tracer-systematic uncertainties are treated
+conservatively.
+
+HMG is relevant to this discussion because its correction is geometric
+rather than a universal local interpolation law. A disc galaxy can naturally
+motivate different effective neighbourhood factors in radial and vertical
+directions. Our aim is to test a minimal anisotropic implementation while
+keeping a careful distinction between reproduced calculations, refitted
+diagnostics, and bibliographic reference curves.
+
+\section{Data and baryonic baseline}
+
+\subsection{Local Wang et al. data}
+
+The local reconstruction uses the tabulated rotation-curve and
+vertical-potential data provided with \citet{Wang2026VerticalGravity}. The
+rotation table provides $R$, $v_c$, observational errors, and total errors.
+The vertical table provides $R_{\rm pot}$, $z$, $\Phi_z$, $\sigma_z$, and
+$\sigma_\Phi$. The local radial-plus-vertical vector contains $N=78$ points.
+
+The three-dimensional baryonic density follows the Wang et al. supplement.
+The stellar disc is the L22 broken-exponential thin-plus-thick disc:
+\begin{equation}
+ \rho_{\rm d}(R,z)=\frac{\Sigma(R)}{2h_z(R)}
+ \exp\left[-\frac{|z|}{h_z(R)}\right],
+\end{equation}
+with flaring scale height
+$h_z(R)=h_{z,\odot}\exp[A_{\rm flare}(R-R_\odot)]$. The gas follows the
+\citet{McMillan2017Mass} form
+\begin{equation}
+ \rho_{\rm gas}(R,z)=\frac{\Sigma_0}{4z_d}
+ \exp\left(-\frac{R_m}{R}-\frac{R}{R_d}\right)
+ {\rm sech}^2\left(\frac{z}{2z_d}\right),
+\end{equation}
+and the bulge is represented by two spherical Gaussian components.
+
+The production calculation uses $f_{\rm gas}=1$. A sensitivity calculation
+with $f_{\rm gas}=1.36$ is retained because it moves the reconstructed CDM
+statistics closer to the Wang et al. figure, but it is not adopted as the
+baseline: the underlying H~I surface density already represents the total gas
+associated with H~I.
+
+\subsection{Extended radial audit}
+
+The upper panel of Fig.~\ref{fig:summary} augments the local rotation curve
+with original-source radial constraints. The accepted radial likelihood
+contains 162 points: the Wang et al. curve; the Cepheid curve of
+\citet{Feng2026CepheidsMWRC}; binned Q1 and Q4 H~I terminal velocities from
+\citet{McClureDickey2016TerminalQ1} and
+\citet{McClureDickey2007TerminalQ4}; the adjusted Gaia/APOGEE series of
+\citet{Eilers2019MWCircularVelocity} as tabulated by
+\citet{McGaugh2019MWSpiralArms}; the solar-circle summary of
+\citet{Reid2019ParallaxesMW}; the globular-cluster constraint of
+\citet{Watkins2019MWGlobularClusters}; the explicit-radius estimate of
+\citet{Deason2021MWMass100}; and tabulated KG/BHB summaries from
+\citet{Bird2022MWMassKGBHB}.
+
+The Wang et al. 2020 repeated-radius compilation
+\citep{Wang2020MWMassReview}, the isolated high-mass entries attributed to
+\citet{Deason2012BrokenDegeneracies}, and approximate digitised KG/BHB
+profiles from Bird et al. Fig.~6 are plotted for context but excluded from
+the fit. This avoids overweighting heterogeneous repeated-radius estimates.
+Mass summaries are converted to equivalent circular speeds only for this
+diagnostic:
+\begin{equation}
+ v_c(R)=\sqrt{\frac{GM(<R)}{R}}.
+\end{equation}
+
+The extended radial solver uses a hybrid Newtonian baryonic curve. Public
+McGaugh bulge--disc--gas components provide the resolved structure for
+$R\leq25\,{\rm kpc}$; a cubic Hermite blend is applied over
+$25<R<45\,{\rm kpc}$; and the L22/Wang baseline is retained beyond
+$45\,{\rm kpc}$. The pale-blue line in Fig.~\ref{fig:summary} is the resulting
+parameter-free $v_N(R)$ translation, not a fitted gravity model. This hybrid
+curve is an explicit radial diagnostic: the vertical solver remains the
+three-dimensional L22/Wang model.
+
+\section{Gravity models}
+
+\subsection{CDM haloes}
+
+The spherical NFW and Einasto halo contributions satisfy
+\begin{equation}
+ v_{\rm h}^2(R)=\frac{GM(<R)}{R}.
+\end{equation}
+Their vertical potentials are obtained by integrating the spherical force
+between $R$ and $\sqrt{R^2+z^2}$. The local reconstruction adjusts stellar
+density scales and halo parameters jointly. For the extended audit, the halo
+parameters are refitted to the 162-point radial vector while their vertical
+curves retain the local reconstruction.
+
+\subsection{MOND proxies}
+
+The Wang et al. calculation uses QUMOND. Here we use algebraic proxies:
+\begin{equation}
+ v_c^2(R)=\nu\!\left[\frac{g_N(R)}{a_0}\right]v_N^2(R).
+\end{equation}
+We evaluate the Simple, Standard, and RAR interpolation functions. These
+curves are useful physical diagnostics but are not substitutes for a
+finite-domain QUMOND reproduction.
+
+Simple MOND is treated explicitly in the final summary: an effective
+baryonic normalisation $\eta_{\rm bar}$ is fitted simultaneously to the
+162 radial constraints and the 44 Wang et al. vertical points. The same
+$\eta_{\rm bar}$ multiplies the adopted radial baryonic baseline and the local
+Newtonian vertical potential:
+\begin{equation}
+ \Phi_{z,{\rm Simple}}(R,z)=
+ \eta_{\rm bar}\,
+ \nu_{\rm Simple}\!\left[\frac{\eta_{\rm bar}g_N(R)}{a_0}\right]
+ \Phi_{z,N}(R,z).
+\end{equation}
+The best value is $\eta_{\rm bar}=0.9689$. Standard MOND and RAR MOND retain
+their local algebraic-proxy stellar-scale fits and are evaluated on the
+enlarged vector without a new global refit.
+
+The green McGaugh curve is different: it is the published Milky Way MOND model
+line of \citet{McGaugh2018PreciseMWRC}, not a newly fitted curve. We reproduce
+it from the public component table and extend its terminal asymptotic branch
+to $800\,{\rm kpc}$. Its radial enhancement is propagated to the local
+Newtonian vertical potential without a vertical adjustment, so its vertical
+$\chi^2$ is an out-of-sample prediction.
+
+\subsection{STVG}
+
+For STVG we use the effective Yukawa form
+\begin{equation}
+ \Phi_{\rm STVG}=(1+\alpha)\Phi_N+\Phi_Y,\qquad
+ (\nabla^2-\mu^2)\Phi_Y=-4\pi G\alpha\rho_b.
+\end{equation}
+The Yukawa kernel is evaluated directly for the extended baryonic density,
+including a Gaussian bulge. A finite cylindrical source grid leaves
+cell-scale numerical ringing below $R\simeq2\,{\rm kpc}$, so only the
+tabulated Yukawa correction is smoothed with a narrow two-sample Gaussian
+kernel before interpolation. The Newtonian baryons and observational points
+are unchanged.
+
+\subsection{Anisotropic HMG}
+
+HMG introduces the angular factor
+\begin{equation}
+ q(x)=\frac{\cos\gamma(x)}{\gamma(x)},
+\end{equation}
+where
+\begin{equation}
+ \sin^2\gamma=\sin^2\gamma_U+
+ \left(\sin^2\gamma_{\rm cen}-\sin^2\gamma_U\right)
+ \frac{|x^2-1|}{x^2+1}.
+\end{equation}
+For direction $i$,
+\begin{equation}
+ x_i=\frac{\sqrt{2}\,v_i}{\epsilon_{H,i}v_H},\qquad
+ v_H=\frac{R}{t_0},
+\end{equation}
+and the neighbourhood parametrisation is
+\begin{equation}
+ \epsilon_{H,i}^2(s_i)=
+ \frac{\rho_{{\rm nei},i}}{\rho_{\rm vac}}+\frac{1}{6}
+ \simeq \frac{2v_i^2}{s_i^3v_H^2}+\frac{1}{6}.
+\end{equation}
+The radial branch uses $v_R=v_N(R)$ and $s_R$. The vertical branch keeps the
+same Newtonian circular-speed scale, $v_z(R,z)\equiv v_N(R)$, but allows an
+independent $s_z$. The radial factor is
+\begin{equation}
+ f_R(R)=\left[1+\frac{2c\,q(x_R)/t_0}{g_N(R)}\right]^{1/2},
+ \qquad v_{\rm HMG}^2=f_Rv_N^2.
+\end{equation}
+The vertical correction is applied to the force,
+\begin{equation}
+ f_z(R,z)=\left[1+\frac{2c\,q(x_z)/t_0}{K_{z,N}(R,z)}\right]^{1/2},
+ \qquad K_{z,{\rm HMG}}=f_zK_{z,N},
+\end{equation}
+before reconstructing the potential:
+\begin{equation}
+ \Phi_{z,{\rm HMG}}=\Phi_{z,N}+
+ \int_0^z[f_z(R,z')-1]K_{z,N}(R,z')\,{\rm d}z'.
+\end{equation}
+
+\section{Likelihood}
+
+For any stated data vector,
+\begin{equation}
+ \chi_\nu^2=\frac{\chi^2_{\rm rot}+\chi^2_{\rm vert}}{N-k}.
+\end{equation}
+The vertical effective uncertainty is the same for every displayed model:
+\begin{equation}
+ \sigma_{\rm eff}^2=\sigma_\Phi^2+
+ [K_{z,{\rm mod}}(R,z)\sigma_z]^2,\qquad
+ K_z=-\frac{\partial\Phi_z}{\partial z}.
+\end{equation}
+The local Wang-style reconstruction has $N=78$. The final summary combines
+162 accepted radial constraints with 44 Wang et al. vertical-potential points,
+giving $N=206$. Reduced chi-squares from these two vectors must not be compared
+without keeping this distinction in view.
+
+\section{Results}
+
+\subsection{Local reconstruction}
+
+Table~\ref{tab:localmodels} records the local $N=78$ reconstruction. It is
+useful for checking the Wang et al. comparison and for defining the inherited
+vertical curves used by models that are not globally refitted in the extended
+audit. The literal $f_{\rm gas}=1$ baseline leaves a residual CDM gap relative
+to the official Wang et al. values. Multiplying the gas by 1.36 improves the
+CDM reproduction but worsens the HMG vertical fit
+(Table~\ref{tab:gassensitivity}).
+
+\begin{table*}
+\centering
+\caption{Local Wang-style reconstruction with $N=78$ and $f_{\rm gas}=1$.
+Thin and thick columns are multiplicative scales relative to the L22
+components. MOND entries are algebraic-proxy fits.}
+\label{tab:localmodels}
+\begin{tabular}{llllr}
+\hline
+Model & Thin scale & Thick scale & Additional parameters & $\chi_\nu^2$\\
+\hline
+Simple MOND & 0.634 & 0.962 & fixed $a_0$ & 3.234\\
+Standard MOND & 1.056 & 1.116 & fixed $a_0$ & 4.473\\
+RAR MOND & 0.662 & 0.974 & fixed $a_0$ & 3.280\\
+STVG & 1.033 & 1.006 & $\alpha=11.32$, $\mu=0.0678$ & 2.883\\
+CDM NFW & 1.185 & 1.022 & $\log\rho=-0.375$, $\log r_s=0.781$ & 2.395\\
+CDM Einasto & 1.174 & 1.017 & $\log\rho=-0.264$, $\log r_s=0.846$, $\alpha=1$ & 2.326\\
+HMG anisotropic $s>1$ & \multicolumn{2}{c}{baseline baryonic scales} &
+$s_R=1.587$, $s_z=300$ & 1.664\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table}
+\centering
+\caption{Gas-normalisation sensitivity of the local reduced chi-square.}
+\label{tab:gassensitivity}
+\begin{tabular}{ccccc}
+\hline
+$f_{\rm gas}$ & HMG $\epsilon$ & HMG $s>1$ & NFW & Einasto\\
+\hline
+1.00 & 1.589 & 1.664 & 2.395 & 2.326\\
+1.36 & 2.986 & 3.107 & 1.924 & 1.857\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Joint radial--vertical summary}
+
+Figure~\ref{fig:summary} is the first and only figure in this draft. Its upper
+panel displays the extended radial audit over $1\leq R\leq800\,{\rm kpc}$
+using a $\log(1+R)$ abscissa. The lower panels show the Wang et al. vertical
+potential at nine radii. Every lower-panel observation has capped horizontal
+and vertical error bars; the pale-red band shows observational uncertainty
+only. The curves are extended across the complete displayed $z$ range.
+
+Table~\ref{tab:extendedmodels} records the model parameters and joint
+statistics. The refitted Simple-MOND proxy gives $\eta_{\rm bar}=0.9689$ and
+$\chi_\nu^2=3.04$. CDM Einasto remains the best displayed extended model with
+$\chi_\nu^2=2.49$. The unconstrained and $s>1$ HMG neighbourhood branches give
+3.55 and 3.64 respectively. A constant direct-$\epsilon_{H,R}$ HMG branch is
+retained only as a non-plotted failure-mode control
+(Table~\ref{tab:hmgcontrols}).
+
+\begin{figure*}
+ \centering
+ \includegraphics[width=\textwidth]{figures/fig3_joint_radial_vertical_hmg.png}
+ \caption{Joint radial--vertical Milky Way summary. The upper panel shows the
+ accepted radial likelihood data, complementary comparison layers, the adopted
+ baryonic $v_N$ baseline, and the fitted or evaluated gravity models. The
+ lower panels show the Wang et al. vertical-potential measurements at nine
+ radii. Capped bars represent horizontal and vertical observational
+ uncertainties; pale-red bands show the observational-only vertical
+ uncertainty. Legend values are reduced chi-squares on the enlarged $N=206$
+ vector. McGaugh 2018 MOND is a fixed bibliographic radial model propagated
+ vertically without refitting.}
+ \label{fig:summary}
+\end{figure*}
+
+\begin{table*}
+\centering
+\caption{Extended-radius model audit used in Fig.~\ref{fig:summary}. Radial
+parameters are fitted or evaluated on the accepted 162-point vector. The last
+column adds the 44 Wang et al. vertical points. Logarithmic halo parameters
+are the base-10 local-density and scale-radius variables used internally.}
+\label{tab:extendedmodels}
+\begin{tabular}{llllr}
+\hline
+Model & Radial parameters & Vertical treatment & $\chi^2_{\rm rot}$ &
+$\chi_\nu^2$\\
+\hline
+Simple MOND & $\eta_{\rm bar}=0.9689$, fixed $a_0$ & simultaneous fit & 491.14 & 3.04\\
+Standard MOND & fixed $a_0$ & inherited local proxy fit & 5915.81 & 29.59\\
+RAR MOND & fixed $a_0$ & inherited local proxy fit & 499.98 & 2.96\\
+STVG & $\alpha=7.573$, $\mu=0.0678$ fixed & inherited local curve & 11572.78 & 57.62\\
+CDM NFW & $\log\rho=-0.514$, $\log r_s=1.271$ & inherited local curve & 438.86 & 3.04\\
+CDM Einasto & $\log\rho=-0.480$, $\log r_s=1.146$, $\alpha=0.407$ & inherited local curve & 331.82 & 2.49\\
+McGaugh 2018 MOND & published radial line & propagated, no vertical fit & 603.27 & 9.51\\
+HMG anisotropic $s$ & $s_R=0.403$ & $s_z=0.01$ & 611.47 & 3.55\\
+HMG anisotropic $s>1$ & $s_R=2.480$ & $s_z=300$ & 630.84 & 3.64\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table}
+\centering
+\caption{Non-plotted HMG radial controls on the same 162-point vector.}
+\label{tab:hmgcontrols}
+\begin{tabular}{lrr}
+\hline
+Control & Best parameter & $\chi^2_{\rm rot}$\\
+\hline
+constant $\epsilon_{H,R}$ & 57.896 & 4585.26\\
+constant $s_R$ & 0.403 & 611.33\\
+constant $s_R>1$ & 2.480 & 630.84\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table*}
+\centering
+\caption{Canonical observational groups displayed in Fig.~\ref{fig:summary}.
+The full row-level catalogue is machine readable.}
+\label{tab:catalogue}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\hline
+Plot group & Primary source & Quantity & Fit role\\
+\hline
+Wang et al. 2026 RC & \citet{Wang2026VerticalGravity} & $v_c(R)$ & radial fit\\
+H~I terminal velocities & \citet{McClureDickey2007TerminalQ4}; \citet{McClureDickey2016TerminalQ1} & binned $v_c(R)$ & radial fit\\
+Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWSpiralArms} & adjusted $v_c(R)$ & radial fit\\
+Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$ & radial fit\\
+Solar circle & \citet{Reid2019ParallaxesMW} & $v_c(R_0)$ & radial fit\\
+Halo masses & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & masses converted to $v_c$ & explicit summaries in radial fit\\
+Bird KG/BHB digitised profiles & \citet{Bird2022MWMassKGBHB} Fig.~6 & approximate $v_c(R)$ & comparison only\\
+Deason high-mass entries & \citet{Deason2012BrokenDegeneracies}; \citet{Wang2020MWMassReview} Table~A1 & masses converted to $v_c$ & comparison only\\
+Wang et al. 2020 compilation & \citet{Wang2020MWMassReview} & masses converted to $v_c$ & comparison only\\
+\hline
+\end{tabular}
+}
+\end{table*}
+
+\section{Discussion}
+
+The enlarged radial--vertical comparison should be interpreted as a
+diagnostic audit, not as final Bayesian evidence. It mixes direct circular
+speeds with carefully selected explicit-radius halo summaries and keeps
+heterogeneous literature compilations visible but outside the fit. It is
+nevertheless useful because the same accepted vector is applied to all
+displayed radial branches.
+
+The refitted Simple-MOND result illustrates the radial--vertical tension
+cleanly. Its simultaneous fit improves the radial contribution relative to
+the previously spliced diagnostic, but the shared baryonic normalisation also
+raises the vertical penalty. CDM avoids this rigidity by placing radial
+support in a quasi-spherical halo. HMG can partly evade it through an
+anisotropic neighbourhood response, although the fitted constant-$s$
+branches still require a more physical environmental prescription to recover
+a clean outer Newtonian return.
+
+The remaining CDM reproduction gap is also informative. With
+$f_{\rm gas}=1$, the local NFW and Einasto reduced chi-squares remain above the
+official Wang et al. values. The $f_{\rm gas}=1.36$ sensitivity run improves
+them, but the original gas source does not justify adopting that factor as
+the baseline. The difference may reflect an unreported baryonic convention,
+details of the original Poisson solver, or the original sampling pipeline.
+
+\section{Conclusions}
+
+\begin{enumerate}
+\item We reconstruct the Wang et al. Milky Way radial--vertical comparison
+from public tables and model prescriptions, using $f_{\rm gas}=1$ as the
+literal baseline.
+\item We extend the radial audit to 162 accepted original-source constraints
+and retain additional literature-compilation layers for visual context only.
+\item Simple MOND is now fitted simultaneously to the enlarged radial and
+vertical vectors through a shared effective baryonic normalisation,
+$\eta_{\rm bar}=0.9689$, giving $\chi_\nu^2=3.04$.
+\item The displayed constant-neighbourhood HMG branches give
+$\chi_\nu^2=3.55$ and 3.64 on the enlarged $N=206$ vector. A direct constant
+$\epsilon_{H,R}$ radial branch performs poorly and is retained only as a
+non-plotted diagnostic control.
+\item A publication-grade comparison still requires the original
+QUMOND/STVG/CDM solvers and an explicitly environmental HMG prescription for
+the outer Milky Way and Local-Group transition.
+\end{enumerate}
+
+\section*{Data availability}
+
+The scripts, tables, and figure are included in the project directory. The
+row-level radial catalogue is stored in
+\texttt{data/fig2\_observational\_catalog.csv}; the hybrid baryonic baseline
+and its representative source comparison are stored in
+\texttt{data/fig2\_hybrid\_baryonic\_vn.csv} and
+\texttt{data/fig2\_baryonic\_baseline\_comparison.csv}. The final joint
+statistics and the simultaneous Simple-MOND fit are stored in
+\texttt{data/fig3\_cached\_joint\_chi2\_summary.csv} and
+\texttt{data/fig3\_simple\_mond\_joint\_fit\_summary.csv}. The figure is
+generated by \texttt{scripts/make\_fig3\_cached\_joint.py}. Public McGaugh
+model files are available at \url{https://astroweb.case.edu/ssm/models/}.
+
+\section*{Acknowledgements}
+
+This is a working draft prepared for internal development of the HMG vertical
+gravity comparison.
+
+\bibliographystyle{mnras}
+\bibliography{references}
+
+\label{lastpage}
+\end{document}
