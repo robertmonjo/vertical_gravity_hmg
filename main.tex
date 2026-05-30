@@ -36,10 +36,10 @@ the effective neighbourhood scale entering the hyperconical angular factor
 to differ between radial and vertical directions. Its vertical correction is
 applied to the Newtonian restoring force before the potential is
 reconstructed. The final summary figure compares the same radial and vertical
-data layers for all displayed models. In that enlarged diagnostic, the
-constant-neighbourhood HMG branches give reduced chi-squares of 3.55 and
-3.64, compared with 2.49 for CDM Einasto, 3.04 for CDM NFW, and 3.04 for a
-simultaneously refitted Simple-MOND algebraic proxy. The manuscript remains a
+data layers for all displayed models. The enlarged-vector reduced chi-squares
+are reported as audit statistics rather than as new global fits, because most
+vertical curves retain their local reconstruction while radial branches are
+evaluated or refitted on the extended data vector. The manuscript remains a
 working reconstruction: a publication-grade comparison requires the original
 QUMOND, STVG, and CDM numerical solvers.
 \end{abstract}
@@ -165,20 +165,15 @@ We evaluate the Simple, Standard, and RAR interpolation functions. These
 curves are useful physical diagnostics but are not substitutes for a
 finite-domain QUMOND reproduction.
 
-Simple MOND is treated explicitly in the final summary: an effective
-baryonic normalisation $\eta_{\rm bar}$ is fitted simultaneously to the
-162 radial constraints and the 44 Wang et al. vertical points. The same
-$\eta_{\rm bar}$ multiplies the adopted radial baryonic baseline and the local
-Newtonian vertical potential:
-\begin{equation}
- \Phi_{z,{\rm Simple}}(R,z)=
- \eta_{\rm bar}\,
- \nu_{\rm Simple}\!\left[\frac{\eta_{\rm bar}g_N(R)}{a_0}\right]
- \Phi_{z,N}(R,z).
-\end{equation}
-The best value is $\eta_{\rm bar}=0.9689$. Standard MOND and RAR MOND retain
-their local algebraic-proxy stellar-scale fits and are evaluated on the
-enlarged vector without a new global refit.
+Simple, Standard, and RAR MOND retain their local algebraic-proxy stellar-scale
+fits and are evaluated on the enlarged vector without a new global refit. We
+do not introduce an additional effective baryonic normalisation in the
+extended audit: such a rescaling would mix the hybrid radial baseline with
+the L22/Wang three-dimensional vertical solver and would no longer be a
+faithful Wang-style comparison. In the original Wang et al. Fig.~1, the
+reported reduced chi-squares are 3.94, 4.21, and 3.90 for Simple, Standard,
+and RAR MOND, respectively. Their similarity is an important benchmark for
+our algebraic-proxy reconstruction.
 
 The green McGaugh curve is different: it is the published Milky Way MOND model
 line of \citet{McGaugh2018PreciseMWRC}, not a newly fitted curve. We reproduce
@@ -275,20 +270,23 @@ CDM reproduction but worsens the HMG vertical fit
 \centering
 \caption{Local Wang-style reconstruction with $N=78$ and $f_{\rm gas}=1$.
 Thin and thick columns are multiplicative scales relative to the L22
-components. MOND entries are algebraic-proxy fits.}
+components. MOND entries are algebraic-proxy fits. The last column reproduces
+the values printed in Wang et al. Fig.~1 and is the appropriate benchmark for
+their original QUMOND/STVG/CDM solvers.}
 \label{tab:localmodels}
-\begin{tabular}{llllr}
+\begin{tabular}{llllrr}
 \hline
-Model & Thin scale & Thick scale & Additional parameters & $\chi_\nu^2$\\
+Model & Thin scale & Thick scale & Additional parameters & Our proxy
+$\chi_\nu^2$ & Wang Fig.~1 $\chi_\nu^2$\\
 \hline
-Simple MOND & 0.634 & 0.962 & fixed $a_0$ & 3.234\\
-Standard MOND & 1.056 & 1.116 & fixed $a_0$ & 4.473\\
-RAR MOND & 0.662 & 0.974 & fixed $a_0$ & 3.280\\
-STVG & 1.033 & 1.006 & $\alpha=11.32$, $\mu=0.0678$ & 2.883\\
-CDM NFW & 1.185 & 1.022 & $\log\rho=-0.375$, $\log r_s=0.781$ & 2.395\\
-CDM Einasto & 1.174 & 1.017 & $\log\rho=-0.264$, $\log r_s=0.846$, $\alpha=1$ & 2.326\\
+Simple MOND & 0.634 & 0.962 & fixed $a_0$ & 3.234 & 3.94\\
+Standard MOND & 1.056 & 1.116 & fixed $a_0$ & 4.473 & 4.21\\
+RAR MOND & 0.662 & 0.974 & fixed $a_0$ & 3.280 & 3.90\\
+STVG & 1.033 & 1.006 & $\alpha=11.32$, $\mu=0.0678$ & 2.883 & 1.58\\
+CDM NFW & 1.185 & 1.022 & $\log\rho=-0.375$, $\log r_s=0.781$ & 2.395 & 1.27\\
+CDM Einasto & 1.174 & 1.017 & $\log\rho=-0.264$, $\log r_s=0.846$, $\alpha=1$ & 2.326 & 1.22\\
 HMG anisotropic $s>1$ & \multicolumn{2}{c}{baseline baryonic scales} &
-$s_R=1.587$, $s_z=300$ & 1.664\\
+$s_R=1.587$, $s_z=300$ & 1.664 & --\\
 \hline
 \end{tabular}
 \end{table*}
@@ -316,13 +314,13 @@ potential at nine radii. Every lower-panel observation has capped horizontal
 and vertical error bars; the pale-red band shows observational uncertainty
 only. The curves are extended across the complete displayed $z$ range.
 
-Table~\ref{tab:extendedmodels} records the model parameters and joint
-statistics. The refitted Simple-MOND proxy gives $\eta_{\rm bar}=0.9689$ and
-$\chi_\nu^2=3.04$. CDM Einasto remains the best displayed extended model with
-$\chi_\nu^2=2.49$. The unconstrained and $s>1$ HMG neighbourhood branches give
-3.55 and 3.64 respectively. A constant direct-$\epsilon_{H,R}$ HMG branch is
-retained only as a non-plotted failure-mode control
-(Table~\ref{tab:hmgcontrols}).
+Table~\ref{tab:extendedmodels} records the parameters and enlarged-vector
+audit statistics. These are not global-fit model rankings. In particular,
+Simple MOND returns to its fixed-$a_0$ proxy branch and gives
+$\chi_\nu^2=3.29$ on the enlarged diagnostic. CDM Einasto gives 2.49, while
+the unconstrained and $s>1$ HMG neighbourhood branches give 3.55 and 3.64.
+A constant direct-$\epsilon_{H,R}$ HMG branch is retained only as a
+non-plotted failure-mode control (Table~\ref{tab:hmgcontrols}).
 
 \begin{figure*}
  \centering
@@ -343,7 +341,9 @@ retained only as a non-plotted failure-mode control
 \centering
 \caption{Extended-radius model audit used in Fig.~\ref{fig:summary}. Radial
 parameters are fitted or evaluated on the accepted 162-point vector. The last
-column adds the 44 Wang et al. vertical points. Logarithmic halo parameters
+column adds the 44 Wang et al. vertical points. These are audit statistics:
+most vertical curves retain the local reconstruction while radial branches
+are evaluated or refitted on the extended vector. Logarithmic halo parameters
 are the base-10 local-density and scale-radius variables used internally.}
 \label{tab:extendedmodels}
 \begin{tabular}{llllr}
@@ -351,7 +351,7 @@ are the base-10 local-density and scale-radius variables used internally.}
 Model & Radial parameters & Vertical treatment & $\chi^2_{\rm rot}$ &
 $\chi_\nu^2$\\
 \hline
-Simple MOND & $\eta_{\rm bar}=0.9689$, fixed $a_0$ & simultaneous fit & 491.14 & 3.04\\
+Simple MOND & fixed $a_0$ & inherited local proxy fit & 566.97 & 3.29\\
 Standard MOND & fixed $a_0$ & inherited local proxy fit & 5915.81 & 29.59\\
 RAR MOND & fixed $a_0$ & inherited local proxy fit & 499.98 & 2.96\\
 STVG & $\alpha=7.573$, $\mu=0.0678$ fixed & inherited local curve & 11572.78 & 57.62\\
@@ -412,14 +412,16 @@ heterogeneous literature compilations visible but outside the fit. It is
 nevertheless useful because the same accepted vector is applied to all
 displayed radial branches.
 
-The refitted Simple-MOND result illustrates the radial--vertical tension
-cleanly. Its simultaneous fit improves the radial contribution relative to
-the previously spliced diagnostic, but the shared baryonic normalisation also
-raises the vertical penalty. CDM avoids this rigidity by placing radial
-support in a quasi-spherical halo. HMG can partly evade it through an
-anisotropic neighbourhood response, although the fitted constant-$s$
-branches still require a more physical environmental prescription to recover
-a clean outer Newtonian return.
+The MOND benchmark illustrates the radial--vertical tension cleanly. In the
+original Wang et al. likelihood, Simple, Standard, and RAR MOND are all
+strongly disfavoured and have similar reduced chi-squares. Our algebraic
+proxies are not a replacement for the authors' QUMOND solver, and the
+enlarged-vector audit statistics must not be mistaken for official global
+fits. CDM avoids the same rigidity by placing radial support in a
+quasi-spherical halo. HMG can partly evade it through an anisotropic
+neighbourhood response, although the fitted constant-$s$ branches still
+require a more physical environmental prescription to recover a clean outer
+Newtonian return.
 
 The remaining CDM reproduction gap is also informative. With
 $f_{\rm gas}=1$, the local NFW and Einasto reduced chi-squares remain above the
@@ -436,9 +438,9 @@ from public tables and model prescriptions, using $f_{\rm gas}=1$ as the
 literal baseline.
 \item We extend the radial audit to 162 accepted original-source constraints
 and retain additional literature-compilation layers for visual context only.
-\item Simple MOND is now fitted simultaneously to the enlarged radial and
-vertical vectors through a shared effective baryonic normalisation,
-$\eta_{\rm bar}=0.9689$, giving $\chi_\nu^2=3.04$.
+\item Simple MOND is evaluated without an extra radial-only or hybrid
+normalisation parameter. The original Wang et al. QUMOND benchmark gives
+$\chi_\nu^2=3.94$, close to Standard MOND (4.21) and RAR MOND (3.90).
 \item The displayed constant-neighbourhood HMG branches give
 $\chi_\nu^2=3.55$ and 3.64 on the enlarged $N=206$ vector. A direct constant
 $\epsilon_{H,R}$ radial branch performs poorly and is retained only as a
@@ -456,10 +458,9 @@ row-level radial catalogue is stored in
 and its representative source comparison are stored in
 \texttt{data/fig2\_hybrid\_baryonic\_vn.csv} and
 \texttt{data/fig2\_baryonic\_baseline\_comparison.csv}. The final joint
-statistics and the simultaneous Simple-MOND fit are stored in
-\texttt{data/fig3\_cached\_joint\_chi2\_summary.csv} and
-\texttt{data/fig3\_simple\_mond\_joint\_fit\_summary.csv}. The figure is
-generated by \texttt{scripts/make\_fig3\_cached\_joint.py}. Public McGaugh
+statistics are stored in
+\texttt{data/fig3\_cached\_joint\_chi2\_summary.csv}. The figure is generated
+by \texttt{scripts/make\_fig3\_cached\_joint.py}. Public McGaugh
 model files are available at \url{https://astroweb.case.edu/ssm/models/}.
 
 \section*{Acknowledgements}
