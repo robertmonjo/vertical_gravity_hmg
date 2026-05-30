@@ -4,6 +4,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
+from scipy.interpolate import PchipInterpolator
+from scipy.optimize import minimize, minimize_scalar
 
 from reproduce_fig1_fit import (
     C_KMS,
@@ -16,13 +18,14 @@ from reproduce_fig1_fit import (
     cached_arrays,
     component_grid,
     component_predictions,
+    halo_v2_phi,
     hmg_angular_q_from_x,
     model_arrays_cdm,
     model_arrays_hmg,
     model_arrays_mond_proxy,
     stvg_effective_grid,
 )
-from run_comparisons import FIG_DIR, G, bulge_accel_components, parse_tex_tables
+from run_comparisons import A0_KMS2_PER_KPC, FIG_DIR, G, bulge_accel_components, parse_tex_tables
 
 
 ROOT = Path(__file__).resolve().parent
@@ -369,6 +372,133 @@ def load_mcgaugh2018_model_line():
     return load_mcgaugh2019_section("model line", 2)
 
 
+def load_mcgaugh2018_components():
+    path = EXT / "MW2018model.dat"
+    if not path.exists():
+        return None
+    rows = []
+    with path.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split()
+            if len(parts) >= 7:
+                rows.append([float(x) for x in parts[:7]])
+    if not rows:
+        return None
+    return np.asarray(rows, dtype=float)
+
+
+def mcgaugh_rar_from_components():
+    comp = load_mcgaugh2018_components()
+    if comp is None:
+        return None
+    r = comp[:, 0]
+    vbulge = comp[:, 1]
+    vgas = comp[:, 2]
+    vdisk = comp[:, 3]
+    vbar2 = vbulge * vbulge + vdisk * vdisk + vgas * np.abs(vgas)
+    gbar = np.maximum(vbar2 / r, 1e-30)
+    gobs = gbar / (1.0 - np.exp(-np.sqrt(gbar / A0_KMS2_PER_KPC)))
+    return np.column_stack([r, np.sqrt(np.maximum(r * gobs, 0.0)), np.sqrt(np.maximum(vbar2, 0.0)), comp[:, 5]])
+
+
+def hybrid_baryonic_v2(r_line, l22_v2):
+    """Use McGaugh's public radial baryons where tabulated, with L22 outside.
+
+    The vertical calculation remains L22 because the McGaugh table is radial
+    only.  This hybrid is therefore an explicit radial diagnostic, not a new
+    three-dimensional baryonic density model.
+    """
+    comp = mcgaugh_rar_from_components()
+    if comp is None:
+        return np.asarray(l22_v2, dtype=float)
+    r_mc, vbar = comp[:, 0], comp[:, 2]
+    l22_v2 = np.asarray(l22_v2, dtype=float)
+    mc_v2 = np.interp(r_line, r_mc, vbar, left=vbar[0], right=vbar[-1]) ** 2
+    # McGaugh resolves the inner baryonic structure much better. L22 is the
+    # consistent three-dimensional continuation used by the vertical solver.
+    # Blend over the outer disc to avoid a synthetic splice feature.
+    weight = np.ones_like(r_line)
+    weight[r_line >= 45.0] = 0.0
+    mid = (r_line > 25.0) & (r_line < 45.0)
+    t = (r_line[mid] - 25.0) / 20.0
+    weight[mid] = 1.0 - (3.0 * t * t - 2.0 * t * t * t)
+    out = weight * mc_v2 + (1.0 - weight) * l22_v2
+    return out
+
+
+def mond_from_v2(r_line, v2_n, kind):
+    gbar = np.maximum(v2_n / r_line, 1e-30)
+    if kind == "simple":
+        nu = 0.5 + np.sqrt(0.25 + A0_KMS2_PER_KPC / gbar)
+    elif kind == "standard":
+        y = gbar / A0_KMS2_PER_KPC
+        nu = np.sqrt(0.5 + 0.5 * np.sqrt(1.0 + 4.0 / np.maximum(y * y, 1e-30)))
+    elif kind == "rar":
+        nu = 1.0 / (1.0 - np.exp(-np.sqrt(gbar / A0_KMS2_PER_KPC)))
+    else:
+        raise ValueError(kind)
+    return np.sqrt(np.maximum(v2_n * nu, 0.0))
+
+
+def fit_radial_reference_models(r_line, v2_n, stvg_fixed, rot):
+    obs, _ = collect_radial_fit_constraints(rot)
+    rr, vv, ss = obs[:, 0], obs[:, 1], obs[:, 2]
+
+    def chi_curve(curve):
+        pred = np.interp(rr, r_line, curve)
+        return float(np.sum(((pred - vv) / ss) ** 2))
+
+    alpha0 = STVG_THETA[2]
+    delta_stvg = stvg_fixed * stvg_fixed - v2_n
+
+    def stvg_curve(alpha):
+        return np.sqrt(np.maximum(v2_n + (alpha / alpha0) * delta_stvg, 0.0))
+
+    stvg_res = minimize_scalar(lambda alpha: chi_curve(stvg_curve(alpha)), bounds=(0.05, 40.0), method="bounded")
+
+    def cdm_curve(model, theta):
+        v2_h, _ = halo_v2_phi(
+            [{"R_kpc": float(r)} for r in r_line],
+            [{"R_kpc": 8.178, "z_kpc": 0.0}],
+            model,
+            theta,
+        )
+        return np.sqrt(np.maximum(v2_n + v2_h, 0.0))
+
+    nfw_res = minimize(
+        lambda theta: chi_curve(cdm_curve("nfw", theta)),
+        np.array([-0.38, 0.80]),
+        method="L-BFGS-B",
+        bounds=[(-3.0, 1.0), (0.0, 2.3)],
+    )
+    ein_res = minimize(
+        lambda theta: chi_curve(cdm_curve("einasto", theta)),
+        np.array([-0.27, 0.99, 0.74]),
+        method="L-BFGS-B",
+        bounds=[(-3.0, 1.0), (0.0, 2.3), (0.05, 1.0)],
+    )
+    curves = {
+        "Simple MOND": mond_from_v2(r_line, v2_n, "simple"),
+        "Standard MOND": mond_from_v2(r_line, v2_n, "standard"),
+        "RAR MOND": mond_from_v2(r_line, v2_n, "rar"),
+        "STVG": stvg_curve(float(stvg_res.x)),
+        "CDM NFW": cdm_curve("nfw", nfw_res.x),
+        "CDM Einasto": cdm_curve("einasto", ein_res.x),
+    }
+    OUT.mkdir(exist_ok=True)
+    with (OUT / "fig2_radial_reference_refits.csv").open("w", encoding="utf-8") as f:
+        f.write("model,chi2,parameters\n")
+        for name in ("Simple MOND", "Standard MOND", "RAR MOND"):
+            f.write(f"{name},{chi_curve(curves[name]):.8g},fixed_a0\n")
+        f.write(f"STVG,{stvg_res.fun:.8g},alpha={float(stvg_res.x):.8g};mu_fixed={STVG_THETA[3]:.8g}\n")
+        f.write(f"CDM NFW,{nfw_res.fun:.8g},logrho={nfw_res.x[0]:.8g};logrs={nfw_res.x[1]:.8g}\n")
+        f.write(f"CDM Einasto,{ein_res.fun:.8g},logrho={ein_res.x[0]:.8g};logrs={ein_res.x[1]:.8g};alpha={ein_res.x[2]:.8g}\n")
+    return curves
+
+
 def extend_mcgaugh2018_model_line(r_max=800.0):
     model = load_mcgaugh2018_model_line()
     if model is None:
@@ -535,16 +665,28 @@ def fit_hmg_radial_variants(r_line, v2_n, rot):
 
 
 def densify_inner_models(r_line, models):
-    r_dense = np.unique(np.r_[np.geomspace(1.0, 10.0, 260), np.geomspace(10.0, 800.0, 260)])
+    r_dense = np.unique(
+        np.r_[
+            np.geomspace(1.0, 5.0, 520),
+            np.geomspace(5.0, 10.0, 260),
+            np.geomspace(10.0, 800.0, 260),
+        ]
+    )
     out = {}
     for name, y in models.items():
-        out[name] = np.interp(r_dense, r_line, y)
+        y = np.asarray(y, dtype=float)
+        if len(y) != len(r_line):
+            out[name] = np.interp(r_dense, r_line[: len(y)], y)
+        else:
+            out[name] = PchipInterpolator(r_line, y, extrapolate=True)(r_dense)
     return r_dense, out
 
 
 def build_extended_models():
     rot, vert = parse_tex_tables()
-    r_line = np.geomspace(1.0, 800.0, 280)
+    r_line = np.unique(
+        np.geomspace(1.0, 800.0, 280)
+    )
     rot_line = [
         {
             "R_kpc": float(r),
@@ -588,8 +730,27 @@ def build_extended_models():
         ),
     )
 
-    v2_n_line = thin[0] + thick[0] + gas_bulge[0]
+    v2_l22_line = thin[0] + thick[0] + gas_bulge[0]
+    v2_n_line = hybrid_baryonic_v2(r_line, v2_l22_line)
     hmg_fits = fit_hmg_radial_variants(r_line, v2_n_line, rot)
+    radial_refits = fit_radial_reference_models(r_line, v2_n_line, stvg[0], rot)
+    mcgaugh_rar = mcgaugh_rar_from_components()
+    if mcgaugh_rar is not None:
+        mc_r = mcgaugh_rar[:, 0]
+        mc_rar = mcgaugh_rar[:, 1]
+        mc_pub = mcgaugh_rar[:, 3]
+        common = (mc_r >= 1.0) & (mc_r <= 152.3)
+        rms = float(np.sqrt(np.mean((mc_rar[common] - mc_pub[common]) ** 2)))
+        inner = (mc_r >= 1.0) & (mc_r <= 10.0)
+        rms_inner = float(np.sqrt(np.mean((mc_rar[inner] - mc_pub[inner]) ** 2)))
+        with (OUT / "fig2_mcgaugh_rar_reconstruction.csv").open("w", encoding="utf-8") as f:
+            f.write("R_kpc,vc_rar_from_public_components,vc_baryonic,vc_published_model\n")
+            for r, vc_rar, vc_bar, vc_pub in mcgaugh_rar:
+                f.write(f"{r:.8g},{vc_rar:.8g},{vc_bar:.8g},{vc_pub:.8g}\n")
+        with (OUT / "fig2_mcgaugh_rar_reconstruction_summary.csv").open("w", encoding="utf-8") as f:
+            f.write("range,RMS_kms\n")
+            f.write(f"1_152kpc,{rms:.8g}\n")
+            f.write(f"1_10kpc,{rms_inner:.8g}\n")
     print(
         f"HMG all-observed radial fit: epsilon={hmg_fits['epsilon']['best']:.6g}, "
         f"chi2={hmg_fits['epsilon']['chi2']:.3g}, n={hmg_fits['epsilon']['n']}; "
@@ -597,53 +758,50 @@ def build_extended_models():
     )
 
     models = {
-        "Simple MOND": model_arrays_mond_proxy(
-            rot_line,
-            vert_dummy,
-            thin,
-            thick,
-            gas_bulge,
-            "simple",
-            MOND_FIT_PARAMS["Simple MOND"]["thin"],
-            MOND_FIT_PARAMS["Simple MOND"]["thick"],
-        )[0],
-        "Standard MOND": model_arrays_mond_proxy(
-            rot_line,
-            vert_dummy,
-            thin,
-            thick,
-            gas_bulge,
-            "standard",
-            MOND_FIT_PARAMS["Standard MOND"]["thin"],
-            MOND_FIT_PARAMS["Standard MOND"]["thick"],
-        )[0],
-        "RAR MOND": model_arrays_mond_proxy(
-            rot_line,
-            vert_dummy,
-            thin,
-            thick,
-            gas_bulge,
-            "rar",
-            MOND_FIT_PARAMS["RAR MOND"]["thin"],
-            MOND_FIT_PARAMS["RAR MOND"]["thick"],
-        )[0],
-        "STVG": stvg[0],
-        "CDM NFW": model_arrays_cdm(rot_line, vert_dummy, thin, thick, gas_bulge, "nfw", NFW_THETA)[0],
-        "CDM Einasto": model_arrays_cdm(rot_line, vert_dummy, thin, thick, gas_bulge, "einasto", EINASTO_THETA)[0],
+        "Simple MOND": radial_refits["Simple MOND"],
+        "Standard MOND": radial_refits["Standard MOND"],
+        "RAR MOND": radial_refits["RAR MOND"],
+        "STVG": radial_refits["STVG"],
+        "CDM NFW": radial_refits["CDM NFW"],
+        "CDM Einasto": radial_refits["CDM Einasto"],
         rf"HMG anis. $\epsilon_R={hmg_fits['epsilon']['best']:.1f}$, $\epsilon_Z={HMG_EPSILON_Z_FIG2:g}$": hmg_fits["epsilon"]["curve"],
         rf"HMG anis. $s_R={hmg_fits['s_R']['best']:.3f}$, $s_Z={HMG_S_Z_FIG2:g}$": hmg_fits["s_R"]["curve"],
     }
     r_plot, models_plot = densify_inner_models(r_line, models)
-    return rot, r_plot, models_plot
+    baryon_plot = PchipInterpolator(r_line, np.sqrt(np.maximum(v2_n_line, 0.0)), extrapolate=True)(r_plot)
+    return rot, r_plot, models_plot, baryon_plot
 
 
 def write_curves(r_line, models):
     OUT.mkdir(exist_ok=True)
     path = OUT / "fig2_extended_radial_curves.csv"
+    safe_names = {
+        "Simple MOND": "Simple_MOND",
+        "Standard MOND": "Standard_MOND",
+        "RAR MOND": "RAR_MOND",
+        "STVG": "STVG",
+        "CDM NFW": "CDM_NFW",
+        "CDM Einasto": "CDM_Einasto",
+    }
+    for name in models:
+        if name.startswith("HMG anis.") and "\\epsilon" in name:
+            safe_names[name] = "HMG_anis_epsilon"
+        elif name.startswith("HMG anis.") and "s_R" in name:
+            safe_names[name] = "HMG_anis_s"
     with path.open("w", encoding="utf-8") as f:
-        f.write("R_kpc," + ",".join(models) + "\n")
+        f.write("R_kpc," + ",".join(safe_names[name] for name in models) + "\n")
         for i, r in enumerate(r_line):
             f.write(f"{r:.8g}," + ",".join(f"{models[name][i]:.8g}" for name in models) + "\n")
+    return path
+
+
+def write_baryonic_curve(r_line, baryon_vn):
+    OUT.mkdir(exist_ok=True)
+    path = OUT / "fig2_hybrid_baryonic_vn.csv"
+    with path.open("w", encoding="utf-8") as f:
+        f.write("R_kpc,vN_kms\n")
+        for r, vn in zip(r_line, baryon_vn):
+            f.write(f"{r:.8g},{vn:.8g}\n")
     return path
 
 
@@ -655,11 +813,10 @@ def load_environment_hmg(r_line):
     return np.interp(r_line, data["R_kpc"], data["vc_HMG_environment"])
 
 
-def plot_fig2(rot, r_line, models):
+def plot_fig2(rot, r_line, models, baryon_vn):
     styles = {
         "Simple MOND": ("#70d66b", "-.", 1.35, 0.30),
         "Standard MOND": ("#55c7e8", "-.", 1.35, 0.30),
-        "RAR MOND": ("#7188df", "-.", 1.35, 0.30),
         "STVG": ("#b06ad5", ":", 1.45, 0.30),
         "CDM NFW": ("#f2a444", "--", 1.45, 0.30),
         "CDM Einasto": ("#ef6f6f", "--", 1.45, 0.30),
@@ -670,11 +827,11 @@ def plot_fig2(rot, r_line, models):
             "axes.labelsize": 15,
             "xtick.labelsize": 12,
             "ytick.labelsize": 12,
-            "legend.fontsize": 7.0,
+            "legend.fontsize": 8.4,
         }
     )
 
-    fig, ax = plt.subplots(figsize=(11.4, 7.9))
+    fig, ax = plt.subplots(figsize=(12.6, 7.6))
     ax.set_xscale("function", functions=(np.log1p, np.expm1))
     ax.set_xlim(1.0, 800.0)
     ax.set_ylim(0.0, 300.0)
@@ -684,13 +841,25 @@ def plot_fig2(rot, r_line, models):
 
     obs_handles = []
     model_handles = [
-        Line2D([], [], color="0.25", lw=1.35, alpha=0.32, label="McGaugh 2018 MOND MW model"),
-        Line2D([], [], color="#984ea3", lw=1.35, alpha=0.42, label="Portail et al. 2017 inner bar"),
+        Line2D([], [], color="#238b45", lw=1.8, alpha=0.48, label="McGaugh 2018 MOND MW model"),
     ]
+    baryon_line, = ax.plot(r_line, baryon_vn, color="#3182bd", lw=3.2, alpha=0.22, label=r"Observed baryonic mass ($v_N$)")
+    obs_handles.append(baryon_line)
 
     r_obs = np.array([row["R_kpc"] for row in rot])
     vc_obs = np.array([row["vc_kms"] for row in rot])
     sig_obs = np.array([row["sigma_total_kms"] for row in rot])
+    order_obs = np.argsort(r_obs)
+    band = ax.fill_between(
+        r_obs[order_obs],
+        vc_obs[order_obs] - sig_obs[order_obs],
+        vc_obs[order_obs] + sig_obs[order_obs],
+        color="#ff9999",
+        alpha=0.22,
+        lw=0,
+        label="Wang et al. 2026 (Obs. Err.)",
+    )
+    obs_handles.append(band)
     h = ax.errorbar(r_obs, vc_obs, yerr=sig_obs, fmt="o", ms=4.0, color="black", ecolor="black", lw=1.0, label="Wang et al. 2026 RC")
     obs_handles.append(h)
     cepheid_path = ROOT / "data" / "feng2026_cepheid_rotation_curve.csv"
@@ -783,22 +952,12 @@ def plot_fig2(rot, r_line, models):
         ax.plot(
             mcgaugh_model[:, 0],
             mcgaugh_model[:, 1],
-            color="0.25",
-            lw=1.35,
-            alpha=0.32,
+            color="#238b45",
+            lw=1.8,
+            alpha=0.48,
             label="McGaugh 2018 MOND MW model",
         )
 
-    portail = load_mcgaugh2019_portail_inner()
-    if portail is not None:
-        ax.plot(
-            portail[:, 0],
-            portail[:, 1],
-            color="#984ea3",
-            lw=1.35,
-            alpha=0.42,
-            label="Portail et al. 2017 inner bar",
-        )
     h = ax.errorbar(
         [8.15],
         [236.0],
@@ -869,41 +1028,17 @@ def plot_fig2(rot, r_line, models):
     )
     obs_handles.append(h)
 
-    bird_seen = set()
-    for label, group, radius, mass, sigma_mass, color, marker in [
-        ("Jeans M(<73)", "KG", 73.0, 4.3e11, math.sqrt(0.95**2 + 0.6**2) * 1e11, "#d8a027", "o"),
-        ("Jeans M(<52)", "BHB", 52.0, 4.1e11, math.sqrt(1.2**2 + 0.6**2) * 1e11, "#2ca25f", "s"),
-        ("TME M(<73)", "KG", 73.0, 4.3e11, math.sqrt(1.1**2 + 0.6**2) * 1e11, "#d8a027", "D"),
-        ("TME M(<52)", "BHB", 52.0, 3.6e11, math.sqrt(1.6**2 + 0.5**2) * 1e11, "#2ca25f", "P"),
-    ]:
-        v = mass_to_vcirc(mass, radius)
-        dv = 0.5 * v * sigma_mass / mass
-        legend_label = f"Bird et al. 2022 {group}" if group not in bird_seen else "_nolegend_"
-        bird_seen.add(group)
-        h = ax.errorbar(
-            [radius],
-            [v],
-            yerr=[dv],
-            fmt=marker,
-            ms=5.6,
-            mfc="white",
-            mec=color,
-            ecolor=color,
-            lw=1.0,
-            label=legend_label,
-        )
-        if legend_label != "_nolegend_":
-            obs_handles.append(h)
-
     bird_digitized_seen = set()
     for dataset, tracer, method, radius, vc, sig, _ in bird2022_digitized_fig6_points():
         group = "KG" if tracer == "K giants" else "BHB"
         is_tme = "TME" in method
         color = "#d8a027" if group == "KG" else "#2ca25f"
         marker = "o" if group == "KG" else "s"
-        mfc = "white" if is_tme else color
-        label = f"Bird et al. 2022 {group} digitized Fig. 6" if group not in bird_digitized_seen else "_nolegend_"
-        bird_digitized_seen.add(group)
+        mfc = color if is_tme else "white"
+        kind = "TME" if is_tme else "Jeans"
+        key = (group, kind)
+        label = f"Bird et al. 2022 {group} {kind}" if key not in bird_digitized_seen else "_nolegend_"
+        bird_digitized_seen.add(key)
         h = ax.errorbar(
             [radius],
             [vc],
@@ -979,6 +1114,8 @@ def plot_fig2(rot, r_line, models):
         obs_handles.append(h)
 
     for name, y in models.items():
+        if name == "RAR MOND":
+            continue
         if name.startswith("HMG anis."):
             if "epsilon" in name or "\\epsilon" in name:
                 color, ls, lw, alpha = ("0.50", "-", 3.0, 0.34)
@@ -1002,11 +1139,13 @@ def plot_fig2(rot, r_line, models):
         title="Observed data",
         loc="upper left",
         bbox_to_anchor=(0.035, 0.995),
-        ncol=2,
+        ncol=3,
         frameon=False,
         handlelength=2.3,
+        handletextpad=0.45,
         columnspacing=0.8,
-        labelspacing=0.38,
+        labelspacing=0.27,
+        borderaxespad=0.0,
     )
     obs_leg._legend_box.align = "left"
     model_leg = fig.legend(
@@ -1015,14 +1154,16 @@ def plot_fig2(rot, r_line, models):
         title="Fitted models",
         loc="upper right",
         bbox_to_anchor=(0.995, 0.995),
-        ncol=2,
+        ncol=1,
         frameon=False,
         handlelength=2.6,
-        columnspacing=0.8,
-        labelspacing=0.38,
+        handletextpad=0.45,
+        columnspacing=0.75,
+        labelspacing=0.27,
+        borderaxespad=0.0,
     )
     model_leg._legend_box.align = "left"
-    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.105, top=0.705)
+    fig.subplots_adjust(left=0.075, right=0.99, bottom=0.105, top=0.73)
     path = FIG_DIR / "fig2_extended_radial_hmg.png"
     fig.savefig(path, dpi=180)
     plt.close(fig)
@@ -1030,12 +1171,14 @@ def plot_fig2(rot, r_line, models):
 
 
 def main():
-    rot, r_line, models = build_extended_models()
+    rot, r_line, models, baryon_vn = build_extended_models()
     csv_path = write_curves(r_line, models)
+    baryon_path = write_baryonic_curve(r_line, baryon_vn)
     obs_path = write_complementary_observations()
     catalog_path = write_observational_catalog()
-    fig_path = plot_fig2(rot, r_line, models)
+    fig_path = plot_fig2(rot, r_line, models, baryon_vn)
     print(f"wrote {csv_path}")
+    print(f"wrote {baryon_path}")
     print(f"wrote {obs_path}")
     print(f"wrote {catalog_path}")
     print(f"wrote {fig_path}")

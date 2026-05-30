@@ -297,8 +297,9 @@ rotation-curve compilation. We show the range
 $1\le R\le800\,{\rm kpc}$: below $\sim1\,{\rm kpc}$ the circular-speed
 interpretation is strongly model-dependent, and the present HMG calculation is
 not a self-consistent nuclear/bar-region solution. The model curves are
-therefore densely interpolated over $1<R<10\,{\rm kpc}$, rather than
-extrapolated to a formal origin. This is not a continuation of the Gaia disc
+therefore evaluated on a non-uniform grid that becomes progressively denser
+towards $R=1\,{\rm kpc}$, rather than extrapolated to a formal origin. This is
+not a continuation of the Gaia disc
 rotation curve: beyond the optical disc, the available Milky Way information
 comes mostly from inferred mass constraints. In the inner and outer disc we add, as an
 independent original-source check, the Gaia DR3 classical-Cepheid rotation
@@ -310,8 +311,7 @@ fourth-quadrant H I terminal-velocity curves of
 \citet{McClureDickey2016TerminalQ1} and
 \citet{McClureDickey2007TerminalQ4}, the APOGEE/Gaia circular-speed points of
 \citet{Eilers2019MWCircularVelocity} as tabulated with the adjustment of
-\citet{McGaugh2019MWSpiralArms}, the inner-bar dynamical model of
-\citet{Portail2017BulgeBar}, the solar-circle summary point of
+\citet{McGaugh2019MWSpiralArms}, the solar-circle summary point of
 \citet{Reid2019ParallaxesMW}, the globular-cluster enclosed-mass estimate of
 \citet{Watkins2019MWGlobularClusters}, and the K-giant and
 blue-horizontal-branch enclosed-mass and virial-mass estimates of
@@ -350,7 +350,7 @@ derived external comparison rather than a direct Milky-Way constraint. The
 grey region marks the transition to the M31/Local-Group regime, where a
 one-body Milky Way circular-velocity interpretation is no longer appropriate.
 
-The grey McGaugh curve is a published MOND Milky-Way model line, not an
+The green McGaugh curve is a published MOND Milky-Way model line, not an
 independent observation. We therefore keep it with the model/reference curves.
 We checked that the public McGaugh component table \texttt{MW2018model.dat}
 reproduces the published line when the radial-acceleration relation is applied
@@ -360,19 +360,40 @@ $1<R<152\,{\rm kpc}$ and $0.018\,{\rm km\,s^{-1}}$ over
 $1<R<10\,{\rm kpc}$. The plotted extension to $800\,{\rm kpc}$ uses the
 terminal asymptotic MOND branch of that reproduced public model, rather than
 fitting a new outer-halo law.
+For the radial diagnostic we use a common hybrid Newtonian baryonic baseline:
+the public McGaugh bulge--disc--gas components at $R\le25\,{\rm kpc}$, a smooth
+transition over $25<R<45\,{\rm kpc}$, and the Li et al. baryonic baseline
+beyond $45\,{\rm kpc}$. This retains the resolved inner-disc structure while
+preserving the outer baseline used in the Wang et al. reconstruction. The
+thick pale-blue line plots the resulting $v_N(R)$ directly as ``observed
+baryonic mass'': it is a parameter-free translation of the adopted baryonic
+mass model, not a fitted gravity model. This hybrid radial construction is a
+diagnostic compromise; a fully self-consistent three-dimensional density
+model would also rebuild the vertical baryonic potential from the same
+components.
 For HMG we show only two anisotropic families: a direct
 $(\epsilon_{H,R},\epsilon_{H,z})$ variant and a neighbourhood
 $(s_R,s_z)$ variant. In Fig.~\ref{fig:extendedradial} only the radial
-parameters are constrained by the plotted radial data, using the same baryonic
-Newtonian curve as in Fig.~\ref{fig:comparison}; the vertical parameters are
+parameters are constrained by the plotted radial data, using the common hybrid
+Newtonian curve; the vertical parameters are
 shown in the legend to keep the notation aligned with the later vertical
-comparison. The direct-$\epsilon$ option gives $\epsilon_{H,R}=489.2$ with
-$\chi^2=2262$ for 162 fitted constraints, whereas the best constant-$s_R$
-variant gives $s_R=0.766$ with $\chi^2=5176$. This comparison is diagnostic,
+comparison. The direct-$\epsilon$ option gives $\epsilon_{H,R}=57.78$ with
+$\chi^2=4588$ for 162 fitted constraints, whereas the best constant-$s_R$
+variant gives $s_R=0.404$ with $\chi^2=612$. This comparison is diagnostic,
 not a replacement for the radial-plus-vertical fit: it shows that this
-particular constant-$s_R$ implementation cannot simultaneously absorb the disc
-and halo-scale radial information, while a direct $\epsilon_{H,R}$ can trace
-the data more closely but loses the clean neighbourhood interpretation.
+particular constant-$\epsilon_{H,R}$ implementation cannot simultaneously
+absorb the disc and halo-scale radial information, while the constant-$s_R$
+branch traces the accepted radial data more closely but has $s_R<1$ and thus
+does not retain the clean $s>1$ neighbourhood interpretation.
+
+The adjustable radial families are refitted against the same accepted
+162-point radial likelihood vector. The algebraic MOND branches instead remain
+parameter-free predictions once $v_N(R)$ and $a_0$ are fixed. For STVG the
+radial amplitude is refitted while its Yukawa scale is retained from the
+Fig.~\ref{fig:comparison} reconstruction. The RAR-MOND prediction remains in
+the numerical results but is omitted from Fig.~\ref{fig:extendedradial}
+because it is visually almost degenerate with Simple MOND. The restricted
+inner-bar Portail curve is also omitted from this extended radial figure.
 
 \begin{table*}
 \centering
@@ -400,11 +421,12 @@ Wang et al. 2020 compilation & \citet{Wang2020MWMassReview} & explicit-radius ma
 \begin{figure*}
  \centering
  \includegraphics[width=\textwidth]{figures/fig2_extended_radial_hmg.png}
- \caption{Extended radial diagnostic. Published non-HMG model curves use the
- parameters fitted in Fig.~\ref{fig:comparison}; the two thick pale-grey HMG
- curves show the direct-$\epsilon$ and neighbourhood-$s$ anisotropic variants
- after refitting their radial parameter to the plotted Milky-Way radial
- constraints. The $x$-axis uses a $\log(1+R)$ mapping, is shown over
+ \caption{Extended radial diagnostic. The adjustable radial families are
+ evaluated or refitted against the same accepted Milky-Way radial likelihood
+ vector. The two thick pale-grey HMG curves show the direct-$\epsilon$ and
+ neighbourhood-$s$ anisotropic variants. The thick pale-blue curve is the
+ parameter-free Newtonian circular speed of the adopted hybrid baryonic
+ baseline. The $x$-axis uses a $\log(1+R)$ mapping, is shown over
  $1\le R\le800\,{\rm kpc}$, and uses a denser interpolation over
  $1<R<10\,{\rm kpc}$.
  Inner black points are the Wang et al. rotation data; magenta
@@ -414,8 +436,7 @@ Wang et al. 2020 compilation & \citet{Wang2020MWMassReview} & explicit-radius ma
  \citet{McClureDickey2007TerminalQ4} and are binned in $0.15\,{\rm kpc}$ bins,
  with the intra-bin dispersion used as an empirical error bar; the teal squares show the adjusted
  APOGEE/Gaia points from \citet{Eilers2019MWCircularVelocity} as tabulated by
- \citet{McGaugh2019MWSpiralArms}; and the purple curve shows the inner-bar
- model of \citet{Portail2017BulgeBar}. Open symbols show inferred outer Milky
+ \citet{McGaugh2019MWSpiralArms}. Open symbols show inferred outer Milky
  Way mass constraints converted to equivalent circular speeds, including
  \citet{Watkins2019MWGlobularClusters}, \citet{Bird2022MWMassKGBHB}, and
  selected explicit-radius entries compiled by \citet{Wang2020MWMassReview}.
@@ -425,18 +446,20 @@ Wang et al. 2020 compilation & \citet{Wang2020MWMassReview} & explicit-radius ma
  et al. profile markers include approximate digitised points from their
  Fig.~6; all literature-compilation and digitised profile points are shown
  for comparison, not used in the HMG radial refit.
- The grey McGaugh
- curve is the MOND Milky-Way model of \citet{McGaugh2018PreciseMWRC}, included
- only as a published model reference and extended to $800\,{\rm kpc}$ using
- its asymptotic outer branch.}
+ The green McGaugh
+curve is the MOND Milky-Way model of \citet{McGaugh2018PreciseMWRC}, included
+only as a published model reference and extended to $800\,{\rm kpc}$ using
+ its asymptotic outer branch. RAR MOND is retained in the numerical comparison
+ but omitted graphically because it is visually close to Simple MOND.}
  \label{fig:extendedradial}
 \end{figure*}
 
 \subsection{Joint radial--vertical diagnostic}
 
-Figure~\ref{fig:jointdiagnostic} combines the radial prediction table of
-Fig.~\ref{fig:extendedradial} with the vertical-potential panels of
-Fig.~\ref{fig:comparison}. This is a cached joint diagnostic rather than a new
+Figure~\ref{fig:jointdiagnostic} embeds the generated
+Fig.~\ref{fig:extendedradial} PNG unchanged as its upper panel and combines it
+with the vertical-potential panels of Fig.~\ref{fig:comparison}. This is a
+cached joint diagnostic rather than a new
 full MCMC exploration: the radial curves are read directly from
 Fig.~\ref{fig:extendedradial}, the vertical curves are the
 Fig.~\ref{fig:comparison} predictions, and the quoted $\chi_\nu^2$ values are
@@ -458,10 +481,10 @@ $z=1.05\,{\rm kpc}$, not direct $\Phi_z(z)$ points. Including them in the same
 nine potential panels would require an extra integration or local force model.
 
 With the present cached predictions, the joint diagnostic gives
-$\chi_\nu^2=124.2$ for Simple MOND, $208.6$ for Standard MOND, $131.4$ for
-RAR MOND, $70.3$ for STVG, $5.52$ for CDM NFW, $13.60$ for CDM Einasto,
-$9.51$ for the fixed McGaugh MOND model, and $11.62$ for the current
-anisotropic HMG $\epsilon$ curve. These large values should not be read as final model
+$\chi_\nu^2=3.29$ for Simple MOND, $29.59$ for Standard MOND, $2.96$ for
+RAR MOND, $58.31$ for STVG, $3.04$ for CDM NFW, $2.49$ for CDM Einasto,
+$9.51$ for the fixed McGaugh MOND model, and $23.01$ for the current
+anisotropic HMG $\epsilon$ curve. These values should not be read as final model
 evidences, because the radial data vector now includes many additional
 outer-disc and halo-scale constraints. They are useful, however, in separating
 failure modes: McGaugh's published MOND radial curve performs relatively well
@@ -472,11 +495,13 @@ radial re-adjustment over the extended halo range.
 \begin{figure*}
  \centering
  \includegraphics[width=\textwidth]{figures/fig3_joint_radial_vertical_hmg.png}
- \caption{Cached joint radial--vertical diagnostic. The upper panel uses the
- Fig.~\ref{fig:extendedradial} radial prediction table over
+ \caption{Cached joint radial--vertical diagnostic. The upper panel is the
+ generated Fig.~\ref{fig:extendedradial} PNG embedded unchanged over
  $1\le R\le800\,{\rm kpc}$; lower panels reproduce the Wang et al.
  vertical-potential constraints at the same nine Gaia radii used in
- Fig.~\ref{fig:comparison}. Legend values are recomputed joint
+ Fig.~\ref{fig:comparison}, extend every model curve over the full displayed
+ $z$ range, and show the observational-only uncertainty as a pale-red band.
+ Legend values are recomputed joint
  $\chi_\nu^2$ values using the enlarged radial data vector and the Wang et al.
  $\Phi_z$ points. The McGaugh curve is fixed by the published radial MOND
  model and is not re-fitted.}
