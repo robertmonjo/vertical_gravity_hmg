@@ -180,13 +180,13 @@ def hmg_epsilon_model(rot, vert, thin, thick, gas_bulge, eps_r, eps_z):
     q_z = hmg_angular_q_from_x(x_z)
     k_n = vertical_force_from_phi(ph_n, rv, zv)
     extra_z = 2.0 * C_KMS / T0_KPC_PER_KMS * q_z
-    fz = np.sqrt(1.0 + extra_z / np.maximum(k_n, 1e-12))
+    k_hmg = np.sqrt(k_n * k_n + extra_z * k_n)
     dphi = np.zeros_like(ph_n)
     for radius in sorted(set(rv)):
         idx = np.where(np.abs(rv - radius) < 1e-8)[0]
         order = idx[np.argsort(zv[idx])]
         z = zv[order]
-        dk = ((fz - 1.0) * k_n)[order]
+        dk = (k_hmg - k_n)[order]
         cum = np.zeros_like(z)
         for i in range(1, len(z)):
             cum[i] = cum[i - 1] + 0.5 * (dk[i] + dk[i - 1]) * (z[i] - z[i - 1])

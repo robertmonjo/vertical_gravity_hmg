@@ -235,15 +235,21 @@ independent $s_z$. The radial factor is
  f_R(R)=\left[1+\frac{2c\,q(x_R)/t_0}{g_N(R)}\right]^{1/2},
  \qquad v_{\rm HMG}^2=f_Rv_N^2.
 \end{equation}
-The vertical correction is applied to the force,
+The vertical correction is applied to the force magnitude.  Writing
+$k_{z,N}\equiv|K_{z,N}|$, the regular form is
 \begin{equation}
- f_z(R,z)=\left[1+\frac{2c\,q(x_z)/t_0}{K_{z,N}(R,z)}\right]^{1/2},
- \qquad K_{z,{\rm HMG}}=f_zK_{z,N},
+ k_{z,{\rm HMG}}=
+ \left[k_{z,N}^2+\frac{2c\,q(x_z)}{t_0}k_{z,N}\right]^{1/2}.
 \end{equation}
-before reconstructing the potential:
+Equivalently, away from the mid-plane one may define
+$f_z=k_{z,{\rm HMG}}/k_{z,N}$ and write
+$K_{z,{\rm HMG}}=f_zK_{z,N}$.  The regular form above is preferable because
+the multiplicative factor alone is formally singular at $z=0$, whereas the
+physical corrected force tends continuously to zero.  We then reconstruct
+the potential from the force magnitude:
 \begin{equation}
  \Phi_{z,{\rm HMG}}=\Phi_{z,N}+
- \int_0^z[f_z(R,z')-1]K_{z,N}(R,z')\,{\rm d}z'.
+ \int_0^{|z|}[k_{z,{\rm HMG}}(R,z')-k_{z,N}(R,z')]\,{\rm d}z'.
 \end{equation}
 
 \section{Likelihood}

@@ -421,8 +421,8 @@ def model_arrays_hmg(rot, vert, thin, thick, gas_bulge):
     q_z = hmg_angular_q_from_x(x_z)
     k_z_n = vertical_force_from_phi(ph_n, Rv, zv)
     extra_vertical = 2.0 * C_KMS / T0_KPC_PER_KMS * q_z
-    fz = np.sqrt(1.0 + extra_vertical / k_z_n)
-    phi = ph_n + integrate_delta_force((fz - 1.0) * k_z_n, Rv, zv)
+    k_z_hmg = np.sqrt(k_z_n * k_z_n + extra_vertical * k_z_n)
+    phi = ph_n + integrate_delta_force(k_z_hmg - k_z_n, Rv, zv)
     return vc, phi
 
 

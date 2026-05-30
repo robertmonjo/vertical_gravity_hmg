@@ -221,11 +221,11 @@ def write_observational_catalog():
     if cepheid_path.exists():
         cep = np.genfromtxt(cepheid_path, delimiter=",", names=True, dtype=None, encoding="utf-8")
         for row in cep:
-            add_catalog_row(rows, "Feng2026_Cepheids", "Feng et al. 2026", "Gaia DR3 classical Cepheids", "binned circular speed", row["R_kpc"], row["vc_kms"], row["sigma_kms"], "direct_rotation", used_in_fit=False)
+            add_catalog_row(rows, "Feng2026_Cepheids", "Feng et al. 2026", "Gaia DR3 classical Cepheids", "binned circular speed", row["R_kpc"], row["vc_kms"], row["sigma_kms"], "direct_rotation", used_in_fit=True)
 
     for dataset, source, radius, mass, sigma_mass, tracer, used in [
         ("Watkins2019_M39p5", "Watkins et al. 2019", 39.5, 0.42e12, 0.065e12, "globular clusters", True),
-        ("Deason2021_M100", "Deason et al. 2021", 100.0, 6.07e11, math.sqrt(0.29**2 + 1.21**2) * 1e11, "halo stars", False),
+        ("Deason2021_M100", "Deason et al. 2021", 100.0, 6.07e11, math.sqrt(0.29**2 + 1.21**2) * 1e11, "halo stars", True),
     ]:
         vc = mass_to_vcirc(mass, radius)
         sig = mass_error_to_v_error(mass, sigma_mass, radius)
@@ -610,16 +610,10 @@ def collect_radial_fit_constraints(rot):
     # the HMG radial refit to avoid overweighting heterogeneous literature
     # estimates at R=50/100 kpc.
 
-    for label, mass, sig_minus, sig_plus, rvir, drvir in [
-        ("Bird2022_KG_Jeans_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0),
-        ("Bird2022_BHB_Jeans_M200", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0, 38.0),
-        ("Bird2022_KG_TME_M200", 0.46e12, 0.040e12, 0.043e12, 162.0, 5.0),
-        ("Bird2022_BHB_TME_M200", 0.67e12, 0.14e12, 0.21e12, 185.0, 17.0),
-    ]:
-        vc = mass_to_vcirc(mass, rvir)
-        sig_mass = 0.5 * (sig_minus + sig_plus)
-        sig_v = mass_error_to_v_error(mass, sig_mass, rvir, drvir)
-        rows.append((rvir, vc, sig_v, label))
+    # Bird et al. M200 values remain plotted as visual controls.  They are not
+    # local M(<R) observations: both M200 and r200 are halo-model summaries, so
+    # treating them as independent circular-speed points would overconstrain
+    # the extended radial likelihood.
 
     out = np.array([(r, v, max(sig, 3.0)) for r, v, sig, _ in rows if 1.0 <= r <= 800.0], dtype=float)
     return out, rows

@@ -113,8 +113,9 @@ def curves(Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, s_r, s_z):
     q_z = hmg_angular_q_from_x(x_z)
     k_z_n = vertical_force_from_phi(phi_n, Rv, zv)
     extra_z = 2.0 * C_KMS / T0_KPC_PER_KMS * q_z
-    f_z = np.sqrt(1.0 + extra_z / k_z_n)
-    phi = phi_n + integrate_delta_force((f_z - 1.0) * k_z_n, Rv, zv)
+    k_z_hmg = np.sqrt(k_z_n * k_z_n + extra_z * k_z_n)
+    f_z = k_z_hmg / np.maximum(k_z_n, 1e-12)
+    phi = phi_n + integrate_delta_force(k_z_hmg - k_z_n, Rv, zv)
     return vc, phi, x_r, x_z, f_z
 
 
