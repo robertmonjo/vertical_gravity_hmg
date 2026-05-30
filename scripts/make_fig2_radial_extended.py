@@ -798,7 +798,6 @@ def build_extended_models():
         "STVG": radial_refits["STVG"],
         "CDM NFW": radial_refits["CDM NFW"],
         "CDM Einasto": radial_refits["CDM Einasto"],
-        rf"HMG anis. $\epsilon_R={hmg_fits['epsilon']['best']:.1f}$, $\epsilon_Z={HMG_EPSILON_Z_FIG2:g}$": hmg_fits["epsilon"]["curve"],
         rf"HMG anis. $s_R={hmg_fits['s_R']['best']:.3f}$, $s_Z={HMG_S_Z_FIG2:g}$": hmg_fits["s_R"]["curve"],
     }
     r_plot, models_plot = densify_inner_models(r_line, models)
@@ -877,14 +876,14 @@ def plot_fig2(rot, r_line, models, baryon_vn):
     plt.rcParams.update(
         {
             "font.size": 12,
-            "axes.labelsize": 15,
-            "xtick.labelsize": 12,
-            "ytick.labelsize": 12,
-            "legend.fontsize": 10.2,
+            "axes.labelsize": 17,
+            "xtick.labelsize": 15,
+            "ytick.labelsize": 15,
+            "legend.fontsize": 12.0,
         }
     )
 
-    fig, ax = plt.subplots(figsize=(12.6, 7.6))
+    fig, ax = plt.subplots(figsize=(12.8, 8.15))
     ax.set_xscale("function", functions=(np.log1p, np.expm1))
     ax.set_xlim(1.0, 850.0)
     ax.set_ylim(0.0, 300.0)
@@ -1193,12 +1192,12 @@ def plot_fig2(rot, r_line, models, baryon_vn):
         title="Observed data",
         loc="upper left",
         bbox_to_anchor=(0.035, 0.995),
-        ncol=3,
+        ncol=2,
         frameon=False,
-        handlelength=2.3,
+        handlelength=2.05,
         handletextpad=0.45,
         columnspacing=0.8,
-        labelspacing=0.27,
+        labelspacing=0.18,
         borderaxespad=0.0,
     )
     obs_leg._legend_box.align = "left"
@@ -1210,14 +1209,14 @@ def plot_fig2(rot, r_line, models, baryon_vn):
         bbox_to_anchor=(0.995, 0.995),
         ncol=1,
         frameon=False,
-        handlelength=2.6,
+        handlelength=2.35,
         handletextpad=0.45,
         columnspacing=0.75,
-        labelspacing=0.27,
+        labelspacing=0.18,
         borderaxespad=0.0,
     )
     model_leg._legend_box.align = "left"
-    fig.subplots_adjust(left=0.075, right=0.965, bottom=0.105, top=0.70)
+    fig.subplots_adjust(left=0.078, right=0.965, bottom=0.112, top=0.60)
     path = FIG_DIR / "fig2_extended_radial_hmg.png"
     fig.savefig(path, dpi=180)
     plt.close(fig)

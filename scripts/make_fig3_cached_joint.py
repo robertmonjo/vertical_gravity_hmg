@@ -8,7 +8,6 @@ from scipy.interpolate import PchipInterpolator
 from scipy.optimize import minimize_scalar
 
 from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line
-from fit_hmg_epsR_epsZ import build_curves as build_hmg_eps_curves
 from fit_hmg_sR_sZ import build_inputs as build_hmg_s_inputs, curves as hmg_s_curves
 from reproduce_fig1_fit import GAS_SCALE, cached_arrays, component_grid, component_predictions, vertical_force_from_phi
 from run_comparisons import FIG_DIR, G, R_SUN, bulge_accel_components, bulge_potential, parse_tex_tables
@@ -25,7 +24,6 @@ MODELS = [
     "CDM NFW",
     "CDM Einasto",
     "McGaugh 2018 MOND",
-    "HMG anis. epsilon",
     "HMG anis. s",
     "HMG anis. s>1",
 ]
@@ -38,7 +36,6 @@ STYLES = {
     "CDM NFW": ("#ff8c00", "--", 2.0, 0.74),
     "CDM Einasto": ("#e41a1c", "--", 2.0, 0.74),
     "McGaugh 2018 MOND": ("#238b45", "-", 1.8, 0.62),
-    "HMG anis. epsilon": ("0.50", "-", 3.0, 0.55),
     "HMG anis. s": ("0.64", (0, (7, 2.5)), 3.0, 0.55),
     "HMG anis. s>1": ("0.42", (0, (1.4, 2.2)), 2.3, 0.50),
 }
@@ -222,9 +219,9 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400, 800])
     ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400", "800"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
-    obs_leg = ax.legend(handles=obs_handles, loc="upper left", bbox_to_anchor=(-0.01, 1.55), ncol=3, frameon=False, title="Observed data", fontsize=7.6, title_fontsize=10.0, handlelength=1.45, columnspacing=1.05)
+    obs_leg = ax.legend(handles=obs_handles, loc="upper left", bbox_to_anchor=(-0.01, 1.34), ncol=4, frameon=False, title="Observed data", fontsize=9.0, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.82, labelspacing=0.18)
     ax.add_artist(obs_leg)
-    ax.legend(handles=model_handles, loc="upper right", bbox_to_anchor=(1.00, 1.55), ncol=1, frameon=False, title="Fitted models", fontsize=7.6, title_fontsize=10.0, handlelength=2.2)
+    ax.legend(handles=model_handles, loc="upper right", bbox_to_anchor=(1.00, 1.34), ncol=1, frameon=False, title="Fitted models", fontsize=9.0, title_fontsize=11.2, handlelength=2.15, handletextpad=0.38, labelspacing=0.18)
 
 
 def main():
@@ -239,7 +236,6 @@ def main():
         "STVG": (r2, fig2["STVG"]),
         "CDM NFW": (r2, fig2["CDM_NFW"]),
         "CDM Einasto": (r2, fig2["CDM_Einasto"]),
-        "HMG anis. epsilon": (r2, fig2["HMG_anis_epsilon"]),
         "HMG anis. s": (r2, fig2["HMG_anis_s"]),
     }
     s_ge1_curve = read_table(OUT / "fig2_hmg_s_ge1_radial_curve.csv")
@@ -247,11 +243,8 @@ def main():
     mc = extend_mcgaugh2018_model_line(800.0)
     radial_curves["McGaugh 2018 MOND"] = (mc[:, 0], mc[:, 1])
 
-    eps_r = fit_parameter("epsilon")
     s_r = fit_parameter("s_R")
     s_r_ge1 = fit_parameter("s_R_ge_1")
-    eps_curves, _eps_score = build_hmg_eps_curves()
-    _vc_eps, phi_eps, *_ = eps_curves(eps_r, math.sqrt(1.0 / 6.0))
     s_inputs = build_hmg_s_inputs()
     _rot_s, _vert_s, Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, *_ = s_inputs
     _vc_s, phi_s, *_ = hmg_s_curves(Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, s_r, 0.01)
@@ -280,7 +273,6 @@ def main():
         "STVG": fig1v["STVG"],
         "CDM NFW": fig1v["CDM_NFW"],
         "CDM Einasto": fig1v["CDM_Einasto"],
-        "HMG anis. epsilon": phi_eps,
         "HMG anis. s": phi_s,
         "HMG anis. s>1": phi_s_ge1,
     }
@@ -298,19 +290,19 @@ def main():
             f.write(f"{label},{r:.8g},{z:.8g},{sigma:.8g},{dsigma:.8g},{sigma_to_kz(sigma):.8g},{sigma_to_kz(dsigma):.8g}\n")
 
     chi = {r[0]: r[-1] for r in rows}
-    plt.rcParams.update({"font.size": 9.5, "axes.labelsize": 10.5, "xtick.labelsize": 8.5, "ytick.labelsize": 8.5, "legend.fontsize": 8.0})
-    fig = plt.figure(figsize=(12.6, 13.0))
+    plt.rcParams.update({"font.size": 12.0, "axes.labelsize": 13.0, "xtick.labelsize": 11.0, "ytick.labelsize": 11.0, "legend.fontsize": 9.0})
+    fig = plt.figure(figsize=(12.8, 12.1))
     gs = fig.add_gridspec(
         3,
         1,
-        height_ratios=[1.28, 0.12, 1.0],
+        height_ratios=[1.26, 0.16, 1.0],
         hspace=0.035,
-        left=0.07,
+        left=0.068,
         right=0.985,
-        bottom=0.055,
-        top=0.985,
+        bottom=0.058,
+        top=0.94,
     )
-    gs_vert = gs[2].subgridspec(3, 3, hspace=0.32, wspace=0.12)
+    gs_vert = gs[2].subgridspec(3, 3, hspace=0.30, wspace=0.12)
     ax = fig.add_subplot(gs[0])
     plot_radial_panel(ax, rot, radial_curves, chi)
     ax_stats = fig.add_subplot(gs[1])
@@ -327,7 +319,7 @@ def main():
         sig = np.array([v["sigma_Phi_kms2"] for v in obs])
         obs_order = np.argsort(zobs)
         axp.fill_between(zobs[obs_order], phiobs[obs_order] - sig[obs_order], phiobs[obs_order] + sig[obs_order], color="#ff9999", alpha=0.24, lw=0)
-        axp.errorbar(zobs, phiobs, yerr=sig, xerr=np.array([v["sigma_z_kpc"] for v in obs]), fmt="o", ms=2.7, color="black", ecolor="0.68", lw=0.6)
+        axp.errorbar(zobs, phiobs, yerr=sig, xerr=np.array([v["sigma_z_kpc"] for v in obs]), fmt="o", ms=3.2, color="black", ecolor="black", elinewidth=0.95, lw=0.95, capsize=0)
         idx = np.where(np.abs(rv - radius) < 1e-8)[0]
         order = idx[np.argsort(zv[idx])]
         for model in MODELS:
@@ -336,14 +328,18 @@ def main():
             pbase = np.r_[0.0, vertical_curves[model][order]]
             zdense = np.linspace(0.0, 1.1, 100)
             pdense = PchipInterpolator(zbase, pbase, extrapolate=True)(zdense)
-            axp.plot(zdense, pdense, color=color, linestyle=ls, lw=1.15 if not model.startswith("HMG") else 1.55, alpha=alpha)
-        axp.set_title(rf"$R={radius:.2f}$", pad=2)
+            axp.plot(zdense, pdense, color=color, linestyle=ls, lw=1.35 if not model.startswith("HMG") else 1.75, alpha=alpha)
+        axp.set_title(rf"$R={radius:.2f}$", pad=2, fontsize=12.5)
         axp.set_xlim(0, 1.12)
         axp.set_ylim(0, 1500)
         if i % 3 == 0:
             axp.set_ylabel(r"$\Phi_z$")
+        else:
+            axp.tick_params(labelleft=False)
         if i // 3 == 2:
             axp.set_xlabel(r"$z$ [kpc]")
+        else:
+            axp.tick_params(labelbottom=False)
         axp.grid(alpha=0.14)
 
     path = FIG_DIR / "fig3_joint_radial_vertical_hmg.png"
