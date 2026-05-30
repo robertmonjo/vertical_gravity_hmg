@@ -610,10 +610,20 @@ def collect_radial_fit_constraints(rot):
     # the HMG radial refit to avoid overweighting heterogeneous literature
     # estimates at R=50/100 kpc.
 
-    # Bird et al. M200 values remain plotted as visual controls.  They are not
-    # local M(<R) observations: both M200 and r200 are halo-model summaries, so
-    # treating them as independent circular-speed points would overconstrain
-    # the extended radial likelihood.
+    # Keep the Bird et al. M200 summaries in the provisional enlarged vector.
+    # They are dynamical halo-model summaries rather than local circular-speed
+    # measurements, so the manuscript reports them separately and flags the
+    # model dependence of the spherical-equivalent translation.
+    for label, mass, sig_minus, sig_plus, rvir, drvir in [
+        ("Bird2022_KG_Jeans_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0),
+        ("Bird2022_BHB_Jeans_M200", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0, 38.0),
+        ("Bird2022_KG_TME_M200", 0.46e12, 0.040e12, 0.043e12, 162.0, 5.0),
+        ("Bird2022_BHB_TME_M200", 0.67e12, 0.14e12, 0.21e12, 185.0, 17.0),
+    ]:
+        vc = mass_to_vcirc(mass, rvir)
+        sig_mass = 0.5 * (sig_minus + sig_plus)
+        sig_v = mass_error_to_v_error(mass, sig_mass, rvir, drvir)
+        rows.append((rvir, vc, sig_v, label))
 
     out = np.array([(r, v, max(sig, 3.0)) for r, v, sig, _ in rows if 1.0 <= r <= 800.0], dtype=float)
     return out, rows

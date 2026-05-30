@@ -144,21 +144,84 @@ three-dimensional L22/Wang model.
 
 \section{Gravity models}
 
+\subsection{Common axisymmetric notation}
+
+Let $\Phi(R,z)$ be an axisymmetric gravitational potential with
+$\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. The two observables probed in this
+work are different derivatives of the same scalar field:
+\begin{equation}
+ v_c^2(R)=
+ R\left.\frac{\partial\Phi}{\partial R}\right|_{z=0},
+ \qquad
+ K_z(R,z)=\frac{\partial\Phi_z}{\partial z}
+          =\frac{\partial\Phi}{\partial z}.
+\end{equation}
+The sign convention for $K_z$ varies in the literature; our likelihood uses
+its magnitude where appropriate. Any admissible axisymmetric model must
+predict one potential and therefore satisfy
+\begin{equation}
+ \frac{\partial K_z}{\partial R}=
+ \frac{\partial}{\partial z}
+ \left(\frac{v_c^2}{R}\right)
+\end{equation}
+away from singular mass layers. This integrability relation is a useful
+guardrail: independently rescaling the radial and vertical forces does not
+in general define a physical gravitational field.
+
+\subsection{Newtonian baryons}
+
+For a baryonic density $\rho_b(R,z)$, the Newtonian potential is defined by
+\begin{equation}
+ \nabla^2\Phi_N=4\pi G\rho_b.
+\end{equation}
+The disc, gas, and bulge components described above are summed at the density
+level before solving for $\Phi_N$. The pale-blue radial line in
+Fig.~\ref{fig:summary} is $v_N^2=R\,\partial_R\Phi_N(R,0)$ and contains no
+gravity-model fit parameter.
+
 \subsection{CDM haloes}
 
-The spherical NFW and Einasto halo contributions satisfy
+The CDM models add a spherical halo potential to the baryonic Newtonian
+potential, $\Phi=\Phi_N+\Phi_{\rm h}$. For any spherical halo,
 \begin{equation}
  v_{\rm h}^2(R)=\frac{GM(<R)}{R}.
 \end{equation}
-Their vertical potentials are obtained by integrating the spherical force
-between $R$ and $\sqrt{R^2+z^2}$. The local reconstruction adjusts stellar
-density scales and halo parameters jointly. For the extended audit, the halo
-parameters are refitted to the 162-point radial vector while their vertical
-curves retain the local reconstruction.
+We consider the NFW density
+\begin{equation}
+ \rho_{\rm NFW}(r)=
+ \frac{\rho_s}{(r/r_s)(1+r/r_s)^2}
+\end{equation}
+and the Einasto density
+\begin{equation}
+ \rho_{\rm Ein}(r)=\rho_s
+ \exp\left\{-\frac{2}{\alpha}
+ \left[\left(\frac{r}{r_s}\right)^\alpha-1\right]\right\}.
+\end{equation}
+Their vertical potentials follow from
+$\Phi_{\rm h}(\sqrt{R^2+z^2})-\Phi_{\rm h}(R)$. The local reconstruction
+adjusts stellar-density scales and halo parameters jointly. The current
+extended figure remains an audit while a common simultaneous refit is being
+implemented.
 
 \subsection{MOND proxies}
 
-The Wang et al. calculation uses QUMOND. Here we use algebraic proxies:
+The Wang et al. calculation uses QUMOND \citep{Milgrom2010QUMOND}. A faithful
+axisymmetric calculation first solves
+\begin{equation}
+ \nabla^2\Phi_N=4\pi G\rho_b
+\end{equation}
+and then
+\begin{equation}
+ \nabla^2\Phi_{\rm Q}=
+ \nabla\!\cdot\!
+ \left[
+ \nu\!\left(\frac{|\nabla\Phi_N|}{a_0}\right)
+ \nabla\Phi_N
+ \right].
+\end{equation}
+The radial and vertical predictions must be derived from the same
+$\Phi_{\rm Q}(R,z)$. For rapid diagnostics only, we also show the algebraic
+mid-plane proxy
 \begin{equation}
  v_c^2(R)=\nu\!\left[\frac{g_N(R)}{a_0}\right]v_N^2(R).
 \end{equation}
@@ -194,17 +257,25 @@ $\chi^2$ is an out-of-sample prediction.
 
 \subsection{STVG}
 
-For STVG we use the effective Yukawa form
+In the weak-field approximation, STVG/MOG yields an effective Newtonian plus
+Yukawa potential \citep{Moffat2006,MoffatRahvar2013}:
 \begin{equation}
  \Phi_{\rm STVG}=(1+\alpha)\Phi_N+\Phi_Y,\qquad
  (\nabla^2-\mu^2)\Phi_Y=-4\pi G\alpha\rho_b.
 \end{equation}
+Equivalently,
+\begin{equation}
+ \Phi_Y(\boldsymbol{x})=
+ G\alpha\!\int\!
+ \frac{\rho_b(\boldsymbol{x}')\,
+ e^{-\mu|\boldsymbol{x}-\boldsymbol{x}'|}}
+ {|\boldsymbol{x}-\boldsymbol{x}'|}\,{\rm d}^3x'.
+\end{equation}
 The Yukawa kernel is evaluated directly for the extended baryonic density,
-including a Gaussian bulge. A finite cylindrical source grid leaves
-cell-scale numerical ringing below $R\simeq2\,{\rm kpc}$, so only the
-tabulated Yukawa correction is smoothed with a narrow two-sample Gaussian
-kernel before interpolation. The Newtonian baryons and observational points
-are unchanged.
+including a Gaussian bulge. Only the tabulated Yukawa correction is smoothed
+with a narrow numerical kernel before interpolation to suppress cell-scale
+ringing below $R\simeq2\,{\rm kpc}$; the baryons and observations are
+unchanged.
 
 \subsection{Anisotropic HMG}
 
@@ -230,7 +301,7 @@ and the neighbourhood parametrisation is
  \simeq \frac{2v_i^2}{s_i^3v_H^2}+\frac{1}{6}.
 \end{equation}
 For a central approximately spherical system, the published HMG derivation
-gives the radial centrifugal acceleration
+\citep{MonjoBanik2025RAR} gives the radial centrifugal acceleration
 \begin{equation}
  a_{\rm C}(r)\simeq
  \left[a_N^2(r)+a_N(r)\frac{2c}{\gamma_0(r)t_0}\right]^{1/2},
@@ -280,10 +351,13 @@ The vertical effective uncertainty is the same for every displayed model:
  [K_{z,{\rm mod}}(R,z)\sigma_z]^2,\qquad
  K_z=-\frac{\partial\Phi_z}{\partial z}.
 \end{equation}
-The local Wang-style reconstruction has $N=78$. The final summary combines
-162 accepted radial constraints with 44 Wang et al. vertical-potential points,
-giving $N=206$. Reduced chi-squares from these two vectors must not be compared
-without keeping this distinction in view.
+The local Wang-style reconstruction has $N=78$. The enlarged provisional
+summary combines 162 radial entries with 44 Wang et al. vertical-potential
+points, giving $N=206$. The radial entries are not all measurements of the
+same primitive observable: Appendix~\ref{app:observables} separates direct
+kinematic constraints from tracer-model summaries. Reduced chi-squares from
+different vectors or likelihood levels must not be compared without keeping
+this distinction in view.
 
 \section{Results}
 
@@ -357,14 +431,15 @@ the unconstrained and $s>1$ HMG neighbourhood branches give 3.55 and 3.64.
  \centering
  \includegraphics[width=\textwidth]{figures/fig3_joint_radial_vertical_hmg.png}
  \caption{Joint radial--vertical Milky Way summary. The upper panel shows the
- accepted radial likelihood data, complementary comparison layers, the adopted
+ selected radial-audit data, complementary comparison layers, the adopted
  baryonic $v_N$ baseline, and the fitted or evaluated gravity models. The
  lower panels show the Wang et al. vertical-potential measurements at nine
  radii. Capped bars represent horizontal and vertical observational
  uncertainties; pale-red bands show the observational-only vertical
  uncertainty. Legend values are reduced chi-squares on the enlarged $N=206$
  vector. McGaugh 2018 MOND is a fixed bibliographic radial model propagated
- vertically without refitting.}
+ vertically without refitting. The anisotropic HMG branches are
+ phenomenological diagnostics pending a common axisymmetric potential.}
  \label{fig:summary}
 \end{figure*}
 
@@ -411,7 +486,8 @@ H~I terminal velocities & \citet{McClureDickey2007TerminalQ4}; \citet{McClureDic
 Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWSpiralArms} & adjusted $v_c(R)$ & radial fit\\
 Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$ & radial fit\\
 Solar circle & \citet{Reid2019ParallaxesMW} & $v_c(R_0)$ & radial fit\\
-Halo-mass summaries & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & inferred $M(<R)$; spherical-equivalent $v_c$ shown & explicit-radius extension only\\
+Halo $M(<R)$ summaries & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & inferred $M(<R)$; spherical-equivalent $v_c$ shown & provisional radial extension\\
+Bird $M_{200}$ summaries & \citet{Bird2022MWMassKGBHB} & inferred virial mass and $r_{200}$; spherical-equivalent $v_c$ shown & provisional sensitivity layer\\
 Bird KG/BHB digitised profiles & \citet{Bird2022MWMassKGBHB} Fig.~6 & approximate $v_c(R)$ & comparison only\\
 Deason high-mass entries & \citet{Deason2012BrokenDegeneracies}; \citet{Wang2020MWMassReview} Table~A1 & masses converted to $v_c$ & comparison only\\
 Wang et al. 2020 compilation & \citet{Wang2020MWMassReview} & masses converted to $v_c$ & comparison only\\
@@ -427,12 +503,12 @@ diagnostic audit, not as final Bayesian evidence. It mixes direct circular
 speeds with spherical-equivalent translations of selected halo summaries.
 The latter are real dynamical constraints but are not direct rotation-curve
 measurements: their inference uses tracer modelling, and the translation
-$v_c^2=GM(<R)/R$ assumes spherical symmetry. We retain explicit-radius
-$M(<R)$ summaries as a separately identified likelihood extension. Virial
-$M_{200}$ summaries, digitised profiles, and heterogeneous secondary
-compilations remain visual comparisons only. A gravity-model comparison
-that uses them quantitatively should return to the underlying tracer
-likelihood and predict it separately for each theory.
+$v_c^2=GM(<R)/R$ assumes spherical Newtonian dynamics. We provisionally retain
+all selected entries in the enlarged audit, including the Bird et al.
+$M_{200}$ summaries, while reporting their likelihood level explicitly.
+A gravity-model comparison that uses them for inference should return to the
+underlying tracer data and predict their kinematics separately for each
+theory.
 
 The MOND benchmark illustrates the radial--vertical tension cleanly. In the
 original Wang et al. likelihood, Simple, Standard, and RAR MOND are all
@@ -458,19 +534,120 @@ details of the original Poisson solver, or the original sampling pipeline.
 \item We reconstruct the Wang et al. Milky Way radial--vertical comparison
 from public tables and model prescriptions, using $f_{\rm gas}=1$ as the
 literal baseline.
-\item We extend the radial audit to 162 accepted original-source constraints
-and retain additional literature-compilation layers for visual context only.
+\item We extend the radial audit to 162 selected entries and distinguish
+direct kinematics from spherical-equivalent translations of tracer-model
+mass summaries.
 \item Simple MOND is evaluated without an extra radial-only or hybrid
 normalisation parameter. The original Wang et al. QUMOND benchmark gives
 $\chi_\nu^2=3.94$, close to Standard MOND (4.21) and RAR MOND (3.90).
-\item The displayed constant-neighbourhood HMG branches give
-$\chi_\nu^2=3.55$ and 3.64 on the enlarged $N=206$ vector. A direct constant
-$\epsilon_{H,R}$ radial branch performs poorly and is retained only as a
-non-plotted diagnostic control.
-\item A publication-grade comparison still requires the original
-QUMOND/STVG/CDM solvers and an explicitly environmental HMG prescription for
-the outer Milky Way and Local-Group transition.
+\item Published HMG provides a radial acceleration relation for central
+systems. A definitive Gaia vertical-gravity test requires a common
+axisymmetric $\Phi_{\rm HMG}(R,z)$; the displayed anisotropic curves remain
+phenomenological diagnostics until that derivation is completed.
+\item A publication-grade comparison requires common QUMOND/STVG/CDM
+solvers and theory-specific likelihoods for halo tracers.
 \end{enumerate}
+
+\appendix
+
+\section{Observable hierarchy and likelihood audit}
+\label{app:observables}
+
+\subsection{Disc rotation constraints}
+
+For a tracer population on nearly circular disc orbits, the measured line-of-sight
+velocities, proper motions, and distances can be transformed into a circular-speed
+constraint after correcting for Solar motion and, where needed, asymmetric drift.
+The reported quantity is then close to the mid-plane derivative
+\begin{equation}
+ v_c^2(R)=R\,\partial_R\Phi(R,0).
+\end{equation}
+The H~I terminal-velocity, Cepheid, Gaia/APOGEE, maser, and Wang et al.
+rotation-curve entries are treated as this class of radial constraint. Their
+systematics and covariances remain source dependent.
+
+\subsection{Vertical phase-space spiral}
+
+The vertical phase-space spiral is not an equilibrium surface-density
+measurement. Its winding encodes the vertical oscillation frequency and
+therefore constrains the potential difference
+\begin{equation}
+ \Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0).
+\end{equation}
+The Wang et al. table provides $\Phi_z$, $\sigma_\Phi$, $z$, and $\sigma_z$.
+For each model we compare its potential difference directly, propagating the
+height uncertainty through the model derivative as stated in the main text.
+
+\subsection{Halo tracers and spherical Jeans inference}
+
+Outer-halo stars and globular clusters are not generally on circular orbits.
+Their positions and three-dimensional velocities constrain the gravitational
+field statistically. Under steady state and spherical symmetry, a tracer
+population with density $\nu_\star(r)$, radial velocity dispersion
+$\sigma_r(r)$, and anisotropy
+\begin{equation}
+ \beta(r)=1-\frac{\sigma_\theta^2+\sigma_\phi^2}{2\sigma_r^2}
+\end{equation}
+obeys the spherical Jeans equation
+\begin{equation}
+ \frac{{\rm d}[\nu_\star\sigma_r^2]}{{\rm d}r}
+ \frac{2\beta\nu_\star\sigma_r^2}{r}
+ =
+ -\nu_\star\frac{{\rm d}\Phi}{{\rm d}r}.
+\end{equation}
+If Newtonian spherical gravity is assumed, one may rewrite the inferred
+radial force as an enclosed mass,
+\begin{equation}
+ M(<r)=
+ -\frac{r\sigma_r^2}{G}
+ \left[
+ \frac{{\rm d}\ln\nu_\star}{{\rm d}\ln r}
+ +\frac{{\rm d}\ln\sigma_r^2}{{\rm d}\ln r}
+ +2\beta
+ \right].
+\end{equation}
+This is a dynamical inference, not a direct weighing experiment.
+
+\citet{Bird2022MWMassKGBHB} also use a tracer-mass estimator (TME), which
+compresses the tracer radii and velocities into an enclosed-mass estimate
+under assumptions about the tracer distribution, orbital anisotropy, and
+potential slope. Their KG and BHB $M(<R)$ values and their extrapolated
+$M_{200}$ values therefore occupy different likelihood levels. The latter
+add a halo-profile extrapolation and should not be interpreted as local
+circular-speed measurements at $r_{200}$.
+
+\subsection{Spherical-equivalent display velocity}
+
+To place heterogeneous outer-halo summaries on one visual axis, we define
+\begin{equation}
+ v_{\rm sph}(R)\equiv\sqrt{\frac{G M(<R)}{R}}.
+\end{equation}
+For Newtonian spherical gravity this equals the circular speed. For a
+flattened system or a modified-gravity theory it is only a
+\emph{spherical-equivalent display quantity}. A rigorous MOND, STVG, or HMG
+analysis of halo tracers should predict the tracer likelihood from the
+theory-specific potential rather than fit $v_{\rm sph}$ as though it were a
+primitive observation.
+
+\subsection{Data tiers used in this draft}
+
+\begin{table*}
+\centering
+\caption{Likelihood hierarchy for the radial audit. No plotted point is
+discarded; the tier records what is actually measured and how strongly it can
+be used in a theory-comparison likelihood.}
+\label{tab:likelihoodtiers}
+\begin{tabular}{llll}
+\hline
+Tier & Data class & Primitive information & Recommended role\\
+\hline
+A & Disc rotation constraints & distances and kinematics compressed to $v_c(R)$ & common radial likelihood\\
+B & Explicit-radius halo summaries & tracer kinematics compressed to $M(<R)$ & provisional extension; reanalyse by theory\\
+C & Virial summaries $M_{200}$ & tracer inference plus halo-profile extrapolation & sensitivity layer; not local $v_c$\\
+D & Digitised or secondary compilations & heterogeneous published summaries & visual context and cross-checks\\
+\hline
+\end{tabular}
+\end{table*}
 
 \section*{Data availability}
 
