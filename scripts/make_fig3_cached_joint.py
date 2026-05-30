@@ -210,7 +210,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
             continue
         color, ls, lw, alpha = STYLES[model]
         rr, vv = radial_curves[model]
-        label = rf"{model} ($\chi_\nu^2={chi[model]:.2f}$)"
+        display_model = "McGaugh 2018 MOND [radial fixed]" if model == "McGaugh 2018 MOND" else model
+        label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"
         line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
         model_handles.append(line)
 
@@ -219,9 +220,9 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400, 800])
     ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400", "800"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
-    obs_leg = ax.legend(handles=obs_handles, loc="upper left", bbox_to_anchor=(-0.01, 1.34), ncol=4, frameon=False, title="Observed data", fontsize=9.0, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.82, labelspacing=0.18)
+    obs_leg = ax.legend(handles=obs_handles, loc="upper left", bbox_to_anchor=(-0.01, 1.37), ncol=3, frameon=False, title="Observed data", fontsize=9.0, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.82, labelspacing=0.18)
     ax.add_artist(obs_leg)
-    ax.legend(handles=model_handles, loc="upper right", bbox_to_anchor=(1.00, 1.34), ncol=1, frameon=False, title="Fitted models", fontsize=9.0, title_fontsize=11.2, handlelength=2.15, handletextpad=0.38, labelspacing=0.18)
+    ax.legend(handles=model_handles, loc="upper right", bbox_to_anchor=(1.00, 1.37), ncol=1, frameon=False, title="Fitted models", fontsize=9.0, title_fontsize=11.2, handlelength=2.15, handletextpad=0.38, labelspacing=0.18)
 
 
 def main():
@@ -319,7 +320,7 @@ def main():
         sig = np.array([v["sigma_Phi_kms2"] for v in obs])
         obs_order = np.argsort(zobs)
         axp.fill_between(zobs[obs_order], phiobs[obs_order] - sig[obs_order], phiobs[obs_order] + sig[obs_order], color="#ff9999", alpha=0.24, lw=0)
-        axp.errorbar(zobs, phiobs, yerr=sig, xerr=np.array([v["sigma_z_kpc"] for v in obs]), fmt="o", ms=3.2, color="black", ecolor="black", elinewidth=0.95, lw=0.95, capsize=0)
+        axp.errorbar(zobs, phiobs, yerr=sig, xerr=np.array([v["sigma_z_kpc"] for v in obs]), fmt="o", ms=3.2, color="black", ecolor="black", elinewidth=0.95, lw=0.95, capsize=2.6, capthick=0.95)
         idx = np.where(np.abs(rv - radius) < 1e-8)[0]
         order = idx[np.argsort(zv[idx])]
         for model in MODELS:

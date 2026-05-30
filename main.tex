@@ -163,7 +163,13 @@ For STVG we use the effective Yukawa form corresponding to
 \end{equation}
 The plotted curve uses the Wang et al. total-error parameters. The Yukawa
 kernel is evaluated directly for the extended baryonic density, including an
-extended Gaussian bulge.
+extended Gaussian bulge. In the extended radial diagnostic, the finite
+cylindrical source grid leaves cell-scale numerical ringing below
+$R\simeq2\,{\rm kpc}$. We therefore smooth only the tabulated Yukawa
+correction on the logarithmic evaluation grid with a narrow Gaussian kernel
+of width two grid samples before interpolating the displayed curve. The
+Newtonian baryonic contribution and all observational points are left
+unchanged.
 
 \subsection{Anisotropic HMG}
 
@@ -471,6 +477,10 @@ curve is the fixed bibliographic MOND Milky-Way model of
 \citet{McGaugh2018PreciseMWRC}. For the vertical panels we propagate that
 fixed radial enhancement to the Newtonian baryonic vertical potential, so the
 result is a prediction from the published radial model rather than a new fit.
+Its vertical $\chi^2$ is nevertheless included in the joint statistic as an
+out-of-sample test. By contrast, the Simple, Standard, and RAR algebraic MOND
+proxies already include their gas-$\times1$ radial-plus-vertical stellar-scale
+fits inherited from Fig.~\ref{fig:comparison}.
 
 The vertical contribution is the Wang et al. vertical potential, evaluated
 with the same effective uncertainty $\sigma_\Phi^2+(K_z\sigma_z)^2$ used in
@@ -482,9 +492,9 @@ nine potential panels would require an extra integration or local force model.
 
 With the present cached predictions, the joint diagnostic gives
 $\chi_\nu^2=3.29$ for Simple MOND, $29.59$ for Standard MOND, $2.96$ for
-RAR MOND, $58.31$ for STVG, $3.04$ for CDM NFW, $2.49$ for CDM Einasto,
-$9.51$ for the fixed McGaugh MOND model, $23.01$ for the current anisotropic
-HMG $\epsilon$ curve, $3.55$ for the best constant-$s_R$ HMG curve, and
+RAR MOND, $57.62$ for STVG, $3.04$ for CDM NFW, $2.49$ for CDM Einasto,
+$9.51$ for the fixed McGaugh MOND model, $3.55$ for the best constant-$s_R$
+HMG curve, and
 $3.64$ for the constrained $s_R>1,s_z>1$ HMG curve. These values should not be read as final model
 evidences, because the radial data vector now includes many additional
 outer-disc and halo-scale constraints. They are useful, however, in separating

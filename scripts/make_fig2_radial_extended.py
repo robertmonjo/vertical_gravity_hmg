@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 from scipy.interpolate import PchipInterpolator
+from scipy.ndimage import gaussian_filter1d
 from scipy.optimize import minimize, minimize_scalar
 
 from reproduce_fig1_fit import (
@@ -452,7 +453,10 @@ def fit_radial_reference_models(r_line, v2_n, stvg_fixed, rot):
         return float(np.sum(((pred - vv) / ss) ** 2))
 
     alpha0 = STVG_THETA[2]
-    delta_stvg = stvg_fixed * stvg_fixed - v2_n
+    delta_stvg_raw = stvg_fixed * stvg_fixed - v2_n
+    # Remove cell-scale ringing from the finite cylindrical Yukawa grid.
+    # Smooth only the STVG correction, preserving the baryonic curve itself.
+    delta_stvg = gaussian_filter1d(delta_stvg_raw, sigma=2.0, mode="nearest")
 
     def stvg_curve(alpha):
         return np.sqrt(np.maximum(v2_n + (alpha / alpha0) * delta_stvg, 0.0))

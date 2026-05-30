@@ -554,7 +554,7 @@ def plot_reproduced_fig1(rot, vert, models, radial_models=None, vertical_plot=No
         z = z_all[order]
         xerr_z = np.array([r["sigma_z_kpc"] for r in vert])[order]
         axp.fill_between(z, ph_obs[order] - sig_ph[order], ph_obs[order] + sig_ph[order], color="#ff9999", alpha=0.3)
-        axp.errorbar(z, ph_obs[order], xerr=xerr_z, yerr=sig_ph_total[order], fmt="o", ms=3.6, color="black", ecolor="black", lw=1.0, capsize=0)
+        axp.errorbar(z, ph_obs[order], xerr=xerr_z, yerr=sig_ph_total[order], fmt="o", ms=3.6, color="black", ecolor="black", lw=1.0, capsize=2.6, capthick=0.95)
         idx_plot = np.where(np.abs(Rv_plot - R) < 1e-6)[0]
         order_plot = idx_plot[np.argsort(z_plot_all[idx_plot])]
         for name, (color, ls, lw) in styles.items():
