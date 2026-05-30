@@ -322,7 +322,10 @@ BHB), while the machine-readable catalogue keeps the Jeans, tracer-mass
 estimator (TME), enclosed-mass, and $M_{200}$ entries separate. Bird et al.'s
 Fig.~6 contains additional binned profile markers for KG and BHB stars, but
 these binned values are not provided as a numerical table in the article text;
-we therefore do not digitize them here.
+we therefore add a clearly flagged approximate digitisation from the arXiv
+source figure file \texttt{rgc-vcirc-lamost-sdss-Wang2020.pdf}. These
+digitised KG and BHB markers are plotted for visual completeness and stored in
+the catalogue, but they are not used in the radial HMG fit.
 From the literature compilation of \citet{Wang2020MWMassReview}, we plot
 selected Table-A1 entries that provide both an explicit tracer radius and a
 mass uncertainty. Wang et al.'s Table~A1 gives the original reference for each
@@ -333,8 +336,9 @@ applied only for plotting, following the convention used by Wang et al. in
 their own compilation figure. These compiled points are shown as a
 heterogeneous literature comparison but are not included in the HMG radial
 refit, to avoid overweighting repeated-radius mass estimates. Three of the
-grey Wang-compiled points above $250\,{\rm km\,s^{-1}}$ are the Deason et al.
-(2012) entries in Table~A1, not new Wang et al. measurements. The previous
+grey Wang-compiled points above $250\,{\rm km\,s^{-1}}$ are entries attributed
+by Table~A1 to \citet{Deason2012BrokenDegeneracies}, not new Wang et al.
+measurements. The previous
 broad $M_{200}$ review band has been removed because it was a meta-summary
 rather than a point-like kinematic constraint.
 We also show the halo-star estimate $M(<100\,{\rm kpc})$ from
@@ -353,15 +357,17 @@ independent observation. We therefore keep it with the model/reference curves.
 The plotted extension to $800\,{\rm kpc}$ uses the terminal asymptotic MOND
 branch of the tabulated McGaugh model, rather than fitting a new outer-halo
 law.
-We also add a purely radial HMG refit to all plotted Milky-Way observational
-constraints, using the same baryonic Newtonian curve as in Fig.~\ref{fig:comparison}
-and fitting either a constant direct $\epsilon_{H,R}$ or a constant
-neighbourhood scale $s_R$. The direct-$\epsilon$ option is preferred by this
-heterogeneous radial diagnostic, giving $\epsilon_{H,R}=489.2$ with
+For HMG we show only two anisotropic families: a direct
+$(\epsilon_{H,R},\epsilon_{H,z})$ variant and a neighbourhood
+$(s_R,s_z)$ variant. In Fig.~\ref{fig:extendedradial} only the radial
+parameters are constrained by the plotted radial data, using the same baryonic
+Newtonian curve as in Fig.~\ref{fig:comparison}; the vertical parameters are
+shown in the legend to keep the notation aligned with the later vertical
+comparison. The direct-$\epsilon$ option gives $\epsilon_{H,R}=489.2$ with
 $\chi^2=2262$ for 162 fitted constraints, whereas the best constant-$s_R$
 variant gives $s_R=0.766$ with $\chi^2=5176$. This comparison is diagnostic,
-not a replacement for the radial-plus-vertical fit: it shows that a single
-constant $s_R>1$ neighbourhood parameter cannot simultaneously absorb the disc
+not a replacement for the radial-plus-vertical fit: it shows that this
+particular constant-$s_R$ implementation cannot simultaneously absorb the disc
 and halo-scale radial information, while a direct $\epsilon_{H,R}$ can trace
 the data more closely but loses the clean neighbourhood interpretation.
 
@@ -380,7 +386,8 @@ Wang et al. 2026 RC & \citet{Wang2026VerticalGravity} & $v_c(R)$ & HMG radial di
 H I terminal velocities & \citet{McClureDickey2007TerminalQ4}; \citet{McClureDickey2016TerminalQ1} & binned $v_c(R)$ & HMG radial diagnostic\\
 Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWSpiralArms} & $v_c(R)$ & adjusted series only\\
 Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$ & comparison only\\
-KG and BHB halo stars & \citet{Bird2022MWMassKGBHB} & $M(<R)$ and $M_{200}$ converted to $v_c$ & summary $M(<R)$ only\\
+KG and BHB halo stars & \citet{Bird2022MWMassKGBHB} & tabulated masses and digitised Fig.~6 $v_c$ & summary $M(<R)$ only\\
+Deason et al. high-mass entries & \citet{Deason2012BrokenDegeneracies}; \citet{Wang2020MWMassReview} Table~A1 & masses converted to $v_c$ & comparison only\\
 Wang et al. 2020 compilation & \citet{Wang2020MWMassReview} & explicit-radius masses converted to $v_c$ & comparison only\\
 Weak-lensing analogue & \citet{Mistele2024WeakLensingFlat}; \citet{Monjo2025WeakLensingHMG} & BTFR-like $v_f$ band & external reference\\
 \hline
@@ -391,9 +398,10 @@ Weak-lensing analogue & \citet{Mistele2024WeakLensingFlat}; \citet{Monjo2025Weak
 \begin{figure*}
  \centering
  \includegraphics[width=\textwidth]{figures/fig2_extended_radial_hmg.png}
- \caption{Extended radial diagnostic. Published model curves use the
- parameters fitted in Fig.~\ref{fig:comparison}; the solid dark-green curve is
- an additional HMG radial-only refit to all plotted Milky-Way observational
+ \caption{Extended radial diagnostic. Published non-HMG model curves use the
+ parameters fitted in Fig.~\ref{fig:comparison}; the two thick pale-grey HMG
+ curves show the direct-$\epsilon$ and neighbourhood-$s$ anisotropic variants
+ after refitting their radial parameter to the plotted Milky-Way radial
  constraints. The $x$-axis uses a $\log(1+R)$ mapping, is shown over
  $1\le R\le800\,{\rm kpc}$, and uses a denser interpolation over
  $1<R<10\,{\rm kpc}$.
@@ -408,9 +416,13 @@ Weak-lensing analogue & \citet{Mistele2024WeakLensingFlat}; \citet{Monjo2025Weak
  model of \citet{Portail2017BulgeBar}. Open symbols show inferred outer Milky
  Way mass constraints converted to equivalent circular speeds, including
  \citet{Watkins2019MWGlobularClusters}, \citet{Bird2022MWMassKGBHB}, and
- selected explicit-radius entries compiled by \citet{Wang2020MWMassReview};
- the latter are visually offset at repeated radii and are not used in the HMG
- radial refit.
+ selected explicit-radius entries compiled by \citet{Wang2020MWMassReview}.
+ The dark-blue points are the Wang et al. compilation entries, while the
+ dark-green triangles isolate the \citet{Deason2012BrokenDegeneracies}
+ high-mass entries listed in Wang et al. Table~A1. The yellow and green Bird
+ et al. profile markers include approximate digitised points from their
+ Fig.~6; all literature-compilation and digitised profile points are shown
+ for comparison, not used in the HMG radial refit.
  The green band is an external weak-lensing analogue for isolated
  Milky-Way-mass galaxies, not a direct Milky Way measurement. The grey McGaugh
  curve is the MOND Milky-Way model of \citet{McGaugh2018PreciseMWRC}, included
