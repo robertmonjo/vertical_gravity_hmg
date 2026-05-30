@@ -235,21 +235,26 @@ independent $s_z$. The radial factor is
  f_R(R)=\left[1+\frac{2c\,q(x_R)/t_0}{g_N(R)}\right]^{1/2},
  \qquad v_{\rm HMG}^2=f_Rv_N^2.
 \end{equation}
-The vertical correction is applied to the force magnitude.  Writing
-$k_{z,N}\equiv|K_{z,N}|$, the regular form is
+The vertical correction is applied to the magnitude of the Newtonian
+vertical-potential gradient.  To avoid introducing an unnecessary auxiliary
+symbol, we write the regular form directly as
 \begin{equation}
- k_{z,{\rm HMG}}=
- \left[k_{z,N}^2+\frac{2c\,q(x_z)}{t_0}k_{z,N}\right]^{1/2}.
+ \left|\frac{\partial\Phi_{z,{\rm HMG}}}{\partial z}\right|=
+ \left[
+ \left|\frac{\partial\Phi_{z,N}}{\partial z}\right|^2+
+ \frac{2c\,q(x_z)}{t_0}
+ \left|\frac{\partial\Phi_{z,N}}{\partial z}\right|
+ \right]^{1/2}.
 \end{equation}
-Equivalently, away from the mid-plane one may define
-$f_z=k_{z,{\rm HMG}}/k_{z,N}$ and write
-$K_{z,{\rm HMG}}=f_zK_{z,N}$.  The regular form above is preferable because
-the multiplicative factor alone is formally singular at $z=0$, whereas the
-physical corrected force tends continuously to zero.  We then reconstruct
-the potential from the force magnitude:
+This is a force-gradient equation, not an identification of the force with
+the potential itself.  The potential is reconstructed by integration:
 \begin{equation}
  \Phi_{z,{\rm HMG}}=\Phi_{z,N}+
- \int_0^{|z|}[k_{z,{\rm HMG}}(R,z')-k_{z,N}(R,z')]\,{\rm d}z'.
+ \int_0^{|z|}
+ \left[
+ \left|\frac{\partial\Phi_{z,{\rm HMG}}}{\partial z'}\right|-
+ \left|\frac{\partial\Phi_{z,N}}{\partial z'}\right|
+ \right]\,{\rm d}z'.
 \end{equation}
 
 \section{Likelihood}
