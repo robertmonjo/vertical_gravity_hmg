@@ -334,11 +334,22 @@ condition
  \frac{\partial}{\partial z}
  \left(\frac{\partial\Phi_{\rm HMG}}{\partial R}\right).
 \end{equation}
-Consequently, the exploratory curves in Fig.~\ref{fig:summary} apply HMG only
-to the radial centrifugal acceleration. Their vertical branch is deliberately
-kept Newtonian, $K_z=K_{z,N}$, until a common HMG potential has been derived.
-This is conservative: it avoids inserting a fictitious centripetal term into
-the vertical restoring force.
+In the working HMG ansatz used in Fig.~\ref{fig:summary}, the cosmological
+centrifugal term is allowed to act in the vertical restoring branch as well
+as in the radial circular-speed branch.  Operationally we use the same
+HMG angular factor but allow anisotropic environmental parameters,
+$s_R\ne s_Z$.  The displayed vertical branch is therefore
+\begin{equation}
+ K_{z,{\rm HMG}}(R,z)=
+ \left[K_{z,N}^2(R,z)+K_{z,N}(R,z)\frac{2c}{\gamma_Z(R)t_0}\right]^{1/2},
+\end{equation}
+with $\gamma_Z^{-1}=q(x_Z)$ and $x_Z$ evaluated from the baryonic
+mid-plane speed at the same radius.  The potential comparison then uses
+$\Phi_{z,{\rm HMG}}=\Phi_{z,N}+\int_0^z
+[K_{z,{\rm HMG}}(R,z')-K_{z,N}(R,z')]\,{\rm d}z'$.  This remains an
+exploratory axisymmetric closure: a final calculation must derive the same
+vertical term from a covariant disc solution rather than insert it as a
+phenomenological branch.
 
 \section{Likelihood}
 
@@ -423,11 +434,12 @@ only. The curves are extended across the complete displayed $z$ range.
 Table~\ref{tab:extendedmodels} records the current enlarged-vector audit.
 It is provisional rather than a final simultaneous-fit ranking. Except for
 the fixed bibliographic McGaugh curve, the publication target is a joint
-radial--vertical refit of every adjustable family. In particular,
-Simple MOND returns to its fixed-$a_0$ proxy branch and gives
-$\chi_\nu^2=3.29$ on the enlarged diagnostic. CDM Einasto gives 2.49. The HMG
-radial branches, with no vertical fictitious term applied, give 5.87 and
-5.97.
+radial--vertical refit of every adjustable family. In this revision the
+MOND vertical branches use the same baryonic baseline as the radial panel,
+avoiding the earlier mismatch in which Simple MOND inherited a locally
+reduced disc normalisation. Simple MOND then gives
+$\chi_\nu^2=3.51$, while CDM Einasto gives 2.49. The HMG anisotropic
+branches with a vertical cosmological term give 3.55 and 3.64.
 
 \begin{figure*}
  \centering
@@ -440,9 +452,9 @@ radial branches, with no vertical fictitious term applied, give 5.87 and
  uncertainties; pale-red bands show the observational-only vertical
  uncertainty. Legend values are reduced chi-squares on the enlarged $N=206$
  vector. McGaugh 2018 MOND is a fixed bibliographic radial model propagated
- vertically without refitting. The HMG branches apply the published radial
- centrifugal correction but keep $K_z=K_{z,N}$ pending a common
- axisymmetric potential.}
+ vertically without refitting. The HMG branches apply the cosmological
+ centrifugal term to both the radial and vertical responses, with independent
+ $s_R$ and $s_Z$ parameters.}
  \label{fig:summary}
 \end{figure*}
 
@@ -461,15 +473,15 @@ variables used internally.}
 Model & Radial treatment & Vertical treatment & $\chi^2_{\rm rot}$ &
 $\chi_\nu^2$\\
 \hline
-Simple MOND & fixed $a_0$; cached radial proxy & inherited local proxy & 566.97 & 3.29\\
-Standard MOND & fixed $a_0$; cached radial proxy & inherited local proxy & 5915.81 & 29.59\\
-RAR MOND & fixed $a_0$; cached radial proxy & inherited local proxy & 499.98 & 2.96\\
+Simple MOND & fixed $a_0$; cached radial proxy & baryonic-baseline vertical proxy & 566.97 & 3.51\\
+Standard MOND & fixed $a_0$; cached radial proxy & baryonic-baseline vertical proxy & 5915.81 & 29.89\\
+RAR MOND & fixed $a_0$; cached radial proxy & baryonic-baseline vertical proxy & 499.98 & 3.08\\
 STVG & radial refit: $\alpha=7.573$; $\mu=0.0678$ fixed & inherited local curve & 11572.78 & 57.62\\
 CDM NFW & radial refit: $\log\rho=-0.514$, $\log r_s=1.271$ & inherited local curve & 438.86 & 3.04\\
 CDM Einasto & radial refit: $\log\rho=-0.480$, $\log r_s=1.146$, $\alpha=0.407$ & inherited local curve & 331.82 & 2.49\\
 McGaugh 2018 MOND & fixed published line; no new parameters & propagated; no vertical refit & 603.27 & 9.51\\
-HMG radial $s$ & staged radial fit: $s_R=0.403$ & conservative $K_z=K_{z,N}$ & 611.47 & 5.87\\
-HMG radial $s>1$ & staged radial fit: $s_R=2.480$ & conservative $K_z=K_{z,N}$ & 630.84 & 5.97\\
+HMG anisotropic $s$ & staged radial fit: $s_R=0.403$ & vertical fit: $s_Z=300$ & 611.47 & 3.55\\
+HMG anisotropic $s>1$ & staged radial fit: $s_R=2.480$ & vertical fit: $s_Z=300$ & 630.84 & 3.64\\
 \hline
 \end{tabular}
 \end{table*}
@@ -544,9 +556,11 @@ mass summaries.
 normalisation parameter. The original Wang et al. QUMOND benchmark gives
 $\chi_\nu^2=3.94$, close to Standard MOND (4.21) and RAR MOND (3.90).
 \item Published HMG provides a radial centrifugal-acceleration relation for
-central systems. A definitive Gaia vertical-gravity test requires a common
-axisymmetric $\Phi_{\rm HMG}(R,z)$; in this revision the displayed HMG
-branches therefore keep the vertical force Newtonian.
+central systems. In the current exploratory closure the same cosmological
+term is also applied to the vertical branch with an independent $s_Z$,
+which improves the Wang vertical-potential comparison; a definitive Gaia
+vertical-gravity test still requires deriving a common axisymmetric
+$\Phi_{\rm HMG}(R,z)$.
 \item A publication-grade comparison requires common QUMOND/STVG/CDM
 solvers and theory-specific likelihoods for halo tracers.
 \end{enumerate}

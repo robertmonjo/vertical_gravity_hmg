@@ -10,7 +10,7 @@ from scipy.optimize import minimize_scalar
 from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line
 from fit_hmg_sR_sZ import build_inputs as build_hmg_s_inputs, curves as hmg_s_curves
 from reproduce_fig1_fit import GAS_SCALE, cached_arrays, component_grid, component_predictions, vertical_force_from_phi
-from run_comparisons import FIG_DIR, G, R_SUN, bulge_accel_components, bulge_potential, parse_tex_tables
+from run_comparisons import A0_KMS2_PER_KPC, FIG_DIR, G, R_SUN, bulge_accel_components, bulge_potential, nu_mond, parse_tex_tables
 
 
 ROOT = Path(__file__).resolve().parent
@@ -86,6 +86,15 @@ def mcgaugh_vertical(rot, vert):
     return np.interp(rv, rrot, factor, left=factor[0], right=factor[-1]) * phi_n
 
 
+def mond_vertical_from_baryonic_baseline(kind, rot, vert):
+    bary = read_table(OUT / "fig2_hybrid_baryonic_vn.csv")
+    _v2_n_local, phi_n = build_newtonian_phi(rot, vert)
+    rv = np.array([v["R_kpc"] for v in vert])
+    v_n = PchipInterpolator(bary["R_kpc"], bary["vN_kms"], extrapolate=True)(rv)
+    gbar = np.maximum(v_n * v_n / rv, 1e-30)
+    return nu_mond(gbar / A0_KMS2_PER_KPC, kind) * phi_n
+
+
 def chi2_summary(rot, vert, radial_curves, vertical_curves):
     radial_obs, _ = collect_radial_fit_constraints(rot)
     r_obs, vc_obs, sig_v = radial_obs[:, 0], radial_obs[:, 1], radial_obs[:, 2]
@@ -119,6 +128,26 @@ def fit_parameter(kind):
         if row["kind"] == kind:
             return float(row["best_parameter"])
     raise KeyError(kind)
+
+
+def fit_hmg_vertical_branch(s_r, z_bounds, Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, vert):
+    phi_obs = np.array([v["Phi_kms2"] for v in vert])
+    sig_phi = np.array([v["sigma_Phi_kms2"] for v in vert])
+    sig_z = np.array([v["sigma_z_kpc"] for v in vert])
+
+    lo, hi = np.log(z_bounds[0]), np.log(z_bounds[1])
+
+    def objective(log_s_z):
+        s_z = float(np.exp(log_s_z))
+        _vc, phi, *_ = hmg_s_curves(Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, s_r, s_z)
+        kz = vertical_force_from_phi(phi, Rv, zv)
+        sig_eff = np.sqrt(sig_phi * sig_phi + (kz * sig_z) ** 2)
+        return float(np.sum(((phi - phi_obs) / sig_eff) ** 2))
+
+    res = minimize_scalar(objective, bounds=(lo, hi), method="bounded", options={"xatol": 1e-6})
+    s_z = float(np.exp(res.x))
+    _vc, phi, x_r, x_z, f_z = hmg_s_curves(Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, s_r, s_z)
+    return s_z, phi, float(res.fun), float(np.median(x_r)), float(np.median(x_z)), float(np.median(f_z))
 
 
 def plot_radial_panel(ax, rot, radial_curves, chi):
@@ -212,8 +241,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         rr, vv = radial_curves[model]
         display_model = {
             "McGaugh 2018 MOND": "McGaugh 2018 MOND [radial fixed]",
-            "HMG anis. s": r"HMG radial $s$; $K_z=K_{z,N}$",
-            "HMG anis. s>1": r"HMG radial $s>1$; $K_z=K_{z,N}$",
+            "HMG anis. s": r"HMG anis. $s_R,s_Z$",
+            "HMG anis. s>1": r"HMG anis. $s_R,s_Z>1$",
         }.get(model, model)
         label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"
         line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
@@ -252,25 +281,24 @@ def main():
     s_r_ge1 = fit_parameter("s_R_ge_1")
     s_inputs = build_hmg_s_inputs()
     _rot_s, _vert_s, Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, *_ = s_inputs
-    # The published HMG term used for rotation curves is a centrifugal
-    # effective acceleration, not a derived axisymmetric vertical potential.
-    # Until a common Phi_HMG(R,z) is available, the conservative vertical
-    # prediction keeps the Newtonian baryonic restoring potential.
-    phi_s = phi_n_s.copy()
-    phi_obs_tmp = np.array([v["Phi_kms2"] for v in vert])
-    sig_phi_tmp = np.array([v["sigma_Phi_kms2"] for v in vert])
-    sig_z_tmp = np.array([v["sigma_z_kpc"] for v in vert])
-
-    s_z_ge1 = float("nan")
-    phi_s_ge1 = phi_n_s.copy()
+    s_z, phi_s, chi_z_hmg, med_xr, med_xz, med_fz = fit_hmg_vertical_branch(
+        s_r, (0.01, 300.0), Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, vert
+    )
+    s_z_ge1, phi_s_ge1, chi_z_hmg_ge1, med_xr_ge1, med_xz_ge1, med_fz_ge1 = fit_hmg_vertical_branch(
+        s_r_ge1, (1.0, 300.0), Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, vert
+    )
     with (OUT / "fig3_hmg_s_ge1_vertical_summary.csv").open("w", encoding="utf-8") as f:
-        f.write("s_R_ge1,s_Z_ge1,chi2_vertical\n")
-        f.write(f"{s_r_ge1:.8g},not_applied,not_applied\n")
+        f.write("case,s_R,s_Z,chi2_vertical,median_xR,median_xZ,median_fZ\n")
+        f.write(f"free_sZ,{s_r:.8g},{s_z:.8g},{chi_z_hmg:.8g},{med_xr:.8g},{med_xz:.8g},{med_fz:.8g}\n")
+        f.write(
+            f"sR_sZ_ge1,{s_r_ge1:.8g},{s_z_ge1:.8g},{chi_z_hmg_ge1:.8g},"
+            f"{med_xr_ge1:.8g},{med_xz_ge1:.8g},{med_fz_ge1:.8g}\n"
+        )
 
     vertical_curves = {
-        "Simple MOND": fig1v["Simple_MOND"],
-        "Standard MOND": fig1v["Standard_MOND"],
-        "RAR MOND": fig1v["RAR_MOND"],
+        "Simple MOND": mond_vertical_from_baryonic_baseline("simple", rot, vert),
+        "Standard MOND": mond_vertical_from_baryonic_baseline("standard", rot, vert),
+        "RAR MOND": mond_vertical_from_baryonic_baseline("rar", rot, vert),
         "STVG": fig1v["STVG"],
         "CDM NFW": fig1v["CDM_NFW"],
         "CDM Einasto": fig1v["CDM_Einasto"],
