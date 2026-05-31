@@ -279,11 +279,7 @@ unchanged.
 
 \subsection{Anisotropic HMG}
 
-HMG introduces the angular factor through
-\begin{equation}
- \gamma_0^{-1}(x)=\frac{\cos\gamma(x)}{\gamma(x)},
-\end{equation}
-where
+HMG introduces the system angular dependency through
 \begin{equation}
  \sin^2\gamma(x) =\sin^2\gamma_U+
  \left(\sin^2\gamma_{\rm cen}-\sin^2\gamma_U\right)
@@ -291,14 +287,14 @@ where
 \end{equation}
 For direction $i$,
 \begin{equation}
- x_i=\frac{\sqrt{2}\,v_i}{\epsilon_{H,i}v_H},\qquad
- v_H=\frac{R}{t_0},
+ x(r)=\frac{\sqrt{2}\,v(r)}{\epsilon_{H,i}v_H(r)},\qquad
+ v_H(r) =\frac{r}{t_0},
 \end{equation}
 and the neighbourhood parametrisation is
 \begin{equation}
- \epsilon_{H,i}^2(s_i)=
- \frac{\rho_{{\rm nei},i}}{\rho_{\rm vac}}+\frac{1}{6}
- \simeq \frac{2v_i^2}{s_i^3v_H^2}+\frac{1}{6}.
+ \epsilon_{H}^2(s,r)=
+ \frac{\rho_{{\rm nei}}}{\rho_{\rm vac}}+\frac{1}{6}
+ \simeq \frac{2v^2(r)}{s^3v_H^2(r)}+\frac{1}{6}.
 \end{equation}
 For a central approximately spherical system, the published HMG derivation
 \citep{MonjoBanik2025RAR} gives the radial centrifugal acceleration
