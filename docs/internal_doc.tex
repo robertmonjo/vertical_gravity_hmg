@@ -159,4 +159,107 @@ predictions, vertical predictions, and summary statistics as
 \texttt{outputs/qumond\_regularized\_3d\_*.csv}. Copies are kept under the
 Overleaf \texttt{data/} directory.
 
+\section{Population-resolved Imig et al. (2025) audit}
+
+Imig et al. (2025) publish a reproducible APOGEE DR17 reconstruction of the
+stellar disc and the machine-readable table
+\texttt{mw\_density\_params.fits}. It contains valid three-dimensional fits
+for 186 stellar populations. Their published integrated masses sum to
+\begin{equation}
+M_{\star,\mathrm{Imig}}=5.2703\times10^{10}\,M_\odot.
+\end{equation}
+For each population $p$, we evaluate the published broken-exponential radial
+profile and linear-flaring vertical profile,
+\begin{equation}
+\rho_{\star,p}(R,z)=A_p f_{R,p}(R)
+\exp\left[-\frac{|z|}{h_{z,p}(R)}\right],
+\qquad
+h_{z,p}(R)=h_{z,0,p}+a_{\mathrm{flare},p}(R-R_\odot),
+\end{equation}
+where $A_p$ is fixed by integrating the profile with the cylindrical volume
+element and imposing the published population mass. Gas and bulge retain the
+same profiles used in the Wang-style control reconstruction.
+
+The APOGEE reconstruction is constrained over $R\leq20$ kpc. We therefore
+evaluate two direct branches: the literal extrapolation of the published
+functional form and a conservative outer taper that is unity below 20 kpc
+and smoothly reaches zero at 30 kpc. The nearly identical diagnostics in
+Table~\ref{tab:imigqumond} show that the mismatch is internal to the observed
+disc rather than being driven by the outer extrapolation.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Imig stellar branch & RMS $v_N$ [km s$^{-1}$], 1--60 kpc &
+RMS $v_N$ [km s$^{-1}$], 5--20 kpc\\
+\midrule
+Literal extrapolation & 49.37 & 23.47\\
+Outer taper, 20--30 kpc & 49.37 & 23.47\\
+Regularised radial weight & 6.08 & 4.43\\
+\bottomrule
+\end{tabular}
+\caption{Mismatch relative to the adopted hybrid baryonic baseline.}
+\end{table}
+
+As a controlled sensitivity test, we additionally multiply all Imig stellar
+populations by one common positive radial weight $w(R)$ and infer it with the
+same smoothness and anchoring convention used above. This preserves the
+published population-resolved vertical structure while asking whether a
+moderate radial recalibration can embed the adopted $v_N(R)$ curve.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rr@{\qquad}rr}
+\toprule
+$R$ [kpc] & $w(R)$ & $R$ [kpc] & $w(R)$\\
+\midrule
+0.000 & 0.318 & 14.000 & 1.233\\
+2.000 & 0.253 & 20.000 & 1.163\\
+4.000 & 1.073 & 30.000 & 1.102\\
+6.000 & 1.497 & 45.000 & 1.052\\
+8.122 & 1.146 & 60.000 & 1.013\\
+10.000 & 1.245 & 70.000 & 0.987\\
+\bottomrule
+\end{tabular}
+\caption{Smooth radial recalibration of the Imig et al. stellar density.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llrrr}
+\toprule
+Imig stellar branch & QUMOND branch & $\chi^2_{\rm radial}$ &
+$\chi^2_{\rm vertical}$ & $\chi^2_\nu$ diagnostic\\
+\midrule
+Literal & Simple & 15451.17 & 157.11 & 79.63\\
+Literal & Standard & 7492.18 & 148.81 & 38.98\\
+Literal & RAR & 12031.33 & 129.65 & 62.05\\
+Regularised & Simple & 803.22 & 262.42 & 5.44\\
+Regularised & Standard & 8397.63 & 116.09 & 43.44\\
+Regularised & RAR & 1194.58 & 221.63 & 7.23\\
+\bottomrule
+\end{tabular}
+\caption{Population-resolved Imig-density QUMOND audit. The regularised
+branch is a sensitivity test, not a publication fit.}
+\label{tab:imigqumond}
+\end{table}
+
+The regularised weights remain inside the imposed interval
+$0.2\leq w\leq4$, unlike the Wang-profile diagnostic whose inner weights
+reach the upper bound. This makes the Imig reconstruction a promising basis
+for a more careful independent three-dimensional audit. It is not yet used
+in the primary figure: a common publication-grade baryonic baseline still
+requires an explicit decision about the inner disc, the gas normalisation,
+the bulge/bar treatment, and the relation between the APOGEE reconstruction
+and the adopted resolved radial curve.
+
+Run:
+\begin{verbatim}
+py .\vertical_gravity_hmg\build_qumond_imig2025_3d.py
+\end{verbatim}
+The script exports metadata, smooth weights, radial predictions, vertical
+predictions, and summary statistics as
+\texttt{outputs/qumond\_imig2025\_3d\_*.csv}.
+
 \end{document}
