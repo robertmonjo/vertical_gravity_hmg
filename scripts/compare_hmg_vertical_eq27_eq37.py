@@ -86,9 +86,9 @@ def fit_vertical(label, branch, s_r, bounds, arrays):
     lo, hi = np.log(bounds[0]), np.log(bounds[1])
 
     def model(s_z):
-        if branch == "eq27_spatial_projected":
+        if branch == "spatial_projected":
             return hmg_eq27_vertical(Rv, zv, v2_n_vert, phi_n, s_z)
-        if branch == "eq37_effective_vertical":
+        if branch == "total_effective_vertical_proxy":
             return hmg_eq37_vertical(Rv, zv, v2_n_vert, phi_n, s_z)
         raise ValueError(branch)
 
@@ -104,12 +104,12 @@ def fit_vertical(label, branch, s_r, bounds, arrays):
         "case": label,
         "branch": branch,
         "s_R": s_r,
-        "s_Z": s_z,
+        "s_z": s_z,
         "chi2_vertical": chi_z,
-        "median_xZ": float(np.median(x_z)),
-        "median_fZ": float(np.median(f_z)),
-        "min_fZ": float(np.min(f_z)),
-        "max_fZ": float(np.max(f_z)),
+        "median_xz": float(np.median(x_z)),
+        "median_fz": float(np.median(f_z)),
+        "min_fz": float(np.min(f_z)),
+        "max_fz": float(np.max(f_z)),
     }
 
 
@@ -121,10 +121,10 @@ def main():
     arrays = (Rv, zv, v2_n_vert, phi_n, phi_obs, sig_phi, sig_z)
 
     cases = [
-        ("free_sZ", "HMG anis. s", fit_parameter("s_R"), (0.01, 300.0)),
-        ("sR_sZ_ge1", "HMG anis. s>1", fit_parameter("s_R_ge_1"), (1.0, 300.0)),
+        ("free_sz", "HMG anis. s", fit_parameter("s_R"), (0.01, 300.0)),
+        ("sR_sz_ge1", "HMG anis. s>1", fit_parameter("s_R_ge_1"), (1.0, 300.0)),
     ]
-    branches = ["eq27_spatial_projected", "eq37_effective_vertical"]
+    branches = ["spatial_projected", "total_effective_vertical_proxy"]
     rows = []
     for case, radial_model, s_r, bounds in cases:
         chi_r = radial_chi(radial_model)
@@ -147,9 +147,9 @@ def main():
             "chi2_total_N206",
             "chi2_nu_N206_k2",
             "median_xz",
-            "median_fZ",
-            "min_fZ",
-            "max_fZ",
+            "median_fz",
+            "min_fz",
+            "max_fz",
         ]
         f.write(",".join(names) + "\n")
         for row in rows:
@@ -159,7 +159,7 @@ def main():
         print(
             f"{row['case']} {row['branch']}: sz={row['s_z']:.6g}, "
             f"chiZ={row['chi2_vertical']:.3f}, chi2_nu={row['chi2_nu_N206_k2']:.3f}, "
-            f"median_fZ={row['median_fZ']:.3f}"
+            f"median_fz={row['median_fz']:.3f}"
         )
 
     plot_diagnostic(rows, arrays, vert)
@@ -167,9 +167,9 @@ def main():
 
 def curve_for_row(row, arrays):
     Rv, zv, v2_n_vert, phi_n, _phi_obs, _sig_phi, _sig_z = arrays
-    if row["branch"] == "eq27_spatial_projected":
+    if row["branch"] == "spatial_projected":
         phi, _x_z, _f_z = hmg_eq27_vertical(Rv, zv, v2_n_vert, phi_n, row["s_z"])
-    elif row["branch"] == "eq37_effective_vertical":
+    elif row["branch"] == "total_effective_vertical_proxy":
         phi, _x_z, _f_z = hmg_eq37_vertical(Rv, zv, v2_n_vert, phi_n, row["s_z"])
     else:
         raise ValueError(row["branch"])
@@ -178,7 +178,7 @@ def curve_for_row(row, arrays):
 
 def plot_diagnostic(rows, arrays, vert):
     Rv, zv, _v2_n_vert, phi_n, phi_obs, sig_phi, sig_z = arrays
-    free_rows = [r for r in rows if r["case"] == "free_sZ"]
+    free_rows = [r for r in rows if r["case"] == "free_sz"]
     phi_by_branch = {r["branch"]: curve_for_row(r, arrays) for r in free_rows}
     radii = sorted(set(float(r["R_kpc"]) for r in vert))[:9]
     fig, axes = plt.subplots(3, 3, figsize=(11.0, 7.8), sharex=True, sharey=True)
@@ -201,8 +201,8 @@ def plot_diagnostic(rows, arrays, vert):
         zd = np.linspace(0.0, 1.1, 140)
         zbase = np.r_[0.0, z]
         for branch, color, ls, label in [
-            ("eq27_spatial_projected", "#2b8cbe", "-", "Spatial acceleration"),
-            ("eq37_effective_vertical", "#636363", "--", "Total-effective proxy"),
+            ("spatial_projected", "#2b8cbe", "-", "Spatial acceleration"),
+            ("total_effective_vertical_proxy", "#636363", "--", "Total-effective proxy"),
         ]:
             pbase = np.r_[0.0, phi_by_branch[branch][order]]
             pd = PchipInterpolator(zbase, pbase, extrapolate=True)(zd)
