@@ -258,19 +258,20 @@ mid-plane proxy
 We evaluate the Simple, Standard, and RAR interpolation functions. These
 curves are useful physical diagnostics but are not substitutes for a
 finite-domain QUMOND reproduction.
-\textcolor{green!50!black}{As a numerical audit, we also solve the
-finite-domain axisymmetric QUMOND equation after calibrating a smooth
-three-dimensional baryonic density to the adopted radial $v_N$ baseline.
-The exceptional QUMOND validation is radial-only: evaluated on the 152
-model-independent radial points, the resulting Simple, Standard, and RAR
-branches give $\chi_\nu^2=8.89$, 67.92, and 10.94, respectively. Their
-propagated vertical potentials are retained as out-of-sample diagnostics, not
-as refitted constraints. We do not
-promote these curves to Fig.~\ref{fig:summary}: the calibration still leaves
-an RMS radial-baseline mismatch of $5.87\,{\rm km\,s^{-1}}$ and requires
-large radial stellar-density weights. The exercise therefore remains a
-solver-validation diagnostic rather than a publication-grade QUMOND
-reconstruction.}
+\textcolor{red}{\sout{As a numerical audit, we also solve the finite-domain
+axisymmetric QUMOND equation after calibrating a smooth three-dimensional
+baryonic density to the adopted radial $v_N$ baseline.}}
+\textcolor{green!50!black}{Two finite-domain QUMOND audits are maintained
+separately from Fig.~\ref{fig:summary}. The first uses the literal
+three-dimensional Wang et al. baryonic density. The second multiplies the
+stellar surface density by a positive smooth radial correction $w(R)$ while
+preserving the published vertical profiles, gas density, and bulge density.
+The latter reconstruction is regularised towards the Wang et al. profile and
+calibrated to the adopted radial $v_N$ diagnostic. Its purpose is to quantify
+the compatibility of the radial baseline with a physically interpretable
+three-dimensional density, not to add a new displayed MOND fit. The full
+construction and numerical diagnostics are given in
+Appendix~\ref{app:qumondregularized} and the internal technical document.}
 
 All three proxy branches use the same fixed acceleration scale,
 \begin{equation}
@@ -470,59 +471,18 @@ this distinction in view.
 \subsection{Joint radial--vertical summary}
 
 
-\textcolor{red}{[Revisar tot l'article perquè l'estil no és adequat: els paràgrafs no deurien ser una enumeració de \textit{peus de figura} ni descripcions de taules, sinó unes afirmacions clau sobre els resultats (o discussió) que es recolzen puntualment citant la figura o taula entre parèntesi. Començar una frase amb 'Table/Fig. X shows' deuria ser excepcional, i només si està justificat per resaltar alguna cosa.]}
+\textcolor{green!50!black}{The local $N=78$ Wang-style reconstruction and the
+$f_{\rm gas}=1.36$ control run are quality-assurance calculations rather than
+publication-level results. They have therefore been moved to
+\texttt{docs/internal\_doc.tex}. The literal $f_{\rm gas}=1$ convention
+remains the production baseline.}
 
-\textcolor{red}{La Taula 1 és només un resultat de treball intern... cal distingir entre resultats de 'control' (o qualitat) que fem internament dels resultats que són realment interessants per a publicar. Igualment, la Taula 2 és interessant només a nivell intern, de moment, cal fer un `internal\_doc.tex' per a separar tot això, ben documentat, i llevar-ho del main.tex. Finalment, la Taula 4 deuria ser la primera, i la Taula 3 és la important dels resulats}.
-
-Table~\ref{tab:localmodels} records the local $N=78$ reconstruction. It is
-useful for checking the Wang et al. comparison and for defining the inherited
-vertical curves used by models that are not globally refitted in the extended
-audit. The literal $f_{\rm gas}=1$ baseline leaves a residual CDM gap relative
-to the official Wang et al. values. Multiplying the gas by 1.36 improves the
-CDM reproduction (Table~\ref{tab:gassensitivity}), but is not adopted because
-the original gas convention is not documented as including this factor.
-
-\begin{table*}
-\centering
-\caption{Local Wang-style reconstruction with $N=78$ and $f_{\rm gas}=1$.
-Thin and thick columns are multiplicative scales relative to the L22
-components. The Standard-MOND entry is an algebraic-proxy fit. The last column reproduces
-the values printed in Wang et al. Fig.~1 and is the appropriate benchmark for
-their original QUMOND/STVG/CDM solvers.}
-\label{tab:localmodels}
-\begin{tabular}{llllrr}
-\hline
-Model & Thin scale & Thick scale & Additional parameters & Our proxy
-$\chi_\nu^2$ & Wang Fig.~1 $\chi_\nu^2$\\
-\hline
-Standard MOND & 1.056 & 1.116 & fixed $a_0$ & 4.473 & 4.21\\
-STVG & 1.033 & 1.006 & $\alpha=11.32$, $\mu=0.0678$ & 2.883 & 1.58\\
-CDM NFW & 1.185 & 1.022 & $\log\rho=-0.375$, $\log r_s=0.781$ & 2.395 & 1.27\\
-CDM Einasto & 1.174 & 1.017 & $\log\rho=-0.264$, $\log r_s=0.846$, $\alpha=1$ & 2.326 & 1.22\\
-\hline
-\end{tabular}
-\end{table*}
-
-\begin{table}
-\centering
-\caption{Gas-normalisation sensitivity of the local reduced chi-square.}
-\label{tab:gassensitivity}
-\begin{tabular}{ccc}
-\hline
-$f_{\rm gas}$ & NFW & Einasto\\
-\hline
-1.00 & 2.395 & 2.326\\
-1.36 & 1.924 & 1.857\\
-\hline
-\end{tabular}
-\end{table}
-
-Figure~\ref{fig:summary} is the first and only figure in this draft. Its upper
-panel displays the extended radial audit over $1\leq R\leq400\,{\rm kpc}$
-using a $\log(1+R)$ abscissa. The lower panels show the Wang et al. vertical
-potential at nine radii. Every lower-panel observation has capped horizontal
-and vertical error bars; the pale-red band shows observational uncertainty
-only. The curves are extended across the complete displayed $z$ range.
+\textcolor{green!50!black}{The joint radial--vertical comparison favours
+models able to decouple the additional radial support from the local vertical
+restoring force. The upper panel spans $1\leq R\leq400\,{\rm kpc}$ on a
+$\log(1+R)$ abscissa, while the nine lower panels retain the direct Wang et
+al. vertical-potential measurements and their observational uncertainties
+(Fig.~\ref{fig:summary}).}
 
 \textcolor{red}{\sout{Table~\ref{tab:extendedmodels} records the current
 enlarged-vector audit. It is provisional rather than a final simultaneous-fit
