@@ -45,7 +45,7 @@ STYLES = {
     "CDM NFW": ("#ff8c00", "--", 2.0, 0.74),
     "CDM Einasto": ("#e41a1c", "--", 2.0, 0.74),
     "McGaugh 2018 MOND": ("#74c476", "-", 1.9, 0.78),
-    "HMG anis. s>1": ("0.48", "-", 4.0, 0.62),
+    "HMG anis. s>1": ("#b784d7", "-", 4.0, 0.74),
 }
 
 
@@ -414,12 +414,12 @@ def main():
             pbase = np.r_[0.0, vertical_curves[model][order]]
             zdense = np.linspace(0.0, 1.1, 100)
             pdense = PchipInterpolator(zbase, pbase, extrapolate=True)(zdense)
-            axp.plot(zdense, pdense, color=color, linestyle=ls, lw=1.35 if not model.startswith("HMG") else 2.4, alpha=alpha)
+            axp.plot(zdense, pdense, color=color, linestyle=ls, lw=lw, alpha=alpha)
         axp.set_title(rf"$R={radius:.2f}$", pad=2, fontsize=12.5)
         axp.set_xlim(0, 1.12)
         axp.set_ylim(0, 1500)
         if i % 3 == 0:
-            axp.set_ylabel(r"$\Phi_z$")
+            axp.set_ylabel(r"$\Phi_z$ [km$^2$ s$^{-2}$]")
         else:
             axp.tick_params(labelleft=False)
         if i // 3 == 2:
