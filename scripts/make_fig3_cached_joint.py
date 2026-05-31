@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
 from scipy.interpolate import PchipInterpolator
-from scipy.optimize import minimize_scalar
+from scipy.optimize import minimize, minimize_scalar
 
 from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line
 from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
@@ -85,13 +85,68 @@ def mcgaugh_vertical(rot, vert):
     return np.interp(rv, rrot, factor, left=factor[0], right=factor[-1]) * phi_n
 
 
-def mond_vertical_from_baryonic_baseline(kind, rot, vert):
+def fit_mond_joint_branches(rot, vert, r_line):
+    """Refit the Fig. 1 MOND proxies on the enlarged radial--vertical vector."""
+    thin_g = component_grid("thin")
+    thick_g = component_grid("thick")
+    gas_g = component_grid("gas")
+    thin_obs = cached_arrays("component_thin_obs", lambda: component_predictions(rot, vert, thin_g))
+    thick_obs = cached_arrays("component_thick_obs", lambda: component_predictions(rot, vert, thick_g))
+    gas_obs = cached_arrays("component_gas_obs", lambda: component_predictions(rot, vert, gas_g))
+
+    base_r = np.geomspace(1.0, 800.0, 280)
+    rot_line = [{"R_kpc": float(r)} for r in base_r]
+    vert_dummy = [{"R_kpc": 8.178, "z_kpc": 0.0}]
+    thin_line = cached_arrays("fig2_component_thin_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, thin_g))
+    thick_line = cached_arrays("fig2_component_thick_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, thick_g))
+
     bary = read_table(OUT / "fig2_hybrid_baryonic_vn.csv")
-    _v2_n_local, phi_n = build_newtonian_phi(rot, vert)
+    hybrid_v2 = PchipInterpolator(bary["R_kpc"], bary["vN_kms"] ** 2, extrapolate=True)(r_line)
+    thin_r = PchipInterpolator(base_r, thin_line[0], extrapolate=True)(r_line)
+    thick_r = PchipInterpolator(base_r, thick_line[0], extrapolate=True)(r_line)
+
     rv = np.array([v["R_kpc"] for v in vert])
-    v_n = PchipInterpolator(bary["R_kpc"], bary["vN_kms"], extrapolate=True)(rv)
-    gbar = np.maximum(v_n * v_n / rv, 1e-30)
-    return nu_mond(gbar / A0_KMS2_PER_KPC, kind) * phi_n
+    zv = np.array([v["z_kpc"] for v in vert])
+    ph_obs = np.array([v["Phi_kms2"] for v in vert])
+    sig_phi = np.array([v["sigma_Phi_kms2"] for v in vert])
+    sig_z = np.array([v["sigma_z_kpc"] for v in vert])
+    ph_b = bulge_potential(np.sqrt(rv * rv + zv * zv)) - bulge_potential(rv)
+    phi_fixed = GAS_SCALE * gas_obs[1] + ph_b
+
+    radial_obs, _ = collect_radial_fit_constraints(rot)
+    rr, vc_obs, sig_v = radial_obs[:, 0], radial_obs[:, 1], radial_obs[:, 2]
+
+    def evaluate(kind, theta):
+        thin_s, thick_s = theta
+        v2_n = hybrid_v2 + (thin_s - 1.0) * thin_r + (thick_s - 1.0) * thick_r
+        nu = nu_mond(np.maximum(v2_n / r_line, 1e-30) / A0_KMS2_PER_KPC, kind)
+        vc = np.sqrt(np.maximum(nu * v2_n, 0.0))
+        phi_n = thin_s * thin_obs[1] + thick_s * thick_obs[1] + phi_fixed
+        phi = np.interp(rv, r_line, nu, left=nu[0], right=nu[-1]) * phi_n
+        return vc, phi
+
+    rows = []
+    radial_curves = {}
+    vertical_curves = {}
+    for model, kind in [("Simple MOND", "simple"), ("Standard MOND", "standard"), ("RAR MOND", "rar")]:
+        def objective(theta):
+            vc, phi = evaluate(kind, theta)
+            pred = np.interp(rr, r_line, vc, left=vc[0], right=vc[-1])
+            kz = vertical_force_from_phi(phi, rv, zv)
+            sig_eff = np.sqrt(sig_phi * sig_phi + (kz * sig_z) ** 2)
+            return float(np.sum(((pred - vc_obs) / sig_v) ** 2) + np.sum(((phi - ph_obs) / sig_eff) ** 2))
+
+        result = minimize(objective, np.array([1.0, 1.0]), method="L-BFGS-B", bounds=[(0.3, 2.5), (0.3, 2.5)])
+        vc, phi = evaluate(kind, result.x)
+        radial_curves[model] = (r_line, vc)
+        vertical_curves[model] = phi
+        rows.append((model, float(result.x[0]), float(result.x[1]), float(result.fun)))
+
+    with (OUT / "fig3_mond_joint_fit_summary.csv").open("w", encoding="utf-8") as f:
+        f.write("model,thin_scale,thick_scale,chi2_total\n")
+        for model, thin_s, thick_s, chi2 in rows:
+            f.write(f"{model},{thin_s:.8g},{thick_s:.8g},{chi2:.8g}\n")
+    return radial_curves, vertical_curves
 
 
 def chi2_summary(rot, vert, radial_curves, vertical_curves):
@@ -246,12 +301,12 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
         model_handles.append(line)
 
-    ax.set_xlabel(r"$R$ [kpc]", labelpad=7)
+    ax.set_xlabel(r"$R$ [kpc]", labelpad=13)
     ax.set_ylabel(r"$v_c$ [km s$^{-1}$]")
     ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400])
     ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
-    obs_leg = ax.legend(handles=obs_handles, loc="upper center", bbox_to_anchor=(0.50, 0.995), ncol=3, frameon=False, title="Observed data", fontsize=9.2, title_fontsize=11.4, handlelength=1.35, handletextpad=0.35, columnspacing=0.82, labelspacing=0.18)
+    obs_leg = ax.legend(handles=obs_handles, loc="lower center", bbox_to_anchor=(0.50, 1.015), ncol=3, frameon=False, title="Observed data", fontsize=9.2, title_fontsize=11.4, handlelength=1.35, handletextpad=0.35, columnspacing=0.82, labelspacing=0.18)
     ax.add_artist(obs_leg)
     ax.legend(handles=model_handles, loc="lower left", bbox_to_anchor=(0.01, 0.03), ncol=1, frameon=False, title="Fitted models", fontsize=9.0, title_fontsize=11.2, handlelength=2.35, handletextpad=0.38, labelspacing=0.18)
 
@@ -262,9 +317,6 @@ def main():
     fig1v = read_table(OUT / "reproduced_fig1_vertical_curves.csv")
     r2 = fig2["R_kpc"]
     radial_curves = {
-        "Simple MOND": (r2, fig2["Simple_MOND"]),
-        "Standard MOND": (r2, fig2["Standard_MOND"]),
-        "RAR MOND": (r2, fig2["RAR_MOND"]),
         "STVG": (r2, fig2["STVG"]),
         "CDM NFW": (r2, fig2["CDM_NFW"]),
         "CDM Einasto": (r2, fig2["CDM_Einasto"]),
@@ -292,10 +344,10 @@ def main():
             f"{chi_z_hmg_ge1:.8g},{med_xz_ge1:.8g},{med_fz_ge1:.8g}\n"
         )
 
+    mond_radial, mond_vertical = fit_mond_joint_branches(rot, vert, r2)
+    radial_curves.update(mond_radial)
     vertical_curves = {
-        "Simple MOND": mond_vertical_from_baryonic_baseline("simple", rot, vert),
-        "Standard MOND": mond_vertical_from_baryonic_baseline("standard", rot, vert),
-        "RAR MOND": mond_vertical_from_baryonic_baseline("rar", rot, vert),
+        **mond_vertical,
         "STVG": fig1v["STVG"],
         "CDM NFW": fig1v["CDM_NFW"],
         "CDM Einasto": fig1v["CDM_Einasto"],
@@ -319,12 +371,12 @@ def main():
     gs = fig.add_gridspec(
         3,
         1,
-        height_ratios=[1.26, 0.10, 1.0],
+        height_ratios=[1.26, 0.15, 1.0],
         hspace=0.035,
         left=0.068,
         right=0.985,
         bottom=0.058,
-        top=0.985,
+        top=0.900,
     )
     gs_vert = gs[2].subgridspec(3, 3, hspace=0.30, wspace=0.12)
     ax = fig.add_subplot(gs[0])
