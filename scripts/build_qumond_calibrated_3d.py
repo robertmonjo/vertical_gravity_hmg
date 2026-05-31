@@ -189,7 +189,8 @@ def main():
         n_sensitivity = len(rr_sens) + len(phi_obs)
         summary.append(
             (
-                kind, n_primary, chi_r, chi_z, chi_r + chi_z,
+                kind, len(rr), chi_r, chi_r / len(rr),
+                n_primary, chi_z, chi_r + chi_z,
                 (chi_r + chi_z) / n_primary,
                 n_sensitivity, chi_r_sens, chi_r_sens + chi_z,
                 (chi_r_sens + chi_z) / n_sensitivity,
@@ -210,7 +211,7 @@ def main():
         for row in zip(*vertical.values()):
             f.write(",".join(f"{float(value):.8g}" for value in row) + "\n")
     with (OUT / "qumond_calibrated_3d_summary.csv").open("w", encoding="utf-8") as f:
-        f.write("branch,N_primary,chi2_radial_primary,chi2_vertical,chi2_total_primary,chi2_nu_primary,N_sensitivity,chi2_radial_sensitivity,chi2_total_sensitivity,chi2_nu_sensitivity\n")
+        f.write("branch,N_radial_fit,chi2_radial_fit,chi2_nu_radial_fit,N_primary_diagnostic,chi2_vertical_propagated,chi2_total_primary_diagnostic,chi2_nu_primary_diagnostic,N_sensitivity,chi2_radial_sensitivity,chi2_total_sensitivity,chi2_nu_sensitivity\n")
         for row in summary:
             f.write(",".join([row[0]] + [f"{value:.8g}" for value in row[1:]]) + "\n")
     print(f"wrote calibrated QUMOND outputs with mass={mass:.8g} Msun")

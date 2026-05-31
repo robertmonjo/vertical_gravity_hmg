@@ -134,7 +134,11 @@ diagnostic.
 \textcolor{green!50!black}{A separate sensitivity vector adds ten
 dynamically inferred summaries: the explicit-radius Watkins and Deason
 constraints, four Bird KG/BHB estimates, and four Bird virial summaries.
-These entries are not used to determine the curves shown in the figure.}
+These entries are not used to determine the curves shown in the figure.
+The Wang et al. 2020 repeated-radius compilation and the Bird points
+digitised from Fig.~6 remain visual context only: treating correlated
+secondary summaries or digitised values as independent likelihood entries
+would create a misleading chi-square.}
 
 The extended radial solver uses a hybrid Newtonian baryonic curve. Public
 McGaugh bulge--disc--gas components provide the resolved structure for
@@ -256,8 +260,11 @@ finite-domain QUMOND reproduction.
 \textcolor{green!50!black}{As a numerical audit, we also solve the
 finite-domain axisymmetric QUMOND equation after calibrating a smooth
 three-dimensional baryonic density to the adopted radial $v_N$ baseline.
-Evaluated on the primary $N=196$ vector, the resulting Simple, Standard, and
-RAR branches give $\chi_\nu^2=8.21$, 52.96, and 9.58, respectively. We do not
+The exceptional QUMOND validation is radial-only: evaluated on the 152
+model-independent radial points, the resulting Simple, Standard, and RAR
+branches give $\chi_\nu^2=8.89$, 67.92, and 10.94, respectively. Their
+propagated vertical potentials are retained as out-of-sample diagnostics, not
+as refitted constraints. We do not
 promote these curves to Fig.~\ref{fig:summary}: the calibration still leaves
 an RMS radial-baseline mismatch of $5.87\,{\rm km\,s^{-1}}$ and requires
 large radial stellar-density weights. The exercise therefore remains a
