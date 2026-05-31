@@ -99,12 +99,10 @@ def fit_mond_joint_branches(rot, vert, r_line):
     vert_dummy = [{"R_kpc": 8.178, "z_kpc": 0.0}]
     thin_line = cached_arrays("fig2_component_thin_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, thin_g))
     thick_line = cached_arrays("fig2_component_thick_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, thick_g))
-    gas_line = cached_arrays("fig2_component_gas_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, gas_g))
+    bary = read_table(OUT / "fig2_hybrid_baryonic_vn.csv")
+    hybrid_v2 = PchipInterpolator(bary["R_kpc"], bary["vN_kms"] ** 2, extrapolate=True)(r_line)
     thin_r = PchipInterpolator(base_r, thin_line[0], extrapolate=True)(r_line)
     thick_r = PchipInterpolator(base_r, thick_line[0], extrapolate=True)(r_line)
-    gas_r = PchipInterpolator(base_r, gas_line[0], extrapolate=True)(r_line)
-    bR, _ = bulge_accel_components(r_line, np.zeros_like(r_line))
-    fixed_r = GAS_SCALE * gas_r + np.maximum(r_line * np.abs(bR), 0.0)
 
     rv = np.array([v["R_kpc"] for v in vert])
     zv = np.array([v["z_kpc"] for v in vert])
@@ -119,7 +117,7 @@ def fit_mond_joint_branches(rot, vert, r_line):
 
     def evaluate(kind, theta):
         thin_s, thick_s = theta
-        v2_n = thin_s * thin_r + thick_s * thick_r + fixed_r
+        v2_n = hybrid_v2 + (thin_s - 1.0) * thin_r + (thick_s - 1.0) * thick_r
         nu = nu_mond(np.maximum(v2_n / r_line, 1e-30) / A0_KMS2_PER_KPC, kind)
         vc = np.sqrt(np.maximum(nu * v2_n, 0.0))
         phi_n = thin_s * thin_obs[1] + thick_s * thick_obs[1] + phi_fixed
