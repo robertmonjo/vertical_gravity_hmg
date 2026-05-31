@@ -262,8 +262,8 @@ It uses the fixed acceleration scale
 \begin{equation}
  a_0=1.2\times10^{-10}\ {\rm m\,s^{-2}}.
 \end{equation}
-The two stellar nuisance parameters
-$f_{\rm thin}$ and $f_{\rm thick}$. These independently scale the L22 thin-
+The stellar nuisance parameters $f_{\rm thin}$ and $f_{\rm thick}$
+independently scale the L22 thin-
 and thick-disc components in both radial and vertical predictions. In the
 radial branch, their deviations from unity are applied as component
 corrections around the adopted hybrid baryonic baseline; the vertical branch
@@ -442,35 +442,19 @@ this distinction in view.
 \subsection{Joint radial--vertical summary}
 
 
-\textcolor{green!50!black}{The local $N=78$ Wang-style reconstruction and the
-$f_{\rm gas}=1.36$ control run are quality-assurance calculations rather than
-publication-level results. They have therefore been moved to
-\texttt{docs/internal\_doc.tex}. The literal $f_{\rm gas}=1$ convention
-remains the production baseline.} \textcolor{red}{Alerta!: Açò és metadiscurs que ha d'estar només en el internal\_doc.tex. Al main.tex ha d'anar només el text consolidat sense metadiscurs de tots els procediments descartats (o no) que hem seguit}.
-
-\textcolor{green!50!black}{The joint radial--vertical comparison favours
-models able to decouple the additional radial support from the local vertical
-restoring force. The upper panel spans $1\leq R\leq400\,{\rm kpc}$ on a
-$\log(1+R)$ abscissa, while the nine lower panels retain the direct Wang et
-al. vertical-potential measurements and their observational uncertainties
-(Fig.~\ref{fig:summary}).}
-
-\textcolor{red}{\sout{Table~\ref{tab:extendedmodels} records the current
-enlarged-vector audit. It is provisional rather than a final simultaneous-fit
-ranking. Except for the fixed bibliographic McGaugh curve, the publication
-target is a joint radial--vertical refit of every adjustable family.}}
-\textcolor{green!50!black}{The primary comparison is now fitted only to the
+The joint radial--vertical comparison favours models able to decouple the
+additional radial support from the local vertical restoring force
+(Fig.~\ref{fig:summary}). The primary comparison is fitted to the
 $N_{\rm primary}=196$ vector: 152 model-independent radial constraints and
 44 Wang et al. vertical-potential points. The Standard-MOND algebraic proxy
-is retained only as a labelled diagnostic; STVG refits $\alpha$ with fixed
-$\mu$; and the CDM
-families refit their halo parameters. McGaugh remains a fixed bibliographic
-line, while the HMG closure retains independent $s_R,s_z>1$ parameters. The
-same fitted curves are then evaluated, without refitting, on the
-$N_{\rm sensitivity}=268$ internal vector that adds 72 model-dependent
-entries (Table~\ref{tab:extendedmodels}). HMG gives
+is retained as a labelled diagnostic; STVG fits $\alpha$ with fixed $\mu$;
+and the CDM families fit their halo parameters. McGaugh remains a fixed
+bibliographic line, while the HMG closure retains independent
+$s_R,s_z>1$ parameters. The same curves are evaluated, without refitting, on
+the $N_{\rm sensitivity}=268$ vector that adds 72 model-dependent entries
+(Table~\ref{tab:extendedmodels}). HMG gives
 $\chi_{\nu,{\rm primary}}^2=2.33$ and
-$\chi_{\nu,{\rm sensitivity}}^2=3.84$.}
+$\chi_{\nu,{\rm sensitivity}}^2=3.84$.
 
 \begin{figure*}
  \centering
@@ -481,9 +465,8 @@ $\chi_{\nu,{\rm sensitivity}}^2=3.84$.}
  lower panels show the Wang et al. vertical-potential measurements at nine
  radii. Capped bars represent horizontal and vertical observational
  uncertainties; pale-red bands show the observational-only vertical
- uncertainty. \textcolor{red}{\sout{Legend values are reduced chi-squares on
- the enlarged $N=206$ vector.}}\textcolor{green!50!black}{Legend values are
- reduced chi-squares on the primary $N=196$ vector.} McGaugh 2018 MOND is a fixed bibliographic radial model propagated
+ uncertainty. Legend values are reduced chi-squares on the primary $N=196$
+ vector. McGaugh 2018 MOND is a fixed bibliographic radial model propagated
  vertically without refitting. The HMG branches use the total effective
  radial circular-speed relation and the projected spatial vertical
  acceleration of Monjo (2023), with independent $s_R$ and $s_z$ parameters.}
@@ -492,13 +475,14 @@ $\chi_{\nu,{\rm sensitivity}}^2=3.84$.}
 
 \begin{table*}
 \centering
-\caption{\textcolor{green!50!black}{Primary radial--vertical audit and
-model-dependent sensitivity evaluation. Adjustable families are fitted to
-the primary $N=196$ vector. The internal sensitivity statistic evaluates the
+\caption{Primary radial--vertical comparison and model-dependent sensitivity
+evaluation. Adjustable families are fitted to the primary $N=196$ vector.
+The sensitivity statistic evaluates the
 same frozen curves after adding 72 model-dependent entries
 ($N=268$); it is not a second fit. McGaugh is intentionally different because
 it is a fixed bibliographic prediction. Logarithmic halo parameters are the
-base-10 local-density and scale-radius variables used internally.}}
+base-10 variables $\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
+$\log_{10}(r_s/{\rm kpc})$.}
 \label{tab:extendedmodels}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llllrr}
@@ -507,12 +491,12 @@ Model & Primary-fit parameters & Vertical treatment &
 $\chi^2_{\rm rot,primary}$ & $\chi^2_{\nu,\rm primary}$ &
 $\chi^2_{\nu,\rm sensitivity}$\\
 \hline
-\textcolor{green!50!black}{McGaugh 2018 MOND} & \textcolor{green!50!black}{fixed published line} & \textcolor{green!50!black}{propagated; no vertical refit} & \textcolor{green!50!black}{345.17} & \textcolor{green!50!black}{8.67} & \textcolor{green!50!black}{8.42}\\
-\textcolor{green!50!black}{Standard MOND} & \textcolor{green!50!black}{$f_{\rm thin}=2.159$, $f_{\rm thick}=2.500$} & \textcolor{green!50!black}{same joint proxy} & \textcolor{green!50!black}{1232.32} & \textcolor{green!50!black}{9.76} & \textcolor{green!50!black}{8.97}\\
-\textcolor{green!50!black}{STVG} & \textcolor{green!50!black}{$\alpha=8.078$; $\mu=0.0678$ fixed} & \textcolor{green!50!black}{same joint STVG branch} & \textcolor{green!50!black}{788.36} & \textcolor{green!50!black}{5.40} & \textcolor{green!50!black}{5.01}\\
-\textcolor{green!50!black}{CDM NFW} & \textcolor{green!50!black}{$\log\rho=-0.501$, $\log r_s=1.358$} & \textcolor{green!50!black}{same joint halo} & \textcolor{green!50!black}{344.54} & \textcolor{green!50!black}{3.46} & \textcolor{green!50!black}{3.70}\\
-\textcolor{green!50!black}{CDM Einasto} & \textcolor{green!50!black}{$\log\rho=-0.463$, $\log r_s=1.057$, $\alpha=0.550$} & \textcolor{green!50!black}{same joint halo} & \textcolor{green!50!black}{322.40} & \textcolor{green!50!black}{3.31} & \textcolor{green!50!black}{4.79}\\
-\textcolor{green!50!black}{HMG total/spatial $s>1$} & \textcolor{green!50!black}{$s_R=2.459$} & \textcolor{green!50!black}{spatial vertical fit: $s_z=1.535$} & \textcolor{green!50!black}{364.80} & \textcolor{green!50!black}{2.33} & \textcolor{green!50!black}{3.84}\\
+McGaugh 2018 MOND & fixed published line & propagated; no vertical refit & 345.17 & 8.67 & 8.42\\
+Standard MOND diagnostic & $f_{\rm thin}=2.159$, $f_{\rm thick}=2.500$ & same joint proxy & 1232.32 & 9.76 & 8.97\\
+STVG & $\alpha=8.078$; $\mu=0.0678$ fixed & same joint STVG branch & 788.36 & 5.40 & 5.01\\
+CDM NFW & $\log\rho=-0.501$, $\log r_s=1.358$ & same joint halo & 344.54 & 3.46 & 3.70\\
+CDM Einasto & $\log\rho=-0.463$, $\log r_s=1.057$, $\alpha=0.550$ & same joint halo & 322.40 & 3.31 & 4.79\\
+HMG total/spatial $s>1$ & $s_R=2.459$ & spatial vertical fit: $s_z=1.535$ & 364.80 & 2.33 & 3.84\\
 \hline
 \end{tabular}
 }
@@ -534,7 +518,7 @@ Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWS
 Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$ & radial fit\\
 Solar circle & \citet{Reid2019ParallaxesMW} & $v_c(R_0)$ & radial fit\\
 \hline
-$M(<R)$ estimates & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & inferred $M(<R)$; spherical-equivalent $v_c$ shown & \textcolor{green!50!black}{sensitivity only}\\
+$M(<R)$ estimates & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & inferred $M(<R)$; spherical-equivalent $v_c$ shown & sensitivity only\\
 KG/BHB profiles & \citet{Deason2012BrokenDegeneracies, Bird2022MWMassKGBHB} & model-dependent masses converted to $v_c(R)$ & comparison only\\
 \hline
 \end{tabular}
