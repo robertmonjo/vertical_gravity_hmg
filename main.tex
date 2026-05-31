@@ -170,7 +170,7 @@ K_z(R,z)\equiv -a_z(R,z)
 
 Potential-based models must satisfy the integrability condition
 \begin{equation}
-\frac{\partial K_z}{\partial R}\quad
+\frac{\partial K_z}{\partial R}\textcolor{green!50!black}{=}
 \frac{\partial}{\partial z}
 \left(\frac{v_c^2}{R}\right),
 \end{equation}
@@ -221,8 +221,9 @@ and the Einasto density
 Their vertical potentials follow from
 $\Phi_{\rm h}(\sqrt{R^2+z^2})-\Phi_{\rm h}(R)$. The local reconstruction
 adjusts stellar-density scales and halo parameters jointly. The current
-extended figure remains an audit while a common simultaneous refit is being
-implemented.
+extended figure remains an audit while \textcolor{red}{\sout{a common
+simultaneous refit is being implemented}}\textcolor{green!50!black}{the halo
+parameters are refitted with one common radial--vertical objective.}
 
 \subsection{MOND proxies}
 
@@ -274,12 +275,20 @@ and RAR MOND, respectively. Their similarity is an important benchmark for
 our algebraic-proxy reconstruction.
 
 \textcolor{red}{[Cal citar a McGaugh2018PreciseMWRC com a mètode de QUMOND per a reproduir la seua corba però ajustada a les nostres dades]
-The green McGaugh curve is different: it is the published Milky Way MOND model
-line of \citet{McGaugh2018PreciseMWRC}, not a newly fitted curve. We reproduce
-it from the public component table and extend its terminal asymptotic branch
-to $800\,{\rm kpc}$. Its radial enhancement is propagated to the local
+\textcolor{red}{\sout{The green McGaugh curve is different: it is the
+published Milky Way MOND model line of \citet{McGaugh2018PreciseMWRC}, not a
+newly fitted curve. We reproduce it from the public component table and
+extend its terminal asymptotic branch to $800\,{\rm kpc}$. Its radial
+enhancement is propagated to the local Newtonian vertical potential without
+a vertical adjustment, so its vertical $\chi^2$ is an out-of-sample
+prediction.}}
+\textcolor{green!50!black}{The green McGaugh curve is treated separately: it
+is the published Milky Way MOND model line of
+\citet{McGaugh2018PreciseMWRC}, not a newly fitted curve. We reconstruct it
+from the public component table and extend its terminal asymptotic branch
+beyond the plotted range. Its radial enhancement is propagated to the local
 Newtonian vertical potential without a vertical adjustment, so its vertical
-$\chi^2$ is an out-of-sample prediction.}
+$\chi^2$ is an out-of-sample diagnostic rather than a QUMOND prediction.}}
 
 \subsection{STVG}
 
