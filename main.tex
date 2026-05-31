@@ -533,64 +533,38 @@ speeds with spherical-equivalent translations of selected halo summaries.
 The latter are real dynamical constraints but are not direct rotation-curve
 measurements: their inference uses tracer modelling, and the translation
 $v_c^2=GM(<R)/R$ assumes spherical Newtonian dynamics.
-\textcolor{red}{\sout{We provisionally retain all selected entries in the
-enlarged audit, including the Bird et al. $M_{200}$ summaries, while reporting
-their likelihood level explicitly.}}
-\textcolor{green!50!black}{We fit only the disc-kinematic radial vector and
+We fit only the disc-kinematic radial vector and
 the Wang et al. vertical potential. Dynamically inferred halo summaries,
 including the Bird et al. $M_{200}$ values, enter only the frozen-parameter
-sensitivity statistic reported in Table~\ref{tab:extendedmodels}.}
+sensitivity statistic reported in Table~\ref{tab:extendedmodels}.
 A gravity-model comparison that uses them for inference should return to the
 underlying tracer data and predict their kinematics separately for each
 theory.
 
 The MOND benchmark illustrates the radial--vertical tension cleanly. In the
 original Wang et al. likelihood, Simple, Standard, and RAR MOND are all
-strongly disfavoured and have similar reduced chi-squares. Our algebraic
-proxies are not a replacement for the authors' QUMOND solver. In particular,
-the unexpectedly favourable Simple and RAR proxy values are treated as
-unreliable internal diagnostics and omitted from the publication table. The
-enlarged-vector audit statistics must not be mistaken for official global
-fits. CDM avoids the same rigidity by placing radial support in a
-quasi-spherical halo. HMG can partly evade it through an anisotropic
-neighbourhood response, although the fitted constant-$s$ branches still
-require a more physical environmental prescription to recover a clean outer
-Newtonian return.
+strongly disfavoured and have similar reduced chi-squares. The displayed
+Standard-MOND algebraic relation is not a replacement for the authors'
+QUMOND solver; it is included only to show how a rigid local interpolation
+struggles to accommodate the enlarged radial--vertical vector. CDM avoids
+the same rigidity by placing radial support in a quasi-spherical halo.
 
-\textcolor{red}{\sout{The use of the total centripetal acceleration for the
-rotation curve and the spatial acceleration for the vertical branch is not a
-numerical convenience but reflects a physical distinction in what each
-observable measures. The Gaia phase-space spiral constrains the vertical
-oscillation frequency of stars traversing the disc on timescales of
-$\sim\!100\,{\rm Myr}$, far shorter than the cosmic expansion time
-$t_0\sim14\,{\rm Gyr}$. The restoring force experienced during these
-oscillations is therefore the instantaneous spatial gradient of the
-potential, without the temporal cosmic contribution
-$c/(\gamma_0 t_0)\sim H_0 c$ that enters the centripetal balance of
-long-lived circular orbits.}}
-\textcolor{green!50!black}{The present HMG closure uses the total
+The present HMG closure uses the total
 centripetal relation for the rotation curve and the spatial projection for
 the vertical potential. This distinction is physically motivated but remains
 exploratory: a covariant axisymmetric derivation must establish whether the
 two observables select these branches and whether the resulting field is
 globally consistent. On the primary vector the physical $s_R,s_z>1$ branch
-gives $\chi_\nu^2=2.33$; adding the internal model-dependent sensitivity
-layer raises the frozen-parameter statistic to 3.84.}
+gives $\chi_\nu^2=2.33$; adding the model-dependent sensitivity layer raises
+the frozen-parameter statistic to 3.84. The fitted constant-$s$ closure
+should be replaced by a physical environmental prescription in a complete
+disc calculation, particularly when studying the expected outer Newtonian
+return.
 
-The Standard-MOND proxy improves substantially after the common joint refit,
-from $\chi_\nu^2=29.89$ to
-\textcolor{red}{\sout{10.46}}\textcolor{green!50!black}{9.76 on the primary
-vector (8.97 in the internal sensitivity evaluation)}, but remains significantly poorer than the
-Simple and RAR proxies. Its optimum reaches the adopted upper bound
-$f_{\rm thick}=2.5$. The algebraic Standard interpolation returns more rapidly
-towards the Newtonian baryonic curve than the Simple and RAR proxies and still
-underpredicts part of the inner radial vector. Since the original Wang et al.
-QUMOND fits do not show this extreme separation, we treat it as a warning that
-the algebraic proxy is not a publication-grade global MOND reconstruction.
-For sensitivity only, relaxing the neighbourhood
-requirement gives the formal HMG branch
-\textcolor{red}{\sout{$s_R=0.403$}}\textcolor{green!50!black}{$s_R=0.407$},
-$s_z=0.651$. We neither plot nor adopt that $s<1$ diagnostic.
+The Standard-MOND diagnostic gives $\chi_\nu^2=9.76$ on the primary vector
+and reaches the adopted upper bound $f_{\rm thick}=2.5$. Its poor performance
+is qualitatively consistent with the radial--vertical tension identified by
+Wang et al., although the numerical value is not a QUMOND result.
 
 The remaining CDM reproduction gap is also informative. With
 $f_{\rm gas}=1$, the local NFW and Einasto reduced chi-squares remain above the
@@ -605,26 +579,20 @@ details of the original Poisson solver, or the original sampling pipeline.
 \item We reconstruct the Wang et al. Milky Way radial--vertical comparison
 from public tables and model prescriptions, using $f_{\rm gas}=1$ as the
 literal baseline.
-\item \textcolor{red}{\sout{We extend the radial audit to 162 selected
-entries}}\textcolor{green!50!black}{We fit 152 model-independent radial
-kinematic entries and evaluate a separate 72-point internal sensitivity
-layer of model-dependent halo summaries}, distinguishing direct kinematics from
+\item We fit 152 model-independent radial kinematic entries and evaluate a
+separate 72-point sensitivity layer of model-dependent halo summaries,
+distinguishing direct kinematics from
 spherical-equivalent translations of tracer-model mass summaries.
-\item \textcolor{red}{\sout{Simple MOND is evaluated without an extra
-radial-only or hybrid normalisation parameter.}}\textcolor{green!50!black}{The
-Simple and RAR algebraic proxies are omitted from the publication table
-because their favourable values are not reproduced by the finite-domain
-QUMOND audit.}\textcolor{red}{Alerta!: Açò és metadiscurs que ha d'estar només en el internal\_doc.tex}. The original Wang et al. QUMOND benchmark gives
-$\chi_\nu^2=3.94$, close to Standard MOND (4.21) and RAR MOND (3.90). \textcolor{red}{Alerta!: Açò també és metadiscurs que ha d'estar només en el internal\_doc.tex}.
+\item The displayed Standard-MOND algebraic relation is a diagnostic rather
+than a substitute for a common three-dimensional QUMOND potential.
 \item Published HMG provides an effective radial centrifugal-acceleration
 relation for central systems and a spatial acceleration term. In the current
 exploratory closure we use the total effective acceleration of Monjo (2023)
 for the radial circular-speed branch and the spatial acceleration, projected
 along $z$ and integrated, for the Wang vertical-potential branch. The physical
-$s_R,s_z>1$ solution gives
-\textcolor{red}{\sout{$\chi_\nu^2=3.52$}}\textcolor{green!50!black}{
-$\chi_{\nu,{\rm primary}}^2=2.33$; the frozen-parameter sensitivity statistic
-is $\chi_{\nu,{\rm sensitivity}}^2=3.84$.}
+$s_R,s_z>1$ solution gives $\chi_{\nu,{\rm primary}}^2=2.33$; the
+frozen-parameter sensitivity statistic is
+$\chi_{\nu,{\rm sensitivity}}^2=3.84$.
 \item A publication-grade comparison requires common QUMOND/STVG/CDM
 solvers and theory-specific likelihoods for halo tracers.
 \end{enumerate}
@@ -672,7 +640,7 @@ $\sigma_r(r)$, and anisotropy
 obeys the spherical Jeans equation
 \begin{equation}
  \frac{{\rm d}[\nu_\star\sigma_r^2]}{{\rm d}r}
-\textcolor{green!50!black}{+}
++
  \frac{2\beta\nu_\star\sigma_r^2}{r}
  =
  -\nu_\star\frac{{\rm d}\Phi}{{\rm d}r}.
@@ -718,25 +686,15 @@ row-level radial catalogue is stored in
 \texttt{data/fig2\_observational\_catalog.csv}; the hybrid baryonic baseline
 and its representative source comparison are stored in
 \texttt{data/fig2\_hybrid\_baryonic\_vn.csv} and
-\texttt{data/fig2\_baryonic\_baseline\_comparison.csv}. The provisional joint
-audit statistics are stored in
+\texttt{data/fig2\_baryonic\_baseline\_comparison.csv}. The joint comparison
+statistics are stored in
 \texttt{data/fig3\_cached\_joint\_chi2\_summary.csv}
-\textcolor{green!50!black}{, which reports both the primary and
-frozen-parameter sensitivity statistics}; the enlarged-vector
-MOND nuisance-parameter fits are stored in
-\texttt{data/fig3\_mond\_joint\_fit\_summary.csv}; the HMG
-spatial-versus-total vertical audit is stored in
-\texttt{data/hmg\_vertical\_spatial\_total\_comparison.csv}. The figure is
-generated by \texttt{scripts/make\_fig3\_cached\_joint.py}. Public McGaugh
-model files are available at \url{https://astroweb.case.edu/ssm/models/}.
-\textcolor{green!50!black}{The row-level internal sensitivity vector is
-stored in
-\texttt{data/fig3\_internal\_sensitivity\_radial\_constraints.csv}.}
-
-\section*{Acknowledgements}
-
-This is a working draft prepared for internal development of the HMG vertical
-gravity comparison.
+, which reports both the primary and frozen-parameter sensitivity
+statistics. The row-level sensitivity vector is stored in
+\texttt{data/fig3\_internal\_sensitivity\_radial\_constraints.csv}. The
+figure is generated by \texttt{scripts/make\_fig3\_cached\_joint.py}. Public
+McGaugh model files are available at
+\url{https://astroweb.case.edu/ssm/models/}.
 
 \bibliographystyle{mnras}
 \bibliography{references}
