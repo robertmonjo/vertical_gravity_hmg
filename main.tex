@@ -146,6 +146,57 @@ three-dimensional L22/Wang model.
 
 \subsection{Common axisymmetric notation}
 
+Let $(R,z)$ denote cylindrical Galactocentric coordinates. The two
+observables considered throughout this work are the circular-speed profile
+$v_c(R)$ and the vertical potential difference
+\begin{equation}
+\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0).
+\end{equation}
+
+For gravity models derivable from a differentiable axisymmetric scalar
+potential $\Phi(R,z)$, the spatial acceleration components are
+\begin{equation}
+a_R(R,z)=-\frac{\partial\Phi}{\partial R},
+\qquad
+a_z(R,z)=-\frac{\partial\Phi}{\partial z},
+\end{equation}
+and the vertical restoring-force magnitude is
+\begin{equation}
+K_z(R,z)\equiv -a_z(R,z)
+=\frac{\partial\Phi_z}{\partial z}
+\qquad (z>0).
+\end{equation}
+
+For these potential-based models,
+\begin{equation}
+v_c^2(R)=-R,a_R(R,0)
+=R,\frac{\partial\Phi}{\partial R}(R,0).
+\end{equation}
+
+The Wang et al. likelihood compares $\Phi_z$ directly; $K_z$ enters only
+when propagating the observational height uncertainty.
+
+Potential-based models must satisfy the integrability condition
+\begin{equation}
+\frac{\partial K_z}{\partial R}
+===============================
+
+\frac{\partial}{\partial z}
+\left(\frac{v_c^2}{R}\right),
+\end{equation}
+away from singular mass layers. This relation follows from the equality of
+mixed derivatives of a common scalar potential and provides a useful
+consistency check between radial and vertical predictions.
+
+The HMG framework differs in that its circular-speed prediction contains an
+additional geometric contribution derived from the hyperconical background.
+Consequently, its effective circular acceleration need not be expressible as
+the radial derivative of the same scalar potential that governs the vertical
+force, and the above integrability relation is not assumed a priori.
+
+
+\subsection{Common axisymmetric notation}
+
 Let $\Phi(R,z)$ be an axisymmetric gravitational potential with
 $\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. We formulate each model first in
 terms of its signed spatial-acceleration components,
