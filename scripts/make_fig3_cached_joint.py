@@ -7,7 +7,7 @@ from matplotlib.lines import Line2D
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import minimize, minimize_scalar
 
-from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line, offset_repeated_radii
+from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line, wang2020_deduplicated_compilation
 from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
 from fit_hmg_sR_sZ import build_inputs as build_hmg_s_inputs
 from reproduce_fig1_fit import (
@@ -374,17 +374,16 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
             ("Bird2022_digitized_BHB_TME", "dataset", "s", "#2ca25f", "Bird et al. 2022 BHB TME", "dependent", True),
         ]
         wang_mask = np.array([str(value).startswith("Wang2020_") for value in cat["dataset"]])
-        wang_shifted_r = offset_repeated_radii(as_float(cat["R_kpc"][wang_mask]))
-        wang_r_by_dataset = dict(zip(cat["dataset"][wang_mask], wang_shifted_r))
+        wang_kept = {row[0] for row in wang2020_deduplicated_compilation()}
         for key, column, marker, color, label, legend_group, filled in group_style:
             mask = np.array([(key in str(x)) for x in cat[column]])
             if key == "Wang2020_":
                 mask &= np.array([("Deason2012" not in str(x)) for x in cat["dataset"]])
+            if key.startswith("Wang2020_"):
+                mask &= np.array([(not str(dataset).startswith("Wang2020_")) or dataset in wang_kept for dataset in cat["dataset"]])
             if not np.any(mask):
                 continue
             rr = as_float(cat["R_kpc"][mask])
-            if key.startswith("Wang2020_"):
-                rr = np.array([wang_r_by_dataset.get(dataset, radius) for dataset, radius in zip(cat["dataset"][mask], rr)])
             vv = as_float(cat["vc_kms"][mask])
             ss = as_float(cat["sigma_v_kms"][mask])
             finite = np.isfinite(rr) & np.isfinite(vv)
@@ -430,6 +429,12 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
 
 def main():
     rot, vert = parse_tex_tables()
+    _radial_sensitivity, radial_sensitivity_rows = collect_radial_fit_constraints(rot, include_model_dependent=True)
+    with (OUT / "fig3_internal_sensitivity_radial_constraints.csv").open("w", encoding="utf-8") as f:
+        f.write("R_kpc,vc_kms,sigma_kms,label\n")
+        for radius, vc, sigma, label in radial_sensitivity_rows:
+            if 1.0 <= radius <= 800.0:
+                f.write(f"{radius:.8g},{vc:.8g},{max(sigma, 3.0):.8g},{label}\n")
     fig2 = read_table(OUT / "fig2_extended_radial_curves.csv")
     fig1v = read_table(OUT / "reproduced_fig1_vertical_curves.csv")
     r2 = fig2["R_kpc"]

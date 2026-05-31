@@ -321,6 +321,18 @@ def wang2020_enclosed_compilation():
     ]
 
 
+def wang2020_deduplicated_compilation():
+    """Remove exact Wang (2020) central-point duplicates, keeping best sigma."""
+    rows = wang2020_enclosed_compilation()
+    best = {}
+    for row in rows:
+        _label, radius, mass, sigma_mass = row
+        key = (radius, mass)
+        if key not in best or sigma_mass < best[key][3]:
+            best[key] = row
+    return [row for row in rows if best[(row[1], row[2])] == row]
+
+
 def offset_repeated_radii(radii, frac_step=0.045):
     radii = np.asarray(radii, dtype=float)
     shifted = radii.copy()
@@ -621,6 +633,18 @@ def collect_radial_fit_constraints(rot, include_model_dependent=False):
             sig_mass = 0.5 * (sig_minus + sig_plus)
             sig_v = mass_error_to_v_error(mass, sig_mass, rvir, drvir)
             rows.append((rvir, vc, sig_v, label))
+
+        # Internal sensitivity only: include the approximate Bird Fig. 6
+        # digitisation, keeping its provenance explicit.
+        for label, _tracer, _method, radius, vc, sigma_v, _marker_role in bird2022_digitized_fig6_points():
+            rows.append((radius, vc, sigma_v, label))
+
+        # Wang et al. (2020) compile heterogeneous literature estimates. Keep
+        # only radii represented by a single entry; discard all entries at
+        # repeated radii rather than selecting an arbitrary study or treating
+        # correlated summaries as independent measurements.
+        for label, radius, mass, sigma_mass in wang2020_deduplicated_compilation():
+            rows.append((radius, mass_to_vcirc(mass, radius), mass_error_to_v_error(mass, sigma_mass, radius), label))
 
     out = np.array([(r, v, max(sig, 3.0)) for r, v, sig, _ in rows if 1.0 <= r <= 800.0], dtype=float)
     return out, rows
@@ -1151,7 +1175,7 @@ def plot_fig2(rot, r_line, models, baryon_vn):
             label="_nolegend_",
         )
 
-    wang_points = wang2020_enclosed_compilation()
+    wang_points = wang2020_deduplicated_compilation()
     wang_r = np.array([p[1] for p in wang_points])
     wang_plot_r = offset_repeated_radii(wang_r)
     wang_v = np.array([mass_to_vcirc(p[2], p[1]) for p in wang_points])
