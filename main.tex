@@ -585,7 +585,7 @@ Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWS
 Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$ & radial fit\\
 Solar circle & \citet{Reid2019ParallaxesMW} & $v_c(R_0)$ & radial fit\\
 \hline
-$M(<R)$ estimates & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & inferred $M(<R)$; spherical-equivalent $v_c$ shown & comparison only\\
+$M(<R)$ estimates & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & inferred $M(<R)$; spherical-equivalent $v_c$ shown & \textcolor{green!50!black}{sensitivity only}\\
 KG/BHB profiles & \citet{Deason2012BrokenDegeneracies, Bird2022MWMassKGBHB} & model-dependent masses converted to $v_c(R)$ & comparison only\\
 \hline
 \end{tabular}
@@ -599,9 +599,14 @@ diagnostic audit, not as final Bayesian evidence. It mixes direct circular
 speeds with spherical-equivalent translations of selected halo summaries.
 The latter are real dynamical constraints but are not direct rotation-curve
 measurements: their inference uses tracer modelling, and the translation
-$v_c^2=GM(<R)/R$ assumes spherical Newtonian dynamics. We provisionally retain
-all selected entries in the enlarged audit, including the Bird et al.
-$M_{200}$ summaries, while reporting their likelihood level explicitly.
+$v_c^2=GM(<R)/R$ assumes spherical Newtonian dynamics.
+\textcolor{red}{\sout{We provisionally retain all selected entries in the
+enlarged audit, including the Bird et al. $M_{200}$ summaries, while reporting
+their likelihood level explicitly.}}
+\textcolor{green!50!black}{We fit only the disc-kinematic radial vector and
+the Wang et al. vertical potential. Dynamically inferred halo summaries,
+including the Bird et al. $M_{200}$ values, enter only the frozen-parameter
+sensitivity statistic reported in Table~\ref{tab:extendedmodels}.}
 A gravity-model comparison that uses them for inference should return to the
 underlying tracer data and predict their kinematics separately for each
 theory.
@@ -617,10 +622,30 @@ neighbourhood response, although the fitted constant-$s$ branches still
 require a more physical environmental prescription to recover a clean outer
 Newtonian return.
 
-\textcolor{blue}{The use of the total centripetal acceleration for the rotation curve and the spatial acceleration for the vertical branch is not a numerical convenience but reflects a physical distinction in what each observable measures. The Gaia phase-space spiral constrains the vertical oscillation frequency of stars traversing the disc on timescales of $\sim\!100\,{\rm Myr}$, far shorter than the cosmic expansion time $t_0\sim14\,{\rm Gyr}$. The restoring force experienced during these oscillations is therefore the instantaneous spatial gradient of the potential, without the temporal cosmic contribution $c/(\gamma_0 t_0)\sim H_0 c$ that enters the centripetal balance of long-lived circular orbits. In HMG, this natural separation means that the outer rotation curve --- sustained in part by the temporal term --- and the vertical force --- governed by the spatial projection alone --- probe different combinations of the HMG field equations. The fitted $\chi_\nu^2=3.52$ for the physical $s_R,s_z>1$ solution should therefore be interpreted not as an unexplained tension between the two branches but as a first quantification of this inherent anisotropy in the HMG observable response.}
+\textcolor{red}{\sout{The use of the total centripetal acceleration for the
+rotation curve and the spatial acceleration for the vertical branch is not a
+numerical convenience but reflects a physical distinction in what each
+observable measures. The Gaia phase-space spiral constrains the vertical
+oscillation frequency of stars traversing the disc on timescales of
+$\sim\!100\,{\rm Myr}$, far shorter than the cosmic expansion time
+$t_0\sim14\,{\rm Gyr}$. The restoring force experienced during these
+oscillations is therefore the instantaneous spatial gradient of the
+potential, without the temporal cosmic contribution
+$c/(\gamma_0 t_0)\sim H_0 c$ that enters the centripetal balance of
+long-lived circular orbits.}}
+\textcolor{green!50!black}{The present HMG closure uses the total
+centripetal relation for the rotation curve and the spatial projection for
+the vertical potential. This distinction is physically motivated but remains
+exploratory: a covariant axisymmetric derivation must establish whether the
+two observables select these branches and whether the resulting field is
+globally consistent. On the primary vector the physical $s_R,s_z>1$ branch
+gives $\chi_\nu^2=2.33$; adding the model-dependent sensitivity layer raises
+the frozen-parameter statistic to 3.53.}
 
 The Standard-MOND proxy improves substantially after the common joint refit,
-from $\chi_\nu^2=29.89$ to 10.46, but remains significantly poorer than the
+from $\chi_\nu^2=29.89$ to
+\textcolor{red}{\sout{10.46}}\textcolor{green!50!black}{9.76 on the primary
+vector (10.46 in the sensitivity evaluation)}, but remains significantly poorer than the
 Simple and RAR proxies. Its optimum reaches the adopted upper bound
 $f_{\rm thick}=2.5$. The algebraic Standard interpolation returns more rapidly
 towards the Newtonian baryonic curve than the Simple and RAR proxies and still
@@ -628,8 +653,9 @@ underpredicts part of the inner radial vector. Since the original Wang et al.
 QUMOND fits do not show this extreme separation, we treat it as a warning that
 the algebraic proxy is not a publication-grade global MOND reconstruction.
 For sensitivity only, relaxing the neighbourhood
-requirement gives the formal HMG branch $s_R=0.403$, $s_z=0.651$, with
-$\chi_\nu^2=3.43$. We neither plot nor adopt that $s<1$ diagnostic.
+requirement gives the formal HMG branch
+\textcolor{red}{\sout{$s_R=0.403$}}\textcolor{green!50!black}{$s_R=0.407$},
+$s_z=0.651$. We neither plot nor adopt that $s<1$ diagnostic.
 
 The remaining CDM reproduction gap is also informative. With
 $f_{\rm gas}=1$, the local NFW and Einasto reduced chi-squares remain above the
@@ -644,9 +670,11 @@ details of the original Poisson solver, or the original sampling pipeline.
 \item We reconstruct the Wang et al. Milky Way radial--vertical comparison
 from public tables and model prescriptions, using $f_{\rm gas}=1$ as the
 literal baseline.
-\item We extend the radial audit to 162 selected entries and distinguish
-direct kinematics from spherical-equivalent translations of tracer-model
-mass summaries.
+\item \textcolor{red}{\sout{We extend the radial audit to 162 selected
+entries}}\textcolor{green!50!black}{We fit 152 model-independent radial
+kinematic entries and evaluate a separate ten-point sensitivity layer of
+dynamically inferred halo summaries}, distinguishing direct kinematics from
+spherical-equivalent translations of tracer-model mass summaries.
 \item Simple MOND is evaluated without an extra radial-only or hybrid
 normalisation parameter. The original Wang et al. QUMOND benchmark gives
 $\chi_\nu^2=3.94$, close to Standard MOND (4.21) and RAR MOND (3.90).
@@ -655,7 +683,10 @@ relation for central systems and a spatial acceleration term. In the current
 exploratory closure we use the total effective acceleration of Monjo (2023)
 for the radial circular-speed branch and the spatial acceleration, projected
 along $z$ and integrated, for the Wang vertical-potential branch. The physical
-$s_R,s_z>1$ solution gives $\chi_\nu^2=3.52$.
+$s_R,s_z>1$ solution gives
+\textcolor{red}{\sout{$\chi_\nu^2=3.52$}}\textcolor{green!50!black}{
+$\chi_{\nu,{\rm primary}}^2=2.33$; the frozen-parameter sensitivity statistic
+is $\chi_{\nu,{\rm sensitivity}}^2=3.53$.}
 \item A publication-grade comparison requires common QUMOND/STVG/CDM
 solvers and theory-specific likelihoods for halo tracers.
 \end{enumerate}
@@ -703,6 +734,7 @@ $\sigma_r(r)$, and anisotropy
 obeys the spherical Jeans equation
 \begin{equation}
  \frac{{\rm d}[\nu_\star\sigma_r^2]}{{\rm d}r}
+\textcolor{green!50!black}{+}
  \frac{2\beta\nu_\star\sigma_r^2}{r}
  =
  -\nu_\star\frac{{\rm d}\Phi}{{\rm d}r}.
@@ -750,7 +782,9 @@ and its representative source comparison are stored in
 \texttt{data/fig2\_hybrid\_baryonic\_vn.csv} and
 \texttt{data/fig2\_baryonic\_baseline\_comparison.csv}. The provisional joint
 audit statistics are stored in
-\texttt{data/fig3\_cached\_joint\_chi2\_summary.csv}; the enlarged-vector
+\texttt{data/fig3\_cached\_joint\_chi2\_summary.csv}
+\textcolor{green!50!black}{, which reports both the primary and
+frozen-parameter sensitivity statistics}; the enlarged-vector
 MOND nuisance-parameter fits are stored in
 \texttt{data/fig3\_mond\_joint\_fit\_summary.csv}; the HMG
 spatial-versus-total vertical audit is stored in

@@ -569,7 +569,7 @@ def hmg_s_radial_curve(r_line, v2_n, s_r):
     return np.sqrt(np.maximum(f_r * v2_n, 0.0))
 
 
-def collect_radial_fit_constraints(rot):
+def collect_radial_fit_constraints(rot, include_model_dependent=False):
     rows = []
     for row in rot:
         rows.append((row["R_kpc"], row["vc_kms"], row["sigma_total_kms"], "Wang2026_RC"))
@@ -594,39 +594,33 @@ def collect_radial_fit_constraints(rot):
             rows.append((float(r), float(vc), float(sig), "EilersMcGaugh2019_Gaia"))
 
     rows.append((8.15, 236.0, 7.0, "Reid2019_solar"))
-    for label, radius, mass, sigma_mass in [
-        ("Watkins2019_M39p5", 39.5, 0.42e12, 0.065e12),
-        ("Deason2021_M100", 100.0, 6.07e11, math.sqrt(0.29**2 + 1.21**2) * 1e11),
-    ]:
-        rows.append((radius, mass_to_vcirc(mass, radius), mass_error_to_v_error(mass, sigma_mass, radius), label))
+    if include_model_dependent:
+        for label, radius, mass, sigma_mass in [
+            ("Watkins2019_M39p5", 39.5, 0.42e12, 0.065e12),
+            ("Deason2021_M100", 100.0, 6.07e11, math.sqrt(0.29**2 + 1.21**2) * 1e11),
+        ]:
+            rows.append((radius, mass_to_vcirc(mass, radius), mass_error_to_v_error(mass, sigma_mass, radius), label))
 
-    for label, radius, mass, sigma_mass in [
-        ("Bird2022_KG_Jeans_M73", 73.0, 4.3e11, math.sqrt(0.95**2 + 0.6**2) * 1e11),
-        ("Bird2022_BHB_Jeans_M52", 52.0, 4.1e11, math.sqrt(1.2**2 + 0.6**2) * 1e11),
-        ("Bird2022_KG_TME_M73", 73.0, 4.3e11, math.sqrt(1.1**2 + 0.6**2) * 1e11),
-        ("Bird2022_BHB_TME_M52", 52.0, 3.6e11, math.sqrt(1.6**2 + 0.5**2) * 1e11),
-    ]:
-        rows.append((radius, mass_to_vcirc(mass, radius), mass_error_to_v_error(mass, sigma_mass, radius), label))
+        for label, radius, mass, sigma_mass in [
+            ("Bird2022_KG_Jeans_M73", 73.0, 4.3e11, math.sqrt(0.95**2 + 0.6**2) * 1e11),
+            ("Bird2022_BHB_Jeans_M52", 52.0, 4.1e11, math.sqrt(1.2**2 + 0.6**2) * 1e11),
+            ("Bird2022_KG_TME_M73", 73.0, 4.3e11, math.sqrt(1.1**2 + 0.6**2) * 1e11),
+            ("Bird2022_BHB_TME_M52", 52.0, 3.6e11, math.sqrt(1.6**2 + 0.5**2) * 1e11),
+        ]:
+            rows.append((radius, mass_to_vcirc(mass, radius), mass_error_to_v_error(mass, sigma_mass, radius), label))
 
-    # Wang et al. (2020) Table A1 is a secondary compilation at repeated
-    # standard radii. We write and plot it for comparison, but do not use it in
-    # the HMG radial refit to avoid overweighting heterogeneous literature
-    # estimates at R=50/100 kpc.
-
-    # Keep the Bird et al. M200 summaries in the provisional enlarged vector.
-    # They are dynamical halo-model summaries rather than local circular-speed
-    # measurements, so the manuscript reports them separately and flags the
-    # model dependence of the spherical-equivalent translation.
-    for label, mass, sig_minus, sig_plus, rvir, drvir in [
-        ("Bird2022_KG_Jeans_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0),
-        ("Bird2022_BHB_Jeans_M200", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0, 38.0),
-        ("Bird2022_KG_TME_M200", 0.46e12, 0.040e12, 0.043e12, 162.0, 5.0),
-        ("Bird2022_BHB_TME_M200", 0.67e12, 0.14e12, 0.21e12, 185.0, 17.0),
-    ]:
-        vc = mass_to_vcirc(mass, rvir)
-        sig_mass = 0.5 * (sig_minus + sig_plus)
-        sig_v = mass_error_to_v_error(mass, sig_mass, rvir, drvir)
-        rows.append((rvir, vc, sig_v, label))
+        # These virial summaries add a halo-profile extrapolation. Retain them
+        # only in the explicitly labelled sensitivity vector.
+        for label, mass, sig_minus, sig_plus, rvir, drvir in [
+            ("Bird2022_KG_Jeans_M200", 0.55e12, math.sqrt(0.11**2 + 0.083**2) * 1e12, math.sqrt(0.15**2 + 0.083**2) * 1e12, 173.0, 13.0),
+            ("Bird2022_BHB_Jeans_M200", 1.00e12, math.sqrt(0.33**2 + 0.15**2) * 1e12, math.sqrt(0.67**2 + 0.15**2) * 1e12, 211.0, 38.0),
+            ("Bird2022_KG_TME_M200", 0.46e12, 0.040e12, 0.043e12, 162.0, 5.0),
+            ("Bird2022_BHB_TME_M200", 0.67e12, 0.14e12, 0.21e12, 185.0, 17.0),
+        ]:
+            vc = mass_to_vcirc(mass, rvir)
+            sig_mass = 0.5 * (sig_minus + sig_plus)
+            sig_v = mass_error_to_v_error(mass, sig_mass, rvir, drvir)
+            rows.append((rvir, vc, sig_v, label))
 
     out = np.array([(r, v, max(sig, 3.0)) for r, v, sig, _ in rows if 1.0 <= r <= 800.0], dtype=float)
     return out, rows

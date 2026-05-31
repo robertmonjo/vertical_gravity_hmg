@@ -1,4 +1,4 @@
 model,chi2_total,parameters
-STVG,1058.4384,alpha=8.0823811;mu_fixed=0.0678
-CDM NFW,765.27697,logrho=-0.51166144;logrs=1.2680286
-CDM Einasto,653.02307,logrho=-0.47749816;logrs=1.1391243;alpha=0.41418227
+STVG,1053.3105,alpha=8.0783962;mu_fixed=0.0678
+CDM NFW,670.95106,logrho=-0.5007747;logrs=1.3578819
+CDM Einasto,638.86134,logrho=-0.46344169;logrs=1.0570206;alpha=0.54972955

@@ -254,7 +254,9 @@ def fit_stvg_cdm_joint_branches(rot, vert, r_line, fig2):
 
 def chi2_summary(rot, vert, radial_curves, vertical_curves):
     radial_obs, _ = collect_radial_fit_constraints(rot)
+    radial_sensitivity, _ = collect_radial_fit_constraints(rot, include_model_dependent=True)
     r_obs, vc_obs, sig_v = radial_obs[:, 0], radial_obs[:, 1], radial_obs[:, 2]
+    r_sens, vc_sens, sig_v_sens = radial_sensitivity[:, 0], radial_sensitivity[:, 1], radial_sensitivity[:, 2]
     rv = np.array([v["R_kpc"] for v in vert])
     zv = np.array([v["z_kpc"] for v in vert])
     phi_obs = np.array([v["Phi_kms2"] for v in vert])
@@ -267,6 +269,8 @@ def chi2_summary(rot, vert, radial_curves, vertical_curves):
         rr, vv = radial_curves[model]
         vc = np.interp(r_obs, rr, vv, left=vv[0], right=vv[-1])
         chi_r = float(np.sum(((vc - vc_obs) / sig_v) ** 2))
+        vc_sensitivity = np.interp(r_sens, rr, vv, left=vv[0], right=vv[-1])
+        chi_r_sensitivity = float(np.sum(((vc_sensitivity - vc_sens) / sig_v_sens) ** 2))
         phi = vertical_curves[model]
         kz = vertical_force_from_phi(phi, rv, zv)
         sig_eff = np.sqrt(sig_phi * sig_phi + (kz * sig_z) ** 2)
@@ -275,7 +279,15 @@ def chi2_summary(rot, vert, radial_curves, vertical_curves):
         n_tot = n
         chi_lc = 0.0
         chi_z = chi_phi
-        rows.append((model, k, n_tot, chi_r, chi_phi, chi_lc, chi_z, chi_r + chi_z, (chi_r + chi_z) / max(n_tot - k, 1)))
+        n_sensitivity = len(r_sens) + len(vert)
+        rows.append(
+            (
+                model, k, n_tot, chi_r, chi_phi, chi_lc, chi_z,
+                chi_r + chi_z, (chi_r + chi_z) / max(n_tot - k, 1),
+                n_sensitivity, chi_r_sensitivity, chi_r_sensitivity + chi_z,
+                (chi_r_sensitivity + chi_z) / max(n_sensitivity - k, 1),
+            )
+        )
     return rows
 
 
@@ -456,7 +468,7 @@ def main():
     rows = chi2_summary(rot, vert, radial_curves, vertical_curves)
     OUT.mkdir(exist_ok=True)
     with (OUT / "fig3_cached_joint_chi2_summary.csv").open("w", encoding="utf-8") as f:
-        f.write("model,k,N,chi2_radial,chi2_vertical_wang_phi,chi2_vertical_lc25_kz,chi2_vertical,chi2_total,chi2_nu\n")
+        f.write("model,k,N_primary,chi2_radial_primary,chi2_vertical_wang_phi,chi2_vertical_lc25_kz,chi2_vertical,chi2_total_primary,chi2_nu_primary,N_sensitivity,chi2_radial_sensitivity,chi2_total_sensitivity,chi2_nu_sensitivity\n")
         for row in rows:
             f.write(",".join([row[0], str(row[1]), str(row[2])] + [f"{x:.8g}" for x in row[3:]]) + "\n")
     with (OUT / "fig3_lopez_corredoira_2025_kz.csv").open("w", encoding="utf-8") as f:
@@ -464,7 +476,7 @@ def main():
         for label, r, z, sigma, dsigma in lc25_points():
             f.write(f"{label},{r:.8g},{z:.8g},{sigma:.8g},{dsigma:.8g},{sigma_to_kz(sigma):.8g},{sigma_to_kz(dsigma):.8g}\n")
 
-    chi = {r[0]: r[-1] for r in rows}
+    chi = {r[0]: r[8] for r in rows}
     plt.rcParams.update({"font.size": 12.0, "axes.labelsize": 13.0, "xtick.labelsize": 11.0, "ytick.labelsize": 11.0, "legend.fontsize": 9.0})
     fig = plt.figure(figsize=(12.8, 12.1))
     gs = fig.add_gridspec(
@@ -522,7 +534,11 @@ def main():
     plt.close(fig)
     print(f"wrote {path}")
     for row in rows:
-        print(f"{row[0]}: chi2_r={row[3]:.3g}, chi2_phi={row[4]:.3g}, chi2_lc={row[5]:.3g}, chi2_nu={row[8]:.3g}")
+        print(
+            f"{row[0]}: chi2_r={row[3]:.3g}, chi2_phi={row[4]:.3g}, "
+            f"chi2_lc={row[5]:.3g}, chi2_nu={row[8]:.3g}, "
+            f"chi2_nu_sensitivity={row[12]:.3g}"
+        )
 
 
 if __name__ == "__main__":
