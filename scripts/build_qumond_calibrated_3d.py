@@ -1,10 +1,7 @@
-"""Build a common calibrated 3D baryonic density and solve QUMOND.
+"""Solve QUMOND from the common Wang et al. (2026) 3D baryonic density.
 
-The public McGaugh radial components constrain v_N(R), while the L22/Wang
-broken-exponential discs provide rho(R,z).  A smooth radial stellar-density
-weight is iterated until the Newtonian field of the 3D model follows the
-adopted radial baseline.  The same calibrated density is then passed to every
-QUMOND interpolation branch.
+The stellar discs, gas discs, and bulge are used literally.  No radius-
+dependent calibration weights or hybrid radial curve enter this calculation.
 """
 
 from __future__ import annotations
@@ -13,9 +10,7 @@ import math
 from pathlib import Path
 
 import numpy as np
-from scipy.interpolate import PchipInterpolator
-from scipy.optimize import lsq_linear
-
+from scipy.optimize import minimize
 from cylindrical_solver import cylindrical_divergence, gradients, interp2, make_grid, solve_axisymmetric
 from make_fig2_radial_extended import collect_radial_fit_constraints
 from reproduce_fig1_fit import vertical_force_from_phi
@@ -37,20 +32,26 @@ def monopole_boundary(grid, mass: float, mond_kind: str | None = None):
     rr = np.sqrt(RR * RR + ZZ * ZZ)
     if mond_kind is None:
         return -G * mass / np.maximum(rr, 1e-6)
-    g_n = G * mass / np.maximum(rr * rr, 1e-12)
+    # Integrate the spherical MOND acceleration.  The deep-MOND primitive is
+    # logarithmic; using -g(r) * r would incorrectly make the outer boundary
+    # almost constant.
+    r_eval = np.maximum(rr, 1e-5)
+    r_grid = np.geomspace(1e-5, float(np.max(r_eval)) * 1.001, 4000)
+    g_n = G * mass / np.maximum(r_grid * r_grid, 1e-12)
     g = nu_mond(g_n / A0_KMS2_PER_KPC, mond_kind) * g_n
-    # Only potential differences matter. This local spherical primitive is
-    # a controlled finite-box boundary approximation.
-    return -g * rr
+    dr = np.diff(r_grid)
+    primitive = np.zeros_like(r_grid)
+    primitive[1:] = np.cumsum(0.5 * (g[:-1] + g[1:]) * dr)
+    return np.interp(r_eval, r_grid, primitive)
 
 
-def density_from_weight(RR, ZZ, weight, bulge_scale=1.0):
-    stellar = stellar_density(RR, ZZ, True) + stellar_density(RR, ZZ, False)
+def wang2026_baryon_density(RR, ZZ):
     return (
-        weight(RR) * stellar
+        stellar_density(RR, ZZ, True)
+        + stellar_density(RR, ZZ, False)
         + gas_density(RR, ZZ, True)
         + gas_density(RR, ZZ, False)
-        + bulge_scale * bulge_density(RR, ZZ)
+        + bulge_density(RR, ZZ)
     )
 
 
@@ -70,55 +71,6 @@ def radial_v2(grid, phi, radii):
     return radii * interp2(grid, dphi_dR, radii, np.zeros_like(radii))
 
 
-def calibrate_density(grid, target_r, target_v):
-    RR, ZZ = np.meshgrid(grid.R, grid.z, indexing="ij")
-    control_r = np.array([0.0, 2.0, 5.0, 8.0, 12.0, 20.0, 35.0, 50.0, 70.0])
-    fit_r = np.geomspace(1.0, 45.0, 90)
-    target = PchipInterpolator(target_r, target_v, extrapolate=True)(fit_r)
-    stellar = stellar_density(RR, ZZ, True) + stellar_density(RR, ZZ, False)
-    gas = gas_density(RR, ZZ, True) + gas_density(RR, ZZ, False)
-    bulge = bulge_density(RR, ZZ)
-
-    def hat(index):
-        values = np.zeros_like(control_r)
-        values[index] = 1.0
-        return np.interp(RR, control_r, values)
-
-    # Newtonian gravity is linear in density. Solve a fixed smooth radial
-    # basis once, then determine all stellar weights and the bulge scale in
-    # one globally coupled bounded least-squares problem.
-    _, phi_gas = solve_newtonian(grid, gas)
-    _, phi_bulge = solve_newtonian(grid, bulge)
-    basis_rho = [hat(index) * stellar for index in range(control_r.size)]
-    basis_phi = [solve_newtonian(grid, component)[1] for component in basis_rho]
-    fixed_v2 = radial_v2(grid, phi_gas, fit_r)
-    columns = [radial_v2(grid, phi_bulge, fit_r)]
-    columns.extend(radial_v2(grid, phi, fit_r) for phi in basis_phi)
-    design = np.column_stack(columns)
-    rhs = target * target - fixed_v2
-
-    # Penalise unnecessary radial curvature while allowing the public
-    # McGaugh baseline to set the resolved structure of the disc.
-    regularisation = 1200.0
-    smooth = np.zeros((control_r.size - 2, control_r.size + 1))
-    for row in range(control_r.size - 2):
-        smooth[row, row + 1 : row + 4] = regularisation * np.array([1.0, -2.0, 1.0])
-    design_aug = np.vstack([design, smooth])
-    rhs_aug = np.r_[rhs, np.zeros(smooth.shape[0])]
-    lower = np.r_[0.05, np.full(control_r.size, 0.05)]
-    upper = np.r_[3.0, np.full(control_r.size, 6.0)]
-    result = lsq_linear(design_aug, rhs_aug, bounds=(lower, upper), lsmr_tol="auto")
-    bulge_scale = float(result.x[0])
-    weight_values = result.x[1:]
-    weight = PchipInterpolator(control_r, weight_values, extrapolate=True)
-    rho = density_from_weight(RR, ZZ, lambda r: np.clip(weight(r), 0.05, 6.0), bulge_scale)
-    mass, phi = solve_newtonian(grid, rho)
-    current = radial_speed(grid, phi, fit_r)
-    rms = float(np.sqrt(np.mean((current - target) ** 2)))
-    print(f"global calibration mass={mass:.6g} bulge_scale={bulge_scale:.6g} rms_vN={rms:.4f}")
-    return control_r, weight_values, bulge_scale, rho, mass, phi
-
-
 def outer_speed(radius, mass, kind):
     g_n = G * mass / np.maximum(radius * radius, 1e-30)
     return np.sqrt(np.maximum(radius * nu_mond(g_n / A0_KMS2_PER_KPC, kind) * g_n, 0.0))
@@ -136,45 +88,80 @@ def blend_outer(radii, inner, outer):
 
 
 def main():
-    baseline = read_table(OUT / "fig2_hybrid_baryonic_vn.csv")
-    r_line = baseline["R_kpc"]
-    v_target = baseline["vN_kms"]
+    r_line = np.geomspace(1.0, 800.0, 280)
     grid = make_grid(r_min=0.0, r_max=70.0, z_max=20.0, nR=281, nz=321)
-    control_r, weights, bulge_scale, rho, mass, phi_n = calibrate_density(grid, r_line, v_target)
+    RR, ZZ = np.meshgrid(grid.R, grid.z, indexing="ij")
+    rho_thin = stellar_density(RR, ZZ, True)
+    rho_thick = stellar_density(RR, ZZ, False)
+    rho_fixed = gas_density(RR, ZZ, True) + gas_density(RR, ZZ, False) + bulge_density(RR, ZZ)
+    mass_thin, phi_thin = solve_newtonian(grid, rho_thin)
+    mass_thick, phi_thick = solve_newtonian(grid, rho_thick)
+    mass_fixed, phi_fixed = solve_newtonian(grid, rho_fixed)
 
-    v_n_inner = radial_speed(grid, phi_n, np.minimum(r_line, R_SOLVE_MAX))
-    v_n_outer = np.sqrt(G * mass / np.maximum(r_line, 1e-30))
-    v_n = blend_outer(r_line, v_n_inner, v_n_outer)
-
-    vert = read_table(OUT / "reproduced_fig1_vertical_curves.csv")
-    # The observational rows carry the required R,z sampling.
     from run_comparisons import parse_tex_tables
-    _, vert_obs = parse_tex_tables()
+    rot, vert_obs = parse_tex_tables()
     rv = np.array([row["R_kpc"] for row in vert_obs])
     zv = np.array([row["z_kpc"] for row in vert_obs])
     z0 = np.zeros_like(zv)
+    radial_obs, _ = collect_radial_fit_constraints(rot)
+    radial_sensitivity, _ = collect_radial_fit_constraints(rot, include_model_dependent=True)
+    rr, vv, ss = radial_obs[:, 0], radial_obs[:, 1], radial_obs[:, 2]
+    phi_obs = np.array([row["Phi_kms2"] for row in vert_obs])
+    sig_phi = np.array([row["sigma_Phi_kms2"] for row in vert_obs])
+    sig_z = np.array([row["sigma_z_kpc"] for row in vert_obs])
 
-    dphi_dR, dphi_dz = gradients(grid, phi_n)
-    gabs = np.sqrt(dphi_dR * dphi_dR + dphi_dz * dphi_dz)
-    radial = {"R_kpc": r_line, "Newtonian_calibrated": v_n}
-    vertical = {"R_kpc": rv, "z_kpc": zv}
-    for kind in ("simple", "standard", "rar"):
+    def evaluate(kind, scales):
+        thin_scale, thick_scale = scales
+        rho = thin_scale * rho_thin + thick_scale * rho_thick + rho_fixed
+        phi_n = thin_scale * phi_thin + thick_scale * phi_thick + phi_fixed
+        mass = thin_scale * mass_thin + thick_scale * mass_thick + mass_fixed
+        dphi_dR, dphi_dz = gradients(grid, phi_n)
+        gabs = np.sqrt(dphi_dR * dphi_dR + dphi_dz * dphi_dz)
         nu = nu_mond(gabs / A0_KMS2_PER_KPC, kind)
         source = 4.0 * math.pi * G * rho + cylindrical_divergence(grid, (nu - 1.0) * dphi_dR, (nu - 1.0) * dphi_dz)
         phi_q = solve_axisymmetric(grid, source, monopole_boundary(grid, mass, kind))
         v_inner = radial_speed(grid, phi_q, np.minimum(r_line, R_SOLVE_MAX))
         v_outer = outer_speed(r_line, mass, kind)
-        radial[f"QUMOND_{kind}"] = blend_outer(r_line, v_inner, v_outer)
-        vertical[f"QUMOND_{kind}"] = interp2(grid, phi_q, rv, zv) - interp2(grid, phi_q, rv, z0)
+        vc = blend_outer(r_line, v_inner, v_outer)
+        phi = interp2(grid, phi_q, rv, zv) - interp2(grid, phi_q, rv, z0)
+        return mass, phi_n, vc, phi
 
-    rot, vert_obs = parse_tex_tables()
-    radial_obs, _ = collect_radial_fit_constraints(rot)
-    radial_sensitivity, _ = collect_radial_fit_constraints(rot, include_model_dependent=True)
-    rr, vv, ss = radial_obs[:, 0], radial_obs[:, 1], radial_obs[:, 2]
+    def primary_chi2(kind, scales):
+        _mass, _phi_n, vc, phi = evaluate(kind, scales)
+        kz = vertical_force_from_phi(phi, rv, zv)
+        sig_eff = np.sqrt(sig_phi * sig_phi + (kz * sig_z) ** 2)
+        chi_r = np.sum(((np.interp(rr, r_line, vc) - vv) / ss) ** 2)
+        chi_z = np.sum(((phi - phi_obs) / sig_eff) ** 2)
+        prior = ((scales[0] - 1.0) / (0.003 / 0.045)) ** 2 + ((scales[1] - 1.0) / (0.0006 / 0.00525)) ** 2
+        return float(chi_r + chi_z + prior)
+
+    radial = {"R_kpc": r_line}
+    vertical = {"R_kpc": rv, "z_kpc": zv}
+    best = {}
+    for kind in ("simple", "standard", "rar"):
+        fiducial_mass, fiducial_phi_n, fiducial_vc, fiducial_phi = evaluate(kind, np.array([1.0, 1.0]))
+        radial[f"QUMOND_{kind}_fiducial"] = fiducial_vc
+        vertical[f"QUMOND_{kind}_fiducial"] = fiducial_phi
+        result = minimize(
+            lambda scales: primary_chi2(kind, scales),
+            np.array([1.0, 1.0]),
+            method="Nelder-Mead",
+            bounds=[(0.3, 2.5), (0.3, 2.5)],
+            options={"xatol": 2e-3, "fatol": 1e-2, "maxiter": 90},
+        )
+        mass, phi_n, vc, phi = evaluate(kind, result.x)
+        best[kind] = (result.x, mass, phi_n)
+        radial[f"QUMOND_{kind}"] = vc
+        vertical[f"QUMOND_{kind}"] = phi
+        print(f"QUMOND {kind}: thin={result.x[0]:.6g} thick={result.x[1]:.6g} objective={result.fun:.6g}")
+
+    fiducial_mass = mass_thin + mass_thick + mass_fixed
+    fiducial_phi = phi_thin + phi_thick + phi_fixed
+    fiducial_inner = radial_speed(grid, fiducial_phi, np.minimum(r_line, R_SOLVE_MAX))
+    fiducial_outer = np.sqrt(G * fiducial_mass / np.maximum(r_line, 1e-30))
+    radial["Newtonian_fiducial"] = blend_outer(r_line, fiducial_inner, fiducial_outer)
+
     rr_sens, vv_sens, ss_sens = radial_sensitivity[:, 0], radial_sensitivity[:, 1], radial_sensitivity[:, 2]
-    phi_obs = np.array([row["Phi_kms2"] for row in vert_obs])
-    sig_phi = np.array([row["sigma_Phi_kms2"] for row in vert_obs])
-    sig_z = np.array([row["sigma_z_kpc"] for row in vert_obs])
     summary = []
     for kind in ("simple", "standard", "rar"):
         vc = np.interp(rr, radial["R_kpc"], radial[f"QUMOND_{kind}"])
@@ -197,24 +184,24 @@ def main():
             )
         )
 
-    with (OUT / "qumond_calibrated_3d_weights.csv").open("w", encoding="utf-8") as f:
-        f.write(f"# bulge_scale={bulge_scale:.8g}\n")
-        f.write("R_kpc,stellar_density_weight\n")
-        for radius, value in zip(control_r, weights):
-            f.write(f"{radius:.8g},{value:.8g}\n")
-    with (OUT / "qumond_calibrated_3d_radial.csv").open("w", encoding="utf-8") as f:
+    with (OUT / "qumond_wang2026_3d_metadata.csv").open("w", encoding="utf-8") as f:
+        f.write("branch,thin_scale,thick_scale,baryonic_mass_Msun,radial_stellar_weights,bulge_scale\n")
+        for kind in ("simple", "standard", "rar"):
+            scales, mass, _phi_n = best[kind]
+            f.write(f"{kind},{scales[0]:.8g},{scales[1]:.8g},{mass:.8g},none,1\n")
+    with (OUT / "qumond_wang2026_3d_radial.csv").open("w", encoding="utf-8") as f:
         f.write(",".join(radial) + "\n")
         for row in zip(*radial.values()):
             f.write(",".join(f"{float(value):.8g}" for value in row) + "\n")
-    with (OUT / "qumond_calibrated_3d_vertical.csv").open("w", encoding="utf-8") as f:
+    with (OUT / "qumond_wang2026_3d_vertical.csv").open("w", encoding="utf-8") as f:
         f.write(",".join(vertical) + "\n")
         for row in zip(*vertical.values()):
             f.write(",".join(f"{float(value):.8g}" for value in row) + "\n")
-    with (OUT / "qumond_calibrated_3d_summary.csv").open("w", encoding="utf-8") as f:
+    with (OUT / "qumond_wang2026_3d_summary.csv").open("w", encoding="utf-8") as f:
         f.write("branch,N_radial_fit,chi2_radial_fit,chi2_nu_radial_fit,N_primary_diagnostic,chi2_vertical_propagated,chi2_total_primary_diagnostic,chi2_nu_primary_diagnostic,N_sensitivity,chi2_radial_sensitivity,chi2_total_sensitivity,chi2_nu_sensitivity\n")
         for row in summary:
             f.write(",".join([row[0]] + [f"{value:.8g}" for value in row[1:]]) + "\n")
-    print(f"wrote calibrated QUMOND outputs with mass={mass:.8g} Msun")
+    print(f"wrote Wang2026-density QUMOND outputs with fiducial mass={fiducial_mass:.8g} Msun")
 
 
 if __name__ == "__main__":

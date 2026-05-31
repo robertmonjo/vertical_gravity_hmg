@@ -1,0 +1,4 @@
+branch,thin_scale,thick_scale,baryonic_mass_Msun,radial_stellar_weights,bulge_scale
+simple,2.5,2.5,8.0555685e+10,none,1
+standard,2.5,2.5,8.0555685e+10,none,1
+rar,2.5,2.5,8.0555685e+10,none,1

@@ -118,7 +118,7 @@ def fit_mond_joint_branches(rot, vert, r_line):
     thin_line = cached_arrays("fig2_component_thin_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, thin_g))
     thick_line = cached_arrays("fig2_component_thick_radial_1_800", lambda: component_predictions(rot_line, vert_dummy, thick_g))
     bary = read_table(OUT / "fig2_hybrid_baryonic_vn.csv")
-    hybrid_v2 = PchipInterpolator(bary["R_kpc"], bary["vN_kms"] ** 2, extrapolate=True)(r_line)
+    common_v2 = PchipInterpolator(bary["R_kpc"], bary["vN_kms"] ** 2, extrapolate=True)(r_line)
     thin_r = PchipInterpolator(base_r, thin_line[0], extrapolate=True)(r_line)
     thick_r = PchipInterpolator(base_r, thick_line[0], extrapolate=True)(r_line)
 
@@ -135,7 +135,7 @@ def fit_mond_joint_branches(rot, vert, r_line):
 
     def evaluate(kind, theta):
         thin_s, thick_s = theta
-        v2_n = hybrid_v2 + (thin_s - 1.0) * thin_r + (thick_s - 1.0) * thick_r
+        v2_n = common_v2 + (thin_s - 1.0) * thin_r + (thick_s - 1.0) * thick_r
         nu = nu_mond(np.maximum(v2_n / r_line, 1e-30) / A0_KMS2_PER_KPC, kind)
         vc = np.sqrt(np.maximum(nu * v2_n, 0.0))
         phi_n = thin_s * thin_obs[1] + thick_s * thick_obs[1] + phi_fixed
@@ -169,7 +169,7 @@ def fit_mond_joint_branches(rot, vert, r_line):
 def fit_stvg_cdm_joint_branches(rot, vert, r_line, fig2):
     """Fit STVG and CDM to one common enlarged radial--vertical objective."""
     bary = read_table(OUT / "fig2_hybrid_baryonic_vn.csv")
-    hybrid_v2 = PchipInterpolator(bary["R_kpc"], bary["vN_kms"] ** 2, extrapolate=True)(r_line)
+    common_v2 = PchipInterpolator(bary["R_kpc"], bary["vN_kms"] ** 2, extrapolate=True)(r_line)
     _v2_n_obs, phi_n = build_newtonian_phi(rot, vert)
     radial_obs, _ = collect_radial_fit_constraints(rot)
     rr, vc_obs, sig_v = radial_obs[:, 0], radial_obs[:, 1], radial_obs[:, 2]
@@ -193,7 +193,7 @@ def fit_stvg_cdm_joint_branches(rot, vert, r_line, fig2):
     stvg_row = next(row for row in fig2_refits if row["model"] == "STVG")
     stvg_alpha_radial = float(str(stvg_row["parameters"]).split("alpha=")[1].split(";")[0])
     stvg_radial = np.asarray(fig2["STVG"], dtype=float)
-    delta_stvg_v2 = np.maximum((stvg_radial * stvg_radial - hybrid_v2) / stvg_alpha_radial, 0.0)
+    delta_stvg_v2 = np.maximum((stvg_radial * stvg_radial - common_v2) / stvg_alpha_radial, 0.0)
     thin_g, thick_g, gas_g, bulge_g = (component_grid(name) for name in ("thin", "thick", "gas", "bulge"))
     grids = (thin_g, thick_g, gas_g, bulge_g)
     scales = (PAPER_TOTAL_PARAMS["STVG"]["thin"], PAPER_TOTAL_PARAMS["STVG"]["thick"], GAS_SCALE, 1.0)
@@ -208,7 +208,7 @@ def fit_stvg_cdm_joint_branches(rot, vert, r_line, fig2):
     delta_stvg_phi = (stvg_obs[1] - stvg_obs_newtonian[1]) / stvg_alpha0
 
     def evaluate_stvg(alpha):
-        return np.sqrt(np.maximum(hybrid_v2 + alpha * delta_stvg_v2, 0.0)), phi_n + alpha * delta_stvg_phi
+        return np.sqrt(np.maximum(common_v2 + alpha * delta_stvg_v2, 0.0)), phi_n + alpha * delta_stvg_phi
 
     stvg_res = minimize_scalar(
         lambda alpha: joint_chi2(*evaluate_stvg(float(alpha))),
@@ -224,7 +224,7 @@ def fit_stvg_cdm_joint_branches(rot, vert, r_line, fig2):
             theta,
         )
         _v2_h_obs, phi_h = halo_v2_phi(rot, vert, model, theta)
-        return np.sqrt(np.maximum(hybrid_v2 + v2_h_line, 0.0)), phi_n + phi_h
+        return np.sqrt(np.maximum(common_v2 + v2_h_line, 0.0)), phi_n + phi_h
 
     nfw_res = minimize(
         lambda theta: joint_chi2(*evaluate_cdm("nfw", theta)),

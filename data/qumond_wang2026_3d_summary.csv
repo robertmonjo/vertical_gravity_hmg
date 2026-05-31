@@ -1,0 +1,4 @@
+branch,N_radial_fit,chi2_radial_fit,chi2_nu_radial_fit,N_primary_diagnostic,chi2_vertical_propagated,chi2_total_primary_diagnostic,chi2_nu_primary_diagnostic,N_sensitivity,chi2_radial_sensitivity,chi2_total_sensitivity,chi2_nu_sensitivity
+simple,152,10322.393,67.910478,196,3271.0868,13593.479,69.354487,268,10990.739,14261.826,53.215769
+standard,152,24120.486,158.68741,196,1838.5559,25959.042,132.44409,268,24694.916,26533.472,99.005492
+rar,152,11939.753,78.551003,196,3092.9953,15032.748,76.697693,268,12605.713,15698.708,58.577269

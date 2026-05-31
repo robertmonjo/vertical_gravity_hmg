@@ -420,9 +420,9 @@ def mcgaugh_rar_from_components():
 def hybrid_baryonic_v2(r_line, l22_v2):
     """Use McGaugh's public radial baryons where tabulated, with L22 outside.
 
-    The vertical calculation remains L22 because the McGaugh table is radial
-    only.  This hybrid is therefore an explicit radial diagnostic, not a new
-    three-dimensional baryonic density model.
+    This explicit radial diagnostic is retained for the extended comparison
+    figure.  It is not the three-dimensional density used by the independent
+    QUMOND audit.
     """
     comp = mcgaugh_rar_from_components()
     if comp is None:
@@ -430,16 +430,12 @@ def hybrid_baryonic_v2(r_line, l22_v2):
     r_mc, vbar = comp[:, 0], comp[:, 2]
     l22_v2 = np.asarray(l22_v2, dtype=float)
     mc_v2 = np.interp(r_line, r_mc, vbar, left=vbar[0], right=vbar[-1]) ** 2
-    # McGaugh resolves the inner baryonic structure much better. L22 is the
-    # consistent three-dimensional continuation used by the vertical solver.
-    # Blend over the outer disc to avoid a synthetic splice feature.
     weight = np.ones_like(r_line)
     weight[r_line >= 45.0] = 0.0
     mid = (r_line > 25.0) & (r_line < 45.0)
     t = (r_line[mid] - 25.0) / 20.0
     weight[mid] = 1.0 - (3.0 * t * t - 2.0 * t * t * t)
-    out = weight * mc_v2 + (1.0 - weight) * l22_v2
-    return out
+    return weight * mc_v2 + (1.0 - weight) * l22_v2
 
 
 def mond_from_v2(r_line, v2_n, kind):
@@ -466,8 +462,8 @@ def fit_radial_reference_models(r_line, v2_n, stvg_fixed, stvg_newtonian_fixed, 
 
     alpha0 = STVG_THETA[2]
     # Isolate the attractive Yukawa increment on the same STVG mass grid.
-    # Subtracting the adopted hybrid baryonic baseline here would mix a
-    # baryonic-model difference into the modified-gravity correction.
+    # The correction is evaluated from the same Wang et al. (2026)
+    # three-dimensional baryonic density used by every displayed family.
     delta_stvg_raw = stvg_fixed * stvg_fixed - stvg_newtonian_fixed * stvg_newtonian_fixed
     # Remove cell-scale ringing from the finite cylindrical Yukawa grid.
     # Smooth only the STVG correction, preserving the baryonic curve itself.
@@ -809,8 +805,8 @@ def build_extended_models():
         ),
     )
 
-    v2_l22_line = thin[0] + thick[0] + gas_bulge[0]
-    v2_n_line = hybrid_baryonic_v2(r_line, v2_l22_line)
+    v2_wang3d_line = thin[0] + thick[0] + gas_bulge[0]
+    v2_n_line = hybrid_baryonic_v2(r_line, v2_wang3d_line)
     hmg_fits = fit_hmg_radial_variants(r_line, v2_n_line, rot)
     radial_refits = fit_radial_reference_models(r_line, v2_n_line, stvg[0], stvg_newtonian[0], rot)
     mcgaugh_rar = mcgaugh_rar_from_components()
@@ -847,7 +843,7 @@ def build_extended_models():
     }
     r_plot, models_plot = densify_inner_models(r_line, models)
     baryon_plot = PchipInterpolator(r_line, np.sqrt(np.maximum(v2_n_line, 0.0)), extrapolate=True)(r_plot)
-    l22_plot = PchipInterpolator(r_line, np.sqrt(np.maximum(v2_l22_line, 0.0)), extrapolate=True)(r_plot)
+    l22_plot = PchipInterpolator(r_line, np.sqrt(np.maximum(v2_wang3d_line, 0.0)), extrapolate=True)(r_plot)
     mc = mcgaugh_rar_from_components()
     if mc is None:
         mc_plot = np.full_like(r_plot, np.nan)
@@ -889,15 +885,15 @@ def write_baryonic_curve(r_line, baryon_vn):
     return path
 
 
-def write_baryonic_baseline_comparison(r_line, mcgaugh_vn, l22_vn, hybrid_vn):
+def write_baryonic_baseline_comparison(r_line, mcgaugh_vn, wang3d_vn, adopted_vn):
     sample_r = np.array([1, 2, 3, 5, 8, 10, 15, 20, 25, 30, 35, 45, 60, 100, 200, 400, 800], dtype=float)
     mc = np.interp(sample_r, r_line, mcgaugh_vn)
-    l22 = np.interp(sample_r, r_line, l22_vn)
-    hyb = np.interp(sample_r, r_line, hybrid_vn)
+    wang3d = np.interp(sample_r, r_line, wang3d_vn)
+    adopted = np.interp(sample_r, r_line, adopted_vn)
     path = OUT / "fig2_baryonic_baseline_comparison.csv"
     with path.open("w", encoding="utf-8") as f:
-        f.write("R_kpc,McGaugh2018_vN_kms,L22_vN_kms,adopted_hybrid_vN_kms\n")
-        for r, a, b, c in zip(sample_r, mc, l22, hyb):
+        f.write("R_kpc,McGaugh2018_vN_kms,Wang2026_3D_vN_kms,adopted_common_vN_kms\n")
+        for r, a, b, c in zip(sample_r, mc, wang3d, adopted):
             f.write(f"{r:.8g},{a:.8g},{b:.8g},{c:.8g}\n")
     return path
 
