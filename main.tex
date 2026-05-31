@@ -281,7 +281,9 @@ exploratory calculation introduced $\eta_{\rm bar}$ for such a rescaling,
 but that parameter mixed incompatible radial and vertical baryonic
 constructions and has therefore been removed from the analysis.
 
-For the enlarged audit, Simple, Standard, and RAR MOND are refitted with the
+For the enlarged audit, Simple, Standard, and RAR MOND
+\textcolor{red}{\sout{are refitted}}\textcolor{green!50!black}{were explored
+internally} with the
 same two stellar nuisance parameters used in the local reconstruction:
 $f_{\rm thin}$ and $f_{\rm thick}$. These independently scale the L22 thin-
 and thick-disc components in both radial and vertical predictions. In the
@@ -289,8 +291,13 @@ radial branch, their deviations from unity are applied as component
 corrections around the adopted hybrid baryonic baseline; the vertical branch
 uses the corresponding three-dimensional L22 density components. This is not
 the discarded single-parameter $\eta_{\rm bar}$ rescaling: both stellar
-components are propagated consistently through the simultaneous radial and
-vertical objective. In the original Wang et al. Fig.~1, the
+components are propagated through the simultaneous radial and vertical
+objective. \textcolor{green!50!black}{However, this construction remains an
+algebraic proxy: it approximates
+$\Phi_z(R,z)\simeq\nu[g_N(R,0)/a_0]\Phi_{z,N}(R,z)$ rather than deriving both
+accelerations from a common QUMOND potential. Its Simple and RAR branches
+artificially outperform the Standard branch and are therefore omitted from
+the publication table.} In the original Wang et al. Fig.~1, the
 reported reduced chi-squares are 3.94, 4.21, and 3.90 for Simple, Standard,
 and RAR MOND, respectively. Their similarity is an important benchmark for
 our algebraic-proxy reconstruction.
@@ -479,7 +486,7 @@ the original gas convention is not documented as including this factor.
 \centering
 \caption{Local Wang-style reconstruction with $N=78$ and $f_{\rm gas}=1$.
 Thin and thick columns are multiplicative scales relative to the L22
-components. MOND entries are algebraic-proxy fits. The last column reproduces
+components. The Standard-MOND entry is an algebraic-proxy fit. The last column reproduces
 the values printed in Wang et al. Fig.~1 and is the appropriate benchmark for
 their original QUMOND/STVG/CDM solvers.}
 \label{tab:localmodels}
@@ -488,9 +495,7 @@ their original QUMOND/STVG/CDM solvers.}
 Model & Thin scale & Thick scale & Additional parameters & Our proxy
 $\chi_\nu^2$ & Wang Fig.~1 $\chi_\nu^2$\\
 \hline
-Simple MOND & 0.634 & 0.962 & fixed $a_0$ & 3.234 & 3.94\\
 Standard MOND & 1.056 & 1.116 & fixed $a_0$ & 4.473 & 4.21\\
-RAR MOND & 0.662 & 0.974 & fixed $a_0$ & 3.280 & 3.90\\
 STVG & 1.033 & 1.006 & $\alpha=11.32$, $\mu=0.0678$ & 2.883 & 1.58\\
 CDM NFW & 1.185 & 1.022 & $\log\rho=-0.375$, $\log r_s=0.781$ & 2.395 & 1.27\\
 CDM Einasto & 1.174 & 1.017 & $\log\rho=-0.264$, $\log r_s=0.846$, $\alpha=1$ & 2.326 & 1.22\\
@@ -525,8 +530,9 @@ ranking. Except for the fixed bibliographic McGaugh curve, the publication
 target is a joint radial--vertical refit of every adjustable family.}}
 \textcolor{green!50!black}{The primary comparison is now fitted only to the
 $N_{\rm primary}=196$ vector: 152 model-independent radial constraints and
-44 Wang et al. vertical-potential points. The MOND proxies refit their thin-
-and thick-disc scales; STVG refits $\alpha$ with fixed $\mu$; and the CDM
+44 Wang et al. vertical-potential points. The Standard-MOND algebraic proxy
+is retained only as a labelled diagnostic; STVG refits $\alpha$ with fixed
+$\mu$; and the CDM
 families refit their halo parameters. McGaugh remains a fixed bibliographic
 line, while the HMG closure retains independent $s_R,s_z>1$ parameters. The
 same fitted curves are then evaluated, without refitting, on the
@@ -570,9 +576,7 @@ Model & Primary-fit parameters & Vertical treatment &
 $\chi^2_{\rm rot,primary}$ & $\chi^2_{\nu,\rm primary}$ &
 $\chi^2_{\nu,\rm sensitivity}$\\
 \hline
-\textcolor{green!50!black}{Simple MOND} & \textcolor{green!50!black}{$f_{\rm thin}=0.940$, $f_{\rm thick}=0.572$} & \textcolor{green!50!black}{same joint proxy} & \textcolor{green!50!black}{382.01} & \textcolor{green!50!black}{2.50} & \textcolor{green!50!black}{2.95}\\
 \textcolor{green!50!black}{Standard MOND} & \textcolor{green!50!black}{$f_{\rm thin}=2.159$, $f_{\rm thick}=2.500$} & \textcolor{green!50!black}{same joint proxy} & \textcolor{green!50!black}{1232.32} & \textcolor{green!50!black}{9.76} & \textcolor{green!50!black}{8.97}\\
-\textcolor{green!50!black}{RAR MOND} & \textcolor{green!50!black}{$f_{\rm thin}=0.759$, $f_{\rm thick}=1.914$} & \textcolor{green!50!black}{same joint proxy} & \textcolor{green!50!black}{348.77} & \textcolor{green!50!black}{2.36} & \textcolor{green!50!black}{2.90}\\
 \textcolor{green!50!black}{STVG} & \textcolor{green!50!black}{$\alpha=8.078$; $\mu=0.0678$ fixed} & \textcolor{green!50!black}{same joint STVG branch} & \textcolor{green!50!black}{788.36} & \textcolor{green!50!black}{5.40} & \textcolor{green!50!black}{5.01}\\
 \textcolor{green!50!black}{CDM NFW} & \textcolor{green!50!black}{$\log\rho=-0.501$, $\log r_s=1.358$} & \textcolor{green!50!black}{same joint halo} & \textcolor{green!50!black}{344.54} & \textcolor{green!50!black}{3.46} & \textcolor{green!50!black}{3.70}\\
 \textcolor{green!50!black}{CDM Einasto} & \textcolor{green!50!black}{$\log\rho=-0.463$, $\log r_s=1.057$, $\alpha=0.550$} & \textcolor{green!50!black}{same joint halo} & \textcolor{green!50!black}{322.40} & \textcolor{green!50!black}{3.31} & \textcolor{green!50!black}{4.79}\\
@@ -628,7 +632,9 @@ theory.
 The MOND benchmark illustrates the radial--vertical tension cleanly. In the
 original Wang et al. likelihood, Simple, Standard, and RAR MOND are all
 strongly disfavoured and have similar reduced chi-squares. Our algebraic
-proxies are not a replacement for the authors' QUMOND solver, and the
+proxies are not a replacement for the authors' QUMOND solver. In particular,
+the unexpectedly favourable Simple and RAR proxy values are treated as
+unreliable internal diagnostics and omitted from the publication table. The
 enlarged-vector audit statistics must not be mistaken for official global
 fits. CDM avoids the same rigidity by placing radial support in a
 quasi-spherical halo. HMG can partly evade it through an anisotropic
@@ -689,8 +695,11 @@ entries}}\textcolor{green!50!black}{We fit 152 model-independent radial
 kinematic entries and evaluate a separate 72-point internal sensitivity
 layer of model-dependent halo summaries}, distinguishing direct kinematics from
 spherical-equivalent translations of tracer-model mass summaries.
-\item Simple MOND is evaluated without an extra radial-only or hybrid
-normalisation parameter. The original Wang et al. QUMOND benchmark gives
+\item \textcolor{red}{\sout{Simple MOND is evaluated without an extra
+radial-only or hybrid normalisation parameter.}}\textcolor{green!50!black}{The
+Simple and RAR algebraic proxies are omitted from the publication table
+because their favourable values are not reproduced by the finite-domain
+QUMOND audit.} The original Wang et al. QUMOND benchmark gives
 $\chi_\nu^2=3.94$, close to Standard MOND (4.21) and RAR MOND (3.90).
 \item Published HMG provides an effective radial centrifugal-acceleration
 relation for central systems and a spatial acceleration term. In the current
