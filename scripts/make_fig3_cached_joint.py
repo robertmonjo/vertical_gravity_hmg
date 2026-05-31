@@ -10,7 +10,16 @@ from scipy.optimize import minimize, minimize_scalar
 from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line, offset_repeated_radii
 from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
 from fit_hmg_sR_sZ import build_inputs as build_hmg_s_inputs
-from reproduce_fig1_fit import GAS_SCALE, cached_arrays, component_grid, component_predictions, vertical_force_from_phi
+from reproduce_fig1_fit import (
+    GAS_SCALE,
+    PAPER_TOTAL_PARAMS,
+    cached_arrays,
+    component_grid,
+    component_predictions,
+    halo_v2_phi,
+    stvg_effective_grid,
+    vertical_force_from_phi,
+)
 from run_comparisons import A0_KMS2_PER_KPC, FIG_DIR, G, R_SUN, bulge_accel_components, bulge_potential, nu_mond, parse_tex_tables
 
 
@@ -157,6 +166,92 @@ def fit_mond_joint_branches(rot, vert, r_line):
     return radial_curves, vertical_curves
 
 
+def fit_stvg_cdm_joint_branches(rot, vert, r_line, fig2):
+    """Fit STVG and CDM to one common enlarged radial--vertical objective."""
+    bary = read_table(OUT / "fig2_hybrid_baryonic_vn.csv")
+    hybrid_v2 = PchipInterpolator(bary["R_kpc"], bary["vN_kms"] ** 2, extrapolate=True)(r_line)
+    _v2_n_obs, phi_n = build_newtonian_phi(rot, vert)
+    radial_obs, _ = collect_radial_fit_constraints(rot)
+    rr, vc_obs, sig_v = radial_obs[:, 0], radial_obs[:, 1], radial_obs[:, 2]
+    rv = np.array([v["R_kpc"] for v in vert])
+    zv = np.array([v["z_kpc"] for v in vert])
+    phi_obs = np.array([v["Phi_kms2"] for v in vert])
+    sig_phi = np.array([v["sigma_Phi_kms2"] for v in vert])
+    sig_z = np.array([v["sigma_z_kpc"] for v in vert])
+
+    def joint_chi2(vc_line, phi):
+        vc = np.interp(rr, r_line, vc_line, left=vc_line[0], right=vc_line[-1])
+        kz = vertical_force_from_phi(phi, rv, zv)
+        sig_eff = np.sqrt(sig_phi * sig_phi + (kz * sig_z) ** 2)
+        return float(np.sum(((vc - vc_obs) / sig_v) ** 2) + np.sum(((phi - phi_obs) / sig_eff) ** 2))
+
+    # STVG: retain the verified finite-grid Yukawa correction and use one
+    # alpha for both projections. mu remains fixed to the Fig. 1 calibration.
+    stvg_alpha0 = PAPER_TOTAL_PARAMS["STVG"]["alpha"]
+    stvg_mu = PAPER_TOTAL_PARAMS["STVG"]["mu"]
+    fig2_refits = read_table(OUT / "fig2_radial_reference_refits.csv")
+    stvg_row = next(row for row in fig2_refits if row["model"] == "STVG")
+    stvg_alpha_radial = float(str(stvg_row["parameters"]).split("alpha=")[1].split(";")[0])
+    stvg_radial = np.asarray(fig2["STVG"], dtype=float)
+    delta_stvg_v2 = np.maximum((stvg_radial * stvg_radial - hybrid_v2) / stvg_alpha_radial, 0.0)
+    thin_g, thick_g, gas_g, bulge_g = (component_grid(name) for name in ("thin", "thick", "gas", "bulge"))
+    grids = (thin_g, thick_g, gas_g, bulge_g)
+    scales = (PAPER_TOTAL_PARAMS["STVG"]["thin"], PAPER_TOTAL_PARAMS["STVG"]["thick"], GAS_SCALE, 1.0)
+    stvg_obs = cached_arrays(
+        "stvg_obs",
+        lambda: stvg_effective_grid(rot, vert, grids, scales, stvg_alpha0, stvg_mu),
+    )
+    stvg_obs_newtonian = cached_arrays(
+        "fig3_stvg_obs_newtonian",
+        lambda: stvg_effective_grid(rot, vert, grids, scales, 0.0, stvg_mu),
+    )
+    delta_stvg_phi = (stvg_obs[1] - stvg_obs_newtonian[1]) / stvg_alpha0
+
+    def evaluate_stvg(alpha):
+        return np.sqrt(np.maximum(hybrid_v2 + alpha * delta_stvg_v2, 0.0)), phi_n + alpha * delta_stvg_phi
+
+    stvg_res = minimize_scalar(
+        lambda alpha: joint_chi2(*evaluate_stvg(float(alpha))),
+        bounds=(0.05, 40.0),
+        method="bounded",
+    )
+
+    def evaluate_cdm(model, theta):
+        v2_h_line, _ = halo_v2_phi(
+            [{"R_kpc": float(r)} for r in r_line],
+            [{"R_kpc": float(rv[0]), "z_kpc": 0.0}],
+            model,
+            theta,
+        )
+        _v2_h_obs, phi_h = halo_v2_phi(rot, vert, model, theta)
+        return np.sqrt(np.maximum(hybrid_v2 + v2_h_line, 0.0)), phi_n + phi_h
+
+    nfw_res = minimize(
+        lambda theta: joint_chi2(*evaluate_cdm("nfw", theta)),
+        np.array([-0.51, 1.27]),
+        method="L-BFGS-B",
+        bounds=[(-3.0, 1.0), (0.0, 2.3)],
+    )
+    ein_res = minimize(
+        lambda theta: joint_chi2(*evaluate_cdm("einasto", theta)),
+        np.array([-0.48, 1.15, 0.41]),
+        method="L-BFGS-B",
+        bounds=[(-3.0, 1.0), (0.0, 2.3), (0.05, 1.0)],
+    )
+    stvg_vc, stvg_phi = evaluate_stvg(float(stvg_res.x))
+    nfw_vc, nfw_phi = evaluate_cdm("nfw", nfw_res.x)
+    ein_vc, ein_phi = evaluate_cdm("einasto", ein_res.x)
+    with (OUT / "fig3_stvg_cdm_joint_fit_summary.csv").open("w", encoding="utf-8") as f:
+        f.write("model,chi2_total,parameters\n")
+        f.write(f"STVG,{stvg_res.fun:.8g},alpha={float(stvg_res.x):.8g};mu_fixed={stvg_mu:.8g}\n")
+        f.write(f"CDM NFW,{nfw_res.fun:.8g},logrho={nfw_res.x[0]:.8g};logrs={nfw_res.x[1]:.8g}\n")
+        f.write(f"CDM Einasto,{ein_res.fun:.8g},logrho={ein_res.x[0]:.8g};logrs={ein_res.x[1]:.8g};alpha={ein_res.x[2]:.8g}\n")
+    return (
+        {"STVG": (r_line, stvg_vc), "CDM NFW": (r_line, nfw_vc), "CDM Einasto": (r_line, ein_vc)},
+        {"STVG": stvg_phi, "CDM NFW": nfw_phi, "CDM Einasto": ein_phi},
+    )
+
+
 def chi2_summary(rot, vert, radial_curves, vertical_curves):
     radial_obs, _ = collect_radial_fit_constraints(rot)
     r_obs, vc_obs, sig_v = radial_obs[:, 0], radial_obs[:, 1], radial_obs[:, 2]
@@ -166,7 +261,7 @@ def chi2_summary(rot, vert, radial_curves, vertical_curves):
     sig_phi = np.array([v["sigma_Phi_kms2"] for v in vert])
     sig_z = np.array([v["sigma_z_kpc"] for v in vert])
     n = len(r_obs) + len(vert)
-    k_map = {"CDM NFW": 4, "CDM Einasto": 5, "McGaugh 2018 MOND": 0}
+    k_map = {"STVG": 1, "CDM NFW": 2, "CDM Einasto": 3, "McGaugh 2018 MOND": 0}
     rows = []
     for model in MODELS:
         rr, vv = radial_curves[model]
@@ -326,11 +421,7 @@ def main():
     fig2 = read_table(OUT / "fig2_extended_radial_curves.csv")
     fig1v = read_table(OUT / "reproduced_fig1_vertical_curves.csv")
     r2 = fig2["R_kpc"]
-    radial_curves = {
-        "STVG": (r2, fig2["STVG"]),
-        "CDM NFW": (r2, fig2["CDM_NFW"]),
-        "CDM Einasto": (r2, fig2["CDM_Einasto"]),
-    }
+    radial_curves, stvg_cdm_vertical = fit_stvg_cdm_joint_branches(rot, vert, r2, fig2)
     s_ge1_curve = read_table(OUT / "fig2_hmg_s_ge1_radial_curve.csv")
     radial_curves["HMG anis. s>1"] = (s_ge1_curve["R_kpc"], s_ge1_curve["vc_HMG_s_ge1_kms"])
     mc = extend_mcgaugh2018_model_line(800.0)
@@ -358,9 +449,7 @@ def main():
     radial_curves.update(mond_radial)
     vertical_curves = {
         **mond_vertical,
-        "STVG": fig1v["STVG"],
-        "CDM NFW": fig1v["CDM_NFW"],
-        "CDM Einasto": fig1v["CDM_Einasto"],
+        **stvg_cdm_vertical,
         "HMG anis. s>1": phi_s_ge1,
     }
     vertical_curves["McGaugh 2018 MOND"] = mcgaugh_vertical(rot, vert)
