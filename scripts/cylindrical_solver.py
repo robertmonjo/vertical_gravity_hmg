@@ -37,8 +37,9 @@ def solve_axisymmetric(
 ) -> np.ndarray:
     """Solve (laplacian - mu^2) phi = rhs on a uniform cylindrical grid.
 
-    Boundary values are Dirichlet on all four sides. The operator is the
-    axisymmetric cylindrical operator dRR + (1/R)dR + dzz.
+    Boundary values are Dirichlet on the outer radial and vertical sides.
+    If the grid includes R=0, regular axisymmetry is imposed on the inner
+    radial side. The operator is dRR + (1/R)dR + dzz.
     """
     nR, nz = grid.shape
     dR2 = grid.dR * grid.dR
@@ -53,9 +54,19 @@ def solve_axisymmetric(
     for i, R in enumerate(grid.R):
         for j, _z in enumerate(grid.z):
             row = idx(i, j)
-            if i == 0 or i == nR - 1 or j == 0 or j == nz - 1:
+            if i == nR - 1 or j == 0 or j == nz - 1 or (i == 0 and R > 0.0):
                 mat[row, row] = 1.0
                 vec[row] = boundary[i, j]
+                continue
+
+            if i == 0:
+                # At the symmetry axis, dRR phi + (1/R) dR phi tends to
+                # 2 dRR phi. With an even extension across R=0 this gives
+                # 4 (phi[1] - phi[0]) / dR^2.
+                mat[row, idx(i + 1, j)] = 4.0 / dR2
+                mat[row, idx(i, j + 1)] = 1.0 / dz2
+                mat[row, idx(i, j - 1)] = 1.0 / dz2
+                mat[row, row] = -4.0 / dR2 - 2.0 / dz2 - mu * mu
                 continue
 
             rp = 1.0 / dR2 + 1.0 / (2.0 * R * grid.dR)
@@ -82,7 +93,14 @@ def gradients(grid: CylGrid, phi: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 def cylindrical_divergence(grid: CylGrid, FR: np.ndarray, Fz: np.ndarray) -> np.ndarray:
     R = grid.R[:, None]
-    div_R = np.gradient(R * FR, grid.dR, axis=0, edge_order=2) / R
+    div_R = np.empty_like(FR, dtype=float)
+    if grid.R[0] == 0.0:
+        div_R[1:] = np.gradient(R * FR, grid.dR, axis=0, edge_order=2)[1:] / R[1:]
+        # For a regular axisymmetric vector field FR = slope * R + O(R^3),
+        # (1/R) d(R FR)/dR tends to 2 * slope at the axis.
+        div_R[0] = 2.0 * (FR[1] - FR[0]) / grid.dR
+    else:
+        div_R[:] = np.gradient(R * FR, grid.dR, axis=0, edge_order=2) / R
     div_z = np.gradient(Fz, grid.dz, axis=1, edge_order=2)
     return div_R + div_z
 
@@ -107,4 +125,3 @@ def interp2(grid: CylGrid, values: np.ndarray, Rq: np.ndarray, zq: np.ndarray) -
             + t * u * values[i + 1, j + 1]
         )
     return out
-
