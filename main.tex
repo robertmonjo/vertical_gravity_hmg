@@ -147,18 +147,25 @@ three-dimensional L22/Wang model.
 \subsection{Common axisymmetric notation}
 
 Let $\Phi(R,z)$ be an axisymmetric gravitational potential with
-$\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. The two observables probed in this
-work are different derivatives of the same scalar field:
+$\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. We formulate each model first in
+terms of its signed spatial-acceleration components,
 \begin{equation}
- v_c^2(R)=
- R\left.\frac{\partial\Phi}{\partial R}\right|_{z=0},
+ a_R(R,z)=-\frac{\partial\Phi}{\partial R},
  \qquad
- K_z(R,z)=\frac{\partial\Phi_z}{\partial z}
-          =\frac{\partial\Phi}{\partial z}.
+ a_z(R,z)=-\frac{\partial\Phi}{\partial z}.
 \end{equation}
-The sign convention for $K_z$ varies in the literature; our likelihood uses
-its magnitude where appropriate. Any admissible axisymmetric model must
-predict one potential and therefore satisfy
+The two observables probed in this work are then
+\begin{equation}
+ v_c^2(R)=-R\,a_R(R,0),
+ \qquad
+ K_z(R,z)\equiv-a_z(R,z)=\frac{\partial\Phi_z}{\partial z}
+ \quad (z>0).
+\end{equation}
+Thus, $a_z$ is a signed acceleration, whereas $K_z$ denotes the positive
+restoring-force magnitude above the mid-plane. The Wang et al. likelihood
+compares $\Phi_z$ directly; $K_z$ enters only when propagating the height
+uncertainty. Any admissible axisymmetric model must predict one potential and
+therefore satisfy
 \begin{equation}
  \frac{\partial K_z}{\partial R}=
  \frac{\partial}{\partial z}
@@ -317,12 +324,13 @@ $a_{\rm C}=v_c^2/r$:
 
 The Milky Way vertical-gravity problem is more demanding.  A rigorous
 axisymmetric implementation must first define a single scalar potential
-$\Phi_{\rm HMG}(R,z)$ and only then calculate both observables:
+$\Phi_{\rm HMG}(R,z)$ and only then calculate both acceleration components:
 \begin{equation}
- v_c^2(R)=
- R\left.\frac{\partial\Phi_{\rm HMG}}{\partial R}\right|_{z=0},
+ a_{R,{\rm HMG}}(R,z)=
+ -\frac{\partial\Phi_{\rm HMG}}{\partial R},
  \qquad
- K_z(R,z)=\frac{\partial\Phi_{\rm HMG}}{\partial z}.
+ a_{z,{\rm HMG}}(R,z)=
+ -\frac{\partial\Phi_{\rm HMG}}{\partial z}.
 \end{equation}
 
 The published radial derivation does not yet provide this
@@ -338,17 +346,33 @@ condition
 In the working HMG ansatz used in Fig.~\ref{fig:summary}, we separate the
 two Monjo (2023) accelerations. The radial circular-speed branch uses the
 effective centripetal relation above, corresponding to equation 37 of
-\citet{Monjo2023HyperconicalMOND}. The vertical phase-space-spiral
-observable is instead a potential difference, so the displayed HMG vertical
-branch uses the spatial acceleration of equation 27 projected along $z$ and
-then integrated:
+\citet{Monjo2023HyperconicalMOND}. For reference, the spatial acceleration
+of equation 27 has both radial and vertical projections,
 \begin{equation}
- K_{z,{\rm HMG}}(R,z)=K_{z,N}(R,z)+
+ a_{R,{\rm HMG}}^{(27)}(R,z)=a_{R,N}(R,z)-
+ \frac{c}{\gamma_R(R,z)t_0}
+ \frac{R}{\sqrt{R^2+z^2}},
+ \qquad
+ a_{z,{\rm HMG}}^{(27)}(R,z)=a_{z,N}(R,z)-
+ \frac{c}{\gamma_Z(R,z)t_0}
+ \frac{z}{\sqrt{R^2+z^2}}.
+\end{equation}
+The vertical phase-space-spiral observable is a potential difference, so the
+displayed HMG vertical branch uses the second projection:
+\begin{equation}
+ a_{z,{\rm HMG}}(R,z)=a_{z,N}(R,z)-
  \frac{c}{\gamma_Z(R,z)t_0}
  \frac{z}{\sqrt{R^2+z^2}},
 \end{equation}
-with $\gamma_Z^{-1}=\gamma_0^{-1}(r_Z)$ and $r_Z$ evaluated from the local
-baryonic spatial speed. The potential comparison then uses
+where
+\begin{equation}
+ r_Z=\sqrt{R^2+z^2},\qquad
+ x_Z=x(s_Z,r_Z),
+\end{equation}
+and $x_Z$ is evaluated from the local baryonic spatial speed through the
+environmental prescription above. The observational convention is
+$K_{z,{\rm HMG}}=-a_{z,{\rm HMG}}$ for $z>0$. Integrating the projected
+acceleration gives the potential comparison
 \begin{equation}
  \Phi_{z,{\rm HMG}}(R,z)=\Phi_{z,N}(R,z)+
  \int_0^z \frac{c}{\gamma_Z(R,z')t_0}
@@ -369,7 +393,7 @@ The vertical effective uncertainty is the same for every displayed model:
 \begin{equation}
  \sigma_{\rm eff}^2=\sigma_\Phi^2+
  [K_{z,{\rm mod}}(R,z)\sigma_z]^2,\qquad
- K_z=-\frac{\partial\Phi_z}{\partial z}.
+ K_z=-a_z=\frac{\partial\Phi_z}{\partial z}\quad(z>0).
 \end{equation}
 The local Wang-style reconstruction has $N=78$. The enlarged provisional
 summary combines 162 radial entries with 44 Wang et al. vertical-potential
