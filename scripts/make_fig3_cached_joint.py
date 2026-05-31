@@ -306,8 +306,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400])
     ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
-    obs_leg = ax.legend(handles=obs_handles, loc="lower center", bbox_to_anchor=(0.50, 1.015), ncol=3, frameon=False, title="Observed data", fontsize=9.2, title_fontsize=11.4, handlelength=1.35, handletextpad=0.35, columnspacing=0.82, labelspacing=0.18)
-    ax.add_artist(obs_leg)
+    ax.figure.legend(handles=obs_handles, loc="upper center", bbox_to_anchor=(0.50, 0.992), ncol=3, frameon=False, title="Observed data", fontsize=9.2, title_fontsize=11.4, handlelength=1.35, handletextpad=0.35, columnspacing=0.82, labelspacing=0.18)
     ax.legend(handles=model_handles, loc="lower left", bbox_to_anchor=(0.01, 0.03), ncol=1, frameon=False, title="Fitted models", fontsize=9.0, title_fontsize=11.2, handlelength=2.35, handletextpad=0.38, labelspacing=0.18)
 
 

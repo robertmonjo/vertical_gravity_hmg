@@ -462,8 +462,10 @@ the fixed bibliographic McGaugh curve, the publication target is a joint
 radial--vertical refit of every adjustable family. In this revision the
 MOND vertical branches use the same baryonic baseline as the radial panel,
 avoiding the earlier mismatch in which Simple MOND inherited a locally
-reduced disc normalisation. Simple MOND then gives
-$\chi_\nu^2=3.51$, while CDM Einasto gives 2.49. The HMG anisotropic
+reduced disc normalisation. We now refit the thin- and thick-disc
+normalisations simultaneously against the enlarged radial vector and the
+vertical potential. Simple MOND then gives
+$\chi_\nu^2=3.08$, while CDM Einasto gives 2.49. The HMG anisotropic
 branch that uses Monjo's total effective radial relation together with the
 projected spatial vertical acceleration gives
 $\chi_\nu^2=3.52$ when $s_R,s_z>1$.
@@ -500,9 +502,9 @@ variables used internally.}
 Model & Radial treatment & Vertical treatment & $\chi^2_{\rm rot}$ &
 $\chi_\nu^2$\\
 \hline
-Simple MOND & fixed $a_0$; cached radial proxy & baryonic-baseline vertical proxy & 566.97 & 3.51\\
-Standard MOND & fixed $a_0$; cached radial proxy & baryonic-baseline vertical proxy & 5915.81 & 29.89\\
-RAR MOND & fixed $a_0$; cached radial proxy & baryonic-baseline vertical proxy & 499.98 & 3.08\\
+Simple MOND & joint proxy fit: $f_{\rm thin}=0.944$, $f_{\rm thick}=0.511$ & same joint proxy & 527.92 & 3.08\\
+Standard MOND & joint proxy fit: $f_{\rm thin}=2.135$, $f_{\rm thick}=2.500$ & same joint proxy & 1491.97 & 10.46\\
+RAR MOND & joint proxy fit: $f_{\rm thin}=0.763$, $f_{\rm thick}=1.844$ & same joint proxy & 505.82 & 3.00\\
 STVG & radial refit: $\alpha=7.573$; $\mu=0.0678$ fixed & inherited local curve & 11572.78 & 57.62\\
 CDM NFW & radial refit: $\log\rho=-0.514$, $\log r_s=1.271$ & inherited local curve & 438.86 & 3.04\\
 CDM Einasto & radial refit: $\log\rho=-0.480$, $\log r_s=1.146$, $\alpha=0.407$ & inherited local curve & 331.82 & 2.49\\
@@ -562,14 +564,15 @@ neighbourhood response, although the fitted constant-$s$ branches still
 require a more physical environmental prescription to recover a clean outer
 Newtonian return.
 
-The unexpectedly large Standard-MOND proxy statistic is concentrated in the
-inner radial audit: $5768.4$ of its radial $\chi^2=5915.8$ arises below
-$25\,{\rm kpc}$. The algebraic Standard interpolation returns more rapidly
-towards the Newtonian baryonic curve than the Simple and RAR proxies and
-therefore underpredicts the $10$--$20\,{\rm kpc}$ constraints. Since the
-original Wang et al. QUMOND fits do not show this extreme separation, we
-treat it as a warning that the algebraic proxy is not a publication-grade
-global MOND reconstruction. For sensitivity only, relaxing the neighbourhood
+The Standard-MOND proxy improves substantially after the common joint refit,
+from $\chi_\nu^2=29.89$ to 10.46, but remains significantly poorer than the
+Simple and RAR proxies. Its optimum reaches the adopted upper bound
+$f_{\rm thick}=2.5$. The algebraic Standard interpolation returns more rapidly
+towards the Newtonian baryonic curve than the Simple and RAR proxies and still
+underpredicts part of the inner radial vector. Since the original Wang et al.
+QUMOND fits do not show this extreme separation, we treat it as a warning that
+the algebraic proxy is not a publication-grade global MOND reconstruction.
+For sensitivity only, relaxing the neighbourhood
 requirement gives the formal HMG branch $s_R=0.403$, $s_z=0.651$, with
 $\chi_\nu^2=3.43$. We neither plot nor adopt that $s<1$ diagnostic.
 
