@@ -102,6 +102,38 @@ Implementation question:
   spherical two-Gaussian bulge approximation before considering a fully
   non-axisymmetric solver.
 
+Executable status:
+
+- the public AGAMA repository has been cloned internally under
+  `vertical_gravity_hmg/data/external/Agama`;
+- `py/example_mw_bar_potential.py` exposes `makeBarDensity()`, an analytic
+  three-component density composed of an X-shaped inner bar and two long-bar
+  terms;
+- the same example warns that the standalone Portail/Sormani construction is
+  intended for the central approximately 5 kpc rather than the complete
+  Galaxy;
+- `py/example_mw_potential_hunter24.py` provides the more appropriate
+  whole-Galaxy control branch. It combines the Sormani bar with Sgr A*, a
+  nuclear star cluster, a two-component nuclear stellar disc, thin and thick
+  stellar discs, McMillan-like H I and H2 discs, and an optional spiral-arm
+  perturbation. It explicitly exports an axisymmetrized potential alongside
+  the full triaxial potential.
+
+Whole-Galaxy control reference:
+
+- Hunter et al. (2024), A&A 692, A216,
+  DOI: `10.1051/0004-6361/202450000`,
+  arXiv: `2403.18000`.
+
+Use in the present audit:
+
+- treat the axisymmetrized Hunter/Sormani branch as an independent control
+  calculation for the inner baryonic force;
+- do not replace the Imig population-resolved stellar disc wholesale with
+  the Hunter stellar discs;
+- compare component differences first, especially below 5 kpc, where the
+  previous Gaussian bulge approximation is least informative.
+
 ### Gas
 
 Baseline currently used:
@@ -134,6 +166,18 @@ Implementation question:
 - quantify whether the change matters for the vertical-potential range of
   the Wang et al. measurements.
 
+Availability finding:
+
+- the Johannesson et al. model is physically well motivated and explicitly
+  includes a warped and flaring disc, four spiral arms, and a central bulge;
+- GALGAS is described as a C++ forward-folding code for line-emission
+  profiles, while GALPROP provides the public modelling framework and
+  associated datasets;
+- it is therefore not yet a drop-in lightweight density evaluator for the
+  present Poisson solver. Reuse is plausible, but requires a dedicated
+  extraction step or a tabulated axisymmetric reduction. The simple
+  McMillan gas branch remains the reproducible baseline until this is done.
+
 Additional inner-gas reference:
 
 - Ferriere et al. (2007), arXiv: `astro-ph/0702532`, for the innermost
@@ -145,7 +189,32 @@ Potential control:
 
 - use direct Gaia-based local stellar density and surface-density
   measurements as an external normalization check before fitting gravity
-  models.
+  models;
+- an immediately usable primary control is Everall et al. (2022), MNRAS,
+  DOI: `10.1093/mnras/stac305`, arXiv: `2111.08043`. From Gaia photometry and
+  astrometry, they infer a local non-compact stellar mass density of
+  `3.66e-2 Msun pc^-3`, with statistical and systematic uncertainties of
+  `0.03e-2` and `0.52e-2 Msun pc^-3`, and a local stellar surface density of
+  `23.17 Msun pc^-2`, with statistical and systematic uncertainties of
+  `0.08` and `2.43 Msun pc^-2`;
+- a newer complementary control is Lian et al. (2025), ApJL 990, L37,
+  DOI: `10.3847/2041-8213/adfc73`, arXiv: `2508.13665`. They reconstruct the
+  local vertical mass-density profile from Gaia and the radial surface
+  mass-density profile from APOGEE after selection-function corrections.
+  Their local stellar surface density is
+  `31.563 +/- 2.813 (syst.) +/- 0.024 (stoch.) Msun pc^-2`, including
+  remnants, and their inferred total stellar mass is
+  `2.607 +/- 0.353 (syst.) +/- 0.085 (stoch.) e10 Msun`.
+
+Interpretive caution:
+
+- Imig et al. (2025) and Lian et al. (2025) do not yield interchangeable
+  normalizations: the former reports a disc stellar mass of
+  `5.2703e10 Msun`, whereas the latter infers a total stellar mass of
+  `2.607e10 Msun`;
+- this is a scientifically material modelling uncertainty, not a numerical
+  nuisance. The audit should therefore compare both normalizations before
+  selecting any common three-dimensional baseline.
 
 The goal is to avoid absorbing a baryonic mismatch into gravity-model
 parameters.
@@ -156,19 +225,21 @@ parameters.
 2. Keep the Imig stellar disc as the executable reference branch.
 3. Add an azimuthally averaged Sormani bar/bulge branch and compare its
    Newtonian `v_N(R)` and `Phi_z(R,z)` against the existing Gaussian bulge.
-4. Inspect the public Johannesson/GALPROP gas implementation and build an
+4. Use the exported axisymmetric Hunter/Sormani potential as the first
+   whole-Galaxy bar/bulge control and isolate its inner component changes.
+5. Inspect the public Johannesson/GALPROP gas implementation and build an
    axisymmetric density table if reproducible.
-5. Quantify component-by-component changes:
+6. Quantify component-by-component changes:
    - stellar disc;
    - bar/bulge;
    - gas;
    - total Newtonian radial curve;
    - total Newtonian vertical potential.
-6. Compare each candidate against:
+7. Compare each candidate against:
    - the adopted hybrid radial baryonic diagnostic;
    - Wang et al. vertical radii and heights;
    - local stellar-density and surface-density controls.
-7. Only after selecting one documented common three-dimensional baryonic
+8. Only after selecting one documented common three-dimensional baryonic
    baseline, rerun QUMOND, STVG, CDM, and HMG consistently.
 
 ## Open decisions
@@ -188,7 +259,10 @@ parameters.
 - Imig et al. (2025): https://arxiv.org/abs/2507.17629
 - Wu et al. (2026): https://arxiv.org/abs/2604.24456
 - Sormani et al. (2022): https://arxiv.org/abs/2204.13114
+- Hunter et al. (2024): https://arxiv.org/abs/2403.18000
 - AGAMA: https://github.com/GalacticDynamics-Oxford/Agama
 - Johannesson et al. (2018): https://arxiv.org/abs/1802.08646
 - McMillan (2017): https://arxiv.org/abs/1608.00971
 - Ferriere et al. (2007): https://arxiv.org/abs/astro-ph/0702532
+- Everall et al. (2022): https://arxiv.org/abs/2111.08043
+- Lian et al. (2025): https://arxiv.org/abs/2508.13665
