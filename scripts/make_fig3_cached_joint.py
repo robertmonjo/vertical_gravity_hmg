@@ -7,7 +7,7 @@ from matplotlib.lines import Line2D
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import minimize, minimize_scalar
 
-from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line
+from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line, offset_repeated_radii
 from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
 from fit_hmg_sR_sZ import build_inputs as build_hmg_s_inputs
 from reproduce_fig1_fit import GAS_SCALE, cached_arrays, component_grid, component_predictions, vertical_force_from_phi
@@ -224,12 +224,13 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     ax.set_xlim(1.0, 400.0)
     ax.set_ylim(0.0, 300.0)
 
-    obs_handles = []
+    independent_handles = []
+    dependent_handles = []
     baryon_path = OUT / "fig2_hybrid_baryonic_vn.csv"
     if baryon_path.exists():
         bary = read_table(baryon_path)
         line, = ax.plot(bary["R_kpc"], bary["vN_kms"], color="#6baed6", lw=5.2, alpha=0.50, label=r"Observed baryonic mass ($v_N$)")
-        obs_handles.append(line)
+        independent_handles.append(line)
 
     r_obs = np.array([row["R_kpc"] for row in rot])
     vc_obs = np.array([row["vc_kms"] for row in rot])
@@ -245,39 +246,43 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         lw=0,
         label="Wang et al. 2026 (Obs. Err.)",
     )
-    obs_handles.append(band)
-    obs_handles.append(ax.errorbar(r_obs, vc_obs, yerr=sig_total, fmt="o", ms=3.3, color="black", ecolor="black", lw=0.8, label="Wang et al. 2026 RC"))
+    independent_handles.append(band)
+    independent_handles.append(ax.errorbar(r_obs, vc_obs, yerr=sig_total, fmt="o", ms=3.3, color="black", ecolor="black", lw=0.8, label="Wang et al. 2026 RC"))
 
     cat_path = OUT / "fig2_observational_catalog.csv"
     if cat_path.exists():
         cat = read_table(cat_path)
         group_style = [
-            ("Feng2026", "dataset", "h", "#f781bf", "Feng et al. 2026 Cepheids"),
-            ("McClureDickey2016", "dataset", "o", "#009e73", "McClure-Dickey 2016 Q1 H I binned"),
-            ("McClureDickey2007", "dataset", "o", "#b54f12", "McClure-Dickey 2007 Q4 H I binned"),
-            ("Eilers2019_McGaugh2019_adjusted", "dataset", "s", "#1b9e9a", "Eilers/McGaugh 2019 Gaia points"),
-            ("Watkins2019", "dataset", "v", "#7b3fb2", r"Watkins et al. 2019 $M(<39.5\,{\rm kpc})$"),
-            ("Deason2021", "dataset", "s", "black", r"Deason et al. 2021 $M(<100\,{\rm kpc})$"),
-            ("Wang2020_Deason2012_", "dataset", "^", "#006d2c", "Deason et al. 2012 via Wang 2020"),
-            ("Wang2020_", "dataset", "o", "#08306b", "Wang et al. 2020 compiled masses"),
-            ("Bird2022_digitized_KG_Jeans", "dataset", "o", "#d8a72e", "Bird et al. 2022 KG Jeans"),
-            ("Bird2022_digitized_KG_TME", "dataset", "o", "#d8a72e", "Bird et al. 2022 KG TME"),
-            ("Bird2022_digitized_BHB_Jeans", "dataset", "s", "#2ca25f", "Bird et al. 2022 BHB Jeans"),
-            ("Bird2022_digitized_BHB_TME", "dataset", "s", "#2ca25f", "Bird et al. 2022 BHB TME"),
+            ("Feng2026", "dataset", "h", "#f781bf", "Feng et al. 2026 Cepheids", "independent", False),
+            ("McClureDickey2016", "dataset", "o", "#009e73", "McClure-Dickey 2016 Q1 H I binned", "independent", False),
+            ("McClureDickey2007", "dataset", "o", "#b54f12", "McClure-Dickey 2007 Q4 H I binned", "independent", False),
+            ("Eilers2019_McGaugh2019_adjusted", "dataset", "s", "#1b9e9a", "Eilers/McGaugh 2019 Gaia points", "independent", False),
+            ("Watkins2019", "dataset", "v", "#7b3fb2", r"Watkins et al. 2019 TME $M(<39.5\,{\rm kpc})$", "dependent", True),
+            ("Deason2021", "dataset", "*", "black", r"Deason et al. 2021 DF $M(<100\,{\rm kpc})$", "dependent", True),
+            ("Wang2020_Deason2012_", "dataset", "^", "#006d2c", "Deason et al. 2012 DF via Wang 2020", "dependent", True),
+            ("Wang2020_", "dataset", "x", "#08306b", "Wang et al. 2020 heterogeneous compilation", "dependent", False),
+            ("Bird2022_digitized_KG_Jeans", "dataset", "o", "#d8a72e", "Bird et al. 2022 KG Jeans", "dependent", False),
+            ("Bird2022_digitized_KG_TME", "dataset", "o", "#d8a72e", "Bird et al. 2022 KG TME", "dependent", True),
+            ("Bird2022_digitized_BHB_Jeans", "dataset", "s", "#2ca25f", "Bird et al. 2022 BHB Jeans", "dependent", False),
+            ("Bird2022_digitized_BHB_TME", "dataset", "s", "#2ca25f", "Bird et al. 2022 BHB TME", "dependent", True),
         ]
-        for key, column, marker, color, label in group_style:
+        wang_mask = np.array([str(value).startswith("Wang2020_") for value in cat["dataset"]])
+        wang_shifted_r = offset_repeated_radii(as_float(cat["R_kpc"][wang_mask]))
+        wang_r_by_dataset = dict(zip(cat["dataset"][wang_mask], wang_shifted_r))
+        for key, column, marker, color, label, legend_group, filled in group_style:
             mask = np.array([(key in str(x)) for x in cat[column]])
             if key == "Wang2020_":
                 mask &= np.array([("Deason2012" not in str(x)) for x in cat["dataset"]])
             if not np.any(mask):
                 continue
             rr = as_float(cat["R_kpc"][mask])
+            if key.startswith("Wang2020_"):
+                rr = np.array([wang_r_by_dataset.get(dataset, radius) for dataset, radius in zip(cat["dataset"][mask], rr)])
             vv = as_float(cat["vc_kms"][mask])
             ss = as_float(cat["sigma_v_kms"][mask])
             finite = np.isfinite(rr) & np.isfinite(vv)
             if not np.any(finite):
                 continue
-            filled = "TME" in label or "compiled" in label or "Deason et al. 2012" in label
             h = ax.errorbar(
                 rr[finite],
                 vv[finite],
@@ -291,7 +296,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
                 lw=0.7,
                 label=label,
             )
-            obs_handles.append(h)
+            (independent_handles if legend_group == "independent" else dependent_handles).append(h)
 
     model_handles = []
     for model in PLOTTED_MODELS:
@@ -311,7 +316,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400])
     ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
-    ax.figure.legend(handles=obs_handles, loc="upper center", bbox_to_anchor=(0.50, 0.992), ncol=3, frameon=False, title="Observed data", fontsize=9.2, title_fontsize=11.4, handlelength=1.35, handletextpad=0.35, columnspacing=0.82, labelspacing=0.18)
+    ax.figure.legend(handles=independent_handles, loc="upper left", bbox_to_anchor=(0.015, 0.995), ncol=2, frameon=False, title="Model-independent observations", fontsize=8.7, title_fontsize=10.7, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.16)
+    ax.figure.legend(handles=dependent_handles, loc="upper right", bbox_to_anchor=(0.995, 0.995), ncol=2, frameon=False, title="Model-dependent observations", fontsize=8.7, title_fontsize=10.7, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.16)
     ax.legend(handles=model_handles, loc="lower left", bbox_to_anchor=(0.01, 0.03), ncol=1, frameon=False, title="Fitted models", fontsize=9.0, title_fontsize=11.2, handlelength=2.35, handletextpad=0.38, labelspacing=0.18)
 
 
@@ -380,7 +386,7 @@ def main():
         left=0.068,
         right=0.985,
         bottom=0.058,
-        top=0.900,
+        top=0.855,
     )
     gs_vert = gs[2].subgridspec(3, 3, hspace=0.30, wspace=0.12)
     ax = fig.add_subplot(gs[0])
