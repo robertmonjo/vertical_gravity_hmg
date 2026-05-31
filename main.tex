@@ -7,6 +7,7 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage[normalem]{ulem}
 \usepackage{url}
 
 \title[Vertical gravity in HMG]{Radial--vertical gravity decoupling in the Milky Way: a hyperconical-gravity response to the Gaia vertical-potential test}
@@ -325,6 +326,7 @@ $a_{\rm C}=v_c^2/r$:
 \begin{equation}
  v_{\rm HMG}^2(r)=r\,a_{\rm C}(r).
 \end{equation}
+\textcolor{blue}{The total centripetal acceleration $a_{\rm C}$ therefore incorporates \emph{both} the spatial geometric correction \emph{and} a temporal cosmic contribution of order $c/(\gamma_0 t_0)\sim H_0 c$, which arises from the background expansion of the hyperconical universe. The purely spatial acceleration components derived below do not include this temporal term.}
 
 The Milky Way vertical-gravity problem is more demanding.  A rigorous
 axisymmetric implementation must first define a single scalar potential
@@ -349,8 +351,8 @@ condition
 \end{equation}
 In the working HMG ansatz used in Fig.~\ref{fig:summary}, we separate the
 two accelerations derived by \citet{Monjo2023HyperconicalMOND}. The radial
-circular-speed branch uses the total effective centripetal relation above.
-For reference, the spatial acceleration has both radial and vertical
+circular-speed branch uses the total effective centripetal relation above\textcolor{blue}{, which combines the spatial geometric correction with the temporal cosmic contribution}.
+\textcolor{red}{\sout{For reference, the}} \textcolor{blue}{By contrast, the} spatial acceleration\textcolor{blue}{ --- retaining only the spatial geometric correction, without the temporal cosmic term ---} has both radial and vertical
 projections,
 \begin{equation}
  \begin{aligned}
@@ -364,15 +366,16 @@ projections,
  \frac{z}{\sqrt{R^2+z^2}}.
  \end{aligned}
 \end{equation}
-The vertical phase-space-spiral observable is a potential difference, so the
-displayed HMG vertical branch uses the second projection, where
+\textcolor{blue}{The two branches therefore differ by the temporal cosmic term: $a_{\rm C}$ includes the $2c/(\gamma_0 t_0)$ cross-term that sustains the outer flat rotation curve, whereas $a^{\rm spatial}$ contains only the spatial projection of the same geometric angle factor. On the kpc scales probed by the disc vertical oscillation, disc-crossing timescales are far shorter than the cosmic expansion time $t_0$, so the temporal contribution is negligible.}
+The vertical phase-space-spiral observable is a potential difference\textcolor{blue}{ evaluated at fixed time}, so the
+displayed HMG vertical branch uses the \textcolor{red}{\sout{second}} \textcolor{blue}{spatial $z$-} projection, where
 \begin{equation}
  r=\sqrt{R^2+z^2},\qquad
  x_z=x(s_z,r),
 \end{equation}
-and $x_z$ is evaluated from the local baryonic spatial speed through the
+and $x_z$ is evaluated from the local baryonic spatial speed\textcolor{blue}{ $v_N$ (not the total centripetal speed $v_{\rm HMG}$)} through the
 environmental prescription above. The observational convention is
-$K_{z,{\rm HMG}}=-a_{z,{\rm HMG}}$ for $z>0$. Integrating the projected
+$K_{z,{\rm HMG}}=-a_{z,{\rm HMG}}^{\rm spatial}$ \textcolor{red}{\sout{$K_{z,{\rm HMG}}=-a_{z,{\rm HMG}}$}} for $z>0$. Integrating the projected
 acceleration gives the potential comparison
 \begin{equation}
  \Phi_{z,{\rm HMG}}(R,z)=\Phi_{z,N}(R,z)+
