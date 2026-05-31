@@ -114,17 +114,16 @@ associated with H~I.
 \subsection{Extended radial audit}
 
 The upper panel of Fig.~\ref{fig:summary} augments the local rotation curve
-with original-source radial constraints. The accepted radial likelihood
-contains 162 points: the Wang et al. curve; the Cepheid curve of
+with original-source radial constraints.
+\textcolor{red}{\sout{The accepted radial likelihood contains 162 points:}}
+\textcolor{green!50!black}{The primary radial objective contains 152
+model-independent kinematic points:} the Wang et al. curve; the Cepheid curve of
 \citet{Feng2026CepheidsMWRC}; binned Q1 and Q4 H~I terminal velocities from
 \citet{McClureDickey2016TerminalQ1} and
 \citet{McClureDickey2007TerminalQ4}; the adjusted Gaia/APOGEE series of
 \citet{Eilers2019MWCircularVelocity} as tabulated by
-\citet{McGaugh2019MWSpiralArms}; the solar-circle summary of
-\citet{Reid2019ParallaxesMW}; the globular-cluster constraint of
-\citet{Watkins2019MWGlobularClusters}; the explicit-radius estimate of
-\citet{Deason2021MWMass100}; and tabulated KG/BHB summaries from
-\citet{Bird2022MWMassKGBHB}.
+\citet{McGaugh2019MWSpiralArms}; and the solar-circle summary of
+\citet{Reid2019ParallaxesMW}.
 
 The Wang et al. 2020 repeated-radius compilation
 \citep{Wang2020MWMassReview}, and the model-dependent KG/BHB profiles 
@@ -132,6 +131,10 @@ The Wang et al. 2020 repeated-radius compilation
 the fit. This avoids overweighting heterogeneous repeated-radius estimates.
 Mass summaries are converted to equivalent circular speeds $v_c(R)=\sqrt{GM(<R)/R}$ only for this
 diagnostic.
+\textcolor{green!50!black}{A separate sensitivity vector adds ten
+dynamically inferred summaries: the explicit-radius Watkins and Deason
+constraints, four Bird KG/BHB estimates, and four Bird virial summaries.
+These entries are not used to determine the curves shown in the figure.}
 
 The extended radial solver uses a hybrid Newtonian baryonic curve. Public
 McGaugh bulge--disc--gas components provide the resolved structure for
@@ -430,11 +433,13 @@ The vertical effective uncertainty is the same for every displayed model:
  [K_{z,{\rm mod}}(R,z)\sigma_z]^2,\qquad
  K_z=-a_z=\frac{\partial\Phi_z}{\partial z}\quad(z>0).
 \end{equation}
-The local Wang-style reconstruction has $N=78$. The enlarged provisional
-summary combines 162 radial entries with 44 Wang et al. vertical-potential
-points, giving $N=206$. The radial entries are not all measurements of the
-same primitive observable: Appendix~\ref{app:observables} separates direct
-kinematic constraints from tracer-model summaries. Reduced chi-squares from
+The local Wang-style reconstruction has $N=78$.
+\textcolor{red}{\sout{The enlarged provisional summary combines 162 radial
+entries with 44 Wang et al. vertical-potential points, giving $N=206$.}}
+\textcolor{green!50!black}{The primary summary combines 152 radial kinematic
+entries with 44 Wang et al. vertical-potential points, giving
+$N_{\rm primary}=196$. The sensitivity vector adds ten dynamically inferred
+halo summaries, giving $N_{\rm sensitivity}=206$.} Reduced chi-squares from
 different vectors or likelihood levels must not be compared without keeping
 this distinction in view.
 
@@ -500,19 +505,21 @@ potential at nine radii. Every lower-panel observation has capped horizontal
 and vertical error bars; the pale-red band shows observational uncertainty
 only. The curves are extended across the complete displayed $z$ range.
 
-Table~\ref{tab:extendedmodels} records the current enlarged-vector audit.
-It is provisional rather than a final simultaneous-fit ranking. Except for
-the fixed bibliographic McGaugh curve, the publication target is a joint
-radial--vertical refit of every adjustable family. In this revision the
-MOND vertical branches use the same baryonic baseline as the radial panel,
-avoiding the earlier mismatch in which Simple MOND inherited a locally
-reduced disc normalisation. We now refit the thin- and thick-disc
-normalisations simultaneously against the enlarged radial vector and the
-vertical potential. Simple MOND then gives
-$\chi_\nu^2=3.08$, while CDM Einasto gives 2.49. The HMG anisotropic
-branch that uses Monjo's total effective radial relation together with the
-projected spatial vertical acceleration gives
-$\chi_\nu^2=3.52$ when $s_R,s_z>1$.
+\textcolor{red}{\sout{Table~\ref{tab:extendedmodels} records the current
+enlarged-vector audit. It is provisional rather than a final simultaneous-fit
+ranking. Except for the fixed bibliographic McGaugh curve, the publication
+target is a joint radial--vertical refit of every adjustable family.}}
+\textcolor{green!50!black}{The primary comparison is now fitted only to the
+$N_{\rm primary}=196$ vector: 152 model-independent radial constraints and
+44 Wang et al. vertical-potential points. The MOND proxies refit their thin-
+and thick-disc scales; STVG refits $\alpha$ with fixed $\mu$; and the CDM
+families refit their halo parameters. McGaugh remains a fixed bibliographic
+line, while the HMG closure retains independent $s_R,s_z>1$ parameters. The
+same fitted curves are then evaluated, without refitting, on the
+$N_{\rm sensitivity}=206$ vector that adds ten dynamically inferred halo
+summaries (Table~\ref{tab:extendedmodels}). HMG gives
+$\chi_{\nu,{\rm primary}}^2=2.33$ and
+$\chi_{\nu,{\rm sensitivity}}^2=3.53$.}
 
 \begin{figure*}
  \centering
@@ -523,8 +530,9 @@ $\chi_\nu^2=3.52$ when $s_R,s_z>1$.
  lower panels show the Wang et al. vertical-potential measurements at nine
  radii. Capped bars represent horizontal and vertical observational
  uncertainties; pale-red bands show the observational-only vertical
- uncertainty. Legend values are reduced chi-squares on the enlarged $N=206$
- vector. McGaugh 2018 MOND is a fixed bibliographic radial model propagated
+ uncertainty. \textcolor{red}{\sout{Legend values are reduced chi-squares on
+ the enlarged $N=206$ vector.}}\textcolor{green!50!black}{Legend values are
+ reduced chi-squares on the primary $N=196$ vector.} McGaugh 2018 MOND is a fixed bibliographic radial model propagated
  vertically without refitting. The HMG branches use the total effective
  radial circular-speed relation and the projected spatial vertical
  acceleration of Monjo (2023), with independent $s_R$ and $s_z$ parameters.}
@@ -533,29 +541,32 @@ $\chi_\nu^2=3.52$ when $s_R,s_z>1$.
 
 \begin{table*}
 \centering
-\caption{Provisional extended-radius audit used in Fig.~\ref{fig:summary}.
-The last column adds the 44 Wang et al. vertical points. These values are not
-final simultaneous-fit rankings: the current cached calculation combines the
-listed radial treatment with the listed vertical treatment. The McGaugh row
-is intentionally different because it is a fixed bibliographic prediction.
-Logarithmic halo parameters are the base-10 local-density and scale-radius
-variables used internally.}
+\caption{\textcolor{green!50!black}{Primary radial--vertical audit and
+model-dependent sensitivity evaluation. Adjustable families are fitted to
+the primary $N=196$ vector. The sensitivity statistic evaluates the same
+frozen curves after adding ten dynamically inferred halo summaries
+($N=206$); it is not a second fit. McGaugh is intentionally different because
+it is a fixed bibliographic prediction. Logarithmic halo parameters are the
+base-10 local-density and scale-radius variables used internally.}}
 \label{tab:extendedmodels}
-\begin{tabular}{llllr}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllrr}
 \hline
-Model & Radial treatment & Vertical treatment & $\chi^2_{\rm rot}$ &
-$\chi_\nu^2$\\
+Model & Primary-fit parameters & Vertical treatment &
+$\chi^2_{\rm rot,primary}$ & $\chi^2_{\nu,\rm primary}$ &
+$\chi^2_{\nu,\rm sensitivity}$\\
 \hline
-Simple MOND & joint proxy fit: $f_{\rm thin}=0.944$, $f_{\rm thick}=0.511$ & same joint proxy & 527.92 & 3.08\\
-Standard MOND & joint proxy fit: $f_{\rm thin}=2.135$, $f_{\rm thick}=2.500$ & same joint proxy & 1491.97 & 10.46\\
-RAR MOND & joint proxy fit: $f_{\rm thin}=0.763$, $f_{\rm thick}=1.844$ & same joint proxy & 505.82 & 3.00\\
-STVG & radial refit: $\alpha=8.036$; $\mu=0.0678$ fixed & inherited local curve & 974.88 & 4.78\\
-CDM NFW & radial refit: $\log\rho=-0.514$, $\log r_s=1.271$ & inherited local curve & 438.86 & 3.04\\
-CDM Einasto & radial refit: $\log\rho=-0.480$, $\log r_s=1.146$, $\alpha=0.407$ & inherited local curve & 331.82 & 2.49\\
-McGaugh 2018 MOND & fixed published line; no new parameters & propagated; no vertical refit & 603.27 & 9.51\\
-HMG total/spatial $s>1$ & staged radial fit: $s_R=2.480$ & spatial vertical fit: $s_z=1.535$ & 630.84 & 3.52\\
+\textcolor{green!50!black}{Simple MOND} & \textcolor{green!50!black}{$f_{\rm thin}=0.940$, $f_{\rm thick}=0.572$} & \textcolor{green!50!black}{same joint proxy} & \textcolor{green!50!black}{382.01} & \textcolor{green!50!black}{2.50} & \textcolor{green!50!black}{3.09}\\
+\textcolor{green!50!black}{Standard MOND} & \textcolor{green!50!black}{$f_{\rm thin}=2.159$, $f_{\rm thick}=2.500$} & \textcolor{green!50!black}{same joint proxy} & \textcolor{green!50!black}{1232.32} & \textcolor{green!50!black}{9.76} & \textcolor{green!50!black}{10.46}\\
+\textcolor{green!50!black}{RAR MOND} & \textcolor{green!50!black}{$f_{\rm thin}=0.759$, $f_{\rm thick}=1.914$} & \textcolor{green!50!black}{same joint proxy} & \textcolor{green!50!black}{348.77} & \textcolor{green!50!black}{2.36} & \textcolor{green!50!black}{3.01}\\
+\textcolor{green!50!black}{STVG} & \textcolor{green!50!black}{$\alpha=8.078$; $\mu=0.0678$ fixed} & \textcolor{green!50!black}{same joint STVG branch} & \textcolor{green!50!black}{788.36} & \textcolor{green!50!black}{5.40} & \textcolor{green!50!black}{5.16}\\
+\textcolor{green!50!black}{CDM NFW} & \textcolor{green!50!black}{$\log\rho=-0.501$, $\log r_s=1.358$} & \textcolor{green!50!black}{same joint halo} & \textcolor{green!50!black}{344.54} & \textcolor{green!50!black}{3.46} & \textcolor{green!50!black}{3.94}\\
+\textcolor{green!50!black}{CDM Einasto} & \textcolor{green!50!black}{$\log\rho=-0.463$, $\log r_s=1.057$, $\alpha=0.550$} & \textcolor{green!50!black}{same joint halo} & \textcolor{green!50!black}{322.40} & \textcolor{green!50!black}{3.31} & \textcolor{green!50!black}{3.34}\\
+\textcolor{green!50!black}{McGaugh 2018 MOND} & \textcolor{green!50!black}{fixed published line} & \textcolor{green!50!black}{propagated; no vertical refit} & \textcolor{green!50!black}{345.17} & \textcolor{green!50!black}{8.67} & \textcolor{green!50!black}{9.51}\\
+\textcolor{green!50!black}{HMG total/spatial $s>1$} & \textcolor{green!50!black}{$s_R=2.459$} & \textcolor{green!50!black}{spatial vertical fit: $s_z=1.535$} & \textcolor{green!50!black}{364.80} & \textcolor{green!50!black}{2.33} & \textcolor{green!50!black}{3.53}\\
 \hline
 \end{tabular}
+}
 \end{table*}
 
 \begin{table*}
