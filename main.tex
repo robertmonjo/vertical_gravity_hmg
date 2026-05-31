@@ -9,6 +9,7 @@
 \usepackage{xcolor}
 \usepackage[normalem]{ulem}
 \usepackage{url}
+\newcommand{\authorquery}[1]{\textcolor{blue}{[Author query: #1]}}
 
 \title[Vertical gravity in HMG]{Radial--vertical gravity decoupling in the Milky Way: a hyperconical-gravity response to the Gaia vertical-potential test}
 
@@ -30,18 +31,17 @@ $^{1}$Department of Applied Mathematics, Universidad Complutense de Madrid, Spai
 Gaia phase-space spiral measurements of the Milky Way vertical potential
 provide a stringent joint test of radial and vertical gravity. We reconstruct
 the comparison of Wang et al. from their public tables and model
-prescriptions and extend the radial audit with original-source Milky Way
-kinematic and enclosed-mass constraints. We formulate the requirements for
-an axisymmetric hyperconical-modified-gravity (HMG) calculation. Published
-HMG work provides a radial acceleration law for approximately central
-systems, but not yet a unique disc potential $\Phi_{\rm HMG}(R,z)$. We
-therefore separate published predictions, numerical reconstructions,
-algebraic proxies, and exploratory anisotropic diagnostics. We also
-distinguish direct kinematic constraints from enclosed-mass summaries
-obtained through tracer modelling. The enlarged-vector reduced chi-squares
-are audit statistics rather than model-selection results. A
-publication-grade comparison requires common axisymmetric solvers and a
-likelihood evaluated at the level of the underlying observables.
+prescriptions and extend the radial comparison with original-source Milky Way
+kinematic constraints. We distinguish these direct constraints from
+enclosed-mass summaries obtained through tracer modelling and use the latter
+only to assess sensitivity. We then formulate an anisotropic
+hyperconical-modified-gravity (HMG) closure in which the radial circular speed
+uses the total centripetal relation, while the vertical potential uses the
+projected spatial acceleration. The resulting HMG branch fits the primary
+radial--vertical vector with $\chi_\nu^2=2.33$. This result motivates a fully
+covariant axisymmetric HMG derivation, because the published central-system
+calculation does not yet provide a unique disc potential
+$\Phi_{\rm HMG}(R,z)$.
 \end{abstract}
 
 \begin{keywords}
@@ -56,7 +56,13 @@ baryonic distribution that contributes to the rotation curve, but from an
 orthogonal direction. It therefore provides a sharp test of theories in which
 the extra radial acceleration is tied rigidly to the local baryonic field.
 
-Beyond the stellar disc, Milky Way mass estimates are not derived from direct circular rotation measurements but from the kinematics of halo tracers, such as blue horizontal-branch stars, giant stars, and satellite galaxies. These measurements are interpreted through the Jeans equations to infer the enclosed mass profile \citep{Deason2012BrokenDegeneracies, Bird2022MWMassKGBHB}, making them sensitive to assumptions about orbital anisotropy, dynamical equilibrium, and halo geometry. The inferred masses are therefore intrinsically model-dependent, as the Jeans formalism requires assumptions about the orbital anisotropy of the tracers and the dynamical state of the Galactic halo. %Consequently, the commonly plotted circular  velocity ($v_c(R)=\sqrt{GM(<R)/R}$) at large radii should be regarded as an equivalent representation of inferred mass estimates rather than a directly observed rotation curve. 
+Beyond the stellar disc, Milky Way mass estimates are not derived from direct
+circular rotation measurements but from the kinematics of halo tracers, such
+as blue horizontal-branch stars, giant stars, and satellite galaxies. These
+measurements are interpreted through the Jeans equations to infer the
+enclosed mass profile \citep{Deason2012BrokenDegeneracies,
+Bird2022MWMassKGBHB}. They are therefore sensitive to assumptions about
+orbital anisotropy, dynamical equilibrium, and halo geometry.
 
 
 \citet{Wang2026VerticalGravity} inferred the vertical potential
@@ -105,19 +111,15 @@ $h_z(R)=h_{z,\odot}\exp[A_{\rm flare}(R-R_\odot)]$. The gas follows the
 \end{equation}
 and the bulge is represented by two spherical Gaussian components.
 
-The production calculation uses $f_{\rm gas}=1$. A sensitivity calculation
-with $f_{\rm gas}=1.36$ is retained because it moves the reconstructed CDM
-statistics closer to the Wang et al. figure, but it is not adopted as the
-baseline: the underlying H~I surface density already represents the total gas
-associated with H~I.
+We adopt $f_{\rm gas}=1$: the H~I surface density already represents the gas
+associated with the tabulated H~I component.
 
 \subsection{Extended radial audit}
 
 The upper panel of Fig.~\ref{fig:summary} augments the local rotation curve
 with original-source radial constraints.
-\textcolor{red}{\sout{The accepted radial likelihood contains 162 points:}}
-\textcolor{green!50!black}{The primary radial objective contains 152
-model-independent kinematic points:} the Wang et al. curve; the Cepheid curve of
+The primary radial objective contains 152 model-independent kinematic points:
+the Wang et al. curve; the Cepheid curve of
 \citet{Feng2026CepheidsMWRC}; binned Q1 and Q4 H~I terminal velocities from
 \citet{McClureDickey2016TerminalQ1} and
 \citet{McClureDickey2007TerminalQ4}; the adjusted Gaia/APOGEE series of
@@ -131,15 +133,15 @@ The Wang et al. 2020 repeated-radius compilation
 the fit. This avoids overweighting heterogeneous repeated-radius estimates.
 Mass summaries are converted to equivalent circular speeds $v_c(R)=\sqrt{GM(<R)/R}$ only for this
 diagnostic.
-\textcolor{green!50!black}{For internal sensitivity only, a separate vector
-adds 72 model-dependent entries: the explicit-radius Watkins and Deason
+As a secondary sensitivity analysis, a separate vector adds 72
+model-dependent entries: the explicit-radius Watkins and Deason
 constraints, four Bird KG/BHB estimates, four Bird virial summaries, 30 Bird
 points digitised from Fig.~6, and 32 entries compiled by Wang et al. (2020).
 The Wang compilation is deduplicated by central point, not by radius:
 Watkins et al. (2010) at $R=50\,{\rm kpc}$ is removed because it coincides
 with Vasiliev (2019), whose uncertainty is smaller. Distinct estimates at the
 same radius are retained. These entries do not determine the curves shown in
-the figure.}
+the figure.
 
 The extended radial solver uses a hybrid Newtonian baryonic curve. Public
 McGaugh bulge--disc--gas components provide the resolved structure for
@@ -149,6 +151,11 @@ $45\,{\rm kpc}$. The pale-blue line in Fig.~\ref{fig:summary} is the resulting
 parameter-free $v_N(R)$ translation, not a fitted gravity model. This hybrid
 curve is an explicit radial diagnostic: the vertical solver remains the
 three-dimensional L22/Wang model.
+\authorquery{The radial hybrid baseline and the vertical three-dimensional
+L22/Wang density are not the same baryonic reconstruction. Should the main
+analysis retain this explicit diagnostic split, or should we require a
+single validated three-dimensional baryonic model before interpreting the
+joint fit quantitatively?}
 
 \section{Gravity models}
 
@@ -178,7 +185,7 @@ K_z(R,z)\equiv -a_z(R,z)
 
 Potential-based models must satisfy the integrability condition
 \begin{equation}
-\frac{\partial K_z}{\partial R}\textcolor{green!50!black}{=}
+\frac{\partial K_z}{\partial R}=
 \frac{\partial}{\partial z}
 \left(\frac{v_c^2}{R}\right),
 \end{equation}
@@ -191,11 +198,6 @@ additional geometric contribution derived from the hyperconical background.
 Consequently, its effective circular acceleration need not be expressible as
 the radial derivative of the same scalar potential that governs the vertical
 force, and the above integrability relation is not assumed a priori.
-
-
-%The Wang et al. likelihood compares $\Phi_z$ directly; $K_z$ enters only when propagating the observational height uncertainty.
-
-%\textcolor{blue}{For models in which the observed circular speed contains a contribution beyond the spatial potential gradient --- as in the HMG total centripetal acceleration $a_{\rm C}$ --- the quantity $v_c^2/R$ is not identical to $-\partial_R\Phi^{\rm spatial}(R,0)$, so the standard integrability condition constrains only the spatial part of the field. The temporal cosmic contribution must be accounted for separately when relating radial and vertical observables.}
 
 \subsection{Newtonian baryons}
 
@@ -228,15 +230,16 @@ and the Einasto density
 \end{equation}
 Their vertical potentials follow from
 $\Phi_{\rm h}(\sqrt{R^2+z^2})-\Phi_{\rm h}(R)$. The local reconstruction
-adjusts stellar-density scales and halo parameters jointly. The current
-extended figure remains an audit while \textcolor{red}{\sout{a common
-simultaneous refit is being implemented}}\textcolor{green!50!black}{the halo
-parameters are refitted with one common radial--vertical objective.}
+adjusts stellar-density scales and halo parameters jointly. In the extended
+comparison, the halo parameters are fitted with one common radial--vertical
+objective. We parametrize the local halo density and scale radius as
+$\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
+$\log_{10}(r_s/{\rm kpc})$, respectively.
 
 \subsection{MOND proxies}
 
-The Wang et al. calculation uses QUMOND \citep{Milgrom2010QUMOND}. A faithful
-axisymmetric calculation first solves
+The Wang et al. calculation uses QUMOND \citep{Milgrom2010QUMOND}. An
+axisymmetric QUMOND calculation first solves
 \begin{equation}
  \nabla^2\Phi_N=4\pi G\rho_b
 \end{equation}
@@ -250,65 +253,36 @@ and then
  \right].
 \end{equation}
 The radial and vertical predictions must be derived from the same
-$\Phi_{\rm Q}(R,z)$. For rapid diagnostics only, we also show the algebraic
-mid-plane proxy
+$\Phi_{\rm Q}(R,z)$. In Fig.~\ref{fig:summary}, the displayed Standard-MOND
+curve is instead an algebraic diagnostic based on the mid-plane relation
 \begin{equation}
  v_c^2(R)=\nu\!\left[\frac{g_N(R)}{a_0}\right]v_N^2(R).
 \end{equation}
-We evaluate the Simple, Standard, and RAR interpolation functions. These
-curves are useful physical diagnostics but are not substitutes for a
-finite-domain QUMOND reproduction.
-\textcolor{red}{\sout{As a numerical audit, we also solve the finite-domain
-axisymmetric QUMOND equation after calibrating a smooth three-dimensional
-baryonic density to the adopted radial $v_N$ baseline.}}
-\textcolor{green!50!black}{Finite-domain QUMOND reconstructions are maintained
-as internal numerical audits only. They are not promoted to
-Fig.~\ref{fig:summary} or to the publication-level ranking because a
-publication-grade comparison requires a validated common three-dimensional
-baryonic reconstruction. Their implementation and diagnostics are retained
-in \texttt{docs/internal\_doc.tex}.}\textcolor{red}{Alerta!: Açò és metadiscurs que ha d'estar només en el internal\_doc.tex. Al main.tex ha d'anar només el text consolidat sense metadiscurs de tots els procediments descartats (o no) que hem seguit}.
-
-All three proxy branches use the same fixed acceleration scale,
+It uses the fixed acceleration scale
 \begin{equation}
  a_0=1.2\times10^{-10}\ {\rm m\,s^{-2}}.
 \end{equation}
-No additional baryonic rescaling parameter is included. An earlier
-exploratory calculation introduced $\eta_{\rm bar}$ for such a rescaling,
-but that parameter mixed incompatible radial and vertical baryonic
-constructions and has therefore been removed from the analysis.
-
-For the enlarged audit, Simple, Standard, and RAR MOND
-\textcolor{red}{\sout{are refitted}}\textcolor{green!50!black}{were explored
-internally} with the
-same two stellar nuisance parameters used in the local reconstruction:
+The two stellar nuisance parameters
 $f_{\rm thin}$ and $f_{\rm thick}$. These independently scale the L22 thin-
 and thick-disc components in both radial and vertical predictions. In the
 radial branch, their deviations from unity are applied as component
 corrections around the adopted hybrid baryonic baseline; the vertical branch
-uses the corresponding three-dimensional L22 density components. This is not
-the discarded single-parameter $\eta_{\rm bar}$ rescaling: both stellar
-components are propagated through the simultaneous radial and vertical
-objective. \textcolor{green!50!black}{However, this construction remains an
-algebraic proxy: it approximates
+uses the corresponding three-dimensional L22 density components. This
+construction approximates
 $\Phi_z(R,z)\simeq\nu[g_N(R,0)/a_0]\Phi_{z,N}(R,z)$ rather than deriving both
-accelerations from a common QUMOND potential. Its Simple and RAR branches
-artificially outperform the Standard branch and are therefore omitted from
-the publication table.} In the original Wang et al. Fig.~1, the
-reported reduced chi-squares are 3.94, 4.21, and 3.90 for Simple, Standard,
-and RAR MOND, respectively. Their similarity is an important benchmark for
-our algebraic-proxy reconstruction. \textcolor{red}{Alerta!: Açò és metadiscurs que ha d'estar només en el internal\_doc.tex. Al main.tex ha d'anar només el text consolidat sense metadiscurs de tots els procediments descartats (o no) que hem seguit}.
+accelerations from a common QUMOND potential. Its statistical value must
+therefore be interpreted as a diagnostic rather than as a QUMOND result.
 
-\textcolor{red}{\sout{[Check whether McGaugh2018PreciseMWRC should be cited as
-a QUMOND method for a refit to the present data.]}}
-\textcolor{red}{\sout{Replace the previous McGaugh description with the more
-precise statement below.}}
-\textcolor{green!50!black}{The green McGaugh curve is treated separately: it
+The green McGaugh curve is treated separately: it
 is the published Milky Way MOND model line of
 \citet{McGaugh2018PreciseMWRC}, not a newly fitted curve. We reconstruct it
 from the public component table and extend its terminal asymptotic branch
 beyond the plotted range. Its radial enhancement is propagated to the local
 Newtonian vertical potential without a vertical adjustment, so its vertical
-$\chi^2$ is an out-of-sample diagnostic rather than a QUMOND prediction.}
+$\chi^2$ is an out-of-sample diagnostic rather than a QUMOND prediction.
+\authorquery{Should the displayed Standard-MOND algebraic diagnostic remain
+in the main comparison, or should all MOND curves be deferred until a common
+validated three-dimensional QUMOND calculation is available?}
 
 \subsection{STVG}
 
@@ -369,7 +343,11 @@ $a_{\rm C}=v_c^2/r$:
 \begin{equation}
  v_{\rm HMG}^2(r)=r\,a_{\rm C}(r).
 \end{equation}
-\textcolor{blue}{The total centripetal acceleration $a_{\rm C}$ therefore incorporates \emph{both} the spatial geometric correction \emph{and} a temporal cosmic contribution of order $c/(\gamma_0 t_0)\sim H_0 c$, which arises from the background expansion of the hyperconical universe. The purely spatial acceleration components derived below do not include this temporal term.}
+The total centripetal acceleration $a_{\rm C}$ therefore incorporates both
+the spatial geometric correction and a temporal cosmic contribution of order
+$c/(\gamma_0 t_0)\sim H_0 c$, which arises from the background expansion of
+the hyperconical universe. The purely spatial acceleration components below
+do not include this temporal term.
 
 The Milky Way vertical-gravity problem is more demanding.  A rigorous
 axisymmetric implementation must first define a single scalar potential
@@ -394,8 +372,10 @@ condition
 \end{equation}
 In the working HMG ansatz used in Fig.~\ref{fig:summary}, we separate the
 two accelerations derived by \citet{Monjo2023HyperconicalMOND}. The radial
-circular-speed branch uses the total effective centripetal relation above\textcolor{blue}{, which combines the spatial geometric correction with the temporal cosmic contribution}.
-\textcolor{red}{\sout{For reference, the}} \textcolor{blue}{By contrast, the} spatial acceleration\textcolor{blue}{ --- retaining only the spatial geometric correction, without the temporal cosmic term ---} has both radial and vertical
+circular-speed branch uses the total effective centripetal relation above,
+which combines the spatial geometric correction with the temporal cosmic
+contribution. By contrast, the spatial acceleration, retaining only the
+spatial geometric correction, has both radial and vertical
 projections,
 \begin{equation}
  \begin{aligned}
@@ -409,27 +389,22 @@ projections,
  \frac{z}{\sqrt{R^2+z^2}}.
  \end{aligned}
 \end{equation}
-\textcolor{red}{\sout{The two branches therefore differ by the temporal
-cosmic term: $a_{\rm C}$ includes the $2c/(\gamma_0 t_0)$ cross-term that
-sustains the outer flat rotation curve, whereas $a^{\rm spatial}$ contains
-only the spatial projection of the same geometric angle factor. On the kpc
-scales probed by the disc vertical oscillation, disc-crossing timescales are
-far shorter than the cosmic expansion time $t_0$, so the temporal
-contribution is negligible.}}
-\textcolor{green!50!black}{The working closure distinguishes the total
+The working closure distinguishes the total
 centripetal relation, which contains the cosmic cross-term, from the
 instantaneous spatial projection. The use of the spatial projection for the
 vertical observable is a hypothesis to be tested with a covariant
-axisymmetric derivation; it does not follow from a timescale argument alone.}
-The vertical phase-space-spiral observable is a potential difference\textcolor{blue}{ evaluated at fixed time}, so the
-displayed HMG vertical branch uses the \textcolor{red}{\sout{second}} \textcolor{blue}{spatial $z$-} projection, where
+axisymmetric derivation; it does not follow from a timescale argument alone.
+The vertical phase-space-spiral observable is a potential difference
+evaluated at fixed time, so the displayed HMG vertical branch uses the
+spatial $z$-projection, where
 \begin{equation}
  r=\sqrt{R^2+z^2},\qquad
  x_z=x(s_z,r),
 \end{equation}
-and $x_z$ is evaluated from the local baryonic spatial speed\textcolor{blue}{ $v_N$ (not the total centripetal speed $v_{\rm HMG}$)} through the
+and $x_z$ is evaluated from the local baryonic spatial speed $v_N$, not the
+total centripetal speed $v_{\rm HMG}$, through the
 environmental prescription above. The observational convention is
-$K_{z,{\rm HMG}}=\textcolor{red}{\sout{-a_{z,{\rm HMG}}}}\textcolor{blue}{-a_{z,{\rm HMG}}^{\rm spatial}}$ for $z>0$. Integrating the projected
+$K_{z,{\rm HMG}}=-a_{z,{\rm HMG}}^{\rm spatial}$ for $z>0$. Integrating the projected
 acceleration gives the potential comparison
 \begin{equation}
  \Phi_{z,{\rm HMG}}(R,z)=\Phi_{z,N}(R,z)+
@@ -437,6 +412,9 @@ acceleration gives the potential comparison
  \frac{z'}{\sqrt{R^2+z'^2}}\,{\rm d}z'.
 \end{equation}
 The physical branch imposes $s_R>1$ and $s_z>1$.
+\authorquery{Please verify that the displayed spatial projections and their
+normalisation are the intended direct transcription of the HMG spatial
+acceleration, rather than an additional phenomenological ansatz.}
 
 \section{Likelihood}
 
@@ -451,12 +429,10 @@ The vertical effective uncertainty is the same for every displayed model:
  K_z=-a_z=\frac{\partial\Phi_z}{\partial z}\quad(z>0).
 \end{equation}
 The local Wang-style reconstruction has $N=78$.
-\textcolor{red}{\sout{The enlarged provisional summary combines 162 radial
-entries with 44 Wang et al. vertical-potential points, giving $N=206$.}}
-\textcolor{green!50!black}{The primary summary combines 152 radial kinematic
+The primary summary combines 152 radial kinematic
 entries with 44 Wang et al. vertical-potential points, giving
-$N_{\rm primary}=196$. The internal sensitivity vector adds 72
-model-dependent entries, giving $N_{\rm sensitivity}=268$.} Reduced chi-squares from
+$N_{\rm primary}=196$. The secondary sensitivity vector adds 72
+model-dependent entries, giving $N_{\rm sensitivity}=268$. Reduced chi-squares from
 different vectors or likelihood levels must not be compared without keeping
 this distinction in view.
 
