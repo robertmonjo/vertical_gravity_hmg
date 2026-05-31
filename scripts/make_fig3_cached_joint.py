@@ -28,6 +28,15 @@ MODELS = [
     "HMG anis. s>1",
 ]
 
+PLOTTED_MODELS = [
+    "McGaugh 2018 MOND",
+    "Standard MOND",
+    "STVG",
+    "CDM NFW",
+    "CDM Einasto",
+    "HMG anis. s>1",
+]
+
 STYLES = {
     "Simple MOND": ("#32cd32", "-.", 1.8, 0.68),
     "Standard MOND": ("#00bfff", "-.", 1.8, 0.68),
@@ -219,7 +228,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     baryon_path = OUT / "fig2_hybrid_baryonic_vn.csv"
     if baryon_path.exists():
         bary = read_table(baryon_path)
-        line, = ax.plot(bary["R_kpc"], bary["vN_kms"], color="#3182bd", lw=2.8, alpha=0.22, label=r"Observed baryonic mass ($v_N$)")
+        line, = ax.plot(bary["R_kpc"], bary["vN_kms"], color="#6baed6", lw=5.2, alpha=0.50, label=r"Observed baryonic mass ($v_N$)")
         obs_handles.append(line)
 
     r_obs = np.array([row["R_kpc"] for row in rot])
@@ -285,14 +294,11 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
             obs_handles.append(h)
 
     model_handles = []
-    for model in MODELS:
-        if model == "RAR MOND":
-            continue
+    for model in PLOTTED_MODELS:
         color, ls, lw, alpha = STYLES[model]
         rr, vv = radial_curves[model]
         display_model = {
-            "Simple MOND": "Simple MOND proxy",
-            "Standard MOND": "Standard MOND proxy",
+            "Standard MOND": "Standard MOND",
             "McGaugh 2018 MOND": "McGaugh 2018 MOND [radial fixed]",
             "HMG anis. s>1": r"HMG total/spatial $s_R,s_z>1$",
         }.get(model, model)
@@ -396,7 +402,7 @@ def main():
         axp.errorbar(zobs, phiobs, yerr=sig, xerr=np.array([v["sigma_z_kpc"] for v in obs]), fmt="o", ms=3.2, color="black", ecolor="black", elinewidth=0.95, lw=0.95, capsize=2.6, capthick=0.95)
         idx = np.where(np.abs(rv - radius) < 1e-8)[0]
         order = idx[np.argsort(zv[idx])]
-        for model in MODELS:
+        for model in PLOTTED_MODELS:
             color, ls, lw, alpha = STYLES[model]
             zbase = np.r_[0.0, zv[order]]
             pbase = np.r_[0.0, vertical_curves[model][order]]
