@@ -444,7 +444,7 @@ def mond_from_v2(r_line, v2_n, kind):
     return np.sqrt(np.maximum(v2_n * nu, 0.0))
 
 
-def fit_radial_reference_models(r_line, v2_n, stvg_fixed, rot):
+def fit_radial_reference_models(r_line, v2_n, stvg_fixed, stvg_newtonian_fixed, rot):
     obs, _ = collect_radial_fit_constraints(rot)
     rr, vv, ss = obs[:, 0], obs[:, 1], obs[:, 2]
 
@@ -453,10 +453,13 @@ def fit_radial_reference_models(r_line, v2_n, stvg_fixed, rot):
         return float(np.sum(((pred - vv) / ss) ** 2))
 
     alpha0 = STVG_THETA[2]
-    delta_stvg_raw = stvg_fixed * stvg_fixed - v2_n
+    # Isolate the attractive Yukawa increment on the same STVG mass grid.
+    # Subtracting the adopted hybrid baryonic baseline here would mix a
+    # baryonic-model difference into the modified-gravity correction.
+    delta_stvg_raw = stvg_fixed * stvg_fixed - stvg_newtonian_fixed * stvg_newtonian_fixed
     # Remove cell-scale ringing from the finite cylindrical Yukawa grid.
     # Smooth only the STVG correction, preserving the baryonic curve itself.
-    delta_stvg = gaussian_filter1d(delta_stvg_raw, sigma=2.0, mode="nearest")
+    delta_stvg = np.maximum(gaussian_filter1d(delta_stvg_raw, sigma=2.0, mode="nearest"), 0.0)
 
     def stvg_curve(alpha):
         return np.sqrt(np.maximum(v2_n + (alpha / alpha0) * delta_stvg, 0.0))
@@ -771,11 +774,27 @@ def build_extended_models():
             STVG_THETA[3],
         ),
     )
+    stvg_newtonian = cached_arrays(
+        "fig2_stvg_radial_1_800_newtonian_with_bulge",
+        lambda: stvg_effective_grid(
+            rot_line,
+            vert_dummy,
+            [thin_g, thick_g, gas_g, bulge_g],
+            [
+                STVG_THETA[0],
+                STVG_THETA[1],
+                GAS_SCALE,
+                1.0,
+            ],
+            0.0,
+            STVG_THETA[3],
+        ),
+    )
 
     v2_l22_line = thin[0] + thick[0] + gas_bulge[0]
     v2_n_line = hybrid_baryonic_v2(r_line, v2_l22_line)
     hmg_fits = fit_hmg_radial_variants(r_line, v2_n_line, rot)
-    radial_refits = fit_radial_reference_models(r_line, v2_n_line, stvg[0], rot)
+    radial_refits = fit_radial_reference_models(r_line, v2_n_line, stvg[0], stvg_newtonian[0], rot)
     mcgaugh_rar = mcgaugh_rar_from_components()
     if mcgaugh_rar is not None:
         mc_r = mcgaugh_rar[:, 0]
