@@ -237,9 +237,10 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         color, ls, lw, alpha = STYLES[model]
         rr, vv = radial_curves[model]
         display_model = {
+            "Simple MOND": "Simple MOND proxy",
+            "Standard MOND": "Standard MOND proxy",
             "McGaugh 2018 MOND": "McGaugh 2018 MOND [radial fixed]",
             "HMG anis. s>1": r"HMG total/spatial $s_R,s_z>1$",
-            "HMG anis. s<1 diag.": r"HMG total/spatial $s<1$ diag.",
         }.get(model, model)
         label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"
         line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
