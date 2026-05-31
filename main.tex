@@ -9,7 +9,7 @@
 \usepackage{xcolor}
 \usepackage[normalem]{ulem}
 \usepackage{url}
-\newcommand{\authorquery}[1]{\textcolor{blue}{[Author query: #1]}}
+\newcommand{\vgquery}[1]{\textcolor{blue}{[Author query: #1]}}
 
 \title[Vertical gravity in HMG]{Radial--vertical gravity decoupling in the Milky Way: a hyperconical-gravity response to the Gaia vertical-potential test}
 
@@ -96,7 +96,8 @@ The vertical table provides $R_{\rm pot}$, $z$, $\Phi_z$, $\sigma_z$, and
 $\sigma_\Phi$. The local radial-plus-vertical vector contains $N=78$ points.
 
 The three-dimensional baryonic density follows the Wang et al. supplement.
-The stellar disc is the L22 broken-exponential thin-plus-thick disc:
+The stellar disc is the broken-exponential thin-plus-thick distribution of
+\citet{Lian2022MAPDensity}:
 \begin{equation}
  \rho_{\rm d}(R,z)=\frac{\Sigma(R)}{2h_z(R)}
  \exp\left[-\frac{|z|}{h_z(R)}\right],
@@ -146,13 +147,13 @@ the figure.
 The extended radial solver uses a hybrid Newtonian baryonic curve. Public
 McGaugh bulge--disc--gas components provide the resolved structure for
 $R\leq25\,{\rm kpc}$; a cubic Hermite blend is applied over
-$25<R<45\,{\rm kpc}$; and the L22/Wang baseline is retained beyond
+$25<R<45\,{\rm kpc}$; and the Lian/Wang baseline is retained beyond
 $45\,{\rm kpc}$. The pale-blue line in Fig.~\ref{fig:summary} is the resulting
 parameter-free $v_N(R)$ translation, not a fitted gravity model. This hybrid
 curve is an explicit radial diagnostic: the vertical solver remains the
-three-dimensional L22/Wang model.
-\authorquery{The radial hybrid baseline and the vertical three-dimensional
-L22/Wang density are not the same baryonic reconstruction. Should the main
+three-dimensional Lian/Wang model.
+\vgquery{The radial hybrid baseline and the vertical three-dimensional
+Lian/Wang density are not the same baryonic reconstruction. Should the main
 analysis retain this explicit diagnostic split, or should we require a
 single validated three-dimensional baryonic model before interpreting the
 joint fit quantitatively?}
@@ -263,11 +264,11 @@ It uses the fixed acceleration scale
  a_0=1.2\times10^{-10}\ {\rm m\,s^{-2}}.
 \end{equation}
 The stellar nuisance parameters $f_{\rm thin}$ and $f_{\rm thick}$
-independently scale the L22 thin-
+independently scale the Lian thin-
 and thick-disc components in both radial and vertical predictions. In the
 radial branch, their deviations from unity are applied as component
 corrections around the adopted hybrid baryonic baseline; the vertical branch
-uses the corresponding three-dimensional L22 density components. This
+uses the corresponding three-dimensional Lian density components. This
 construction approximates
 $\Phi_z(R,z)\simeq\nu[g_N(R,0)/a_0]\Phi_{z,N}(R,z)$ rather than deriving both
 accelerations from a common QUMOND potential. Its statistical value must
@@ -280,7 +281,7 @@ from the public component table and extend its terminal asymptotic branch
 beyond the plotted range. Its radial enhancement is propagated to the local
 Newtonian vertical potential without a vertical adjustment, so its vertical
 $\chi^2$ is an out-of-sample diagnostic rather than a QUMOND prediction.
-\authorquery{Should the displayed Standard-MOND algebraic diagnostic remain
+\vgquery{Should the displayed Standard-MOND algebraic diagnostic remain
 in the main comparison, or should all MOND curves be deferred until a common
 validated three-dimensional QUMOND calculation is available?}
 
@@ -412,7 +413,7 @@ acceleration gives the potential comparison
  \frac{z'}{\sqrt{R^2+z'^2}}\,{\rm d}z'.
 \end{equation}
 The physical branch imposes $s_R>1$ and $s_z>1$.
-\authorquery{Please verify that the displayed spatial projections and their
+\vgquery{Please verify that the displayed spatial projections and their
 normalisation are the intended direct transcription of the HMG spatial
 acceleration, rather than an additional phenomenological ansatz.}
 
