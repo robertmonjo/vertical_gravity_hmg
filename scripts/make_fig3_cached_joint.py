@@ -8,7 +8,8 @@ from scipy.interpolate import PchipInterpolator
 from scipy.optimize import minimize_scalar
 
 from make_fig2_radial_extended import collect_radial_fit_constraints, extend_mcgaugh2018_model_line
-from fit_hmg_sR_sZ import build_inputs as build_hmg_s_inputs, curves as hmg_s_curves
+from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
+from fit_hmg_sR_sZ import build_inputs as build_hmg_s_inputs
 from reproduce_fig1_fit import GAS_SCALE, cached_arrays, component_grid, component_predictions, vertical_force_from_phi
 from run_comparisons import A0_KMS2_PER_KPC, FIG_DIR, G, R_SUN, bulge_accel_components, bulge_potential, nu_mond, parse_tex_tables
 
@@ -24,8 +25,8 @@ MODELS = [
     "CDM NFW",
     "CDM Einasto",
     "McGaugh 2018 MOND",
-    "HMG anis. s",
     "HMG anis. s>1",
+    "HMG anis. s<1 diag.",
 ]
 
 STYLES = {
@@ -36,8 +37,8 @@ STYLES = {
     "CDM NFW": ("#ff8c00", "--", 2.0, 0.74),
     "CDM Einasto": ("#e41a1c", "--", 2.0, 0.74),
     "McGaugh 2018 MOND": ("#238b45", "-", 1.8, 0.62),
-    "HMG anis. s": ("0.64", (0, (7, 2.5)), 3.0, 0.55),
-    "HMG anis. s>1": ("0.42", (0, (1.4, 2.2)), 2.3, 0.50),
+    "HMG anis. s>1": ("0.42", (0, (1.4, 2.2)), 2.6, 0.52),
+    "HMG anis. s<1 diag.": ("0.68", (0, (7, 2.5)), 2.5, 0.40),
 }
 
 
@@ -139,15 +140,15 @@ def fit_hmg_vertical_branch(s_r, z_bounds, Rrot, Rv, zv, v2_n, v2_n_vert, phi_n,
 
     def objective(log_s_z):
         s_z = float(np.exp(log_s_z))
-        _vc, phi, *_ = hmg_s_curves(Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, s_r, s_z)
+        phi, _x_z, _f_z = hmg_eq27_vertical(Rv, zv, v2_n_vert, phi_n, s_z)
         kz = vertical_force_from_phi(phi, Rv, zv)
         sig_eff = np.sqrt(sig_phi * sig_phi + (kz * sig_z) ** 2)
         return float(np.sum(((phi - phi_obs) / sig_eff) ** 2))
 
     res = minimize_scalar(objective, bounds=(lo, hi), method="bounded", options={"xatol": 1e-6})
     s_z = float(np.exp(res.x))
-    _vc, phi, x_r, x_z, f_z = hmg_s_curves(Rrot, Rv, zv, v2_n, v2_n_vert, phi_n, s_r, s_z)
-    return s_z, phi, float(res.fun), float(np.median(x_r)), float(np.median(x_z)), float(np.median(f_z))
+    phi, x_z, f_z = hmg_eq27_vertical(Rv, zv, v2_n_vert, phi_n, s_z)
+    return s_z, phi, float(res.fun), float(np.median(x_z)), float(np.median(f_z))
 
 
 def plot_radial_panel(ax, rot, radial_curves, chi):
@@ -241,8 +242,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         rr, vv = radial_curves[model]
         display_model = {
             "McGaugh 2018 MOND": "McGaugh 2018 MOND [radial fixed]",
-            "HMG anis. s": r"HMG anis. $s_R,s_Z$",
-            "HMG anis. s>1": r"HMG anis. $s_R,s_Z>1$",
+            "HMG anis. s>1": r"HMG Eq.37/27 $s_R,s_Z>1$",
+            "HMG anis. s<1 diag.": r"HMG Eq.37/27 $s<1$ diag.",
         }.get(model, model)
         label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"
         line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
@@ -270,10 +271,10 @@ def main():
         "STVG": (r2, fig2["STVG"]),
         "CDM NFW": (r2, fig2["CDM_NFW"]),
         "CDM Einasto": (r2, fig2["CDM_Einasto"]),
-        "HMG anis. s": (r2, fig2["HMG_anis_s"]),
     }
     s_ge1_curve = read_table(OUT / "fig2_hmg_s_ge1_radial_curve.csv")
     radial_curves["HMG anis. s>1"] = (s_ge1_curve["R_kpc"], s_ge1_curve["vc_HMG_s_ge1_kms"])
+    radial_curves["HMG anis. s<1 diag."] = (r2, fig2["HMG_anis_s"])
     mc = extend_mcgaugh2018_model_line(800.0)
     radial_curves["McGaugh 2018 MOND"] = (mc[:, 0], mc[:, 1])
 
@@ -281,18 +282,18 @@ def main():
     s_r_ge1 = fit_parameter("s_R_ge_1")
     s_inputs = build_hmg_s_inputs()
     _rot_s, _vert_s, Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, *_ = s_inputs
-    s_z, phi_s, chi_z_hmg, med_xr, med_xz, med_fz = fit_hmg_vertical_branch(
+    s_z, phi_s, chi_z_hmg, med_xz, med_fz = fit_hmg_vertical_branch(
         s_r, (0.01, 300.0), Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, vert
     )
-    s_z_ge1, phi_s_ge1, chi_z_hmg_ge1, med_xr_ge1, med_xz_ge1, med_fz_ge1 = fit_hmg_vertical_branch(
+    s_z_ge1, phi_s_ge1, chi_z_hmg_ge1, med_xz_ge1, med_fz_ge1 = fit_hmg_vertical_branch(
         s_r_ge1, (1.0, 300.0), Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, vert
     )
     with (OUT / "fig3_hmg_s_ge1_vertical_summary.csv").open("w", encoding="utf-8") as f:
-        f.write("case,s_R,s_Z,chi2_vertical,median_xR,median_xZ,median_fZ\n")
-        f.write(f"free_sZ,{s_r:.8g},{s_z:.8g},{chi_z_hmg:.8g},{med_xr:.8g},{med_xz:.8g},{med_fz:.8g}\n")
+        f.write("case,radial_equation,vertical_equation,s_R,s_Z,chi2_vertical,median_xZ,median_fZ\n")
+        f.write(f"s_lt_1_diagnostic,Eq37,Eq27_projected,{s_r:.8g},{s_z:.8g},{chi_z_hmg:.8g},{med_xz:.8g},{med_fz:.8g}\n")
         f.write(
-            f"sR_sZ_ge1,{s_r_ge1:.8g},{s_z_ge1:.8g},{chi_z_hmg_ge1:.8g},"
-            f"{med_xr_ge1:.8g},{med_xz_ge1:.8g},{med_fz_ge1:.8g}\n"
+            f"physical_s_gt_1,Eq37,Eq27_projected,{s_r_ge1:.8g},{s_z_ge1:.8g},"
+            f"{chi_z_hmg_ge1:.8g},{med_xz_ge1:.8g},{med_fz_ge1:.8g}\n"
         )
 
     vertical_curves = {
@@ -302,8 +303,8 @@ def main():
         "STVG": fig1v["STVG"],
         "CDM NFW": fig1v["CDM_NFW"],
         "CDM Einasto": fig1v["CDM_Einasto"],
-        "HMG anis. s": phi_s,
         "HMG anis. s>1": phi_s_ge1,
+        "HMG anis. s<1 diag.": phi_s,
     }
     vertical_curves["McGaugh 2018 MOND"] = mcgaugh_vertical(rot, vert)
     rows = chi2_summary(rot, vert, radial_curves, vertical_curves)

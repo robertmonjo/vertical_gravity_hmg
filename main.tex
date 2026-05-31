@@ -279,7 +279,10 @@ unchanged.
 
 \subsection{Anisotropic HMG}
 
-HMG introduces the system's cinematic \textcolor{red}{(es 'cinematic' apropiado aquí?)} angular dependency through
+Following the hyperconical rotation-curve derivation of
+\citet{Monjo2023HyperconicalMOND} and the environmental parametrisation used
+by \citet{MonjoBanik2025RAR}, HMG introduces a geometric angular factor
+through
 \begin{equation}
  \sin^2\gamma(r) =\sin^2\gamma_U+
  \left(\sin^2\gamma_{\rm cen}-\sin^2\gamma_U\right)
@@ -295,7 +298,7 @@ where neighbourhood parametrisation is
  \epsilon_{H}^2(s,r)=
  \frac{\rho_{{\rm nei}}}{\rho_{\rm vac}}+\frac{1}{6}
  \simeq \frac{2v_N^2(r)}{s^3v_H^2(r)}+\frac{1}{6}.
-\end{equation}\textcolor{red}{Faltan citar las fuentes/artículos de cada cosa}
+\end{equation}
 
 
 For a central approximately spherical system, the published HMG derivation
@@ -332,22 +335,29 @@ condition
  \frac{\partial}{\partial z}
  \left(\frac{\partial\Phi_{\rm HMG}}{\partial R}\right).
 \end{equation}
-In the working HMG ansatz used in Fig.~\ref{fig:summary}, the cosmological
-centrifugal term is allowed to act in the vertical restoring branch as well
-as in the radial circular-speed branch.  Operationally we use the same
-HMG angular factor but allow anisotropic environmental parameters,
-$s_R\ne s_Z$.  The displayed vertical branch is therefore
+In the working HMG ansatz used in Fig.~\ref{fig:summary}, we separate the
+two Monjo (2023) accelerations. The radial circular-speed branch uses the
+effective centripetal relation above, corresponding to equation 37 of
+\citet{Monjo2023HyperconicalMOND}. The vertical phase-space-spiral
+observable is instead a potential difference, so the displayed HMG vertical
+branch uses the spatial acceleration of equation 27 projected along $z$ and
+then integrated:
 \begin{equation}
- K_{z,{\rm HMG}}(R,z)=
- \left[K_{z,N}^2(R,z)+K_{z,N}(R,z)\frac{2c}{\gamma_Z(R)t_0}\right]^{1/2},
+ K_{z,{\rm HMG}}(R,z)=K_{z,N}(R,z)+
+ \frac{c}{\gamma_Z(R,z)t_0}
+ \frac{z}{\sqrt{R^2+z^2}},
 \end{equation}
-with $\gamma_Z^{-1}=\gamma_0^{-1}(x_Z)$ and $x_Z$ evaluated from the baryonic
-mid-plane speed at the same radius.  The potential comparison then uses
-$\Phi_{z,{\rm HMG}}=\Phi_{z,N}+\int_0^z
-[K_{z,{\rm HMG}}(R,z')-K_{z,N}(R,z')]\,{\rm d}z'$.  This remains an
-exploratory axisymmetric closure: a final calculation must derive the same
-vertical term from a covariant disc solution rather than insert it as a
-phenomenological branch.
+with $\gamma_Z^{-1}=\gamma_0^{-1}(x_Z)$ and $x_Z$ evaluated from the local
+baryonic spatial speed. The potential comparison then uses
+\begin{equation}
+ \Phi_{z,{\rm HMG}}(R,z)=\Phi_{z,N}(R,z)+
+ \int_0^z \frac{c}{\gamma_Z(R,z')t_0}
+ \frac{z'}{\sqrt{R^2+z'^2}}\,{\rm d}z'.
+\end{equation}
+The physical branch imposes $s_R>1$ and $s_Z>1$.  We also report the
+formal $s<1$ diagnostic because it indicates sensitivity to the
+environmental parametrisation, but we do not treat it as the preferred HMG
+interpretation.
 
 \section{Likelihood}
 
@@ -378,8 +388,8 @@ useful for checking the Wang et al. comparison and for defining the inherited
 vertical curves used by models that are not globally refitted in the extended
 audit. The literal $f_{\rm gas}=1$ baseline leaves a residual CDM gap relative
 to the official Wang et al. values. Multiplying the gas by 1.36 improves the
-CDM reproduction but worsens the HMG vertical fit
-(Table~\ref{tab:gassensitivity}).
+CDM reproduction (Table~\ref{tab:gassensitivity}), but is not adopted because
+the original gas convention is not documented as including this factor.
 
 \begin{table*}
 \centering
@@ -400,8 +410,6 @@ RAR MOND & 0.662 & 0.974 & fixed $a_0$ & 3.280 & 3.90\\
 STVG & 1.033 & 1.006 & $\alpha=11.32$, $\mu=0.0678$ & 2.883 & 1.58\\
 CDM NFW & 1.185 & 1.022 & $\log\rho=-0.375$, $\log r_s=0.781$ & 2.395 & 1.27\\
 CDM Einasto & 1.174 & 1.017 & $\log\rho=-0.264$, $\log r_s=0.846$, $\alpha=1$ & 2.326 & 1.22\\
-HMG anisotropic $s>1$ & \multicolumn{2}{c}{baseline baryonic scales} &
-$s_R=1.587$, $s_z=300$ & 1.664 & --\\
 \hline
 \end{tabular}
 \end{table*}
@@ -410,12 +418,12 @@ $s_R=1.587$, $s_z=300$ & 1.664 & --\\
 \centering
 \caption{Gas-normalisation sensitivity of the local reduced chi-square.}
 \label{tab:gassensitivity}
-\begin{tabular}{ccccc}
+\begin{tabular}{ccc}
 \hline
-$f_{\rm gas}$ & HMG $\epsilon$ & HMG $s>1$ & NFW & Einasto\\
+$f_{\rm gas}$ & NFW & Einasto\\
 \hline
-1.00 & 1.589 & 1.664 & 2.395 & 2.326\\
-1.36 & 2.986 & 3.107 & 1.924 & 1.857\\
+1.00 & 2.395 & 2.326\\
+1.36 & 1.924 & 1.857\\
 \hline
 \end{tabular}
 \end{table}
@@ -437,7 +445,10 @@ MOND vertical branches use the same baryonic baseline as the radial panel,
 avoiding the earlier mismatch in which Simple MOND inherited a locally
 reduced disc normalisation. Simple MOND then gives
 $\chi_\nu^2=3.51$, while CDM Einasto gives 2.49. The HMG anisotropic
-branches with a vertical cosmological term give 3.55 and 3.64.
+branch that uses Monjo's effective radial relation (equation 37) together
+with the projected spatial vertical acceleration (equation 27) gives
+$\chi_\nu^2=3.52$ when $s_R,s_Z>1$. The formal $s<1$ diagnostic gives 3.43
+but is not used as the preferred physical branch.
 
 \begin{figure*}
  \centering
@@ -450,8 +461,9 @@ branches with a vertical cosmological term give 3.55 and 3.64.
  uncertainties; pale-red bands show the observational-only vertical
  uncertainty. Legend values are reduced chi-squares on the enlarged $N=206$
  vector. McGaugh 2018 MOND is a fixed bibliographic radial model propagated
- vertically without refitting. The HMG branches apply the cosmological
- centrifugal term to both the radial and vertical responses, with independent
+ vertically without refitting. The HMG branches use the effective radial
+ circular-speed relation of Monjo (2023, equation 37) and the projected
+ spatial vertical acceleration of Monjo (2023, equation 27), with independent
  $s_R$ and $s_Z$ parameters.}
  \label{fig:summary}
 \end{figure*}
@@ -478,8 +490,8 @@ STVG & radial refit: $\alpha=7.573$; $\mu=0.0678$ fixed & inherited local curve 
 CDM NFW & radial refit: $\log\rho=-0.514$, $\log r_s=1.271$ & inherited local curve & 438.86 & 3.04\\
 CDM Einasto & radial refit: $\log\rho=-0.480$, $\log r_s=1.146$, $\alpha=0.407$ & inherited local curve & 331.82 & 2.49\\
 McGaugh 2018 MOND & fixed published line; no new parameters & propagated; no vertical refit & 603.27 & 9.51\\
-HMG anisotropic $s$ & staged radial fit: $s_R=0.403$ & vertical fit: $s_Z=300$ & 611.47 & 3.55\\
-HMG anisotropic $s>1$ & staged radial fit: $s_R=2.480$ & vertical fit: $s_Z=300$ & 630.84 & 3.64\\
+HMG Eq.~37/27 $s>1$ & staged radial fit: $s_R=2.480$ & Eq.~27 vertical fit: $s_Z=1.535$ & 630.84 & 3.52\\
+HMG Eq.~37/27 $s<1$ diagnostic & staged radial fit: $s_R=0.403$ & Eq.~27 vertical fit: $s_Z=0.651$ & 611.47 & 3.43\\
 \hline
 \end{tabular}
 \end{table*}
@@ -553,12 +565,13 @@ mass summaries.
 \item Simple MOND is evaluated without an extra radial-only or hybrid
 normalisation parameter. The original Wang et al. QUMOND benchmark gives
 $\chi_\nu^2=3.94$, close to Standard MOND (4.21) and RAR MOND (3.90).
-\item Published HMG provides a radial centrifugal-acceleration relation for
-central systems. In the current exploratory closure the same cosmological
-term is also applied to the vertical branch with an independent $s_Z$,
-which improves the Wang vertical-potential comparison; a definitive Gaia
-vertical-gravity test still requires deriving a common axisymmetric
-$\Phi_{\rm HMG}(R,z)$.
+\item Published HMG provides an effective radial centrifugal-acceleration
+relation for central systems and a spatial acceleration term. In the current
+exploratory closure we use equation 37 of Monjo (2023) for the radial
+circular-speed branch and equation 27, projected along $z$ and integrated,
+for the Wang vertical-potential branch. The physical $s_R,s_Z>1$ solution
+gives $\chi_\nu^2=3.52$; the formal $s<1$ diagnostic gives 3.43 but is not
+adopted as the preferred interpretation.
 \item A publication-grade comparison requires common QUMOND/STVG/CDM
 solvers and theory-specific likelihoods for halo tracers.
 \end{enumerate}
@@ -673,8 +686,10 @@ and its representative source comparison are stored in
 \texttt{data/fig2\_hybrid\_baryonic\_vn.csv} and
 \texttt{data/fig2\_baryonic\_baseline\_comparison.csv}. The provisional joint
 audit statistics are stored in
-\texttt{data/fig3\_cached\_joint\_chi2\_summary.csv}. The figure is generated
-by \texttt{scripts/make\_fig3\_cached\_joint.py}. Public McGaugh
+\texttt{data/fig3\_cached\_joint\_chi2\_summary.csv}; the HMG Eq.~27/Eq.~37
+vertical audit is stored in
+\texttt{data/hmg\_vertical\_eq27\_eq37\_comparison.csv}. The figure is
+generated by \texttt{scripts/make\_fig3\_cached\_joint.py}. Public McGaugh
 model files are available at \url{https://astroweb.case.edu/ssm/models/}.
 
 \section*{Acknowledgements}
