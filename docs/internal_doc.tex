@@ -262,4 +262,36 @@ The script exports metadata, smooth weights, radial predictions, vertical
 predictions, and summary statistics as
 \texttt{outputs/qumond\_imig2025\_3d\_*.csv}.
 
+\section{Pending geometric control from Wu et al. (2026)}
+
+Wu et al. (2026) analyse approximately 8.4 million red-clump stars selected
+from Gaia BP/RP spectra and infer a richer three-dimensional tracer geometry:
+a steep inner exponential below approximately 3 kpc, a plateau over
+approximately 3--7 kpc, an outer decline to approximately 13 kpc, a sharper
+outer truncation, inner and outer flaring, azimuthal dependence, and a
+localised density bump over 5--7 kpc. These features are directly relevant to
+the remaining inner-disc uncertainty of the Imig-based audit.
+
+At the present stage, Wu et al. are retained as a morphological control rather
+than injected into the Poisson solver. The published analysis traces
+red-clump number density. We have not identified a public machine-readable
+product that supplies the population-resolved conversion to stellar mass
+needed for a self-contained gravitational calculation. A future combined
+audit could use the Wu geometry only after documenting such a conversion or
+after obtaining an author-supplied mass-density product.
+
+\section{Items pending possible transfer to the manuscript}
+
+The following points are intentionally kept out of \texttt{main.tex} while
+the manuscript is being edited in parallel:
+\begin{itemize}
+\item the Imig et al. population-resolved reconstruction is substantially
+more compatible with the adopted radial baryonic baseline after a moderate
+smooth recalibration than the earlier Wang-profile audit;
+\item the remaining ambiguity is a baryonic-reconstruction systematic, not
+a QUMOND fit parameter;
+\item the Wu et al. red-clump geometry is a useful future control of the
+inner-disc structure but is not yet a gravitational mass model.
+\end{itemize}
+
 \end{document}
