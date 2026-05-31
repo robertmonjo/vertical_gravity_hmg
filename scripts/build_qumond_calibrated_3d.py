@@ -164,25 +164,26 @@ def main():
     rr_sens, vv_sens, ss_sens = radial_sensitivity[:, 0], radial_sensitivity[:, 1], radial_sensitivity[:, 2]
     summary = []
     for kind in ("simple", "standard", "rar"):
-        vc = np.interp(rr, radial["R_kpc"], radial[f"QUMOND_{kind}"])
-        phi = vertical[f"QUMOND_{kind}"]
-        kz = vertical_force_from_phi(phi, rv, zv)
-        sig_eff = np.sqrt(sig_phi * sig_phi + (kz * sig_z) ** 2)
-        chi_r = float(np.sum(((vc - vv) / ss) ** 2))
-        vc_sens = np.interp(rr_sens, radial["R_kpc"], radial[f"QUMOND_{kind}"])
-        chi_r_sens = float(np.sum(((vc_sens - vv_sens) / ss_sens) ** 2))
-        chi_z = float(np.sum(((phi - phi_obs) / sig_eff) ** 2))
-        n_primary = len(rr) + len(phi_obs)
-        n_sensitivity = len(rr_sens) + len(phi_obs)
-        summary.append(
-            (
-                kind, len(rr), chi_r, chi_r / len(rr),
-                n_primary, chi_z, chi_r + chi_z,
-                (chi_r + chi_z) / n_primary,
-                n_sensitivity, chi_r_sens, chi_r_sens + chi_z,
-                (chi_r_sens + chi_z) / n_sensitivity,
+        for solution, suffix in (("fiducial", "_fiducial"), ("stellar_scales_fit", "")):
+            vc = np.interp(rr, radial["R_kpc"], radial[f"QUMOND_{kind}{suffix}"])
+            phi = vertical[f"QUMOND_{kind}{suffix}"]
+            kz = vertical_force_from_phi(phi, rv, zv)
+            sig_eff = np.sqrt(sig_phi * sig_phi + (kz * sig_z) ** 2)
+            chi_r = float(np.sum(((vc - vv) / ss) ** 2))
+            vc_sens = np.interp(rr_sens, radial["R_kpc"], radial[f"QUMOND_{kind}{suffix}"])
+            chi_r_sens = float(np.sum(((vc_sens - vv_sens) / ss_sens) ** 2))
+            chi_z = float(np.sum(((phi - phi_obs) / sig_eff) ** 2))
+            n_primary = len(rr) + len(phi_obs)
+            n_sensitivity = len(rr_sens) + len(phi_obs)
+            summary.append(
+                (
+                    kind, solution, len(rr), chi_r, chi_r / len(rr),
+                    n_primary, chi_z, chi_r + chi_z,
+                    (chi_r + chi_z) / n_primary,
+                    n_sensitivity, chi_r_sens, chi_r_sens + chi_z,
+                    (chi_r_sens + chi_z) / n_sensitivity,
+                )
             )
-        )
 
     with (OUT / "qumond_wang2026_3d_metadata.csv").open("w", encoding="utf-8") as f:
         f.write("branch,thin_scale,thick_scale,baryonic_mass_Msun,radial_stellar_weights,bulge_scale\n")
@@ -198,9 +199,9 @@ def main():
         for row in zip(*vertical.values()):
             f.write(",".join(f"{float(value):.8g}" for value in row) + "\n")
     with (OUT / "qumond_wang2026_3d_summary.csv").open("w", encoding="utf-8") as f:
-        f.write("branch,N_radial_fit,chi2_radial_fit,chi2_nu_radial_fit,N_primary_diagnostic,chi2_vertical_propagated,chi2_total_primary_diagnostic,chi2_nu_primary_diagnostic,N_sensitivity,chi2_radial_sensitivity,chi2_total_sensitivity,chi2_nu_sensitivity\n")
+        f.write("branch,solution,N_radial_fit,chi2_radial_fit,chi2_nu_radial_fit,N_primary_diagnostic,chi2_vertical_propagated,chi2_total_primary_diagnostic,chi2_nu_primary_diagnostic,N_sensitivity,chi2_radial_sensitivity,chi2_total_sensitivity,chi2_nu_sensitivity\n")
         for row in summary:
-            f.write(",".join([row[0]] + [f"{value:.8g}" for value in row[1:]]) + "\n")
+            f.write(",".join([row[0], row[1]] + [f"{value:.8g}" for value in row[2:]]) + "\n")
     print(f"wrote Wang2026-density QUMOND outputs with fiducial mass={fiducial_mass:.8g} Msun")
 
 
