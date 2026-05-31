@@ -26,7 +26,6 @@ MODELS = [
     "CDM Einasto",
     "McGaugh 2018 MOND",
     "HMG anis. s>1",
-    "HMG anis. s<1 diag.",
 ]
 
 STYLES = {
@@ -37,8 +36,7 @@ STYLES = {
     "CDM NFW": ("#ff8c00", "--", 2.0, 0.74),
     "CDM Einasto": ("#e41a1c", "--", 2.0, 0.74),
     "McGaugh 2018 MOND": ("#238b45", "-", 1.8, 0.62),
-    "HMG anis. s>1": ("0.42", (0, (1.4, 2.2)), 2.6, 0.52),
-    "HMG anis. s<1 diag.": ("0.68", (0, (7, 2.5)), 2.5, 0.40),
+    "HMG anis. s>1": ("0.48", "-", 4.0, 0.62),
 }
 
 
@@ -160,10 +158,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         return np.asarray(out, dtype=float)
 
     ax.set_xscale("function", functions=(np.log1p, np.expm1))
-    ax.set_xlim(1.0, 850.0)
+    ax.set_xlim(1.0, 400.0)
     ax.set_ylim(0.0, 300.0)
-    ax.axvspan(650.0, 800.0, color="0.85", alpha=0.35, lw=0, zorder=0)
-    ax.text(770.0, 70.0, "M31 / Local Group\nnot MW-only", ha="right", va="bottom", fontsize=8.3, color="0.25")
 
     obs_handles = []
     baryon_path = OUT / "fig2_hybrid_baryonic_vn.csv"
@@ -251,12 +247,12 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
 
     ax.set_xlabel(r"$R$ [kpc]", labelpad=7)
     ax.set_ylabel(r"$v_c$ [km s$^{-1}$]")
-    ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400, 800])
-    ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400", "800"])
+    ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400])
+    ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
-    obs_leg = ax.legend(handles=obs_handles, loc="upper left", bbox_to_anchor=(-0.01, 1.37), ncol=3, frameon=False, title="Observed data", fontsize=9.0, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.82, labelspacing=0.18)
+    obs_leg = ax.legend(handles=obs_handles, loc="lower center", bbox_to_anchor=(0.50, 1.01), ncol=3, frameon=False, title="Observed data", fontsize=9.0, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.82, labelspacing=0.18)
     ax.add_artist(obs_leg)
-    ax.legend(handles=model_handles, loc="upper right", bbox_to_anchor=(1.00, 1.37), ncol=1, frameon=False, title="Fitted models", fontsize=9.0, title_fontsize=11.2, handlelength=2.15, handletextpad=0.38, labelspacing=0.18)
+    ax.legend(handles=model_handles, loc="lower left", bbox_to_anchor=(0.01, 0.03), ncol=1, frameon=False, title="Fitted models", fontsize=9.0, title_fontsize=11.2, handlelength=2.35, handletextpad=0.38, labelspacing=0.18)
 
 
 def main():
@@ -274,7 +270,6 @@ def main():
     }
     s_ge1_curve = read_table(OUT / "fig2_hmg_s_ge1_radial_curve.csv")
     radial_curves["HMG anis. s>1"] = (s_ge1_curve["R_kpc"], s_ge1_curve["vc_HMG_s_ge1_kms"])
-    radial_curves["HMG anis. s<1 diag."] = (r2, fig2["HMG_anis_s"])
     mc = extend_mcgaugh2018_model_line(800.0)
     radial_curves["McGaugh 2018 MOND"] = (mc[:, 0], mc[:, 1])
 
@@ -304,7 +299,6 @@ def main():
         "CDM NFW": fig1v["CDM_NFW"],
         "CDM Einasto": fig1v["CDM_Einasto"],
         "HMG anis. s>1": phi_s_ge1,
-        "HMG anis. s<1 diag.": phi_s,
     }
     vertical_curves["McGaugh 2018 MOND"] = mcgaugh_vertical(rot, vert)
     rows = chi2_summary(rot, vert, radial_curves, vertical_curves)
@@ -324,12 +318,12 @@ def main():
     gs = fig.add_gridspec(
         3,
         1,
-        height_ratios=[1.26, 0.16, 1.0],
+        height_ratios=[1.26, 0.10, 1.0],
         hspace=0.035,
         left=0.068,
         right=0.985,
         bottom=0.058,
-        top=0.94,
+        top=0.985,
     )
     gs_vert = gs[2].subgridspec(3, 3, hspace=0.30, wspace=0.12)
     ax = fig.add_subplot(gs[0])
@@ -357,7 +351,7 @@ def main():
             pbase = np.r_[0.0, vertical_curves[model][order]]
             zdense = np.linspace(0.0, 1.1, 100)
             pdense = PchipInterpolator(zbase, pbase, extrapolate=True)(zdense)
-            axp.plot(zdense, pdense, color=color, linestyle=ls, lw=1.35 if not model.startswith("HMG") else 1.75, alpha=alpha)
+            axp.plot(zdense, pdense, color=color, linestyle=ls, lw=1.35 if not model.startswith("HMG") else 2.4, alpha=alpha)
         axp.set_title(rf"$R={radius:.2f}$", pad=2, fontsize=12.5)
         axp.set_xlim(0, 1.12)
         axp.set_ylim(0, 1500)
