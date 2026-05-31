@@ -242,8 +242,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         rr, vv = radial_curves[model]
         display_model = {
             "McGaugh 2018 MOND": "McGaugh 2018 MOND [radial fixed]",
-            "HMG anis. s>1": r"HMG Eq.37/27 $s_R,s_Z>1$",
-            "HMG anis. s<1 diag.": r"HMG Eq.37/27 $s<1$ diag.",
+            "HMG anis. s>1": r"HMG total/spatial $s_R,s_z>1$",
+            "HMG anis. s<1 diag.": r"HMG total/spatial $s<1$ diag.",
         }.get(model, model)
         label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"
         line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
@@ -289,10 +289,10 @@ def main():
         s_r_ge1, (1.0, 300.0), Rrot_s, Rv_s, zv_s, v2_n_s, v2_n_vert_s, phi_n_s, vert
     )
     with (OUT / "fig3_hmg_s_ge1_vertical_summary.csv").open("w", encoding="utf-8") as f:
-        f.write("case,radial_equation,vertical_equation,s_R,s_Z,chi2_vertical,median_xZ,median_fZ\n")
-        f.write(f"s_lt_1_diagnostic,Eq37,Eq27_projected,{s_r:.8g},{s_z:.8g},{chi_z_hmg:.8g},{med_xz:.8g},{med_fz:.8g}\n")
+        f.write("case,radial_acceleration,vertical_acceleration,s_R,s_z,chi2_vertical,median_xz,median_fz\n")
+        f.write(f"s_lt_1_diagnostic,total_effective,spatial_projected,{s_r:.8g},{s_z:.8g},{chi_z_hmg:.8g},{med_xz:.8g},{med_fz:.8g}\n")
         f.write(
-            f"physical_s_gt_1,Eq37,Eq27_projected,{s_r_ge1:.8g},{s_z_ge1:.8g},"
+            f"physical_s_gt_1,total_effective,spatial_projected,{s_r_ge1:.8g},{s_z_ge1:.8g},"
             f"{chi_z_hmg_ge1:.8g},{med_xz_ge1:.8g},{med_fz_ge1:.8g}\n"
         )
 

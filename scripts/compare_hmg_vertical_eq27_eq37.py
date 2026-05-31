@@ -135,18 +135,18 @@ def main():
             row["chi2_nu_N206_k2"] = (chi_r + row["chi2_vertical"]) / (206 - 2)
             rows.append(row)
 
-    path = OUT / "hmg_vertical_eq27_eq37_comparison.csv"
+    path = OUT / "hmg_vertical_spatial_total_comparison.csv"
     with path.open("w", encoding="utf-8") as f:
         names = [
             "case",
             "branch",
             "s_R",
-            "s_Z",
+            "s_z",
             "chi2_radial",
             "chi2_vertical",
             "chi2_total_N206",
             "chi2_nu_N206_k2",
-            "median_xZ",
+            "median_xz",
             "median_fZ",
             "min_fZ",
             "max_fZ",
@@ -157,7 +157,7 @@ def main():
     print(f"wrote {path}")
     for row in rows:
         print(
-            f"{row['case']} {row['branch']}: sZ={row['s_Z']:.6g}, "
+            f"{row['case']} {row['branch']}: sz={row['s_z']:.6g}, "
             f"chiZ={row['chi2_vertical']:.3f}, chi2_nu={row['chi2_nu_N206_k2']:.3f}, "
             f"median_fZ={row['median_fZ']:.3f}"
         )
@@ -168,9 +168,9 @@ def main():
 def curve_for_row(row, arrays):
     Rv, zv, v2_n_vert, phi_n, _phi_obs, _sig_phi, _sig_z = arrays
     if row["branch"] == "eq27_spatial_projected":
-        phi, _x_z, _f_z = hmg_eq27_vertical(Rv, zv, v2_n_vert, phi_n, row["s_Z"])
+        phi, _x_z, _f_z = hmg_eq27_vertical(Rv, zv, v2_n_vert, phi_n, row["s_z"])
     elif row["branch"] == "eq37_effective_vertical":
-        phi, _x_z, _f_z = hmg_eq37_vertical(Rv, zv, v2_n_vert, phi_n, row["s_Z"])
+        phi, _x_z, _f_z = hmg_eq37_vertical(Rv, zv, v2_n_vert, phi_n, row["s_z"])
     else:
         raise ValueError(row["branch"])
     return phi
@@ -201,8 +201,8 @@ def plot_diagnostic(rows, arrays, vert):
         zd = np.linspace(0.0, 1.1, 140)
         zbase = np.r_[0.0, z]
         for branch, color, ls, label in [
-            ("eq27_spatial_projected", "#2b8cbe", "-", "Eq. 27 spatial"),
-            ("eq37_effective_vertical", "#636363", "--", "Eq. 37 effective"),
+            ("eq27_spatial_projected", "#2b8cbe", "-", "Spatial acceleration"),
+            ("eq37_effective_vertical", "#636363", "--", "Total-effective proxy"),
         ]:
             pbase = np.r_[0.0, phi_by_branch[branch][order]]
             pd = PchipInterpolator(zbase, pbase, extrapolate=True)(zd)
@@ -221,7 +221,7 @@ def plot_diagnostic(rows, arrays, vert):
     fig.suptitle("HMG vertical branches: Monjo 2023 Eq. 27 vs Eq. 37", y=0.995, fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     FIG_DIR.mkdir(exist_ok=True)
-    path = FIG_DIR / "hmg_vertical_eq27_eq37_comparison.png"
+    path = FIG_DIR / "hmg_vertical_spatial_total_comparison.png"
     fig.savefig(path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     print(f"wrote {path}")
