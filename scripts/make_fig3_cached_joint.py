@@ -44,7 +44,7 @@ STYLES = {
     "STVG": ("#9a32cd", ":", 2.0, 0.74),
     "CDM NFW": ("#ff8c00", "--", 2.0, 0.74),
     "CDM Einasto": ("#e41a1c", "--", 2.0, 0.74),
-    "McGaugh 2018 MOND": ("#238b45", "-", 1.8, 0.62),
+    "McGaugh 2018 MOND": ("#74c476", "-", 1.9, 0.78),
     "HMG anis. s>1": ("0.48", "-", 4.0, 0.62),
 }
 
@@ -299,7 +299,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         rr, vv = radial_curves[model]
         display_model = {
             "Standard MOND": "Standard MOND",
-            "McGaugh 2018 MOND": "McGaugh 2018 MOND [radial fixed]",
+            "McGaugh 2018 MOND": "McGaugh 2018 MOND [published radial line]",
             "HMG anis. s>1": r"HMG total/spatial $s_R,s_z>1$",
         }.get(model, model)
         label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"
