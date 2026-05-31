@@ -229,8 +229,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     baryon_path = OUT / "fig2_hybrid_baryonic_vn.csv"
     if baryon_path.exists():
         bary = read_table(baryon_path)
-        line, = ax.plot(bary["R_kpc"], bary["vN_kms"], color="#6baed6", lw=5.2, alpha=0.50, label=r"Adopted baryonic baseline ($v_N$)")
-        dependent_handles.append(line)
+        line, = ax.plot(bary["R_kpc"], bary["vN_kms"], color="#6baed6", lw=4.6, alpha=0.20, label=r"Adopted baryonic baseline ($v_N$)")
+        independent_handles.append(line)
 
     r_obs = np.array([row["R_kpc"] for row in rot])
     vc_obs = np.array([row["vc_kms"] for row in rot])
@@ -316,8 +316,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400])
     ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
-    ax.figure.legend(handles=independent_handles, loc="upper left", bbox_to_anchor=(0.015, 0.995), ncol=2, frameon=False, title="Model-independent observations", fontsize=8.7, title_fontsize=10.7, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.16)
-    ax.figure.legend(handles=dependent_handles, loc="upper right", bbox_to_anchor=(0.995, 0.995), ncol=2, frameon=False, title="Model-dependent observations", fontsize=8.7, title_fontsize=10.7, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.16)
+    ax.figure.legend(handles=independent_handles, loc="upper left", bbox_to_anchor=(0.015, 0.995), ncol=2, frameon=False, title="Model-independent observations", fontsize=8.7, title_fontsize=10.7, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.10)
+    ax.figure.legend(handles=dependent_handles, loc="upper right", bbox_to_anchor=(0.995, 0.995), ncol=2, frameon=False, title="Model-dependent observations", fontsize=8.7, title_fontsize=10.7, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.10)
     ax.legend(handles=model_handles, loc="lower left", bbox_to_anchor=(0.01, 0.03), ncol=1, frameon=False, title="Fitted models", fontsize=9.0, title_fontsize=11.2, handlelength=2.35, handletextpad=0.38, labelspacing=0.18)
 
 
@@ -386,7 +386,7 @@ def main():
         left=0.068,
         right=0.985,
         bottom=0.058,
-        top=0.855,
+        top=0.892,
     )
     gs_vert = gs[2].subgridspec(3, 3, hspace=0.30, wspace=0.12)
     ax = fig.add_subplot(gs[0])
