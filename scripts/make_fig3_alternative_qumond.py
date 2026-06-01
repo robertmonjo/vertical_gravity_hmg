@@ -39,13 +39,12 @@ MODELS = [
 ]
 
 PLOTTED_MODELS = [
-    "McGaugh 2018 MOND",
+    "QUMOND simple 3D",
     "Standard MOND",
     "STVG",
     "CDM NFW",
     "CDM Einasto",
     "HMG anis. s>1",
-    "QUMOND simple 3D",
 ]
 
 STYLES = {
@@ -57,7 +56,7 @@ STYLES = {
     "CDM Einasto": ("#e41a1c", "--", 2.0, 0.74),
     "McGaugh 2018 MOND": ("#74c476", "-", 1.9, 0.78),
     "HMG anis. s>1": ("#b784d7", "-", 4.0, 0.74),
-    "QUMOND simple 3D": ("#238b45", "-", 3.0, 0.74),
+    "QUMOND simple 3D": ("#74c476", "-", 1.9, 0.78),
 }
 
 
@@ -369,8 +368,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
             ("Eilers2019_McGaugh2019_adjusted", "dataset", "s", "#1b9e9a", "Eilers/McGaugh 2019 Gaia points", "independent", False),
             ("Watkins2019", "dataset", "v", "#7b3fb2", r"Watkins et al. 2019 TME $M(<39.5\,{\rm kpc})$", "dependent", True),
             ("Deason2021", "dataset", "*", "black", r"Deason et al. 2021 DF $M(<100\,{\rm kpc})$", "dependent", True),
-            ("Wang2020_Deason2012_", "dataset", "^", "#006d2c", "Deason et al. 2012 DF via Wang 2020", "dependent", True),
-            ("Wang2020_", "dataset", "x", "#08306b", "Wang et al. 2020 heterogeneous compilation", "dependent", False),
+            ("Wang2020_Deason2012_", "dataset", "^", "#006d2c", r"Deason et al. 2012 DF $M(<R)$", "dependent", True),
+            ("Wang2020_", "dataset", "x", "#08306b", "Wang et al. 2020 Table A1 compilation", "dependent", False),
             ("Bird2022_digitized_KG_Jeans", "dataset", "o", "#d8a72e", "Bird et al. 2022 KG Jeans", "dependent", False),
             ("Bird2022_digitized_KG_TME", "dataset", "o", "#d8a72e", "Bird et al. 2022 KG TME", "dependent", True),
             ("Bird2022_digitized_BHB_Jeans", "dataset", "s", "#2ca25f", "Bird et al. 2022 BHB Jeans", "dependent", False),
@@ -415,20 +414,20 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
             "Standard MOND": "Standard MOND",
             "McGaugh 2018 MOND": "McGaugh 2018 MOND [published radial line]",
             "HMG anis. s>1": r"HMG total/spatial $s_R,s_z>1$",
-            "QUMOND simple 3D": "QUMOND simple 3D diagnostic [McGaugh+Imig]",
+            "QUMOND simple 3D": "QUMOND simple 3D [McGaugh+Imig]",
         }.get(model, model)
         label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"
         line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
         model_handles.append(line)
 
-    ax.set_xlabel(r"$R$ [kpc]", labelpad=13)
+    ax.set_xlabel(r"$R$ [kpc]", labelpad=7)
     ax.set_ylabel(r"$v_c$ [km s$^{-1}$]")
     ax.set_xticks([1, 2, 5, 10, 20, 50, 100, 200, 400])
     ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
-    ax.figure.legend(handles=independent_handles, loc="upper left", bbox_to_anchor=(0.015, 0.995), ncol=2, frameon=False, title="Model-independent observations", fontsize=8.7, title_fontsize=10.7, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.10)
-    ax.figure.legend(handles=dependent_handles, loc="upper right", bbox_to_anchor=(0.995, 0.995), ncol=2, frameon=False, title="Model-dependent observations", fontsize=8.7, title_fontsize=10.7, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.10)
-    ax.legend(handles=model_handles, loc="lower left", bbox_to_anchor=(0.01, 0.03), ncol=1, frameon=False, title="Models and 3D diagnostic", fontsize=9.0, title_fontsize=11.2, handlelength=2.35, handletextpad=0.38, labelspacing=0.18)
+    ax.figure.legend(handles=independent_handles, loc="upper left", bbox_to_anchor=(0.015, 0.995), ncol=2, frameon=False, title="Model-independent observations", fontsize=9.4, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.10)
+    ax.figure.legend(handles=dependent_handles, loc="upper right", bbox_to_anchor=(0.995, 0.995), ncol=2, frameon=False, title="Model-dependent observations", fontsize=9.4, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.10)
+    ax.legend(handles=model_handles, loc="lower left", bbox_to_anchor=(0.01, 0.03), ncol=1, frameon=False, title="Models", fontsize=9.4, title_fontsize=11.4, handlelength=2.35, handletextpad=0.38, labelspacing=0.18)
 
 
 def main():

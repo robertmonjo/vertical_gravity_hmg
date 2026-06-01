@@ -423,6 +423,35 @@ script and table are:
 The alternative figure is for visual assessment only. It does not replace
 the primary figure and is not referenced by `main.tex`.
 
+The refined alternative rendering replaces the pale-green published
+McGaugh MOND line with the formal
+`QUMOND simple 3D [McGaugh+Imig]` prediction while preserving the same visual
+role. It also classifies the adopted baryonic baseline as a model-dependent
+observation, moves the upper-panel radial label closer to its axis, enlarges
+the observation legends, and shortens the Wang (2020) labels. The secondary
+Wang points are labelled `Wang et al. 2020 Table A1 compilation`: they cannot
+be summarized honestly as a single KG or BHB tracer sample because Table A1
+combines heterogeneous literature measurements and methods. The exact
+source identity remains encoded row by row in
+`data/fig2_observational_catalog.csv`.
+
+### Promotion criterion for the consolidated figure
+
+The QUMOND branch is now sufficiently mature to be discussed seriously in
+the manuscript as a formal three-dimensional McGaugh-conditioned prediction.
+Its radial resemblance to the published McGaugh line is expected and is a
+useful consistency check, because both inherit the same RAR-informed inner
+surface-density reconstruction.
+
+It is not yet rigorous to claim that every gravity model in the alternative
+figure has been propagated through the same common `rho_b(R,z)`. QUMOND uses
+the explicit McGaugh+Imig three-dimensional density, whereas the currently
+displayed STVG, CDM, and HMG branches still inherit their established cached
+pipelines. Before promoting the alternative PNG to the unique consolidated
+publication figure, the next calculation should rerun STVG, CDM, and HMG
+from the same McGaugh+Imig Newtonian density and quantify the changes in both
+`v_c(R)` and `Phi_z(R,z)`.
+
 ### What each external source contributes
 
 | Source | Main contribution | Main limitation for the common 3D solver |
