@@ -219,12 +219,86 @@ Interpretive caution:
 The goal is to avoid absorbing a baryonic mismatch into gravity-model
 parameters.
 
+## Implemented branch audit
+
+The first modular audit is implemented in:
+
+- `scripts/audit_baryonic_3d_branches.py`;
+- `scripts/audit_gas_vertical_resolution.py`.
+
+The scripts export reproducible tables under `data/baryonic_3d_*.csv`. They
+do not feed the publication figure.
+
+The Newtonian branch definitions are:
+
+| Branch | Stellar disc | Central component | Gas |
+| --- | --- | --- | --- |
+| A | literal Imig (2025) populations | Wang (2026) Gaussian bulge | McMillan (2017) |
+| B | Imig vertical shapes reweighted to the Lian (2022) geometry and Wang (2026) local priors | Wang (2026) Gaussian bulge | McMillan (2017) |
+| C | as B | azimuthally averaged Sormani (2022) bar | McMillan (2017) |
+| D | Imig vertical shapes reweighted to the Lian (2022) geometry but normalized to the local stellar surface density of Lian (2025) | Wang (2026) Gaussian bulge | McMillan (2017) |
+| E | as D | azimuthally averaged Sormani (2022) bar | McMillan (2017) |
+
+The current converged working grid uses `dR = 0.25 kpc` and
+`dz = 0.0625 kpc`. The resulting summary is:
+
+| Branch | `M_bar` [`Msun`] | `Sigma_bar(R_sun)` [`Msun pc^-2`] | RMS `Delta v_N`, 1--20 kpc [`km s^-1`] | RMS `Delta v_N`, 5--20 kpc [`km s^-1`] |
+| --- | ---: | ---: | ---: | ---: |
+| A | `8.5724e10` | `42.307` | `46.59` | `18.47` |
+| B | `5.1877e10` | `56.303` | `35.41` | `41.67` |
+| C | `4.8857e10` | `56.348` | `37.93` | `44.83` |
+| D | `4.6539e10` | `43.841` | `39.77` | `48.69` |
+| E | `4.3519e10` | `43.886` | `42.48` | `52.14` |
+
+Here `Delta v_N` is measured relative to the currently adopted hybrid radial
+baryonic diagnostic. It is a diagnostic discrepancy, not a fitting
+objective. None of these physical branches should be forced to match that
+hybrid curve before its provenance is resolved.
+
+### What the first audit establishes
+
+1. The Sormani bar is not the dominant uncertainty for the Wang vertical
+   measurements. Replacing the Gaussian bulge by the axisymmetrized Sormani
+   bar changes `Phi_z` by an RMS of only `0.98 km^2 s^-2` over the Wang
+   locations, with a maximum absolute change of `2.77 km^2 s^-2`.
+2. The stellar normalization is the dominant uncertainty. The Lian
+   (2022)/Wang (2026) priors imply `Sigma_star(R_sun) = 44.025 Msun pc^-2`,
+   whereas the Lian (2025) total local stellar surface density is
+   `31.563 Msun pc^-2`. The corresponding radial rescaling factor is
+   `0.71693`.
+3. The literal Imig population sum, the Lian/Wang prior normalization, and
+   the lower Lian (2025) normalization are materially different physical
+   hypotheses. They must remain separate sensitivity branches until their
+   definitions, remnant treatment, and integrated-mass conventions are
+   reconciled.
+4. Branch C is not the full Hunter (2024) potential. It translates only the
+   public Sormani bar density into the present axisymmetric solver. The full
+   Hunter branch still requires AGAMA compilation or a validated translation
+   of its nuclear components.
+
+### Gas-grid convergence
+
+The historical uniform grid had `dz = 0.125 kpc`, while the McMillan H I and
+H2 scale heights are `0.085` and `0.045 kpc`. A dedicated convergence audit
+gives:
+
+| `dz` [`kpc`] | Grid gas mass [`Msun`] | Fractional mass bias | Maximum `Delta Phi_z` relative to previous grid [`km^2 s^-2`] |
+| ---: | ---: | ---: | ---: |
+| `0.1250` | `1.192654e10` | `2.50e-3` | -- |
+| `0.0625` | `1.189701e10` | `1.44e-5` | `4.41` |
+| `0.03125` | `1.189696e10` | `1.05e-5` | `0.62` |
+
+The `dz = 0.0625 kpc` grid is the current working compromise. A final
+publication-grade solve should either adopt `dz = 0.03125 kpc` or report the
+remaining sub-`1 km^2 s^-2` gas-resolution sensitivity.
+
 ## Proposed audit sequence
 
 1. Freeze the publication figure and manuscript.
-2. Keep the Imig stellar disc as the executable reference branch.
+2. Keep the Imig stellar disc as the executable reference branch. Completed.
 3. Add an azimuthally averaged Sormani bar/bulge branch and compare its
    Newtonian `v_N(R)` and `Phi_z(R,z)` against the existing Gaussian bulge.
+   Completed for the Sormani bar density.
 4. Use the exported axisymmetric Hunter/Sormani potential as the first
    whole-Galaxy bar/bulge control and isolate its inner component changes.
 5. Inspect the public Johannesson/GALPROP gas implementation and build an
