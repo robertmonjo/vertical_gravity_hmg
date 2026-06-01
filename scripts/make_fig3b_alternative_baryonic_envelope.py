@@ -51,7 +51,7 @@ def main():
     base.BARYON_STAT_HIGH_PATH = OUT / f"{PREFIX}_p84_radial.csv"
     base.BARYON_SYSTEMATIC_PATH = SYSTEMATIC_PATH
     base.BARYON_SYSTEMATIC_SPEED_COLUMN = SYSTEMATIC_SPEED_COLUMN
-    base.BARYON_SYSTEMATIC_SHOW_EDGE = True
+    base.BARYON_SYSTEMATIC_SHOW_EDGE = False
     base.BARYON_SHOW_BASELINE_LEGEND = False
 
     rot, vert = parse_tex_tables()
