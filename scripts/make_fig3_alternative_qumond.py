@@ -25,6 +25,9 @@ from run_comparisons import A0_KMS2_PER_KPC, FIG_DIR, G, R_SUN, bulge_accel_comp
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
+BARYON_CURVE_PATH = OUT / "fig2_hybrid_baryonic_vn.csv"
+BARYON_RADIUS_COLUMN = "R_kpc"
+BARYON_SPEED_COLUMN = "vN_kms"
 
 MODELS = [
     "Simple MOND",
@@ -335,10 +338,10 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
 
     independent_handles = []
     dependent_handles = []
-    baryon_path = OUT / "fig2_hybrid_baryonic_vn.csv"
+    baryon_path = BARYON_CURVE_PATH
     if baryon_path.exists():
         bary = read_table(baryon_path)
-        line, = ax.plot(bary["R_kpc"], bary["vN_kms"], color="#6baed6", lw=4.6, alpha=0.20, label=r"Adopted baryonic baseline ($v_N$)")
+        line, = ax.plot(bary[BARYON_RADIUS_COLUMN], bary[BARYON_SPEED_COLUMN], color="#6baed6", lw=4.6, alpha=0.20, label=r"Adopted baryonic baseline ($v_N$)")
         dependent_handles.append(line)
 
     r_obs = np.array([row["R_kpc"] for row in rot])
