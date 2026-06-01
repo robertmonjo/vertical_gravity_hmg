@@ -738,6 +738,51 @@ The script exports
 \texttt{outputs/fig3b\_mc100\_*.csv} and the rendered diagnostic
 \texttt{figures/fig3b\_mc100\_baryonic\_total\_envelope.png}.
 
+\subsection{Preferred true-3D McGaugh/Imig p16--p95 propagation}
+
+The wide MC100 diagnostic above is useful for bookkeeping, but it still mixes
+cached branches.  The preferred sensitivity calculation is now the true-3D
+McGaugh/Imig propagation implemented in
+\texttt{scripts/build\_fig3b\_mc20\_true3d\_envelope.py}.  Here the lower
+edge is explicitly the McGaugh/Imig $p16$ density, not the literal
+Wang/Lian-low branch.  This is important: the Wang/Lian-low density gives an
+unrealistically low inner baryonic curve for the present comparison and
+should not define the visual lower edge of the baryonic band.
+
+The script constructs 20 equally spaced coherent three-dimensional
+baryonic densities between McGaugh/Imig $p16$ and an estimated
+McGaugh/Imig $p95$.  Every density is passed through the Newtonian solver,
+the QUMOND propagation, and the STVG/CDM/HMG refits.  Thus all displayed
+model bands come from full three-dimensional potentials and refitted model
+parameters, not from post-processing of plotted curves.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccc}
+\hline
+Model & $\chi^2_{\nu,16}$ & $\chi^2_{\nu,50}$ &
+$\chi^2_{\nu,84}$ & $\chi^2_{\nu,95}$\\
+\hline
+QUMOND simple 3D   & 4.27 & 4.66 & 5.39 & 5.71\\
+QUMOND standard 3D & 26.27 & 34.54 & 44.31 & 47.81\\
+STVG               & 3.48 & 4.95 & 6.99 & 7.77\\
+CDM NFW            & 2.18 & 2.20 & 2.29 & 2.33\\
+CDM Einasto        & 1.90 & 1.94 & 2.00 & 2.03\\
+HMG anisotropic    & 2.21 & 2.40 & 2.81 & 2.99\\
+\hline
+\end{tabular}
+\caption{True-3D McGaugh/Imig p16--p95 baryonic sensitivity.}
+\end{table}
+
+For HMG the corresponding parameter percentiles are
+$s_R=(2.277,2.424,2.584,2.640)$ and
+$s_z=(2.240,2.568,3.061,3.283)$ at the
+$(16,50,84,95)$ percentiles.  The rendered figure is
+\texttt{figures/fig3b\_mc20\_true3d\_mcgaugh\_p16\_p95.png}.  The metadata
+explicitly state
+\texttt{low\_branch=McGaugh\_Imig\_p16\_3D\_density} and
+\texttt{method=full\_3D\_density\_solve\_and\_model\_refit\_per\_draw}.
+
 \section{Pending geometric control from Wu et al. (2026)}
 
 Wu et al. (2026) analyse approximately 8.4 million red-clump stars selected
