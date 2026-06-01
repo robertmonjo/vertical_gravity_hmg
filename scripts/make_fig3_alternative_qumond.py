@@ -32,6 +32,7 @@ BARYON_STAT_LOW_PATH = None
 BARYON_STAT_HIGH_PATH = None
 BARYON_SYSTEMATIC_PATH = None
 BARYON_SYSTEMATIC_SPEED_COLUMN = "vN_kms"
+BARYON_SYSTEMATIC_SHOW_EDGE = False
 BARYON_SHOW_BASELINE_LEGEND = True
 
 MODELS = [
@@ -361,6 +362,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
                 high = np.maximum(high, np.interp(bary_r, stat_high["R_kpc"], stat_high[BARYON_SPEED_COLUMN]))
             envelope = ax.fill_between(bary_r, low, high, color="#6baed6", alpha=0.11, lw=0, label="Baryonic-model systematic envelope")
             dependent_handles.append(envelope)
+            if BARYON_SYSTEMATIC_SHOW_EDGE:
+                ax.plot(bary_r, systematic_v, color="#3182bd", linestyle="--", lw=1.35, alpha=0.48)
         if (
             BARYON_STAT_LOW_PATH is not None
             and BARYON_STAT_HIGH_PATH is not None

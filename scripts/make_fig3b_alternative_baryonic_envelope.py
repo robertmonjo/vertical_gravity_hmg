@@ -16,10 +16,10 @@ SCENARIOS = ("p16", "p50", "p84")
 PREFIX = "fig3b_baryonic_envelope"
 OUT_NAME = "fig3b_alternative_baryonic_envelope.png"
 BARYON_SPEED_COLUMN = "Newtonian_mcgaugh_imig"
-SYSTEMATIC_PATH = OUT / "fig3b_systematic_low_radial.csv"
-SYSTEMATIC_SPEED_COLUMN = "Newtonian_systematic_low"
-MODEL_LOW_RADIAL_PATH = OUT / "fig3b_systematic_low_radial.csv"
-MODEL_LOW_VERTICAL_PATH = OUT / "fig3b_systematic_low_vertical.csv"
+SYSTEMATIC_PATH = OUT / "fig2_hybrid_baryonic_vn.csv"
+SYSTEMATIC_SPEED_COLUMN = "vN_kms"
+MODEL_LOW_RADIAL_PATH = OUT / "fig3b_wang_lian_low_radial.csv"
+MODEL_LOW_VERTICAL_PATH = OUT / "fig3b_wang_lian_low_vertical.csv"
 CSV_COLUMN = {
     "QUMOND simple 3D": "QUMOND_simple_3D",
     "QUMOND standard 3D": "QUMOND_standard_3D",
@@ -51,6 +51,7 @@ def main():
     base.BARYON_STAT_HIGH_PATH = OUT / f"{PREFIX}_p84_radial.csv"
     base.BARYON_SYSTEMATIC_PATH = SYSTEMATIC_PATH
     base.BARYON_SYSTEMATIC_SPEED_COLUMN = SYSTEMATIC_SPEED_COLUMN
+    base.BARYON_SYSTEMATIC_SHOW_EDGE = True
     base.BARYON_SHOW_BASELINE_LEGEND = False
 
     rot, vert = parse_tex_tables()
