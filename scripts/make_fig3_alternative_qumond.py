@@ -34,6 +34,7 @@ BARYON_SYSTEMATIC_PATH = None
 BARYON_SYSTEMATIC_SPEED_COLUMN = "vN_kms"
 BARYON_SYSTEMATIC_SHOW_EDGE = False
 BARYON_SHOW_BASELINE_LEGEND = True
+EXTRA_DEPENDENT_HANDLES = []
 
 MODELS = [
     "Simple MOND",
@@ -465,6 +466,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     ax.set_xticklabels(["1", "2", "5", "10", "20", "50", "100", "200", "400"])
     ax.grid(True, which="major", color="0.88", lw=0.8)
     ax.figure.legend(handles=independent_handles, loc="upper left", bbox_to_anchor=(0.015, 0.995), ncol=2, frameon=False, title="Model-independent observations", fontsize=9.4, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.10)
+    dependent_handles = list(EXTRA_DEPENDENT_HANDLES) + dependent_handles
     ax.figure.legend(handles=dependent_handles, loc="upper right", bbox_to_anchor=(0.995, 0.995), ncol=2, frameon=False, title="Model-dependent observations", fontsize=9.4, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.10)
     ax.legend(handles=model_handles, loc="lower left", bbox_to_anchor=(0.01, 0.03), ncol=1, frameon=False, title="Models", fontsize=9.4, title_fontsize=11.4, handlelength=2.35, handletextpad=0.38, labelspacing=0.18)
 

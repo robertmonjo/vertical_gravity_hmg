@@ -671,6 +671,69 @@ in the radial panel are also present in every vertical panel.  Their central
 vertical curves overlap substantially because their fitted local potentials
 are similar; no family has been omitted.
 
+\subsection{MC100 baryonic-envelope rendering}
+
+The dashed historical hybrid reference has now been removed from the
+rendered diagnostic because it can be mistaken visually for an additional
+gravity model.  The current MC100 rendering instead shows one total
+baryonic baseline interval and propagates it into percentile bands for the
+displayed gravity families.
+
+The implemented calculation uses 100 stochastic baryonic draws with seed
+\texttt{20260601}.  Sixty-eight draws are placed inside the central
+normalisation band, while thirty-two draws are allowed to explore the wider
+documented baryonic-model envelope.  Computationally, this is implemented
+as an interpolation across cached coherent branches
+\texttt{Wang\_Lian\_low}, \texttt{p16}, \texttt{p50}, and \texttt{p84};
+it is therefore a fast baryonic-sensitivity propagation, not yet 100 new
+independent three-dimensional Poisson solves and full nonlinear refits.
+This distinction must remain explicit in any publication wording.
+
+The rendered central curve of each model is the 50th percentile prediction
+across the 100 draws.  The model band spans the 16th--84th percentiles at
+each plotted point.  The top-panel baryonic band is labelled as a total
+\texttt{max--min MC} interval, not as a Gaussian $1\sigma$ posterior.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccc}
+\hline
+Model & $\chi^2_{\nu,16}$ & $\chi^2_{\nu,50}$ & $\chi^2_{\nu,84}$\\
+\hline
+QUMOND standard 3D & 28.98 & 36.42 & 46.81\\
+QUMOND simple 3D   & 4.46 & 4.87 & 5.35\\
+STVG               & 3.98 & 5.32 & 7.57\\
+CDM NFW            & 2.19 & 2.21 & 2.29\\
+CDM Einasto        & 1.91 & 1.95 & 2.02\\
+HMG anisotropic    & 2.28 & 2.47 & 2.95\\
+\hline
+\end{tabular}
+\caption{MC100 cached baryonic-envelope sensitivity of the reduced
+chi-square statistic.}
+\end{table}
+
+The fitted parameter intervals are:
+\begin{align}
+\alpha_{\rm STVG} &= 5.03,\ 5.50,\ 6.09,\\
+\log\rho_{\rm NFW} &= -0.515,\ -0.496,\ -0.478,\qquad
+\log r_{s,{\rm NFW}} = 1.204,\ 1.288,\ 1.381,\\
+\alpha_{\rm Einasto} &= 0.513,\ 0.593,\ 0.722,\\
+\log\rho_{\rm Einasto} &= -0.459,\ -0.455,\ -0.447,\qquad
+\log r_{s,{\rm Einasto}} = 0.994,\ 1.009,\ 1.016,\\
+s_R^{\rm HMG} &= 2.249,\ 2.393,\ 2.534,\qquad
+s_z^{\rm HMG} = 2.195,\ 2.491,\ 2.917.
+\end{align}
+Each triplet is ordered as $(16{\rm th},50{\rm th},84{\rm th})$ percentile.
+
+Run:
+\begin{verbatim}
+py .\vertical_gravity_hmg\build_fig3b_mc100_envelope.py
+py .\vertical_gravity_hmg\make_fig3b_mc100_envelope.py
+\end{verbatim}
+The script exports
+\texttt{outputs/fig3b\_mc100\_*.csv} and the rendered diagnostic
+\texttt{figures/fig3b\_mc100\_baryonic\_total\_envelope.png}.
+
 \section{Pending geometric control from Wu et al. (2026)}
 
 Wu et al. (2026) analyse approximately 8.4 million red-clump stars selected

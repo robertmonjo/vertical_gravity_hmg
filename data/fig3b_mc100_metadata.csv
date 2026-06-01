@@ -1,0 +1,7 @@
+quantity,value
+draws,100
+core_draws_inside_statistical_band,68
+wide_draws_inside_total_envelope,32
+seed,20260601
+method,cached_branch_interpolation_not_100_new_poisson_solves
+branches,Wang_Lian_low,p16,p50,p84
