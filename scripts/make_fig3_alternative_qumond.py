@@ -28,6 +28,9 @@ OUT = ROOT / "outputs"
 BARYON_CURVE_PATH = OUT / "fig2_hybrid_baryonic_vn.csv"
 BARYON_RADIUS_COLUMN = "R_kpc"
 BARYON_SPEED_COLUMN = "vN_kms"
+BARYON_STAT_LOW_PATH = None
+BARYON_STAT_HIGH_PATH = None
+BARYON_SYSTEMATIC_PATH = None
 
 MODELS = [
     "Simple MOND",
@@ -341,6 +344,33 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     baryon_path = BARYON_CURVE_PATH
     if baryon_path.exists():
         bary = read_table(baryon_path)
+        bary_r = bary[BARYON_RADIUS_COLUMN]
+        bary_v = bary[BARYON_SPEED_COLUMN]
+        if BARYON_SYSTEMATIC_PATH is not None and BARYON_SYSTEMATIC_PATH.exists():
+            systematic = read_table(BARYON_SYSTEMATIC_PATH)
+            systematic_v = np.interp(bary_r, systematic["R_kpc"], systematic["vN_kms"])
+            low = np.minimum(bary_v, systematic_v)
+            high = np.maximum(bary_v, systematic_v)
+            if BARYON_STAT_LOW_PATH is not None and BARYON_STAT_LOW_PATH.exists():
+                stat_low = read_table(BARYON_STAT_LOW_PATH)
+                low = np.minimum(low, np.interp(bary_r, stat_low["R_kpc"], stat_low[BARYON_SPEED_COLUMN]))
+            if BARYON_STAT_HIGH_PATH is not None and BARYON_STAT_HIGH_PATH.exists():
+                stat_high = read_table(BARYON_STAT_HIGH_PATH)
+                high = np.maximum(high, np.interp(bary_r, stat_high["R_kpc"], stat_high[BARYON_SPEED_COLUMN]))
+            envelope = ax.fill_between(bary_r, low, high, color="#6baed6", alpha=0.11, lw=0, label="Baryonic-model systematic envelope")
+            dependent_handles.append(envelope)
+        if (
+            BARYON_STAT_LOW_PATH is not None
+            and BARYON_STAT_HIGH_PATH is not None
+            and BARYON_STAT_LOW_PATH.exists()
+            and BARYON_STAT_HIGH_PATH.exists()
+        ):
+            stat_low = read_table(BARYON_STAT_LOW_PATH)
+            stat_high = read_table(BARYON_STAT_HIGH_PATH)
+            low = np.interp(bary_r, stat_low["R_kpc"], stat_low[BARYON_SPEED_COLUMN])
+            high = np.interp(bary_r, stat_high["R_kpc"], stat_high[BARYON_SPEED_COLUMN])
+            stat_band = ax.fill_between(bary_r, low, high, color="#3182bd", alpha=0.18, lw=0, label=r"Baryonic baseline $68\%$ interval")
+            dependent_handles.append(stat_band)
         line, = ax.plot(bary[BARYON_RADIUS_COLUMN], bary[BARYON_SPEED_COLUMN], color="#6baed6", lw=4.6, alpha=0.20, label=r"Adopted baryonic baseline ($v_N$)")
         dependent_handles.append(line)
 

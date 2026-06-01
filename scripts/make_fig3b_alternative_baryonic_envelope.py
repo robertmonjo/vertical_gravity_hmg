@@ -40,6 +40,9 @@ def main():
     base.BARYON_CURVE_PATH = OUT / "fig3b_baryonic_envelope_p50_radial.csv"
     base.BARYON_RADIUS_COLUMN = "R_kpc"
     base.BARYON_SPEED_COLUMN = "Newtonian_mcgaugh_imig"
+    base.BARYON_STAT_LOW_PATH = OUT / "fig3b_baryonic_envelope_p16_radial.csv"
+    base.BARYON_STAT_HIGH_PATH = OUT / "fig3b_baryonic_envelope_p84_radial.csv"
+    base.BARYON_SYSTEMATIC_PATH = OUT / "fig2_hybrid_baryonic_vn.csv"
 
     rot, vert = parse_tex_tables()
     radial = {scenario: table("radial", scenario) for scenario in SCENARIOS}
@@ -56,15 +59,6 @@ def main():
     gs_vert = gs[2].subgridspec(3, 3, hspace=0.30, wspace=0.12)
     ax = fig.add_subplot(gs[0])
     rline = p50["R_kpc"]
-    ax.fill_between(
-        rline,
-        radial["p16"]["Newtonian_mcgaugh_imig"],
-        radial["p84"]["Newtonian_mcgaugh_imig"],
-        color="#6baed6",
-        alpha=0.20,
-        lw=0,
-        zorder=0,
-    )
     for model in MODELS:
         color, _ls, _lw, _alpha = STYLES[model]
         ax.fill_between(

@@ -516,6 +516,39 @@ py .\vertical_gravity_hmg\build_fig3b_baryonic_envelope_models.py
 py .\vertical_gravity_hmg\make_fig3b_alternative_baryonic_envelope.py
 \end{verbatim}
 
+\subsection{Outer-radius systematic exposed by the historical hybrid curve}
+
+The first normalization-only rendering was incomplete as a robustness
+display: its narrow $68\%$ band did not contain the baryonic curve rendered
+in the earlier \texttt{fig3\_joint\_radial\_vertical\_hmg.png}.  The
+discrepancy is largest over approximately $30$--$100\,{\rm kpc}$.  At
+$R=100\,{\rm kpc}$, for example, the historical hybrid gives
+$v_N=47.21\,{\rm km\,s^{-1}}$, whereas the McGaugh+Imig reconstruction gives
+$v_N=56.31\,{\rm km\,s^{-1}}$ at its central normalization and
+$54.88\,{\rm km\,s^{-1}}$ at its statistical lower realization.
+
+This is not a failure of the Poisson solver.  The historical figure rendered
+\texttt{data/fig2\_hybrid\_baryonic\_vn.csv}: a radial diagnostic that blends
+the public McGaugh curve into the lower Wang/Lian continuation over
+$25<R<45\,{\rm kpc}$ and follows Wang/Lian at larger radii.  The new
+McGaugh+Imig calculation instead propagates one explicit three-dimensional
+density.  Its larger integrated inner baryonic mass raises the exterior
+monopole.  The two curves therefore represent different baryonic-model
+hypotheses, not two draws from the same normalization likelihood.
+
+The revised internal figure now displays two nested radial bands:
+\begin{enumerate}
+\item a darker $68\%$ normalization-only interval for McGaugh+Imig;
+\item a lighter baryonic-model systematic envelope that also contains the
+historical Wang/Lian hybrid radial diagnostic.
+\end{enumerate}
+The second band is currently a radial diagnostic only.  It must not yet be
+propagated into vertical predictions or gravity-model parameter intervals,
+because the historical hybrid curve is not by itself a complete
+$\rho_b(R,z)$.  The next required calculation is a low-normalization
+Wang/Lian three-dimensional realization passed through the same common
+solver and fitted model families.
+
 \section{Pending geometric control from Wu et al. (2026)}
 
 Wu et al. (2026) analyse approximately 8.4 million red-clump stars selected
