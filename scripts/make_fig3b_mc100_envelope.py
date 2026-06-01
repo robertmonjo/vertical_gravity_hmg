@@ -55,8 +55,8 @@ def main():
     rline = radial["R_kpc"]
     ax.fill_between(
         rline,
-        radial["Baryonic_baseline_p16"],
-        radial["Baryonic_baseline_p84"],
+        radial["Baryonic_baseline_min"],
+        radial["Baryonic_baseline_max"],
         color="#6baed6",
         alpha=0.19,
         lw=0,

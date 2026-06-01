@@ -135,6 +135,32 @@ def write_percentile_table(path, coordinate, data):
             writer.writerow([f"{float(x):.9g}" for x in row])
 
 
+def append_baryonic_absolute_envelope(path, branches):
+    """Append the deterministic low--high baryonic envelope to the radial table.
+
+    The stochastic p16--p84 interval is useful for the MC distribution, but
+    the plotted baryonic baseline interval requested for Fig. 3b is the total
+    documented max--min envelope.  Its lower edge must include the literal
+    Wang/Lian-low branch even if no random draw lands exactly at q=0.
+    """
+    table = read_table(path)
+    branch_values = np.vstack([
+        branch_value(branches, name, "radial", BRANCH_FILES[name][3])
+        for name in ("low", "p16", "p50", "p84")
+    ])
+    low = np.min(branch_values, axis=0)
+    high = np.max(branch_values, axis=0)
+    fields = list(table.dtype.names) + ["Baryonic baseline_min", "Baryonic baseline_max"]
+    rows = []
+    for i in range(len(table)):
+        rows.append([table[name][i] for name in table.dtype.names] + [min(low[i], high[i]), max(low[i], high[i])])
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(fields)
+        for row in rows:
+            writer.writerow([f"{float(x):.9g}" for x in row])
+
+
 def main():
     branches = {name: branch_summary(name) for name in BRANCH_FILES}
     summary_by_branch = {}
@@ -173,6 +199,16 @@ def main():
     radial_draws = {key: np.asarray(value) for key, value in radial_draws.items()}
     vertical_draws = {key: np.asarray(value) for key, value in vertical_draws.items()}
     bary_draws = np.asarray(bary_draws)
+    bary_branch_values = np.vstack([
+        branch_value(branches, name, "radial", BRANCH_FILES[name][3])
+        for name in ("low", "p16", "p50", "p84")
+    ])
+    bary_abs_min = np.min(bary_branch_values, axis=0)
+    bary_abs_max = np.max(bary_branch_values, axis=0)
+    bary_inside_absolute_envelope = bool(
+        np.all(bary_draws >= bary_abs_min[None, :] - 1.0e-10)
+        and np.all(bary_draws <= bary_abs_max[None, :] + 1.0e-10)
+    )
 
     radial_data = {"Baryonic baseline": bary_draws}
     radial_data.update(radial_draws)
@@ -181,6 +217,7 @@ def main():
         {"R_kpc": radial0["R_kpc"]},
         radial_data,
     )
+    append_baryonic_absolute_envelope(OUT / "fig3b_mc100_radial_percentiles.csv", branches)
     write_percentile_table(
         OUT / "fig3b_mc100_vertical_percentiles.csv",
         {"R_kpc": vertical0["R_kpc"], "z_kpc": vertical0["z_kpc"]},
@@ -220,6 +257,7 @@ def main():
         handle.write("seed,20260601\n")
         handle.write("method,cached_branch_interpolation_not_100_new_poisson_solves\n")
         handle.write("branches,Wang_Lian_low,p16,p50,p84\n")
+        handle.write(f"all_baryonic_mc_curves_inside_absolute_minmax,{bary_inside_absolute_envelope}\n")
 
 
 def interpolate_baryon(branches, q):

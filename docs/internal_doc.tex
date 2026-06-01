@@ -692,7 +692,11 @@ This distinction must remain explicit in any publication wording.
 The rendered central curve of each model is the 50th percentile prediction
 across the 100 draws.  The model band spans the 16th--84th percentiles at
 each plotted point.  The top-panel baryonic band is labelled as a total
-\texttt{max--min MC} interval, not as a Gaussian $1\sigma$ posterior.
+\texttt{max--min MC} interval, not as a Gaussian $1\sigma$ posterior.  Its
+lower and upper edges are the absolute pointwise envelope of the cached
+coherent baryonic branches \texttt{Wang\_Lian\_low}, \texttt{p16},
+\texttt{p50}, and \texttt{p84}; the 100 stochastic baryonic curves are
+verified to remain inside that absolute envelope.
 
 \begin{table}[ht]
 \centering
