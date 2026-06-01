@@ -442,24 +442,30 @@ corresponding propagated quantities are
 There is therefore no independent ``vertical $v_N$'': the radial and
 vertical bands must be derived from the same three-dimensional density.
 
-For each gravity family and each sampled baryonic realization, the
-gravity-model parameters must be refitted to the same accepted observational
-vector.  The rendered gravity-model statistical band is the $16$th--$84$th
-percentile interval of the refitted predictions, with the median shown as a
+The Monte Carlo baryonic propagation and the gravity-model refits are
+separated to retain an interpretable and computationally tractable primary
+analysis.  The baryonic Monte Carlo first determines the $16$th, $50$th, and
+$84$th percentile predictions.  For each percentile, we then select a
+representative, internally coherent three-dimensional density realization
+from the sampled family and refit every gravity model to the same accepted
+observational vector.  Thus the primary sensitivity audit requires three
+gravity-model fits per family, rather than one fit for every baryonic draw.
+The rendered gravity-model band spans the predictions obtained from these
+three representative realizations, with the central realization shown as a
 line.  A lighter outer band may additionally show the envelope across
 documented alternative reconstructions.  Parameter tables should report the
-corresponding percentile interval for each fitted parameter.  The reduced
-chi-square is not itself a fitted parameter with a Gaussian error bar:
-report its sampled $16$th--$84$th percentile range and, separately, its
-range across the documented baryonic branches.
+resulting low--central--high values.  The corresponding reduced chi-square
+values form an interpretable baryonic-sensitivity interval, not a Gaussian
+error estimate.
 
-Three curves---low, central, and high---are useful as an initial sensitivity
-diagnostic and for transparent plotting.  They must be selected as
-representative self-consistent density realizations, rather than constructed
-point by point by taking unrelated minima and maxima of $v_N(R)$ or
-$\Phi_{z,N}(R,z)$.  A pointwise envelope may be drawn for visualization, but
-it is not a physical density realization and must not be passed through a
-gravity solver as though it were one.
+The low, central, and high curves must be selected as representative
+self-consistent density realizations, rather than constructed point by point
+by taking unrelated percentiles or extrema of $v_N(R)$ or
+$\Phi_{z,N}(R,z)$.  A pointwise percentile envelope may be drawn for
+visualization, but it is not generally a physical density realization and
+must not be passed through a gravity solver as though it were one.  A denser
+subset of full refits can later be run as a convergence check if the
+low--central--high approximation appears insufficient.
 
 \section{Pending geometric control from Wu et al. (2026)}
 
