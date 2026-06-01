@@ -393,6 +393,24 @@ replace the compact Wang/Lian conditional profiles with population-resolved
 Imig `p(z|R)` profiles while preserving the same McGaugh projected surface
 densities.
 
+That follow-up branch has also been implemented in
+`scripts/build_qumond_mcgaugh_imig_3d.py`. It retains the literal McGaugh
+projected densities and uses the tapered, population-resolved Imig stellar
+shape as the vertical conditional profile; the gas and bulge shapes remain
+the reproducible Wang/Lian controls.
+
+| McGaugh-conditioned closure | `rms(v_N)` [km/s] | QUMOND simple `chi2_nu` | QUMOND standard `chi2_nu` | QUMOND RAR `chi2_nu` |
+| --- | ---: | ---: | ---: | ---: |
+| compact Wang/Lian | 4.0160 | 6.035 | 37.32 | 7.175 |
+| population-resolved Imig stellar closure | 3.3745 | 4.214 | 36.37 | 5.231 |
+
+For the Imig-closure branch, the detailed simple-QUMOND split is
+`chi2_radial = 368.4` and `chi2_vertical = 457.6`; the RAR-QUMOND split is
+`632.9` and `392.5`. The improvement confirms that the vertical conditional
+profile matters materially. These numbers remain internal diagnostics: the
+branch has not yet been adopted in Fig. 3 and should not be interpreted as a
+validated final QUMOND prediction.
+
 ### What each external source contributes
 
 | Source | Main contribution | Main limitation for the common 3D solver |

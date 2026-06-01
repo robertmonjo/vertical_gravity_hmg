@@ -317,6 +317,43 @@ py .\vertical_gravity_hmg\build_qumond_mcgaugh_3d.py
 The script exports
 \texttt{outputs/qumond\_mcgaugh\_3d\_*.csv}.
 
+\subsection{Population-resolved Imig vertical closure}
+
+The immediate follow-up replaces the compact Wang/Lian stellar conditional
+profile with the tapered population-resolved Imig et al. reconstruction
+while retaining the same literal McGaugh projected surface densities.  Gas
+and bulge retain the reproducible Wang/Lian control shapes.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+McGaugh-conditioned closure & ${\rm rms}(v_N)$ &
+Simple $\chi^2_\nu$ & Standard $\chi^2_\nu$ & RAR $\chi^2_\nu$\\
+\midrule
+Compact Wang/Lian & 4.0160 & 6.035 & 37.32 & 7.175\\
+Population-resolved Imig stellar closure & 3.3745 & 4.214 & 36.37 & 5.231\\
+\bottomrule
+\end{tabular}
+\caption{Internal comparison of vertical closures for the
+McGaugh-conditioned three-dimensional density.  The radial rms values are
+in ${\rm km\,s^{-1}}$.}
+\label{tab:mcgaughimigqumond}
+\end{table}
+
+For the Imig-closure branch, simple QUMOND gives
+$\chi^2_{\rm radial}=368.4$ and $\chi^2_{\rm vertical}=457.6$; the
+RAR-QUMOND branch gives $632.9$ and $392.5$, respectively.  This confirms
+that the vertical conditional profile matters materially.  The calculation
+remains an internal diagnostic and is not yet used in Fig.~3.
+
+Run:
+\begin{verbatim}
+py .\vertical_gravity_hmg\build_qumond_mcgaugh_imig_3d.py
+\end{verbatim}
+The script exports
+\texttt{outputs/qumond\_mcgaugh\_imig\_3d\_*.csv}.
+
 \section{Pending geometric control from Wu et al. (2026)}
 
 Wu et al. (2026) analyse approximately 8.4 million red-clump stars selected
