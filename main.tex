@@ -153,11 +153,49 @@ $45\,{\rm kpc}$. The pale-blue line in Fig.~\ref{fig:summary} is the resulting
 parameter-free $v_N(R)$ translation, not a fitted gravity model. This hybrid
 curve is an explicit radial diagnostic: the vertical solver remains the
 three-dimensional Lian/Wang model.
-\vgquery{The radial hybrid baseline and the vertical three-dimensional
-Lian/Wang density are not the same baryonic reconstruction. Should the main
-analysis retain this explicit diagnostic split, or should we require a
-single validated three-dimensional baryonic model before interpreting the
-joint fit quantitatively?}
+
+\subsection{Baryonic-model dependence}
+
+The radial and vertical tests are unusually sensitive to the provenance of
+the adopted baryonic distribution. The public McGaugh reconstruction
+\citep{McGaugh2018PreciseMWRC,McGaugh2019MWSpiralArms} provides a
+high-resolution radial decomposition and resolves non-monotonic disc
+structure associated with spiral arms. Its interpretation requires care:
+the surface-density profile is inferred from terminal velocities using the
+radial acceleration relation (RAR), and is therefore an informative
+RAR-conditioned reconstruction rather than a theory-neutral three-dimensional
+mass measurement. Adopting it literally as the common baryonic baseline may
+favour MOND/RAR-like descriptions of the radial field.
+
+The Lian/Wang baseline has a complementary strength. Its broken-exponential
+stellar distribution is motivated by selection-function-corrected APOGEE
+stellar populations \citep{Lian2022MAPDensity} and is normalized by local
+stellar-density information. The flatter inner disc reduces the Newtonian
+baryonic acceleration and consequently leaves more radial support to a dark
+halo. It may therefore improve CDM relative to MOND-like models. Neither
+observation implies that one reconstruction is intrinsically biased; it
+shows that gravity-model rankings cannot be separated from baryonic-model
+systematics.
+
+Recent measurements reinforce this point. Population-resolved APOGEE fits
+provide an executable three-dimensional disc model
+\citep{Imig2025GalacticSelfPortrait}, while Gaia-based work obtains a lower
+local stellar surface density and recalibrates the radial APOGEE profile
+\citep{Lian2025LessMassiveMW}. Independent Gaia measurements provide a
+further solar-neighbourhood control \citep{Everall2022LocalStellarDensity}.
+Red-clump tomography reveals additional radial breaks, azimuthal dependence,
+flaring, and a localized density enhancement \citep{Wu2026GaiaRedClumpStructure}.
+For the inner Galaxy, analytic barred models
+\citep{Sormani2022MWBar,Hunter2024RealisticMWPotential} improve upon a
+spherical bulge approximation; for the gas, the reproducible axisymmetric
+McMillan prescription can ultimately be tested against more structured
+three-dimensional reconstructions \citep{Johannesson2018GALGAS}.
+
+Accordingly, the present hybrid curve is retained as an explicit diagnostic,
+not as a unique solution for $\rho_b(R,z)$. A publication-grade joint
+inference should propagate a common three-dimensional baryonic density
+through every gravity solver and report the sensitivity to at least the
+Lian/Wang, Imig, and McGaugh-informed branches.
 
 \section{Gravity models}
 
@@ -575,6 +613,28 @@ them, but the original gas source does not justify adopting that factor as
 the baseline. The difference may reflect an unreported baryonic convention,
 details of the original Poisson solver, or the original sampling pipeline.
 
+The baryonic reconstruction is therefore not a secondary technical choice.
+McGaugh's terminal-velocity inversion resolves radial substructure and
+produces a baryon-rich inner disc, but it is conditioned on the RAR and may
+make a MOND-like radial description easier to recover. Conversely, the
+selection-function-corrected Lian/Wang broken-exponential disc assigns less
+baryonic support to the inner Galaxy and can improve the relative
+performance of CDM. This is a physically meaningful difference between
+inference strategies rather than a reason to select whichever baseline gives
+the preferred gravity theory. The appropriate response is to repeat the
+joint radial--vertical comparison over a documented family of common
+three-dimensional baryonic reconstructions.
+
+An initial internal component audit indicates that replacing the spherical
+Gaussian bulge by the azimuthally averaged Sormani et al. bar changes the
+predicted Wang-range vertical potential much less than changing the stellar
+normalization. The dominant near-term priority is therefore a common
+mass-calibrated stellar disc with a validated radial profile and vertical
+structure. If machine-readable tables for the latest radial reconstruction
+are unavailable, the McGaugh morphology can still be used as an explicitly
+RAR-conditioned control and as a relative spiral-structure perturbation, not
+as the sole theory-neutral baseline.
+
 \section{Conclusions}
 
 \begin{enumerate}
@@ -596,7 +656,12 @@ $s_R,s_z>1$ solution gives $\chi_{\nu,{\rm primary}}^2=2.33$; the
 frozen-parameter sensitivity statistic is
 $\chi_{\nu,{\rm sensitivity}}^2=3.84$.
 \item A publication-grade comparison requires common QUMOND/STVG/CDM
-solvers and theory-specific likelihoods for halo tracers.
+solvers, theory-specific likelihoods for halo tracers, and a documented
+common three-dimensional baryonic-density family. McGaugh-informed radial
+structure, Lian/Wang broken-exponential discs, population-resolved Imig
+densities, barred inner-Galaxy models, and structured gas reconstructions
+should enter as transparent sensitivity branches rather than implicit
+theory-dependent choices.
 \end{enumerate}
 
 \appendix
@@ -696,7 +761,11 @@ statistics. The row-level sensitivity vector is stored in
 \texttt{data/fig3\_internal\_sensitivity\_radial\_constraints.csv}. The
 figure is generated by \texttt{scripts/make\_fig3\_cached\_joint.py}. Public
 McGaugh model files are available at
-\url{https://astroweb.case.edu/ssm/models/}.
+\url{https://astroweb.case.edu/ssm/models/}. Internal scripts and tabulated
+outputs for the modular three-dimensional baryonic audit are included as
+\texttt{scripts/audit\_baryonic\_3d\_branches.py},
+\texttt{scripts/audit\_gas\_vertical\_resolution.py}, and
+\texttt{data/baryonic\_3d\_*.csv}.
 
 \bibliographystyle{mnras}
 \bibliography{references}

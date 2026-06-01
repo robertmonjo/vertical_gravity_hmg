@@ -242,6 +242,115 @@ Source audit of Lian et al. (2025):
 The goal is to avoid absorbing a baryonic mismatch into gravity-model
 parameters.
 
+## McGaugh radial reconstruction: value and circularity boundary
+
+The public Milky Way model pages maintained by Stacy McGaugh provide a
+machine-readable radial reconstruction:
+
+- model index: `https://astroweb.case.edu/ssm/models/`;
+- velocity decomposition:
+  `https://astroweb.case.edu/ssm/models/MW2018model.dat`;
+- decomposition with surface densities:
+  `https://astroweb.case.edu/ssm/models/MW2018modelWSD.dat`;
+- McGaugh (2018), RNAAS 2, 156, DOI:
+  `10.3847/2515-5172/aadd4b`, arXiv: `1808.09435`;
+- McGaugh (2019), ApJ 885, 87, DOI:
+  `10.3847/1538-4357/ab479b`, arXiv: `1909.02011`.
+
+The table includes `R`, the radial rotation contributions of the bulge, gas,
+stellar disc, and halo, and the associated bulge, disc, and gas surface
+densities. The tabulated baryonic masses are:
+
+- disc: `4.93e10 Msun`;
+- bulge: `1.28e10 Msun`;
+- gas: `1.216e10 Msun`.
+
+This is particularly valuable because it resolves the non-monotonic radial
+structure that is absent from a two-component smooth broken exponential.
+McGaugh (2019) interprets the disc `bumps and wiggles` as the imprint of
+massive spiral arms and uses them to reconcile stellar and interstellar-gas
+rotation curves.
+
+The reconstruction has a clear model-dependence boundary. It is obtained by
+fitting terminal velocities using the radial acceleration relation (RAR).
+Therefore it is not an independent baryonic-density measurement in the same
+sense as selection-function-corrected star counts. If adopted literally as
+the common baryonic baseline, it may favour MOND/RAR-like theories because
+the inferred baryonic profile has already been conditioned on a MOND-like
+radial relation. This does not make the table incorrect or uninformative. It
+means that it should be used with an explicit label:
+
+- as a high-resolution radial MOND/RAR-informed control;
+- as a source of relative radial morphology;
+- not as the sole theory-neutral normalization of a joint radial--vertical
+  gravity comparison.
+
+The converse caveat applies to the Lian (2022)/Wang (2026) smooth
+broken-exponential baseline. It is motivated by selection-function-corrected
+stellar-population work and carries independent local-density priors, but its
+lower and smoother inner baryonic contribution leaves more radial support to
+a dark halo. In a gravity comparison this can improve CDM relative to
+MOND-like theories. The scientifically useful statement is therefore not
+that either analysis is biased, but that the inferred gravity ranking is
+sensitive to the provenance and geometry of the baryonic baseline.
+
+### Proposed McGaugh sensitivity branches
+
+Two further internal branches should be implemented:
+
+| Branch | Radial stellar surface density | Vertical conditional profile | Intended use |
+| --- | --- | --- | --- |
+| F | literal McGaugh (2018) `Sigma_disk(R)` | population-resolved Imig (2025) `p(z|R)` | RAR-informed control; do not present as theory neutral |
+| G | theory-neutral smooth profile multiplied by relative McGaugh residual structure `Sigma_McGaugh(R)/Sigma_McGaugh,smooth(R)` | population-resolved Imig (2025) `p(z|R)` | morphology sensitivity audit |
+
+In equations,
+
+```text
+rho_F(R,z) = Sigma_McGaugh(R) p_Imig(z|R),
+
+rho_G(R,z) = Sigma_neutral(R)
+             [Sigma_McGaugh(R) / Sigma_McGaugh,smooth(R)]
+             p_Imig(z|R).
+```
+
+Here `p_Imig(z|R)` is normalized to unit surface density at each radius. The
+construction preserves Imig's observed vertical structure while isolating
+the effect of McGaugh's radial morphology. For branch G,
+`Sigma_neutral(R)` must be stated explicitly. The preferred choice is the
+complete Lian (2025) radial table when available from the authors. Until
+then, a clearly labelled Lian (2022) or spline sensitivity surrogate may be
+used internally, but not promoted to the definitive publication baseline.
+
+### What each external source contributes
+
+| Source | Main contribution | Main limitation for the common 3D solver |
+| --- | --- | --- |
+| Lian et al. (2022) | selection-function-corrected MAP density geometry; broken exponential and flaring | compact thin-plus-thick summary suppresses population detail and azimuthal structure |
+| McGaugh (2018, 2019) | public high-resolution radial surface densities and component forces, including spiral-arm-scale radial structure | RAR-informed inversion; not a theory-neutral 3D mass measurement |
+| Imig et al. (2025) | public population-resolved 3D APOGEE density fits for 186 valid populations | constrained to `R <= 20 kpc`; literal normalization differs from other recent estimates |
+| Lian et al. (2025) | Gaia local normalization and APOGEE radial reconstruction, with a lower total stellar mass | arXiv package does not include a machine-readable radial-density table |
+| Everall et al. (2022) | independent Gaia-based local vertical-density control | solar-neighbourhood control rather than a full Galactic reconstruction |
+| Wu et al. (2026) | 8.4 million Gaia red-clump tracers; radial breaks, azimuthal dependence, flaring, and a 5--7 kpc bump | tracer density is not yet an executable stellar mass-density product |
+| Sormani et al. (2022) | analytic non-axisymmetric X-shaped bar distributed through AGAMA | central component only; must be combined with an outer-disc model |
+| Hunter et al. (2024) | realistic whole-Galaxy control potential with bar, nuclear structures, discs, gas, and optional spirals | AGAMA branch requires compilation or a validated translation; it is a control rather than the selected common baseline |
+| McMillan (2017) | simple reproducible H I and H2 density laws | axisymmetric smooth gas model |
+| Johannesson et al. (2018) | empirical 3D gas distribution with warp, flaring, arms, and central structure | not yet available as a lightweight drop-in density evaluator for the present solver |
+
+### If author tables are difficult to obtain
+
+Contacting the authors remains worthwhile, especially for the
+machine-readable Lian (2025) radial stellar-mass profile and any
+mass-calibrated Wu et al. (2026) product. However, the work need not stop if
+responses are delayed:
+
+1. retain Lian (2022)/Wang (2026) as the fully specified reference branch;
+2. use Lian (2025) local normalization as an explicitly limited sensitivity
+   test;
+3. use McGaugh literally only as an RAR-informed radial control;
+4. use the relative McGaugh residual structure as a morphology perturbation;
+5. report the spread across these documented branches as baryonic-model
+   sensitivity rather than hiding it in gravity-model parameters.
+
 ## Implemented branch audit
 
 The first modular audit is implemented in:
@@ -353,6 +462,9 @@ remaining sub-`1 km^2 s^-2` gas-resolution sensitivity.
    reproducibly without importing the complete GALPROP toolchain?
 4. Should Wu et al. be used only as a morphological validation layer, or can
    the authors provide a mass-calibrated density product?
+5. Should McGaugh's relative radial residual structure be applied to a
+   theory-neutral smooth profile as branch G before author-provided Lian
+   (2025) tables become available?
 
 ## Primary sources
 
@@ -366,3 +478,6 @@ remaining sub-`1 km^2 s^-2` gas-resolution sensitivity.
 - Ferriere et al. (2007): https://arxiv.org/abs/astro-ph/0702532
 - Everall et al. (2022): https://arxiv.org/abs/2111.08043
 - Lian et al. (2025): https://arxiv.org/abs/2508.13665
+- McGaugh (2018): https://arxiv.org/abs/1808.09435
+- McGaugh model tables: https://astroweb.case.edu/ssm/models/
+- McGaugh (2019): https://arxiv.org/abs/1909.02011
