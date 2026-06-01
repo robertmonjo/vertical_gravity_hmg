@@ -31,6 +31,8 @@ BARYON_SPEED_COLUMN = "vN_kms"
 BARYON_STAT_LOW_PATH = None
 BARYON_STAT_HIGH_PATH = None
 BARYON_SYSTEMATIC_PATH = None
+BARYON_SYSTEMATIC_SPEED_COLUMN = "vN_kms"
+BARYON_SHOW_BASELINE_LEGEND = True
 
 MODELS = [
     "Simple MOND",
@@ -348,7 +350,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         bary_v = bary[BARYON_SPEED_COLUMN]
         if BARYON_SYSTEMATIC_PATH is not None and BARYON_SYSTEMATIC_PATH.exists():
             systematic = read_table(BARYON_SYSTEMATIC_PATH)
-            systematic_v = np.interp(bary_r, systematic["R_kpc"], systematic["vN_kms"])
+            systematic_v = np.interp(bary_r, systematic["R_kpc"], systematic[BARYON_SYSTEMATIC_SPEED_COLUMN])
             low = np.minimum(bary_v, systematic_v)
             high = np.maximum(bary_v, systematic_v)
             if BARYON_STAT_LOW_PATH is not None and BARYON_STAT_LOW_PATH.exists():
@@ -372,7 +374,8 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
             stat_band = ax.fill_between(bary_r, low, high, color="#3182bd", alpha=0.18, lw=0, label=r"Baryonic baseline $68\%$ interval")
             dependent_handles.append(stat_band)
         line, = ax.plot(bary[BARYON_RADIUS_COLUMN], bary[BARYON_SPEED_COLUMN], color="#6baed6", lw=4.6, alpha=0.20, label=r"Adopted baryonic baseline ($v_N$)")
-        dependent_handles.append(line)
+        if BARYON_SHOW_BASELINE_LEGEND:
+            dependent_handles.append(line)
 
     r_obs = np.array([row["R_kpc"] for row in rot])
     vc_obs = np.array([row["vc_kms"] for row in rot])
@@ -447,7 +450,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
             "Standard MOND": "Standard MOND",
             "McGaugh 2018 MOND": "McGaugh 2018 MOND [published radial line]",
             "HMG anis. s>1": r"HMG total/spatial $s_R,s_z>1$",
-            "QUMOND simple 3D": "QUMOND simple 3D [McGaugh+Imig]",
+            "QUMOND simple 3D": "QUMOND simple 3D",
         }.get(model, model)
         label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"
         line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)

@@ -13,6 +13,11 @@ from run_comparisons import FIG_DIR, parse_tex_tables
 
 OUT = base.OUT
 SCENARIOS = ("p16", "p50", "p84")
+PREFIX = "fig3b_baryonic_envelope"
+OUT_NAME = "fig3b_alternative_baryonic_envelope.png"
+BARYON_SPEED_COLUMN = "Newtonian_mcgaugh_imig"
+SYSTEMATIC_PATH = OUT / "fig2_hybrid_baryonic_vn.csv"
+SYSTEMATIC_SPEED_COLUMN = "vN_kms"
 CSV_COLUMN = {
     "QUMOND simple 3D": "QUMOND_simple_3D",
     "QUMOND standard 3D": "QUMOND_standard_3D",
@@ -24,7 +29,7 @@ CSV_COLUMN = {
 
 
 def table(kind, scenario):
-    return base.read_table(OUT / f"fig3b_baryonic_envelope_{scenario}_{kind}.csv")
+    return base.read_table(OUT / f"{PREFIX}_{scenario}_{kind}.csv")
 
 
 def dense_curve(z, phi):
@@ -37,17 +42,19 @@ def dense_curve(z, phi):
 def main():
     base.PLOTTED_MODELS = MODELS
     base.STYLES.update(STYLES)
-    base.BARYON_CURVE_PATH = OUT / "fig3b_baryonic_envelope_p50_radial.csv"
+    base.BARYON_CURVE_PATH = OUT / f"{PREFIX}_p50_radial.csv"
     base.BARYON_RADIUS_COLUMN = "R_kpc"
-    base.BARYON_SPEED_COLUMN = "Newtonian_mcgaugh_imig"
-    base.BARYON_STAT_LOW_PATH = OUT / "fig3b_baryonic_envelope_p16_radial.csv"
-    base.BARYON_STAT_HIGH_PATH = OUT / "fig3b_baryonic_envelope_p84_radial.csv"
-    base.BARYON_SYSTEMATIC_PATH = OUT / "fig2_hybrid_baryonic_vn.csv"
+    base.BARYON_SPEED_COLUMN = BARYON_SPEED_COLUMN
+    base.BARYON_STAT_LOW_PATH = OUT / f"{PREFIX}_p16_radial.csv"
+    base.BARYON_STAT_HIGH_PATH = OUT / f"{PREFIX}_p84_radial.csv"
+    base.BARYON_SYSTEMATIC_PATH = SYSTEMATIC_PATH
+    base.BARYON_SYSTEMATIC_SPEED_COLUMN = SYSTEMATIC_SPEED_COLUMN
+    base.BARYON_SHOW_BASELINE_LEGEND = False
 
     rot, vert = parse_tex_tables()
     radial = {scenario: table("radial", scenario) for scenario in SCENARIOS}
     vertical = {scenario: table("vertical", scenario) for scenario in SCENARIOS}
-    summary = base.read_table(OUT / "fig3b_baryonic_envelope_summary.csv")
+    summary = base.read_table(OUT / f"{PREFIX}_summary.csv")
     p50 = radial["p50"]
     radial_curves = {model: (p50["R_kpc"], p50[CSV_COLUMN[model]]) for model in MODELS}
     central_rows = [row for row in summary if str(row["scenario"]) == "p50"]
@@ -108,7 +115,7 @@ def main():
             axp.tick_params(labelbottom=False)
         axp.grid(alpha=0.14)
 
-    path = FIG_DIR / "fig3b_alternative_baryonic_envelope.png"
+    path = FIG_DIR / OUT_NAME
     fig.savefig(path, dpi=220, bbox_inches="tight")
     plt.close(fig)
     print(f"wrote {path}")

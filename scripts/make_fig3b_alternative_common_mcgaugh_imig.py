@@ -12,8 +12,8 @@ from run_comparisons import FIG_DIR, parse_tex_tables
 
 OUT = base.OUT
 MODELS = [
-    "QUMOND simple 3D",
     "QUMOND standard 3D",
+    "QUMOND simple 3D",
     "STVG",
     "CDM NFW",
     "CDM Einasto",
@@ -22,7 +22,7 @@ MODELS = [
 STYLES = {
     "QUMOND simple 3D": ("#74c476", "-", 1.9, 0.78),
     "QUMOND standard 3D": ("#00bfff", "-.", 1.8, 0.68),
-    "STVG": ("#9a32cd", ":", 2.0, 0.74),
+    "STVG": ("#a6a600", ":", 2.0, 0.74),
     "CDM NFW": ("#ff8c00", "--", 2.0, 0.74),
     "CDM Einasto": ("#e41a1c", "--", 2.0, 0.74),
     "HMG anis. s>1": ("#b784d7", "-", 4.0, 0.74),
