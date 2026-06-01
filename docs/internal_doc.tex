@@ -262,6 +262,61 @@ The script exports metadata, smooth weights, radial predictions, vertical
 predictions, and summary statistics as
 \texttt{outputs/qumond\_imig2025\_3d\_*.csv}.
 
+\section{McGaugh-conditioned three-dimensional QUMOND audit}
+
+We have implemented an additional internal control using the public
+\texttt{MW2018modelWSD.dat} table of McGaugh (2018).  The table supplies
+projected bulge, stellar-disc, and gas surface densities in addition to the
+radial component velocities.  The three-dimensional closure adopts these
+surface densities literally for $R\leq25\,{\rm kpc}$, applies a cubic-Hermite
+blend over $25<R<45\,{\rm kpc}$, and returns to the Wang/Lian baseline
+beyond $45\,{\rm kpc}$.  At each radius, the Wang/Lian vertical shape of
+each component is normalised so that its integral over $z$ matches the
+adopted projected density.
+
+This is an explicitly RAR-conditioned robustness branch, not a
+theory-neutral stellar-mass reconstruction.  It is useful because it
+preserves the resolved inner-Galaxy radial structure while providing a
+self-consistent three-dimensional Poisson input.  The reconstructed
+Newtonian branch has total baryonic mass
+$7.36177\times10^{10}\,{\rm M_\odot}$ and reproduces the adopted hybrid
+radial baseline with ${\rm rms}(v_N)=4.0160\,{\rm km\,s^{-1}}$ over
+$1\leq R\leq60\,{\rm kpc}$.  The earlier smooth Wang-profile recalibration
+had ${\rm rms}(v_N)=10.0611\,{\rm km\,s^{-1}}$ and saturated its imposed
+maximum inner stellar weight $w=4$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+QUMOND branch & $\chi^2_{\rm radial}$ & $\chi^2_{\rm vertical}$ &
+$\chi^2_\nu$ diagnostic\\
+\midrule
+Simple & 435.7 & 747.2 & 6.035\\
+Standard & 7162.0 & 151.9 & 37.32\\
+RAR & 745.7 & 660.6 & 7.175\\
+\bottomrule
+\end{tabular}
+\caption{Internal McGaugh-conditioned three-dimensional QUMOND audit on the
+current $N=196$ primary vector.  These diagnostics do not feed the
+publication figure.}
+\label{tab:mcgaughqumond}
+\end{table}
+
+The improved Newtonian radial match confirms the value of the public
+McGaugh surface-density table.  The remaining vertical tension shows that
+the vertical closure must still be audited before promoting a QUMOND curve
+to the manuscript.  The next test should retain the same McGaugh projected
+surface densities but replace the compact Wang/Lian conditional profiles
+with population-resolved Imig profiles.
+
+Run:
+\begin{verbatim}
+py .\vertical_gravity_hmg\build_qumond_mcgaugh_3d.py
+\end{verbatim}
+The script exports
+\texttt{outputs/qumond\_mcgaugh\_3d\_*.csv}.
+
 \section{Pending geometric control from Wu et al. (2026)}
 
 Wu et al. (2026) analyse approximately 8.4 million red-clump stars selected

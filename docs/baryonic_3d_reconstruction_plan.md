@@ -351,6 +351,48 @@ complete Lian (2025) radial table when available from the authors. Until
 then, a clearly labelled Lian (2022) or spline sensitivity surrogate may be
 used internally, but not promoted to the definitive publication baseline.
 
+### Implemented McGaugh-conditioned QUMOND branch
+
+Branch F has now been implemented as a reproducible internal control in
+`scripts/build_qumond_mcgaugh_3d.py`. The public
+`MW2018modelWSD.dat` table supplies `Dbulge`, `Ddisk`, and `Dgas` in addition
+to the radial component velocities. The implemented density uses:
+
+1. literal McGaugh projected bulge, stellar-disc, and gas surface densities
+   for `R <= 25 kpc`;
+2. a cubic-Hermite blend over `25 < R < 45 kpc`;
+3. the Wang/Lian baseline beyond `45 kpc`;
+4. the Wang/Lian component shapes in `z`, normalized column by column so that
+   each integral over `z` matches the adopted projected density.
+
+This first implementation uses the compact Wang/Lian vertical closure rather
+than the population-resolved Imig closure proposed above. It is intentionally
+labelled `McGaugh-conditioned 3D`, because its inner radial profile remains
+RAR-informed. The source table is included as `data/MW2018modelWSD.dat`; the
+outputs are stored under `data/qumond_mcgaugh_3d_*.csv`.
+
+The Newtonian reconstruction has total baryonic mass
+`7.36177e10 Msun` and reproduces the Fig. 3 hybrid radial baseline with
+`rms(v_N) = 4.0160 km/s` over `1 <= R <= 60 kpc`. This improves substantially
+upon the earlier smooth Wang-profile reweighting, which had
+`rms(v_N) = 10.0611 km/s` and saturated its maximum inner stellar weight
+`w = 4`.
+
+| QUMOND branch | `chi2_radial` | `chi2_vertical` | diagnostic `chi2_nu` |
+| --- | ---: | ---: | ---: |
+| simple | 435.7 | 747.2 | 6.035 |
+| standard | 7162.0 | 151.9 | 37.32 |
+| RAR | 745.7 | 660.6 | 7.175 |
+
+These are internal diagnostics on the current `N = 196` primary vector. They
+do not enter Fig. 3. The improved Newtonian radial reconstruction confirms
+that the literal McGaugh surface-density table is useful. The remaining
+vertical tension demonstrates that the vertical closure must be audited
+before any QUMOND curve is promoted to the manuscript. The next branch should
+replace the compact Wang/Lian conditional profiles with population-resolved
+Imig `p(z|R)` profiles while preserving the same McGaugh projected surface
+densities.
+
 ### What each external source contributes
 
 | Source | Main contribution | Main limitation for the common 3D solver |
