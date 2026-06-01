@@ -216,6 +216,29 @@ Interpretive caution:
   nuisance. The audit should therefore compare both normalizations before
   selecting any common three-dimensional baseline.
 
+Source audit of Lian et al. (2025):
+
+- the arXiv source package has been downloaded internally under
+  `vertical_gravity_hmg/data/external/lian2025_source`;
+- Lian et al. reconstruct the local vertical profile from Gaia and the radial
+  surface-density profile from APOGEE, after selection-function corrections;
+- they explicitly report that the APOGEE radial profile gives a local surface
+  density of `43.218 Msun pc^-2`, significantly above the Gaia value of
+  `31.563 Msun pc^-2`. They adopt the Gaia measurement as more accurate and
+  recalibrate the APOGEE radial surface-density profile with it;
+- the Lian (2022)/Wang (2026) local priors used in branch B imply
+  `44.025 Msun pc^-2`, which is close to the unrecalibrated APOGEE
+  normalization identified by Lian et al. (2025);
+- the source package contains the radial mass-profile figure but no
+  machine-readable radial-density table. Branches D and E therefore apply
+  the Lian (2025) Gaia local normalization to the simpler Lian (2022)
+  broken-exponential geometry. They are informative local-normalization
+  tests, not faithful reconstructions of the complete measured Lian (2025)
+  radial profile;
+- a publication-grade implementation of the complete Lian (2025) profile
+  requires a machine-readable table from the authors or a clearly labelled
+  digitization of their radial profile as a temporary internal approximation.
+
 The goal is to avoid absorbing a baryonic mismatch into gravity-model
 parameters.
 
@@ -271,7 +294,10 @@ hybrid curve before its provenance is resolved.
    hypotheses. They must remain separate sensitivity branches until their
    definitions, remnant treatment, and integrated-mass conventions are
    reconciled.
-4. Branch C is not the full Hunter (2024) potential. It translates only the
+4. Branches D and E are local-normalization sensitivity tests, not complete
+   Lian (2025) reconstructions, because the machine-readable APOGEE radial
+   profile is not distributed in the arXiv source package.
+5. Branch C is not the full Hunter (2024) potential. It translates only the
    public Sormani bar density into the present axisymmetric solver. The full
    Hunter branch still requires AGAMA compilation or a validated translation
    of its nuclear components.
