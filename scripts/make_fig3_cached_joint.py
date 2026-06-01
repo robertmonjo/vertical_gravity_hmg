@@ -337,7 +337,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     if baryon_path.exists():
         bary = read_table(baryon_path)
         line, = ax.plot(bary["R_kpc"], bary["vN_kms"], color="#6baed6", lw=4.6, alpha=0.20, label=r"Adopted baryonic baseline ($v_N$)")
-        independent_handles.append(line)
+        dependent_handles.append(line)
 
     r_obs = np.array([row["R_kpc"] for row in rot])
     vc_obs = np.array([row["vc_kms"] for row in rot])
