@@ -294,6 +294,36 @@ MOND-like theories. The scientifically useful statement is therefore not
 that either analysis is biased, but that the inferred gravity ranking is
 sensitive to the provenance and geometry of the baryonic baseline.
 
+### Defensible role of the McGaugh branch
+
+The McGaugh reconstruction can nevertheless be used as a principal
+high-resolution branch if the scientific claim is stated at the correct
+level. The intended conclusion is not that HMG is selected over every
+alternative by a theory-neutral likelihood. The narrower and defensible
+question is whether HMG remains competitive with CDM when every gravity
+solver inherits the same radially resolved baryonic input.
+
+This comparison is informative because the McGaugh table preserves
+inner-Galaxy structure that is smoothed out by the compact Lian/Wang
+parametrization. Its RAR conditioning must remain explicit in the manuscript
+and prevents the radial chi-square from being interpreted as wholly
+independent evidence for MOND-like behaviour. Conversely, the smoother and
+less massive Lian/Wang inner disc predicts a smaller Newtonian baryonic
+acceleration. It necessarily assigns a larger fraction of the observed
+radial support to a halo and is therefore structurally more favourable to
+CDM. This is a model-comparison sensitivity, not evidence that either group
+has selected an improper prior.
+
+The reporting rule should be:
+
+1. apply each baryonic branch consistently to every gravity model;
+2. label the McGaugh branch as `RAR-conditioned`;
+3. use the McGaugh branch to test HMG competitiveness, not neutral model
+   selection;
+4. quantify robustness with Lian/Wang and Imig sensitivity branches;
+5. reserve any strong theory-ranking statement for conclusions stable across
+   the documented baryonic family.
+
 ### Proposed McGaugh sensitivity branches
 
 Two further internal branches should be implemented:
