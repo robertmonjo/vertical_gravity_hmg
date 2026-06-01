@@ -549,6 +549,77 @@ $\rho_b(R,z)$.  The next required calculation is a low-normalization
 Wang/Lian three-dimensional realization passed through the same common
 solver and fitted model families.
 
+\subsection{Neutral joint Lian+Imig surrogate audit}
+
+A low-normalization three-dimensional audit has now been implemented in
+\texttt{scripts/build\_fig3b\_neutral\_joint\_models.py}.  Lian et al.
+(2025) publish both a local stellar surface density and an integrated stellar
+mass, but a machine-readable radial stellar-mass profile has not been
+identified.  A global rescaling of the Lian (2022) geometry is not adequate:
+normalizing that geometry to the Lian et al. (2025) local value gives only
+$1.35\times10^{10}\,M_\odot$, whereas the reported integrated mass is
+$2.607\times10^{10}\,M_\odot$.
+
+The implemented surrogate therefore preserves the local Lian et al. (2025)
+surface density and introduces a minimal one-parameter inner correction to
+the Lian (2022) radial geometry:
+\begin{equation}
+\Sigma_\star(R)=\Sigma_{\star,\mathrm{L22}}(R)
+\frac{\Sigma_{\star,\mathrm{L25}}(R_\odot)}
+{\Sigma_{\star,\mathrm{L22}}(R_\odot)}
+\exp\left[\beta\left(\frac{\max(R_\odot-R,0)}{R_\odot}\right)^2\right].
+\end{equation}
+The scalar $\beta$ is solved so that each realization also reproduces the
+sampled integrated stellar mass.  Population-resolved Imig et al. (2025)
+profiles provide the vertical conditional shapes.  Gas and bulge components
+are retained from the reproducible McMillan/Wang control.
+
+The first Monte Carlo uses one shared latent systematic coordinate for the
+published Lian et al. (2025) local and integrated stellar constraints.  The
+selected representative realizations are:
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Scenario & $\Sigma_\star(R_\odot)$ [$M_\odot\,{\rm pc}^{-2}$]
+& $M_\star$ [$10^{10}M_\odot$] & $\beta$\\
+\hline
+$p_{16}$ & 28.755 & 2.245 & 3.061\\
+$p_{50}$ & 31.551 & 2.605 & 3.247\\
+$p_{84}$ & 34.354 & 2.967 & 3.389\\
+\hline
+\end{tabular}
+\end{center}
+
+Every gravity family has been refitted on these three coherent densities.
+The central reduced chi-square values are:
+\begin{center}
+\begin{tabular}{lc}
+\hline
+Model & $\chi^2_{\nu,50}$\\
+\hline
+QUMOND standard 3D & 109.23\\
+QUMOND simple 3D & 31.61\\
+STVG & 17.61\\
+CDM NFW & 9.12\\
+CDM Einasto & 5.18\\
+HMG anisotropic & 9.09\\
+\hline
+\end{tabular}
+\end{center}
+The surrogate recovers an exterior force close to the historical hybrid
+continuation but underpredicts the inner baryonic radial force.  For example,
+at $R=8\,{\rm kpc}$ it gives $v_N=161.6$--$174.0\,{\rm km\,s^{-1}}$, whereas
+the hybrid diagnostic gives $192.9\,{\rm km\,s^{-1}}$.  The poor simultaneous
+fits are therefore a useful diagnostic of unresolved radial morphology, not
+a result to promote as a final neutral baseline.  The rendered control is
+\texttt{figures/fig3b\_alternative\_neutral\_joint\_diagnostic.png}.
+
+The baryonic bands remain under model-dependent observations in the figure.
+They propagate observational uncertainties, but their interpretation still
+depends on population modelling, radial geometry, gas, and central-component
+assumptions.  Accounting for systematic uncertainty does not make them
+strictly model-independent.
+
 \section{Pending geometric control from Wu et al. (2026)}
 
 Wu et al. (2026) analyse approximately 8.4 million red-clump stars selected
