@@ -411,6 +411,18 @@ profile matters materially. These numbers remain internal diagnostics: the
 branch has not yet been adopted in Fig. 3 and should not be interpreted as a
 validated final QUMOND prediction.
 
+An alternative diagnostic rendering has been generated as
+`figures/fig3_alternative_qumond_mcgaugh_imig.png`. It preserves the
+publication Fig. 3 and overlays only the best current QUMOND branch:
+`QUMOND simple 3D diagnostic [McGaugh+Imig]`. The corresponding plotting
+script and table are:
+
+- `scripts/make_fig3_alternative_qumond.py`;
+- `data/fig3_alternative_qumond_mcgaugh_imig_summary.csv`.
+
+The alternative figure is for visual assessment only. It does not replace
+the primary figure and is not referenced by `main.tex`.
+
 ### What each external source contributes
 
 | Source | Main contribution | Main limitation for the common 3D solver |
