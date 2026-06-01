@@ -16,8 +16,10 @@ SCENARIOS = ("p16", "p50", "p84")
 PREFIX = "fig3b_baryonic_envelope"
 OUT_NAME = "fig3b_alternative_baryonic_envelope.png"
 BARYON_SPEED_COLUMN = "Newtonian_mcgaugh_imig"
-SYSTEMATIC_PATH = OUT / "fig2_hybrid_baryonic_vn.csv"
-SYSTEMATIC_SPEED_COLUMN = "vN_kms"
+SYSTEMATIC_PATH = OUT / "fig3b_systematic_low_radial.csv"
+SYSTEMATIC_SPEED_COLUMN = "Newtonian_systematic_low"
+MODEL_LOW_RADIAL_PATH = OUT / "fig3b_systematic_low_radial.csv"
+MODEL_LOW_VERTICAL_PATH = OUT / "fig3b_systematic_low_vertical.csv"
 CSV_COLUMN = {
     "QUMOND simple 3D": "QUMOND_simple_3D",
     "QUMOND standard 3D": "QUMOND_standard_3D",
@@ -54,6 +56,8 @@ def main():
     rot, vert = parse_tex_tables()
     radial = {scenario: table("radial", scenario) for scenario in SCENARIOS}
     vertical = {scenario: table("vertical", scenario) for scenario in SCENARIOS}
+    model_low_radial = base.read_table(MODEL_LOW_RADIAL_PATH) if MODEL_LOW_RADIAL_PATH is not None else radial["p16"]
+    model_low_vertical = base.read_table(MODEL_LOW_VERTICAL_PATH) if MODEL_LOW_VERTICAL_PATH is not None else vertical["p16"]
     summary = base.read_table(OUT / f"{PREFIX}_summary.csv")
     p50 = radial["p50"]
     radial_curves = {model: (p50["R_kpc"], p50[CSV_COLUMN[model]]) for model in MODELS}
@@ -70,7 +74,7 @@ def main():
         color, _ls, _lw, _alpha = STYLES[model]
         ax.fill_between(
             rline,
-            radial["p16"][CSV_COLUMN[model]],
+            model_low_radial[CSV_COLUMN[model]],
             radial["p84"][CSV_COLUMN[model]],
             color=color,
             alpha=0.11 if model != "HMG anis. s>1" else 0.15,
@@ -97,7 +101,7 @@ def main():
         order = idx[np.argsort(zv[idx])]
         for model in MODELS:
             color, ls, lw, alpha = STYLES[model]
-            zdense, plow = dense_curve(zv[order], vertical["p16"][CSV_COLUMN[model]][order])
+            zdense, plow = dense_curve(zv[order], model_low_vertical[CSV_COLUMN[model]][order])
             _, pmid = dense_curve(zv[order], vertical["p50"][CSV_COLUMN[model]][order])
             _, phigh = dense_curve(zv[order], vertical["p84"][CSV_COLUMN[model]][order])
             axp.fill_between(zdense, np.minimum(plow, phigh), np.maximum(plow, phigh), color=color, alpha=0.11 if model != "HMG anis. s>1" else 0.15, lw=0)

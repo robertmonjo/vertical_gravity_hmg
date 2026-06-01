@@ -620,6 +620,51 @@ depends on population modelling, radial geometry, gas, and central-component
 assumptions.  Accounting for systematic uncertainty does not make them
 strictly model-independent.
 
+\subsection{Systematic-low refit for the retained Fig.~3b}
+
+The neutral Lian+Imig surrogate is retained only as an internal diagnostic
+and is not promoted as the preferred rendering.  For the retained
+\texttt{fig3b\_alternative\_baryonic\_envelope.png}, the lower
+baryonic-model edge has instead been converted into an explicit
+three-dimensional realization using
+\texttt{scripts/build\_fig3b\_systematic\_low\_models.py}.  This branch
+preserves population-resolved Imig vertical shapes and calibrates a smooth,
+positive radial stellar-density correction against the historical
+McGaugh--L22 hybrid radial diagnostic.  It is an explicitly favourable
+baryonic-model sensitivity test, not a statistical $p_{16}$ draw and not a
+neutral posterior realization.
+
+Every gravity family has been refitted on this common systematic-low density:
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Model & $\chi^2_{\nu,50}$ & $\chi^2_{\nu,\mathrm{systematic\ low}}$\\
+\hline
+QUMOND standard 3D & 36.43 & 43.56\\
+QUMOND simple 3D & 4.22 & 5.40\\
+STVG & 5.32 & 7.27\\
+CDM NFW & 2.19 & 3.79\\
+CDM Einasto & 1.95 & 3.84\\
+HMG anisotropic & 2.47 & 3.67\\
+\hline
+\end{tabular}
+\end{center}
+The low branch does not improve the global simultaneous fit of modified
+gravity models.  In particular, HMG changes from
+$(s_R,s_z)=(2.393,2.490)$ and $\chi^2_\nu=2.47$ at the central
+McGaugh+Imig normalization to $(2.274,1.775)$ and $\chi^2_\nu=3.67$ on the
+systematic-low branch.  This illustrates why the lower radial edge cannot be
+interpreted as an automatically favourable modified-gravity solution:
+radial and vertical constraints respond jointly.
+
+The revised figure now uses the same systematic-low $\rho_b(R,z)$ for the
+outer baryonic-model envelope, the lower edges of the gravity-model bands,
+and the lower vertical predictions.  The narrow baryonic $68\%$ interval
+remains separately visible.  All six gravity families shown in the radial
+panel are also present in every vertical panel.  Their central vertical
+curves overlap substantially because their fitted local potentials are
+similar; no family has been omitted.
+
 \section{Pending geometric control from Wu et al. (2026)}
 
 Wu et al. (2026) analyse approximately 8.4 million red-clump stars selected
