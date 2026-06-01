@@ -452,6 +452,55 @@ publication figure, the next calculation should rerun STVG, CDM, and HMG
 from the same McGaugh+Imig Newtonian density and quantify the changes in both
 `v_c(R)` and `Phi_z(R,z)`.
 
+### Implemented common-density Fig. 3b audit
+
+The common-density rerun has now been implemented in:
+
+- `scripts/build_fig3b_common_mcgaugh_imig_models.py`;
+- `scripts/make_fig3b_alternative_common_mcgaugh_imig.py`.
+
+The rendered diagnostic is:
+
+- `figures/fig3b_alternative_common_mcgaugh_imig.png`.
+
+Every displayed model now inherits the same McGaugh-conditioned,
+Imig-closure three-dimensional density. The primary fit vector contains
+`152` model-independent radial constraints and `44` Wang vertical-potential
+constraints. The branches are:
+
+1. simple and standard QUMOND, propagated without refitting from the common
+   `rho_b(R,z)`;
+2. STVG, with the Yukawa field solved over the common density, fixed
+   `mu = 0.0678 kpc^-1`, and one jointly fitted `alpha`;
+3. NFW and Einasto CDM, with spherical halo parameters jointly fitted around
+   the same Newtonian baryonic potential;
+4. anisotropic HMG, with the total effective radial relation and the spatial
+   projected vertical relation jointly fitted under `s_R,s_z >= 1`.
+
+| Model | Parameters | `chi2_radial` | `chi2_vertical` | `chi2_nu` |
+| --- | --- | ---: | ---: | ---: |
+| QUMOND simple 3D | fixed common `rho_b` | 368.4 | 457.6 | 4.214 |
+| QUMOND standard 3D | fixed common `rho_b` | 7063.3 | 66.2 | 36.37 |
+| STVG | `alpha=5.4939`, fixed `mu=0.0678` | 960.8 | 75.4 | 5.314 |
+| CDM NFW | `logrho=-0.49595`, `logrs=1.28786` | 340.2 | 84.2 | 2.188 |
+| CDM Einasto | `logrho=-0.45488`, `logrs=1.00938`, `alpha=0.58741` | 294.6 | 82.1 | 1.952 |
+| HMG anisotropic | `s_R=2.3934`, `s_z=2.4916` | 413.5 | 65.1 | 2.467 |
+
+The common baryonic reconstruction materially changes the comparison. Einasto
+and NFW CDM improve relative to the earlier mixed-pipeline rendering. HMG
+remains competitive on the primary vector, with a particularly good vertical
+projection but a somewhat larger radial chi-square than the CDM branches.
+Its outer rise beyond approximately `100 kpc` is now visually exposed and
+must be treated as an important physical diagnostic. The extrapolated regime
+should be confronted with the halo-tracer sensitivity vector and with the
+expected HMG return towards the Newtonian regime before promoting this branch
+to a consolidated publication figure.
+
+Fig. 3b remains internal. It is a substantially stronger candidate for the
+future consolidated figure because the displayed model families now share
+one explicit `rho_b(R,z)`, but its outer-radius treatment and sensitivity
+statistics still require a dedicated audit.
+
 ### What each external source contributes
 
 | Source | Main contribution | Main limitation for the common 3D solver |

@@ -354,6 +354,55 @@ py .\vertical_gravity_hmg\build_qumond_mcgaugh_imig_3d.py
 The script exports
 \texttt{outputs/qumond\_mcgaugh\_imig\_3d\_*.csv}.
 
+\section{Common-density Fig.~3b audit}
+
+We have propagated the same McGaugh-conditioned, Imig-closure
+three-dimensional baryonic density through all displayed gravity families.
+The calculation uses 152 model-independent radial constraints and 44 Wang
+vertical-potential constraints.  QUMOND is propagated without refitting;
+STVG solves the Yukawa field over the common density with fixed
+$\mu=0.0678\,{\rm kpc^{-1}}$ and fitted $\alpha$; the NFW and Einasto halo
+parameters are jointly fitted around the same Newtonian potential; and HMG
+fits $s_R,s_z\geq1$ using the total effective radial relation and the spatial
+projected vertical relation.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Model & $\chi^2_{\rm radial}$ & $\chi^2_{\rm vertical}$ & $\chi^2_\nu$\\
+\midrule
+QUMOND simple 3D & 368.4 & 457.6 & 4.214\\
+QUMOND standard 3D & 7063.3 & 66.2 & 36.37\\
+STVG & 960.8 & 75.4 & 5.314\\
+CDM NFW & 340.2 & 84.2 & 2.188\\
+CDM Einasto & 294.6 & 82.1 & 1.952\\
+HMG anisotropic & 413.5 & 65.1 & 2.467\\
+\bottomrule
+\end{tabular}
+\caption{Internal Fig.~3b audit with one common McGaugh+Imig
+three-dimensional baryonic density.}
+\label{tab:figthreeb}
+\end{table}
+
+The fitted STVG strength is $\alpha=5.4939$.  For CDM NFW,
+$\log\rho=-0.49595$ and $\log r_s=1.28786$.  For CDM Einasto,
+$\log\rho=-0.45488$, $\log r_s=1.00938$, and $\alpha=0.58741$.  The HMG fit
+gives $s_R=2.3934$ and $s_z=2.4916$.
+
+The common density materially changes the comparison: NFW and Einasto improve
+relative to the earlier mixed-pipeline rendering, while HMG remains
+competitive and retains a particularly good vertical projection.  The outer
+HMG rise beyond approximately $100\,{\rm kpc}$ is visibly exposed and should
+be treated as a physical diagnostic before consolidating the figure for
+publication.
+
+Run:
+\begin{verbatim}
+py .\vertical_gravity_hmg\build_fig3b_common_mcgaugh_imig_models.py
+py .\vertical_gravity_hmg\make_fig3b_alternative_common_mcgaugh_imig.py
+\end{verbatim}
+
 \section{Pending geometric control from Wu et al. (2026)}
 
 Wu et al. (2026) analyse approximately 8.4 million red-clump stars selected
