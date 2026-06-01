@@ -403,6 +403,64 @@ py .\vertical_gravity_hmg\build_fig3b_common_mcgaugh_imig_models.py
 py .\vertical_gravity_hmg\make_fig3b_alternative_common_mcgaugh_imig.py
 \end{verbatim}
 
+\section{Planned propagation of baryonic-model uncertainty}
+
+The adopted baryonic baseline should no longer be rendered as a single
+Newtonian curve once the uncertainties of the three-dimensional
+reconstructions are propagated consistently.  Every statistical
+reconstruction carries an interval.  Two uncertainty layers must remain
+distinct.
+
+\begin{enumerate}
+\item A \emph{baryonic-model envelope} is defined by a documented family of
+alternative three-dimensional densities $\rho_b^{(j)}(R,z)$.  It captures
+the systematic sensitivity to the stellar normalization, radial morphology,
+vertical closure, central component, and gas prescription.  Its lower and
+upper limits are not to be labelled as $\pm1\sigma$, because the available
+branches are physically distinct reconstructions rather than draws from a
+common Gaussian posterior.
+\item A statistical $68\%$ credible or confidence band must be propagated
+from the published covariance matrices, posterior samples, or an explicitly
+documented likelihood for the baryonic-density parameters.  Where only
+marginal uncertainties are published, a first conservative implementation
+may sample the reported normalizations and structural parameters as nuisance
+variables while stating the adopted correlation assumptions.  This is an
+approximation to the complete posterior, not a reason to omit the interval.
+\end{enumerate}
+
+For the radial panel, each realization produces
+\begin{equation}
+ v_N^{(j)}(R)=\left[R\,\partial_R\Phi_N^{(j)}(R,0)\right]^{1/2},
+\end{equation}
+where $\nabla^2\Phi_N^{(j)}=4\pi G\rho_b^{(j)}$.  For the vertical panels, the
+corresponding propagated quantities are
+\begin{equation}
+ \Phi_{z,N}^{(j)}(R,z)=\Phi_N^{(j)}(R,z)-\Phi_N^{(j)}(R,0),
+ \qquad
+ a_{z,N}^{(j)}(R,z)=-\partial_z\Phi_N^{(j)}(R,z).
+\end{equation}
+There is therefore no independent ``vertical $v_N$'': the radial and
+vertical bands must be derived from the same three-dimensional density.
+
+For each gravity family and each sampled baryonic realization, the
+gravity-model parameters must be refitted to the same accepted observational
+vector.  The rendered gravity-model statistical band is the $16$th--$84$th
+percentile interval of the refitted predictions, with the median shown as a
+line.  A lighter outer band may additionally show the envelope across
+documented alternative reconstructions.  Parameter tables should report the
+corresponding percentile interval for each fitted parameter.  The reduced
+chi-square is not itself a fitted parameter with a Gaussian error bar:
+report its sampled $16$th--$84$th percentile range and, separately, its
+range across the documented baryonic branches.
+
+Three curves---low, central, and high---are useful as an initial sensitivity
+diagnostic and for transparent plotting.  They must be selected as
+representative self-consistent density realizations, rather than constructed
+point by point by taking unrelated minima and maxima of $v_N(R)$ or
+$\Phi_{z,N}(R,z)$.  A pointwise envelope may be drawn for visualization, but
+it is not a physical density realization and must not be passed through a
+gravity solver as though it were one.
+
 \section{Pending geometric control from Wu et al. (2026)}
 
 Wu et al. (2026) analyse approximately 8.4 million red-clump stars selected
