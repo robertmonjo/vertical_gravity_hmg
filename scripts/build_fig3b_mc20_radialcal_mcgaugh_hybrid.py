@@ -1,4 +1,4 @@
-"""True-3D radial-calibrated baryonic envelope for Fig. 3b.
+﻿"""True-3D radial-calibrated baryonic envelope for Fig. 3b.
 
 The previous ``mc20_true3d`` branch used a globally scaled
 McGaugh+Imig density.  That is internally coherent, but it does not preserve
@@ -27,7 +27,7 @@ from make_fig2_radial_extended import collect_radial_fit_constraints
 from run_comparisons import R_SUN, bulge_density, gas_density, parse_tex_tables
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 N_DRAWS = 20
 CONTROL_R = np.array([0.0, 2.0, 4.0, 6.0, R_SUN, 10.0, 14.0, 20.0, 30.0, 45.0, 60.0, 70.0])
@@ -253,3 +253,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

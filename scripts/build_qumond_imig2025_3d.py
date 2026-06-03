@@ -1,4 +1,4 @@
-"""Solve QUMOND with the population-resolved Imig et al. (2025) stellar disc.
+﻿"""Solve QUMOND with the population-resolved Imig et al. (2025) stellar disc.
 
 This is an internal robustness audit.  Imig et al. publish fitted three-
 dimensional shapes and integrated stellar masses for 186 APOGEE populations.
@@ -29,7 +29,7 @@ from reproduce_fig1_fit import vertical_force_from_phi
 from run_comparisons import A0_KMS2_PER_KPC, G, bulge_density, gas_density, nu_mond, parse_tex_tables
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 IMIG_TABLE = ROOT / "data" / "external" / "mw_density_imig2025" / "results" / "mw_density_params.fits"
 R_SUN_IMIG = 8.122
@@ -238,3 +238,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

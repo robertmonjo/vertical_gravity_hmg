@@ -1,4 +1,4 @@
-import math
+﻿import math
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -17,7 +17,7 @@ from reproduce_fig1_fit import hmg_angular_q_from_x
 from run_comparisons import C_KMS, T0_KPC_PER_KMS
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 FIG_DIR = ROOT / "figures"
 
@@ -229,3 +229,4 @@ def plot_diagnostic(rows, arrays, vert):
 
 if __name__ == "__main__":
     main()
+

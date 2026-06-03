@@ -1,4 +1,4 @@
-"""Render Fig. 3b from stochastic baryonic MC32 refits.
+﻿"""Render Fig. 3b from stochastic baryonic MC32 refits.
 
 The public plot uses the central p16--p84 interval, i.e. the standard
 one-sigma percentile convention for a nearly Gaussian posterior.
@@ -206,3 +206,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

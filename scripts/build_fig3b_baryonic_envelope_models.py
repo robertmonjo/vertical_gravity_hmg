@@ -1,4 +1,4 @@
-"""Propagate a first statistical baryonic band through the Fig. 3b models.
+﻿"""Propagate a first statistical baryonic band through the Fig. 3b models.
 
 The McGaugh+Imig density is scaled coherently using the McGaugh (2018)
 stellar-mass uncertainty, M*=6.16 +/- 0.31e10 Msun.  This is deliberately a
@@ -32,7 +32,7 @@ from reproduce_fig1_fit import halo_v2_phi, vertical_force_from_phi
 from run_comparisons import A0_KMS2_PER_KPC, G, nu_mond, parse_tex_tables
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 SCENARIOS = ("p16", "p50", "p84")
 MODELS = (
@@ -246,3 +246,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

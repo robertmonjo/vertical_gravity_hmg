@@ -1,4 +1,4 @@
-"""Render Fig. 3b with all displayed models propagated from one rho_b(R,z)."""
+﻿"""Render Fig. 3b with all displayed models propagated from one rho_b(R,z)."""
 
 from __future__ import annotations
 
@@ -102,3 +102,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

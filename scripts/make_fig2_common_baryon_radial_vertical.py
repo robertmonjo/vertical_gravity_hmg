@@ -1,4 +1,4 @@
-"""Render Fig. 3b with only the central stochastic bands.
+﻿"""Render Fig. 3b with only the central stochastic bands.
 
 This diagnostic hides the full systematic model envelopes and displays only
 the p16--p84 one-sigma band plus the p50 curve.  The baryonic target is also
@@ -194,7 +194,7 @@ def main():
             axp.tick_params(labelbottom=False)
         axp.grid(alpha=0.14)
 
-    path = FIG_DIR / "fig3b_mc32_stochastic_core_p16_p84.png"
+    path = FIG_DIR / "fig2_common_baryon_radial_vertical.png"
     fig.savefig(path, dpi=220, bbox_inches="tight")
     plt.close(fig)
     print(f"wrote {path}")
@@ -202,3 +202,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

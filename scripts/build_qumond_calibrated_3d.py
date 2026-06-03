@@ -1,4 +1,4 @@
-"""Solve QUMOND from the common Wang et al. (2026) 3D baryonic density.
+﻿"""Solve QUMOND from the common Wang et al. (2026) 3D baryonic density.
 
 The stellar discs, gas discs, and bulge are used literally.  No radius-
 dependent calibration weights or hybrid radial curve enter this calculation.
@@ -17,7 +17,7 @@ from reproduce_fig1_fit import vertical_force_from_phi
 from run_comparisons import A0_KMS2_PER_KPC, G, bulge_density, gas_density, nu_mond, stellar_density
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 R_SOLVE_MAX = 60.0
 R_BLEND_START = 48.0
@@ -207,3 +207,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

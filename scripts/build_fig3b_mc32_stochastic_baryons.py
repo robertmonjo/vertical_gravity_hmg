@@ -1,4 +1,4 @@
-"""Stochastic baryonic Monte Carlo and model refits for Fig. 3b.
+﻿"""Stochastic baryonic Monte Carlo and model refits for Fig. 3b.
 
 Unlike the earlier equally-spaced low--high scan, this script samples smooth
 radial baryonic curves inside the quadrature envelope with finite correlation
@@ -28,7 +28,7 @@ from make_fig2_radial_extended import collect_radial_fit_constraints
 from run_comparisons import parse_tex_tables
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 N_DRAWS = 36
 SEED = 20260603
@@ -474,3 +474,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

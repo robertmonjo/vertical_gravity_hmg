@@ -1,4 +1,4 @@
-"""Fit Fig. 3b models on one common McGaugh+Imig three-dimensional density.
+﻿"""Fit Fig. 3b models on one common McGaugh+Imig three-dimensional density.
 
 This internal comparison propagates the same Newtonian potential through:
 QUMOND simple/standard, STVG with fixed mu and fitted alpha, spherical NFW
@@ -22,7 +22,7 @@ from reproduce_fig1_fit import halo_v2_phi, hmg_angular_q_from_x, vertical_force
 from run_comparisons import C_KMS, G, T0_KPC_PER_KMS, parse_tex_tables
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 MU_STVG = 0.0678
 
@@ -182,3 +182,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

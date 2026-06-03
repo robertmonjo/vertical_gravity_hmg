@@ -1,4 +1,4 @@
-"""Calibrate a smooth 3D stellar surface density and solve QUMOND.
+﻿"""Calibrate a smooth 3D stellar surface density and solve QUMOND.
 
 This is an independent robustness audit.  The target radial baryonic curve is
 the adopted McGaugh--L22 diagnostic baseline used by Fig. 3.  The calibrated
@@ -35,7 +35,7 @@ from reproduce_fig1_fit import vertical_force_from_phi
 from run_comparisons import A0_KMS2_PER_KPC, G, R_SUN, bulge_density, gas_density, nu_mond, parse_tex_tables, stellar_density
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 CONTROL_R = np.array([0.0, 2.0, 4.0, 6.0, R_SUN, 10.0, 14.0, 20.0, 30.0, 45.0, 60.0, 70.0])
 FIT_R = np.geomspace(1.0, 60.0, 140)
@@ -188,3 +188,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

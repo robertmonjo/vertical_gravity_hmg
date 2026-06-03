@@ -1,4 +1,4 @@
-import csv
+﻿import csv
 import math
 import re
 from dataclasses import dataclass
@@ -17,7 +17,7 @@ from cylindrical_solver import (
 )
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 SOURCE_TEX = REPO / "tmp" / "wang2026_source" / "prl_.tex"
 DATA_DIR = ROOT / "data"
@@ -980,3 +980,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

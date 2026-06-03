@@ -1,11 +1,11 @@
-import csv
+﻿import csv
 import math
 from pathlib import Path
 
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "outputs"
 
@@ -113,3 +113,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

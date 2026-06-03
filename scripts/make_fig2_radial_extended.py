@@ -1,4 +1,4 @@
-import math
+﻿import math
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -29,7 +29,7 @@ from reproduce_fig1_fit import (
 from run_comparisons import A0_KMS2_PER_KPC, FIG_DIR, G, bulge_accel_components, parse_tex_tables
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 EXT = ROOT / "data" / "external"
 
@@ -1282,3 +1282,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from dataclasses import dataclass
 
@@ -125,3 +125,4 @@ def interp2(grid: CylGrid, values: np.ndarray, Rq: np.ndarray, zq: np.ndarray) -
             + t * u * values[i + 1, j + 1]
         )
     return out
+

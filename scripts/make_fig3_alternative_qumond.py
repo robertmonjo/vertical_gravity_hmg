@@ -1,4 +1,4 @@
-import math
+﻿import math
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -23,7 +23,7 @@ from reproduce_fig1_fit import (
 from run_comparisons import A0_KMS2_PER_KPC, FIG_DIR, G, R_SUN, bulge_accel_components, bulge_potential, nu_mond, parse_tex_tables
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 BARYON_CURVE_PATH = OUT / "fig2_hybrid_baryonic_vn.csv"
 BARYON_RADIUS_COLUMN = "R_kpc"
@@ -596,3 +596,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

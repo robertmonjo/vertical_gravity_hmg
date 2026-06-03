@@ -1,4 +1,4 @@
-"""Build and solve a McGaugh-informed, Imig-closure 3D QUMOND branch.
+﻿"""Build and solve a McGaugh-informed, Imig-closure 3D QUMOND branch.
 
 Inside 25 kpc, the projected bulge, stellar-disc, and gas surface densities
 are taken literally from McGaugh's public MW2018modelWSD.dat table.  Between
@@ -24,7 +24,7 @@ from reproduce_fig1_fit import vertical_force_from_phi
 from run_comparisons import G, bulge_density, gas_density, parse_tex_tables, stellar_density
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 DATA = ROOT / "data" / "external"
 
@@ -152,3 +152,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

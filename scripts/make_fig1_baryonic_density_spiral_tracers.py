@@ -1,4 +1,4 @@
-"""Make the publication baryonic-density/tracer figure.
+﻿"""Make the publication baryonic-density/tracer figure.
 
 This figure separates the axisymmetric baryonic mass closure used in the
 dynamical fits from non-axisymmetric spiral-arm tracer geometry.  The spiral
@@ -22,7 +22,7 @@ from build_qumond_mcgaugh_imig_3d import build_density
 from cylindrical_solver import make_grid
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]s[1]
 FIG = ROOT / "figures"
 OUT = ROOT / "data"
 
@@ -155,3 +155,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
