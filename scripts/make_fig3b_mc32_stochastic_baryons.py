@@ -1,8 +1,9 @@
 """Render Fig. 3b from stochastic baryonic MC32 refits.
 
-The plot uses two uncertainty layers for the baryonic target and for every
-model: p5--p95 as a very faint outer band, and p15--p84 as a slightly more
-visible core band.
+The plot uses a very faint full control envelope for every fitted model and a
+slightly more visible p15--p84 core band.  The full envelope is needed because
+the published common McGaugh/Imig control fit is a deterministic branch, not a
+large-statistics random draw.
 """
 
 from __future__ import annotations
@@ -43,8 +44,8 @@ def stats_chi(stats):
     }
 
 
-def fill_dual(ax, x, p5, p15, p84, p95, color, outer_alpha, inner_alpha, zorder=0):
-    ax.fill_between(x, p5, p95, color=color, alpha=outer_alpha, lw=0, zorder=zorder)
+def fill_dual(ax, x, outer_low, p15, p84, outer_high, color, outer_alpha, inner_alpha, zorder=0):
+    ax.fill_between(x, outer_low, outer_high, color=color, alpha=outer_alpha, lw=0, zorder=zorder)
     ax.fill_between(x, p15, p84, color=color, alpha=inner_alpha, lw=0, zorder=zorder + 0.1)
 
 
@@ -98,12 +99,12 @@ def main():
         fill_dual(
             ax,
             rline,
-            radial[f"{col}_p5"],
+            radial[f"{col}_min"],
             radial[f"{col}_p15"],
             radial[f"{col}_p84"],
-            radial[f"{col}_p95"],
+            radial[f"{col}_max"],
             color,
-            outer_alpha=0.045 if model != "HMG anis. s>1" else 0.06,
+            outer_alpha=0.030 if model != "HMG anis. s>1" else 0.050,
             inner_alpha=0.105 if model != "HMG anis. s>1" else 0.13,
         )
 
@@ -168,20 +169,20 @@ def main():
         for model in MODELS:
             color, ls, lw, alpha = STYLES[model]
             col = CSV_COLUMN[model]
-            zdense, p5 = dense_curve(zv[order], vertical[f"{col}_p5"][order])
+            zdense, pmin = dense_curve(zv[order], vertical[f"{col}_min"][order])
             _, p15 = dense_curve(zv[order], vertical[f"{col}_p15"][order])
             _, p50 = dense_curve(zv[order], vertical[f"{col}_p50"][order])
             _, p84 = dense_curve(zv[order], vertical[f"{col}_p84"][order])
-            _, p95 = dense_curve(zv[order], vertical[f"{col}_p95"][order])
+            _, pmax = dense_curve(zv[order], vertical[f"{col}_max"][order])
             fill_dual(
                 axp,
                 zdense,
-                np.minimum(p5, p95),
+                np.minimum(pmin, pmax),
                 np.minimum(p15, p84),
                 np.maximum(p15, p84),
-                np.maximum(p5, p95),
+                np.maximum(pmin, pmax),
                 color,
-                outer_alpha=0.045 if model != "HMG anis. s>1" else 0.06,
+                outer_alpha=0.030 if model != "HMG anis. s>1" else 0.050,
                 inner_alpha=0.105 if model != "HMG anis. s>1" else 0.13,
             )
             axp.plot(zdense, p50, color=color, linestyle=ls, lw=lw, alpha=alpha)
