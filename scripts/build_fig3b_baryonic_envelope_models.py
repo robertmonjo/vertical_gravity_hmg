@@ -19,7 +19,6 @@ from build_fig3b_common_mcgaugh_imig_models import (
     epsilon_from_s,
     hmg_radial,
     phi_difference,
-    point_stvg_speed,
     read_table,
     yukawa_unit_boundary,
 )
@@ -27,7 +26,7 @@ from build_qumond_calibrated_3d import blend_outer, radial_speed, solve_newtonia
 from build_qumond_mcgaugh_imig_3d import build_density
 from build_qumond_regularized_3d import solve_qumond
 from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
-from cylindrical_solver import gradients, interp2, make_grid, solve_axisymmetric
+from cylindrical_solver import interp2, make_grid, solve_axisymmetric
 from make_fig2_radial_extended import collect_radial_fit_constraints
 from reproduce_fig1_fit import halo_v2_phi, vertical_force_from_phi
 from run_comparisons import A0_KMS2_PER_KPC, G, nu_mond, parse_tex_tables
@@ -135,18 +134,12 @@ def fit_scenario(
         yukawa_unit_boundary(grid, mass, MU_STVG),
         mu=MU_STVG,
     )
-    dphi_y_dR, _ = gradients(grid, phi_y_unit)
-    v2_y_inner = np.minimum(r_line, 60.0) * interp2(
-        grid, dphi_y_dR, np.minimum(r_line, 60.0), np.zeros_like(r_line)
-    )
     phi_y_vert = phi_difference(grid, phi_y_unit, rv, zv)
 
     def stvg_curve(alpha):
-        base_inner = np.interp(np.minimum(r_line, 60.0), r_line, radial_base_v2)
-        v2_inner = (1.0 + alpha) * base_inner + alpha * v2_y_inner
-        inner = np.sqrt(np.maximum(v2_inner, 0.0))
-        outer = point_stvg_speed(r_line, mass, alpha, MU_STVG)
-        return blend_outer(r_line, inner, outer), (1.0 + alpha) * phi_n_vert + alpha * phi_y_vert
+        factor = 1.0 + alpha - alpha * np.exp(-MU_STVG * r_line) * (1.0 + MU_STVG * r_line)
+        vc = np.sqrt(np.maximum(radial_base_v2 * factor, 0.0))
+        return vc, (1.0 + alpha) * phi_n_vert + alpha * phi_y_vert
 
     stvg_fit = minimize_scalar(lambda x: score(*stvg_curve(float(x)))[2], bounds=(0.05, 40.0), method="bounded")
     radial["STVG"], vertical["STVG"] = stvg_curve(float(stvg_fit.x))

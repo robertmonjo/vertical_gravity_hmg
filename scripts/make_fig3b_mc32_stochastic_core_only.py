@@ -178,7 +178,9 @@ def main():
                 alpha=band_alpha,
                 lw=0,
             )
-            axp.plot(zdense, p50, color=color, linestyle=ls, lw=lw, alpha=alpha)
+            line_lw = max(lw, 2.15) if model in ("QUMOND standard 3D", "STVG") else lw
+            line_zorder = 3.8 if model == "STVG" else (3.4 if model == "QUMOND standard 3D" else 2.6)
+            axp.plot(zdense, p50, color=color, linestyle=ls, lw=line_lw, alpha=max(alpha, 0.86), zorder=line_zorder)
         axp.set_title(rf"$R={radius:.2f}$", pad=2, fontsize=12.5)
         axp.set_xlim(0, 1.12)
         axp.set_ylim(0, 1500)
