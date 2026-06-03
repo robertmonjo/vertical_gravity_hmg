@@ -1,9 +1,7 @@
 """Render Fig. 3b from stochastic baryonic MC32 refits.
 
-The plot uses a very faint full control envelope for every fitted model and a
-slightly more visible p15--p84 core band.  The full envelope is needed because
-the published common McGaugh/Imig control fit is a deterministic branch, not a
-large-statistics random draw.
+The public plot uses the central p16--p84 interval, i.e. the standard
+one-sigma percentile convention for a nearly Gaussian posterior.
 """
 
 from __future__ import annotations
@@ -94,36 +92,22 @@ def main():
     rline = radial["R_kpc"]
     target_p = {
         key: np.interp(rline, target["R_kpc"], target[f"Baryonic_target_{key}"])
-        for key in ("p5", "p15", "p84", "p95")
+        for key in ("p16", "p84")
     }
-    fill_dual(
-        ax,
-        rline,
-        target_p["p5"],
-        target_p["p15"],
-        target_p["p84"],
-        target_p["p95"],
-        "#6baed6",
-        outer_alpha=0.075,
-        inner_alpha=0.16,
-    )
+    ax.fill_between(rline, target_p["p16"], target_p["p84"], color="#6baed6", alpha=0.16, lw=0, zorder=0)
     for model in MODELS:
         color, _ls, _lw, _alpha = STYLES[model]
         col = CSV_COLUMN[model]
         outer_alpha, inner_alpha = model_band_alphas(model)
-        fill_dual(
-            ax,
+        ax.fill_between(
             rline,
-            radial[f"{col}_min"],
-            radial[f"{col}_p15"],
+            radial[f"{col}_p16"],
             radial[f"{col}_p84"],
-            radial[f"{col}_max"],
-            color,
-            outer_alpha=outer_alpha,
-            inner_alpha=inner_alpha,
+            color=color,
+            alpha=inner_alpha,
+            lw=0,
+            zorder=0.1,
         )
-        if model == "HMG anis. s>1":
-            draw_hmg_envelope_edges(ax, rline, radial[f"{col}_min"], radial[f"{col}_max"], color)
 
     old_path = base.BARYON_CURVE_PATH
     old_show = base.BARYON_SHOW_BASELINE_LEGEND
@@ -137,7 +121,7 @@ def main():
     base.BARYON_STAT_HIGH_PATH = None
     base.BARYON_SYSTEMATIC_PATH = None
     base.EXTRA_DEPENDENT_HANDLES = [
-        Patch(facecolor="#6baed6", alpha=0.16, label="Baryonic MC target p15-p84; p5-p95 faint")
+        Patch(facecolor="#6baed6", alpha=0.16, label=r"Baryonic MC target $p_{16}$--$p_{84}$")
     ]
     base.plot_radial_panel(ax, rot, radial_curves, chi)
     base.BARYON_CURVE_PATH = old_path
@@ -185,52 +169,19 @@ def main():
         order = idx[np.argsort(zv[idx])]
         bary_col = CSV_COLUMN["Baryonic reconstructed"]
         if f"{bary_col}_p50" in vertical.dtype.names:
-            zdense, bmin = dense_curve(zv[order], vertical[f"{bary_col}_min"][order])
-            _, b15 = dense_curve(zv[order], vertical[f"{bary_col}_p15"][order])
+            zdense, b16 = dense_curve(zv[order], vertical[f"{bary_col}_p16"][order])
             _, b50 = dense_curve(zv[order], vertical[f"{bary_col}_p50"][order])
             _, b84 = dense_curve(zv[order], vertical[f"{bary_col}_p84"][order])
-            _, bmax = dense_curve(zv[order], vertical[f"{bary_col}_max"][order])
-            fill_dual(
-                axp,
-                zdense,
-                np.minimum(bmin, bmax),
-                np.minimum(b15, b84),
-                np.maximum(b15, b84),
-                np.maximum(bmin, bmax),
-                "#6baed6",
-                outer_alpha=0.055,
-                inner_alpha=0.12,
-                zorder=-0.4,
-            )
+            axp.fill_between(zdense, np.minimum(b16, b84), np.maximum(b16, b84), color="#6baed6", alpha=0.12, lw=0, zorder=-0.4)
             axp.plot(zdense, b50, color="#6baed6", linestyle="-", lw=3.1, alpha=0.30, zorder=-0.2)
         for model in MODELS:
             color, ls, lw, alpha = STYLES[model]
             col = CSV_COLUMN[model]
             outer_alpha, inner_alpha = model_band_alphas(model)
-            zdense, pmin = dense_curve(zv[order], vertical[f"{col}_min"][order])
-            _, p15 = dense_curve(zv[order], vertical[f"{col}_p15"][order])
+            zdense, p16 = dense_curve(zv[order], vertical[f"{col}_p16"][order])
             _, p50 = dense_curve(zv[order], vertical[f"{col}_p50"][order])
             _, p84 = dense_curve(zv[order], vertical[f"{col}_p84"][order])
-            _, pmax = dense_curve(zv[order], vertical[f"{col}_max"][order])
-            fill_dual(
-                axp,
-                zdense,
-                np.minimum(pmin, pmax),
-                np.minimum(p15, p84),
-                np.maximum(p15, p84),
-                np.maximum(pmin, pmax),
-                color,
-                outer_alpha=outer_alpha,
-                inner_alpha=inner_alpha,
-            )
-            if model == "HMG anis. s>1":
-                draw_hmg_envelope_edges(
-                    axp,
-                    zdense,
-                    np.minimum(pmin, pmax),
-                    np.maximum(pmin, pmax),
-                    color,
-                )
+            axp.fill_between(zdense, np.minimum(p16, p84), np.maximum(p16, p84), color=color, alpha=inner_alpha, lw=0)
             line_lw = max(lw, 2.15) if model in ("QUMOND standard 3D", "STVG") else lw
             line_zorder = 3.8 if model == "STVG" else (3.4 if model == "QUMOND standard 3D" else 2.6)
             axp.plot(zdense, p50, color=color, linestyle=ls, lw=line_lw, alpha=max(alpha, 0.86), zorder=line_zorder)

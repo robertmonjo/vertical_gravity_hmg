@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
 N_DRAWS = 36
 SEED = 20260603
-USE_CACHED_MODEL_DRAWS = False
+USE_CACHED_MODEL_DRAWS = True
 KNOT_R = np.array([1.0, 1.6, 2.5, 4.0, 6.5, 10.0, 16.0, 25.0, 40.0, 65.0, 100.0, 160.0, 250.0, 400.0])
 LOGR_CORRELATION_LENGTH = 0.72
 CSV_COLUMN["Baryonic reconstructed"] = "Baryonic_reconstructed"
@@ -78,7 +78,7 @@ def safe_column(name):
     return CSV_COLUMN.get(name, name)
 
 
-def write_percentiles(path, coordinate, values_by_name, percentiles=(5, 15, 50, 84, 95)):
+def write_percentiles(path, coordinate, values_by_name, percentiles=(5, 16, 50, 84, 95)):
     fields = list(coordinate)
     for name in values_by_name:
         fields.extend([f"{safe_column(name)}_p{p}" for p in percentiles])
@@ -438,11 +438,11 @@ def main():
             params[model].setdefault(key, []).append(value)
     with (OUT / "fig3b_mc32_stochastic_stats_summary.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["model", "quantity", "p5", "p15", "p50", "p84", "p95"])
+        writer.writerow(["model", "quantity", "p5", "p16", "p50", "p84", "p95"])
         for model in MODELS:
-            writer.writerow([model, "chi2_nu", *[f"{x:.9g}" for x in np.percentile(stats[model], [5, 15, 50, 84, 95])]])
+            writer.writerow([model, "chi2_nu", *[f"{x:.9g}" for x in np.percentile(stats[model], [5, 16, 50, 84, 95])]])
             for key, values in sorted(params[model].items()):
-                writer.writerow([model, key, *[f"{x:.9g}" for x in np.percentile(values, [5, 15, 50, 84, 95])]])
+                writer.writerow([model, key, *[f"{x:.9g}" for x in np.percentile(values, [5, 16, 50, 84, 95])]])
 
     with (OUT / "fig3b_mc32_stochastic_draws.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
@@ -468,7 +468,7 @@ def main():
         handle.write("included_published_control,fig3b_common_mcgaugh_imig_radial_and_vertical\n")
         handle.write("included_hmg_control,fig3_joint_radial_vertical_hmg_cached_s_ge1_branch\n")
         handle.write(f"logR_correlation_length,{LOGR_CORRELATION_LENGTH:.8g}\n")
-        handle.write("display_interval,baryonic_target_p5_p95;models_full_control_envelope_plus_p15_p84_core\n")
+        handle.write("display_interval,one_sigma_p16_p84_for_public_plot;stored_p5_p95_for_internal_diagnostics\n")
         handle.write("fit_vector,152_radial_plus_44_vertical_model_independent_points\n")
 
 

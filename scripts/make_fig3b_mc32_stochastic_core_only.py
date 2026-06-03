@@ -1,8 +1,8 @@
 """Render Fig. 3b with only the central stochastic bands.
 
 This diagnostic hides the full systematic model envelopes and displays only
-the p15--p84 core band plus the p50 curve.  The baryonic target is also shown
-with only its p15--p84 core band.
+the p16--p84 one-sigma band plus the p50 curve.  The baryonic target is also
+shown with only its p16--p84 band.
 """
 
 from __future__ import annotations
@@ -73,16 +73,16 @@ def main():
     gs_vert = gs[2].subgridspec(3, 3, hspace=0.30, wspace=0.12)
     ax = fig.add_subplot(gs[0])
     rline = radial["R_kpc"]
-    target_p15 = np.interp(rline, target["R_kpc"], target["Baryonic_target_p15"])
+    target_p16 = np.interp(rline, target["R_kpc"], target["Baryonic_target_p16"])
     target_p84 = np.interp(rline, target["R_kpc"], target["Baryonic_target_p84"])
-    ax.fill_between(rline, target_p15, target_p84, color="#6baed6", alpha=0.18, lw=0, zorder=0)
+    ax.fill_between(rline, target_p16, target_p84, color="#6baed6", alpha=0.18, lw=0, zorder=0)
     for model in MODELS:
         color, _ls, _lw, _alpha = STYLES[model]
         col = CSV_COLUMN[model]
         alpha = 0.12 if model == "HMG anis. s>1" else 0.085
         ax.fill_between(
             rline,
-            radial[f"{col}_p15"],
+            radial[f"{col}_p16"],
             radial[f"{col}_p84"],
             color=color,
             alpha=alpha,
@@ -102,7 +102,7 @@ def main():
     base.BARYON_STAT_HIGH_PATH = None
     base.BARYON_SYSTEMATIC_PATH = None
     base.EXTRA_DEPENDENT_HANDLES = [
-        Patch(facecolor="#6baed6", alpha=0.18, label="Baryonic MC target p15-p84")
+        Patch(facecolor="#6baed6", alpha=0.18, label=r"Baryonic MC target $p_{16}$--$p_{84}$")
     ]
     base.plot_radial_panel(ax, rot, radial_curves, chi)
     base.BARYON_CURVE_PATH = old_path
@@ -150,13 +150,13 @@ def main():
         order = idx[np.argsort(zv[idx])]
         bary_col = CSV_COLUMN["Baryonic reconstructed"]
         if f"{bary_col}_p50" in vertical.dtype.names:
-            zdense, b15 = dense_curve(zv[order], vertical[f"{bary_col}_p15"][order])
+            zdense, b16 = dense_curve(zv[order], vertical[f"{bary_col}_p16"][order])
             _, b50 = dense_curve(zv[order], vertical[f"{bary_col}_p50"][order])
             _, b84 = dense_curve(zv[order], vertical[f"{bary_col}_p84"][order])
             axp.fill_between(
                 zdense,
-                np.minimum(b15, b84),
-                np.maximum(b15, b84),
+                np.minimum(b16, b84),
+                np.maximum(b16, b84),
                 color="#6baed6",
                 alpha=0.14,
                 lw=0,
@@ -166,14 +166,14 @@ def main():
         for model in MODELS:
             color, ls, lw, alpha = STYLES[model]
             col = CSV_COLUMN[model]
-            zdense, p15 = dense_curve(zv[order], vertical[f"{col}_p15"][order])
+            zdense, p16 = dense_curve(zv[order], vertical[f"{col}_p16"][order])
             _, p50 = dense_curve(zv[order], vertical[f"{col}_p50"][order])
             _, p84 = dense_curve(zv[order], vertical[f"{col}_p84"][order])
             band_alpha = 0.12 if model == "HMG anis. s>1" else 0.085
             axp.fill_between(
                 zdense,
-                np.minimum(p15, p84),
-                np.maximum(p15, p84),
+                np.minimum(p16, p84),
+                np.maximum(p16, p84),
                 color=color,
                 alpha=band_alpha,
                 lw=0,
@@ -194,7 +194,7 @@ def main():
             axp.tick_params(labelbottom=False)
         axp.grid(alpha=0.14)
 
-    path = FIG_DIR / "fig3b_mc32_stochastic_core_p15_p84.png"
+    path = FIG_DIR / "fig3b_mc32_stochastic_core_p16_p84.png"
     fig.savefig(path, dpi=220, bbox_inches="tight")
     plt.close(fig)
     print(f"wrote {path}")
