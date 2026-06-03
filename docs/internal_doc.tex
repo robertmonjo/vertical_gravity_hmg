@@ -882,9 +882,9 @@ sample entering the fit has a coherent three-dimensional baryonic density.
 \subsection{Direct total-mass propagation on the McGaugh/Imig band}
 
 As an immediate diagnostic, the true-3D McGaugh/Imig p16--p95 figure was
-updated so that the displayed baryonic interval also carries a global
-total-mass uncertainty.  The operation is deliberately separated from the
-gravity-model refits.  For the radial baryonic curve,
+updated so that the displayed baryonic interval also carries a radially
+tapered total-mass uncertainty.  The operation is deliberately separated from
+the gravity-model refits.  For the radial baryonic curve,
 \[
 v_N(R;M_b)=v_N(R;M_{\rm ref})
 \left({M_b\over M_{\rm ref}}\right)^{1/2},
@@ -892,23 +892,40 @@ v_N(R;M_b)=v_N(R;M_{\rm ref})
 while the corresponding vertical Newtonian potential would scale linearly
 with $M_b$ if the same factor were propagated into the vertical panel.
 
-The displayed diagnostic adopts
+The diagnostic adopts the mass scale range
 \[
 M_{\rm low}/M_{\rm ref}=0.70,\qquad
 M_{\rm high}/M_{\rm ref}=1.10.
 \]
-The lower value is chosen to include the old Fig.~3 baryonic branch in the
-outer, monopole-dominated regime without giving the Wang/Lian density geometry
-priority over McGaugh.  Numerically, this brings the lower baryonic envelope to
-the old branch at large radii:
+However, the mass uncertainty is not applied as a radius-independent band in
+velocity space.  That would overinflate the inner Galaxy because the absolute
+velocity scale is largest at small radii.  Instead, the mass term is added in
+quadrature to the author/branch spread with a smooth radial taper,
+\[
+w_M(R)=S\!\left({R-20\,{\rm kpc}\over 100\,{\rm kpc}-20\,{\rm kpc}}\right),
+\qquad
+S(x)=3x^2-2x^3,
+\]
+clipped to $0\leq x\leq1$.  The lower and upper displayed intervals are thus
+constructed schematically as
+\[
+\Delta_\pm^2(R)=
+\Delta_{\pm,{\rm branch}}^2(R)+
+\left[w_M(R)\,\Delta_{\pm,{\rm mass}}(R)\right]^2.
+\]
+The branch term includes the McGaugh/Imig p16--p95 interval and the historical
+Fig.~3 radial baryonic branch.  The mass term becomes relevant mainly in the
+outer, monopole-dominated regime.  Numerically, this keeps the inner band
+moderate while bringing the lower baryonic envelope to the old branch at
+large radii:
 \[
 \begin{array}{c|ccc}
 R\,[{\rm kpc}] & v_{N,{\rm old}} & v_{N,{\rm new\,low}} &
 v_{N,{\rm new\,high}}\\
 \hline
-50 & 67.52 & 66.34 & 88.12\\
-100 & 47.21 & 45.92 & 60.98\\
-250 & 29.82 & 29.08 & 38.62
+50 & 67.52 & 66.91 & 84.33\\
+100 & 47.21 & 43.41 & 59.73\\
+250 & 29.82 & 27.44 & 37.83
 \end{array}
 \]
 in ${\rm km\,s^{-1}}$.  The exported table is
