@@ -10,11 +10,11 @@ baryonic error at all radii.
 from __future__ import annotations
 
 import csv
-import math
 from pathlib import Path
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator
+from scipy.special import ndtr
 
 from build_fig3b_baryonic_envelope_models import fit_scenario, read_table, write_table
 from build_fig3b_mc20_radialcal_mcgaugh_hybrid import (
@@ -30,35 +30,19 @@ from run_comparisons import parse_tex_tables
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
-N_DRAWS = 32
+N_DRAWS = 36
 SEED = 20260603
 KNOT_R = np.array([1.0, 1.6, 2.5, 4.0, 6.5, 10.0, 16.0, 25.0, 40.0, 65.0, 100.0, 160.0, 250.0, 400.0])
-LOGIT_SIGMA = 0.90
-CORRELATION_SMOOTHING = 0.45
+LOGR_CORRELATION_LENGTH = 0.72
 
 
-def sigmoid(x):
-    return 1.0 / (1.0 + np.exp(-np.asarray(x)))
-
-
-def logit(x):
-    x = np.clip(np.asarray(x), 1.0e-4, 1.0 - 1.0e-4)
-    return np.log(x / (1.0 - x))
-
-
-def smooth_random_knots(rng, n):
-    raw = rng.normal(0.0, LOGIT_SIGMA, n)
-    if n < 3:
-        return raw
-    smooth = raw.copy()
-    for _ in range(2):
-        padded = np.r_[smooth[0], smooth, smooth[-1]]
-        smooth = (
-            CORRELATION_SMOOTHING * padded[:-2]
-            + padded[1:-1]
-            + CORRELATION_SMOOTHING * padded[2:]
-        ) / (1.0 + 2.0 * CORRELATION_SMOOTHING)
-    return smooth
+def gp_uniform_knots(rng):
+    logr = np.log(KNOT_R)
+    dist = logr[:, None] - logr[None, :]
+    cov = np.exp(-0.5 * (dist / LOGR_CORRELATION_LENGTH) ** 2)
+    cov += 1.0e-8 * np.eye(len(KNOT_R))
+    gaussian = rng.multivariate_normal(np.zeros(len(KNOT_R)), cov)
+    return ndtr(gaussian)
 
 
 def generate_targets(r_line, low, high):
@@ -72,13 +56,18 @@ def generate_targets(r_line, low, high):
     rng = np.random.default_rng(SEED)
 
     draws = []
+    draws.append(("low_envelope", np.zeros_like(r_line)))
+    draws.append(("low_soft_envelope", np.full_like(r_line, 0.03)))
     draws.append(("old_fig3_branch", old_q))
     draws.append(("mid_envelope", mid_q))
+    draws.append(("high_soft_envelope", np.full_like(r_line, 0.97)))
+    draws.append(("high_envelope", np.ones_like(r_line)))
     for idx in range(N_DRAWS - 2):
-        z_knots = smooth_random_knots(rng, len(KNOT_R))
-        q_knots = sigmoid(z_knots)
+        if len(draws) >= N_DRAWS:
+            break
+        q_knots = gp_uniform_knots(rng)
         q_line = PchipInterpolator(knot_logr, q_knots, extrapolate=True)(line_logr)
-        q_line = np.clip(q_line, 0.02, 0.98)
+        q_line = np.clip(q_line, 0.001, 0.999)
         draws.append((f"stochastic_{idx + 1:02d}", q_line))
     return [(label, low + q * width, q) for label, q in draws]
 
@@ -241,10 +230,9 @@ def main():
         handle.write("quantity,value\n")
         handle.write(f"draws,{N_DRAWS}\n")
         handle.write(f"seed,{SEED}\n")
-        handle.write("draw_model,smooth_logR_random_field_inside_quadrature_envelope\n")
-        handle.write("included_control_draws,old_fig3_branch;mid_envelope\n")
-        handle.write(f"logit_sigma,{LOGIT_SIGMA:.8g}\n")
-        handle.write(f"correlation_smoothing,{CORRELATION_SMOOTHING:.8g}\n")
+        handle.write("draw_model,Gaussian_process_in_logR_transformed_to_uniform_quantiles_inside_quadrature_envelope\n")
+        handle.write("included_control_draws,low_envelope;low_soft_envelope;old_fig3_branch;mid_envelope;high_soft_envelope;high_envelope\n")
+        handle.write(f"logR_correlation_length,{LOGR_CORRELATION_LENGTH:.8g}\n")
         handle.write("display_interval,p5_p95_for_baryonic_target_and_all_models\n")
         handle.write("fit_vector,152_radial_plus_44_vertical_model_independent_points\n")
 

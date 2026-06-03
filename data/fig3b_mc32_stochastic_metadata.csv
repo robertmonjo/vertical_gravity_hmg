@@ -1,9 +1,8 @@
 quantity,value
-draws,32
+draws,36
 seed,20260603
-draw_model,smooth_logR_random_field_inside_quadrature_envelope
-included_control_draws,old_fig3_branch;mid_envelope
-logit_sigma,0.9
-correlation_smoothing,0.45
+draw_model,Gaussian_process_in_logR_transformed_to_uniform_quantiles_inside_quadrature_envelope
+included_control_draws,low_envelope;low_soft_envelope;old_fig3_branch;mid_envelope;high_soft_envelope;high_envelope
+logR_correlation_length,0.72
 display_interval,p5_p95_for_baryonic_target_and_all_models
 fit_vector,152_radial_plus_44_vertical_model_independent_points
