@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
 N_DRAWS = 36
 SEED = 20260603
+USE_CACHED_MODEL_DRAWS = False
 KNOT_R = np.array([1.0, 1.6, 2.5, 4.0, 6.5, 10.0, 16.0, 25.0, 40.0, 65.0, 100.0, 160.0, 250.0, 400.0])
 LOGR_CORRELATION_LENGTH = 0.72
 
@@ -241,6 +242,52 @@ def append_common_mcgaugh_imig_control(
     )
 
 
+def append_cached_joint_hmg_control(r_line, rv, zv, radial_draws, vertical_draws, all_rows):
+    """Append the exact HMG branch shown in fig3_joint_radial_vertical_hmg.
+
+    The historical figure constructed its HMG radial branch from
+    fig2_hmg_s_ge1_radial_curve.csv and its vertical branch from the cached
+    joint vertical curves.  This branch is not the same as the later
+    common-McGaugh/Imig 3D refit, so it must be carried as a separate
+    systematic control if we want the new envelope to include the old Fig. 3
+    HMG curve.
+    """
+
+    hmg_radial = read_preserved_csv(OUT / "fig2_hmg_s_ge1_radial_curve.csv")
+    hmg_vertical = read_preserved_csv(OUT / "fig3_joint_vertical_curves.csv")
+    hmg_summary = read_csv_rows(OUT / "fig3_cached_joint_chi2_summary.csv")
+    radial_draws["HMG anis. s>1"].append(
+        np.interp(r_line, hmg_radial["R_kpc"], hmg_radial["vc_HMG_s_ge1_kms"])
+    )
+    hmg_v_col = "HMG epsilon (This Work)"
+    vertical_draws["HMG anis. s>1"].append(
+        np.array([
+            hmg_vertical[hmg_v_col][
+                np.argmin((hmg_vertical["R_kpc"] - r) ** 2 + (hmg_vertical["z_kpc"] - z) ** 2)
+            ]
+            for r, z in zip(rv, zv)
+        ])
+    )
+    for row in hmg_summary:
+        if row["model"] != "HMG anis. s>1":
+            continue
+        all_rows.append(
+            (
+                "cached_joint_hmg_control",
+                1.0,
+                float("nan"),
+                "HMG anis. s>1",
+                int(row["k"]),
+                int(row["N_primary"]),
+                float(row["chi2_radial_primary"]),
+                float(row["chi2_vertical"]),
+                float(row["chi2_total_primary"]),
+                float(row["chi2_nu_primary"]),
+                "cached_joint_fig3_hmg_s_ge1",
+            )
+        )
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     grid = make_grid(r_min=0.0, r_max=70.0, z_max=20.0, nR=281, nz=641)
@@ -270,7 +317,7 @@ def main():
         scenario = f"mc32_{draw_id:02d}"
         radial_path = OUT / f"fig3b_mc32_stochastic_{scenario}_radial.csv"
         vertical_path = OUT / f"fig3b_mc32_stochastic_{scenario}_vertical.csv"
-        if radial_path.exists() and vertical_path.exists() and scenario in cached_rows:
+        if USE_CACHED_MODEL_DRAWS and radial_path.exists() and vertical_path.exists() and scenario in cached_rows:
             radial = read_preserved_csv(radial_path)
             vertical = read_preserved_csv(vertical_path)
             rows = cached_rows[scenario]
@@ -295,6 +342,7 @@ def main():
                 phi_obs,
                 sig_phi,
                 sig_z,
+                hmg_radial_vn=target_v,
             )
             radial["Baryonic_3D"] = radial.pop("Newtonian_mcgaugh_imig")
             write_table(radial_path, radial)
@@ -330,6 +378,7 @@ def main():
         all_rows,
         draw_rows,
     )
+    append_cached_joint_hmg_control(r_line, rv, zv, radial_draws, vertical_draws, all_rows)
 
     target_draws = np.asarray(target_draws)
     bary_draws = np.asarray(bary_draws)
@@ -394,6 +443,7 @@ def main():
         handle.write("draw_model,Gaussian_process_in_logR_transformed_to_uniform_quantiles_inside_quadrature_envelope\n")
         handle.write("included_control_draws,low_envelope;low_soft_envelope;old_fig3_branch;mid_envelope;high_soft_envelope;high_envelope\n")
         handle.write("included_published_control,fig3b_common_mcgaugh_imig_radial_and_vertical\n")
+        handle.write("included_hmg_control,fig3_joint_radial_vertical_hmg_cached_s_ge1_branch\n")
         handle.write(f"logR_correlation_length,{LOGR_CORRELATION_LENGTH:.8g}\n")
         handle.write("display_interval,baryonic_target_p5_p95;models_full_control_envelope_plus_p15_p84_core\n")
         handle.write("fit_vector,152_radial_plus_44_vertical_model_independent_points\n")

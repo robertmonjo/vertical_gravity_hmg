@@ -96,6 +96,7 @@ def fit_scenario(
     phi_obs,
     sig_phi,
     sig_z,
+    hmg_radial_vn=None,
 ):
     rho = scale * rho_base
     mass, phi_n = solve_newtonian(grid, rho)
@@ -166,9 +167,11 @@ def fit_scenario(
     radial["CDM NFW"], vertical["CDM NFW"] = halo_curve("nfw", nfw_fit.x)
     radial["CDM Einasto"], vertical["CDM Einasto"] = halo_curve("einasto", ein_fit.x)
 
+    hmg_radial_v2 = v2_n if hmg_radial_vn is None else np.asarray(hmg_radial_vn, dtype=float) ** 2
+
     def hmg_curve(log_s):
         s_r, s_z = np.exp(log_s)
-        vc = hmg_radial(v2_n, r_line, s_r)
+        vc = hmg_radial(hmg_radial_v2, r_line, s_r)
         phi, _, _ = hmg_eq27_vertical(rv, zv, v2_n_vert, phi_n_vert, s_z)
         return vc, phi
 

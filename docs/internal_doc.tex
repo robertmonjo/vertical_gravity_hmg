@@ -1046,6 +1046,17 @@ comparison is therefore the median curve and the $p15$--$p84$ core band, while
 the full envelope should be described as a sensitivity envelope rather than a
 posterior credible interval.
 
+After auditing the comparison with
+\texttt{fig3\_joint\_radial\_vertical\_hmg.png}, we found that the earlier HMG
+radial curve was generated from the radial baryonic target \(v_N(R)\), not
+from the regularised 3D reconstruction of that target.  The stochastic refit
+therefore now evaluates the HMG radial branch directly from the target
+\(v_N(R)\) of each baryonic realization, while the vertical HMG branch still
+uses the corresponding 3D Newtonian potential \(\Phi_N(R,z)\).  This change is
+important: using the reconstructed 3D curve alone artificially kept the
+outer HMG speed too high and prevented the low-baryon HMG branch from
+appearing naturally.
+
 The current stochastic-MC reduced chi-square summaries are:
 \[
 \begin{array}{l|ccccc}
@@ -1057,13 +1068,13 @@ The current stochastic-MC reduced chi-square summaries are:
 {\rm STVG} & 5.17 & 5.55 & 7.36 & 10.72 & 11.94\\
 {\rm CDM\ NFW} & 2.58 & 2.86 & 3.30 & 3.70 & 3.81\\
 {\rm CDM\ Einasto} & 2.58 & 2.86 & 3.18 & 3.62 & 3.85\\
-{\rm HMG\ anis.}\ s_R,s_z>1 & 3.01 & 3.13 & 3.69 & 4.45 & 5.26\\
+{\rm HMG\ anis.}\ s_R,s_z>1 & 2.30 & 2.39 & 2.51 & 3.15 & 3.46\\
 \hline
 \end{array}
 \]
 For HMG, the stochastic MC gives
 \[
-s_R=2.30^{+0.12}_{-0.10}\quad(p15{\rm --}p84),\qquad
+s_R=2.42^{+0.13}_{-0.10}\quad(p15{\rm --}p84),\qquad
 s_z=2.09^{+0.57}_{-0.32}\quad(p15{\rm --}p84).
 \]
 Thus the HMG radial curve remains comparatively rigid under these smooth
