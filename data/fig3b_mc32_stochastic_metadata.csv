@@ -1,0 +1,9 @@
+quantity,value
+draws,32
+seed,20260603
+draw_model,smooth_logR_random_field_inside_quadrature_envelope
+included_control_draws,old_fig3_branch;mid_envelope
+logit_sigma,0.9
+correlation_smoothing,0.45
+display_interval,p5_p95_for_baryonic_target_and_all_models
+fit_vector,152_radial_plus_44_vertical_model_independent_points
