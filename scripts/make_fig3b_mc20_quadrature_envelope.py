@@ -37,6 +37,7 @@ def main():
     radial = base.read_table(OUT / "fig3b_mc20_quadrature_radial_percentiles.csv")
     vertical = base.read_table(OUT / "fig3b_mc20_quadrature_vertical_percentiles.csv")
     stats = base.read_table(OUT / "fig3b_mc20_quadrature_stats_summary.csv")
+    target_baryon = base.read_table(OUT / "fig3b_mc20_true3d_baryonic_mass_envelope.csv")
     chi = {
         str(row["model"]): float(row["p50"])
         for row in stats
@@ -62,10 +63,12 @@ def main():
     gs_vert = gs[2].subgridspec(3, 3, hspace=0.30, wspace=0.12)
     ax = fig.add_subplot(gs[0])
     rline = radial["R_kpc"]
+    target_low = np.interp(rline, target_baryon["R_kpc"], target_baryon["Baryonic_quadrature_low_kms"])
+    target_high = np.interp(rline, target_baryon["R_kpc"], target_baryon["Baryonic_quadrature_high_kms"])
     ax.fill_between(
         rline,
-        radial["Baryonic_baseline_min"],
-        radial["Baryonic_baseline_max"],
+        target_low,
+        target_high,
         color="#6baed6",
         alpha=0.19,
         lw=0,
@@ -96,7 +99,7 @@ def main():
     base.BARYON_STAT_HIGH_PATH = None
     base.BARYON_SYSTEMATIC_PATH = None
     base.EXTRA_DEPENDENT_HANDLES = [
-        Patch(facecolor="#6baed6", alpha=0.19, label="Baryonic interval, quadrature-refit")
+        Patch(facecolor="#6baed6", alpha=0.19, label="Baryonic interval used for refit")
     ]
     base.plot_radial_panel(ax, rot, radial_curves, chi)
     base.BARYON_CURVE_PATH = old_path

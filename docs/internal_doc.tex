@@ -951,12 +951,20 @@ vertical primary constraints.  The corresponding rendering script is
 \texttt{figures/fig3b\_mc20\_quadrature\_refit.png}.
 
 This is the first calculation in which the baryonic band displayed in the
-radial panel and the model-refit ensemble are generated from the same
-quadrature family.  It is therefore statistically more self-consistent than
-the earlier visual-only mass-envelope diagnostic.  The price is that forcing
-the low outer radial baryonic branch into a coherent three-dimensional density
-while retaining the vertical constraints worsens several fits.  The current
-reduced chi-square intervals are:
+radial panel and the model-refit ensemble are tied to the same quadrature
+target family.  The plotted baryonic band is the intended target interval
+from \texttt{fig3b\_mc20\_true3d\_baryonic\_mass\_envelope.csv}; it is not
+the min--max envelope of the reconstructed density outputs.  This distinction
+matters because the regularised 3D reconstruction cannot reproduce every
+target curve perfectly.  The reconstruction mismatch is stored in
+\texttt{fig3b\_mc20\_quadrature\_draws.csv}.  The model curves and
+$\chi^2_\nu$ values are computed from the reconstructed densities, while the
+blue band shows the baryonic uncertainty family that those reconstructions
+were designed to sample.
+
+The price is that forcing the low outer radial baryonic branch into a coherent
+three-dimensional density while retaining the vertical constraints worsens
+several fits.  The current reduced chi-square intervals are:
 \[
 \begin{array}{l|cccc}
 \hline
