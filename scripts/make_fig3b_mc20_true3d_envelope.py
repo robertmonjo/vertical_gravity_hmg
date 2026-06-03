@@ -13,6 +13,8 @@ from run_comparisons import FIG_DIR, parse_tex_tables
 
 
 OUT = base.OUT
+MASS_SCALE_LOW = 0.70
+MASS_SCALE_HIGH = 1.10
 CSV_COLUMN = {
     "QUMOND standard 3D": "QUMOND_standard_3D",
     "QUMOND simple 3D": "QUMOND_simple_3D",
@@ -53,10 +55,12 @@ def main():
     gs_vert = gs[2].subgridspec(3, 3, hspace=0.30, wspace=0.12)
     ax = fig.add_subplot(gs[0])
     rline = radial["R_kpc"]
+    baryon_low = radial["Baryonic_baseline_min"] * np.sqrt(MASS_SCALE_LOW)
+    baryon_high = radial["Baryonic_baseline_max"] * np.sqrt(MASS_SCALE_HIGH)
     ax.fill_between(
         rline,
-        radial["Baryonic_baseline_min"],
-        radial["Baryonic_baseline_max"],
+        baryon_low,
+        baryon_high,
         color="#6baed6",
         alpha=0.19,
         lw=0,
@@ -86,7 +90,7 @@ def main():
     base.BARYON_STAT_HIGH_PATH = None
     base.BARYON_SYSTEMATIC_PATH = None
     base.EXTRA_DEPENDENT_HANDLES = [
-        Patch(facecolor="#6baed6", alpha=0.19, label="McGaugh/Imig baryonic interval (p16-p95)")
+        Patch(facecolor="#6baed6", alpha=0.19, label="McGaugh/Imig baryonic interval + mass uncertainty")
     ]
     base.plot_radial_panel(ax, rot, radial_curves, chi)
     base.BARYON_CURVE_PATH = old_path
@@ -136,6 +140,19 @@ def main():
     path = FIG_DIR / "fig3b_mc20_true3d_mcgaugh_p16_p95.png"
     fig.savefig(path, dpi=220, bbox_inches="tight")
     plt.close(fig)
+    np.savetxt(
+        OUT / "fig3b_mc20_true3d_baryonic_mass_envelope.csv",
+        np.column_stack([rline, baryon_low, baryon_high]),
+        delimiter=",",
+        header="R_kpc,Baryonic_mass_envelope_low_kms,Baryonic_mass_envelope_high_kms",
+        comments="",
+    )
+    with (OUT / "fig3b_mc20_true3d_mass_envelope_metadata.csv").open("w", encoding="utf-8") as handle:
+        handle.write("quantity,value\n")
+        handle.write(f"mass_scale_low,{MASS_SCALE_LOW:.8g}\n")
+        handle.write(f"mass_scale_high,{MASS_SCALE_HIGH:.8g}\n")
+        handle.write("radial_velocity_scaling,sqrt(M_b/M_ref)\n")
+        handle.write("purpose,diagnostic_baryonic_band_only_no_gravity_model_refit\n")
     print(f"wrote {path}")
 
 

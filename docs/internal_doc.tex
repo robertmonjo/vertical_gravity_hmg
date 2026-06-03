@@ -878,3 +878,45 @@ vertical closure and a mass prior compatible with the selected author branch.
 Only after this step should the gravity models be refitted.  This procedure is
 hybrid, but not arbitrary: the uncertainty region is source-driven and every
 sample entering the fit has a coherent three-dimensional baryonic density.
+
+\subsection{Direct total-mass propagation on the McGaugh/Imig band}
+
+As an immediate diagnostic, the true-3D McGaugh/Imig p16--p95 figure was
+updated so that the displayed baryonic interval also carries a global
+total-mass uncertainty.  The operation is deliberately separated from the
+gravity-model refits.  For the radial baryonic curve,
+\[
+v_N(R;M_b)=v_N(R;M_{\rm ref})
+\left({M_b\over M_{\rm ref}}\right)^{1/2},
+\]
+while the corresponding vertical Newtonian potential would scale linearly
+with $M_b$ if the same factor were propagated into the vertical panel.
+
+The displayed diagnostic adopts
+\[
+M_{\rm low}/M_{\rm ref}=0.70,\qquad
+M_{\rm high}/M_{\rm ref}=1.10.
+\]
+The lower value is chosen to include the old Fig.~3 baryonic branch in the
+outer, monopole-dominated regime without giving the Wang/Lian density geometry
+priority over McGaugh.  Numerically, this brings the lower baryonic envelope to
+the old branch at large radii:
+\[
+\begin{array}{c|ccc}
+R\,[{\rm kpc}] & v_{N,{\rm old}} & v_{N,{\rm new\,low}} &
+v_{N,{\rm new\,high}}\\
+\hline
+50 & 67.52 & 66.34 & 88.12\\
+100 & 47.21 & 45.92 & 60.98\\
+250 & 29.82 & 29.08 & 38.62
+\end{array}
+\]
+in ${\rm km\,s^{-1}}$.  The exported table is
+\texttt{data/fig3b\_mc20\_true3d\_baryonic\_mass\_envelope.csv}, and the
+metadata record is
+\texttt{data/fig3b\_mc20\_true3d\_mass\_envelope\_metadata.csv}.
+
+This is not yet the final model-uncertainty propagation: the plotted gravity
+model bands and $\chi^2_\nu$ values still correspond to the previous
+McGaugh/Imig p16--p95 true-3D refits.  A fully consolidated result must refit
+all gravity models on the same mass-extended baryonic ensemble.

@@ -1,0 +1,5 @@
+quantity,value
+mass_scale_low,0.7
+mass_scale_high,1.1
+radial_velocity_scaling,sqrt(M_b/M_ref)
+purpose,diagnostic_baryonic_band_only_no_gravity_model_refit
