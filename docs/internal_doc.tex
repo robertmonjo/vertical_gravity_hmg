@@ -937,3 +937,50 @@ This is not yet the final model-uncertainty propagation: the plotted gravity
 model bands and $\chi^2_\nu$ values still correspond to the previous
 McGaugh/Imig p16--p95 true-3D refits.  A fully consolidated result must refit
 all gravity models on the same mass-extended baryonic ensemble.
+
+\subsection{Full refit on the quadrature baryonic family}
+
+The full refit has now been implemented in
+\texttt{scripts/build\_fig3b\_mc20\_quadrature\_models.py}.  The script takes
+the radial quadrature envelope described above, samples twenty equally spaced
+radial targets between the lower and upper limits, reconstructs a regularised
+three-dimensional density for each target using the Imig stellar vertical
+closure, and then refits all gravity models on the same 152 radial plus 44
+vertical primary constraints.  The corresponding rendering script is
+\texttt{scripts/make\_fig3b\_mc20\_quadrature\_envelope.py}, which writes
+\texttt{figures/fig3b\_mc20\_quadrature\_refit.png}.
+
+This is the first calculation in which the baryonic band displayed in the
+radial panel and the model-refit ensemble are generated from the same
+quadrature family.  It is therefore statistically more self-consistent than
+the earlier visual-only mass-envelope diagnostic.  The price is that forcing
+the low outer radial baryonic branch into a coherent three-dimensional density
+while retaining the vertical constraints worsens several fits.  The current
+reduced chi-square intervals are:
+\[
+\begin{array}{l|cccc}
+\hline
+{\rm model} & p16 & p50 & p84 & p95\\
+\hline
+{\rm QUMOND\ simple\ 3D} & 5.43 & 5.81 & 7.20 & 8.08\\
+{\rm QUMOND\ standard\ 3D} & 33.72 & 43.23 & 54.19 & 58.08\\
+{\rm STVG} & 6.34 & 7.92 & 9.78 & 10.43\\
+{\rm CDM\ NFW} & 3.10 & 3.14 & 3.27 & 3.34\\
+{\rm CDM\ Einasto} & 3.14 & 3.18 & 3.31 & 3.37\\
+{\rm HMG\ anis.}\ s_R,s_z>1 & 3.46 & 3.76 & 4.09 & 4.20\\
+\hline
+\end{array}
+\]
+For HMG the corresponding fitted parameter intervals are
+\[
+s_R=2.30^{+0.16}_{-0.14},\qquad
+s_z=2.12^{+0.38}_{-0.26}
+\]
+when the quoted errors are read as the p16--p84 interval about the median.
+
+The interpretation is that CDM remains the least sensitive family to this
+particular baryonic uncertainty, while HMG remains competitive but is degraded
+relative to the pure McGaugh/Imig p16--p95 calculation.  The result should be
+treated as a conservative baryonic-systematics propagation rather than a final
+posterior, because the radial density inversion is regularised and the
+multi-author branch family is still incomplete.
