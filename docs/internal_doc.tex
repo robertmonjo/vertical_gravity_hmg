@@ -816,3 +816,65 @@ inner-disc structure but is not yet a gravitational mass model.
 \end{itemize}
 
 \end{document}
+\subsection{Toward a rigorous multi-author baryonic envelope}
+
+The user correctly objected that an ``hybrid'' baryonic curve cannot be an
+arbitrary visual compromise.  The working criterion is now stricter:
+the baryonic envelope must be defined by a documented family of admissible
+author/model branches.  A branch is admissible only if its baryonic meaning is
+traceable, its dark-halo contribution is excluded, and its radial curve can be
+propagated through a coherent three-dimensional density before entering the
+gravity-model fits.
+
+This implies that the current McGaugh/Imig calculation should not be described
+as a literal McGaugh baryonic curve over the full radial range.  The underlying
+script uses McGaugh's tabulated projected components in the inner Galaxy but
+blends back to the Wang/Lian three-dimensional baseline outside the transition
+region.  Numerically this produces a Newtonian baryonic curve that agrees
+reasonably with the old adopted Fig.~3 baseline below $\sim 30\,{\rm kpc}$,
+but is too high at larger radii.  For example,
+\[
+\begin{array}{c|ccc}
+R\,[{\rm kpc}] & v_{N,{\rm old}} & v_{N,{\rm McGaugh+Imig}} &
+v_{N,{\rm radcal,min}}\\
+\hline
+40 & 78.70 & 91.64 & 89.90\\
+50 & 67.52 & 81.37 & 79.80\\
+100 & 47.21 & 56.31 & 55.32
+\end{array}
+\]
+in ${\rm km\,s^{-1}}$.  The attempted radial-calibrated true-3D branch
+\texttt{scripts/build\_fig3b\_mc20\_radialcal\_mcgaugh\_hybrid.py}
+therefore remains a diagnostic, not a publishable envelope: it calibrates the
+stellar radial weights toward the old hybrid curve, but the resulting
+three-dimensional densities still have total baryonic masses
+$M_b\simeq(7.1$--$7.8)\times10^{10}\,M_\odot$, which imposes a high exterior
+monopole.
+
+The next publishable construction should be a multi-author envelope rather
+than a two-branch McGaugh--Wang interpolation.  The current admissible sources
+are:
+\begin{itemize}
+\item McGaugh (2018, 2019): public radial baryonic component velocities and
+surface densities; useful as a RAR-conditioned resolved radial branch.
+\item Imig et al. (2025): population-resolved vertical structure; useful as a
+three-dimensional closure, but not by itself a complete outer radial prior.
+\item Lian/Wang: useful as a low-mass/smooth control branch, but it should not
+dominate the adopted envelope because it is structurally favourable to CDM-like
+halo support.
+\item McMillan/Cautun/Irrgang/Piffl AGAMA models: promising multi-author
+controls, but they should enter only after exact AGAMA evaluation or a
+careful baryon-only reimplementation of each component.  Their dark-halo
+terms must not be included in the baryonic envelope.
+\end{itemize}
+
+A rigorous envelope can then be built as follows.  First, compute a baryonic
+$v_N(R)$ branch for every admissible author/model.  Second, define the lower
+and upper envelope at each radius from the documented branch family, or from
+robust percentiles if enough independent branches are available.  Third,
+generate Monte Carlo radial targets inside that envelope.  Fourth, for each
+target, reconstruct a regularised three-dimensional density using an observed
+vertical closure and a mass prior compatible with the selected author branch.
+Only after this step should the gravity models be refitted.  This procedure is
+hybrid, but not arbitrary: the uncertainty region is source-driven and every
+sample entering the fit has a coherent three-dimensional baryonic density.
