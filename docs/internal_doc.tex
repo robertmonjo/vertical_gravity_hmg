@@ -1026,14 +1026,25 @@ corresponding physically regularised 3D density.
 
 The corresponding figure,
 \texttt{figures/fig3b\_mc32\_stochastic\_refit.png}, displays two uncertainty
-layers for every baryonic/model family:
+layers:
 \begin{itemize}
-\item a very faint $p5$--$p95$ band;
-\item a slightly more visible $p15$--$p84$ core band;
+\item for the baryonic radial target, a very faint $p5$--$p95$ band and a
+slightly more visible $p15$--$p84$ core band;
+\item for each fitted gravity model, a very faint full control envelope
+(\(\min\)--\(\max\), including the deterministic common McGaugh/Imig control
+branch) and a slightly more visible $p15$--$p84$ core band;
 \item a median $p50$ line.
 \end{itemize}
-This convention is used consistently for the baryonic target and for all
-gravity models.
+The outer model envelope must not be read in the same way for all gravity
+families.  For HMG, it deliberately includes the common McGaugh/Imig control
+branch used in the earlier joint Fig.~3, and the plotting script draws the
+HMG envelope edges explicitly so this branch is visible.  For the CDM halo
+families, especially Einasto, the full envelope can become visually broad at
+large radius because the halo parameters are only weakly constrained by the
+model-independent radial data and the vertical data are local.  The safer
+comparison is therefore the median curve and the $p15$--$p84$ core band, while
+the full envelope should be described as a sensitivity envelope rather than a
+posterior credible interval.
 
 The current stochastic-MC reduced chi-square summaries are:
 \[
@@ -1041,19 +1052,19 @@ The current stochastic-MC reduced chi-square summaries are:
 \hline
 {\rm model} & p5 & p15 & p50 & p84 & p95\\
 \hline
-{\rm QUMOND\ simple\ 3D} & 4.30 & 4.45 & 5.77 & 8.09 & 8.69\\
-{\rm QUMOND\ standard\ 3D} & 30.29 & 34.59 & 43.31 & 52.13 & 58.84\\
-{\rm STVG} & 5.16 & 5.60 & 7.51 & 10.72 & 11.98\\
-{\rm CDM\ NFW} & 2.63 & 2.93 & 3.32 & 3.71 & 3.81\\
-{\rm CDM\ Einasto} & 2.64 & 2.90 & 3.21 & 3.62 & 3.85\\
-{\rm HMG\ anis.}\ s_R,s_z>1 & 3.09 & 3.13 & 3.70 & 4.49 & 5.29\\
+{\rm QUMOND\ simple\ 3D} & 4.27 & 4.40 & 5.73 & 8.05 & 8.66\\
+{\rm QUMOND\ standard\ 3D} & 30.32 & 34.62 & 43.22 & 52.13 & 58.83\\
+{\rm STVG} & 5.17 & 5.55 & 7.36 & 10.72 & 11.94\\
+{\rm CDM\ NFW} & 2.58 & 2.86 & 3.30 & 3.70 & 3.81\\
+{\rm CDM\ Einasto} & 2.58 & 2.86 & 3.18 & 3.62 & 3.85\\
+{\rm HMG\ anis.}\ s_R,s_z>1 & 3.01 & 3.13 & 3.69 & 4.45 & 5.26\\
 \hline
 \end{array}
 \]
 For HMG, the stochastic MC gives
 \[
 s_R=2.30^{+0.12}_{-0.10}\quad(p15{\rm --}p84),\qquad
-s_z=2.07^{+0.59}_{-0.30}\quad(p15{\rm --}p84).
+s_z=2.09^{+0.57}_{-0.32}\quad(p15{\rm --}p84).
 \]
 Thus the HMG radial curve remains comparatively rigid under these smooth
 radial baryonic perturbations, but less rigid than in the rejected

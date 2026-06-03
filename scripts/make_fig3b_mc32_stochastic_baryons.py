@@ -49,6 +49,19 @@ def fill_dual(ax, x, outer_low, p15, p84, outer_high, color, outer_alpha, inner_
     ax.fill_between(x, p15, p84, color=color, alpha=inner_alpha, lw=0, zorder=zorder + 0.1)
 
 
+def model_band_alphas(model):
+    if model == "HMG anis. s>1":
+        return 0.175, 0.165
+    if model.startswith("CDM"):
+        return 0.016, 0.075
+    return 0.026, 0.095
+
+
+def draw_hmg_envelope_edges(ax, x, low, high, color):
+    ax.plot(x, low, color=color, lw=1.05, alpha=0.46, zorder=0.25)
+    ax.plot(x, high, color=color, lw=1.05, alpha=0.46, zorder=0.25)
+
+
 def main():
     base.PLOTTED_MODELS = MODELS
     base.STYLES.update(STYLES)
@@ -96,6 +109,7 @@ def main():
     for model in MODELS:
         color, _ls, _lw, _alpha = STYLES[model]
         col = CSV_COLUMN[model]
+        outer_alpha, inner_alpha = model_band_alphas(model)
         fill_dual(
             ax,
             rline,
@@ -104,9 +118,11 @@ def main():
             radial[f"{col}_p84"],
             radial[f"{col}_max"],
             color,
-            outer_alpha=0.030 if model != "HMG anis. s>1" else 0.050,
-            inner_alpha=0.105 if model != "HMG anis. s>1" else 0.13,
+            outer_alpha=outer_alpha,
+            inner_alpha=inner_alpha,
         )
+        if model == "HMG anis. s>1":
+            draw_hmg_envelope_edges(ax, rline, radial[f"{col}_min"], radial[f"{col}_max"], color)
 
     old_path = base.BARYON_CURVE_PATH
     old_show = base.BARYON_SHOW_BASELINE_LEGEND
@@ -169,6 +185,7 @@ def main():
         for model in MODELS:
             color, ls, lw, alpha = STYLES[model]
             col = CSV_COLUMN[model]
+            outer_alpha, inner_alpha = model_band_alphas(model)
             zdense, pmin = dense_curve(zv[order], vertical[f"{col}_min"][order])
             _, p15 = dense_curve(zv[order], vertical[f"{col}_p15"][order])
             _, p50 = dense_curve(zv[order], vertical[f"{col}_p50"][order])
@@ -182,9 +199,17 @@ def main():
                 np.maximum(p15, p84),
                 np.maximum(pmin, pmax),
                 color,
-                outer_alpha=0.030 if model != "HMG anis. s>1" else 0.050,
-                inner_alpha=0.105 if model != "HMG anis. s>1" else 0.13,
+                outer_alpha=outer_alpha,
+                inner_alpha=inner_alpha,
             )
+            if model == "HMG anis. s>1":
+                draw_hmg_envelope_edges(
+                    axp,
+                    zdense,
+                    np.minimum(pmin, pmax),
+                    np.maximum(pmin, pmax),
+                    color,
+                )
             axp.plot(zdense, p50, color=color, linestyle=ls, lw=lw, alpha=alpha)
         axp.set_title(rf"$R={radius:.2f}$", pad=2, fontsize=12.5)
         axp.set_xlim(0, 1.12)
