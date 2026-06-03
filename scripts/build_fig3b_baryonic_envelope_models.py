@@ -30,7 +30,7 @@ from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
 from cylindrical_solver import gradients, interp2, make_grid, solve_axisymmetric
 from make_fig2_radial_extended import collect_radial_fit_constraints
 from reproduce_fig1_fit import halo_v2_phi, vertical_force_from_phi
-from run_comparisons import G, parse_tex_tables
+from run_comparisons import A0_KMS2_PER_KPC, G, nu_mond, parse_tex_tables
 
 
 ROOT = Path(__file__).resolve().parent
@@ -96,6 +96,7 @@ def fit_scenario(
     phi_obs,
     sig_phi,
     sig_z,
+    radial_vn=None,
     hmg_radial_vn=None,
 ):
     rho = scale * rho_base
@@ -104,11 +105,13 @@ def fit_scenario(
     v_n_outer = np.sqrt(G * mass / np.maximum(r_line, 1.0e-30))
     v_n = blend_outer(r_line, v_n_inner, v_n_outer)
     v2_n = v_n * v_n
+    radial_base_v = v_n if radial_vn is None else np.asarray(radial_vn, dtype=float)
+    radial_base_v2 = radial_base_v * radial_base_v
     v2_n_vert = np.interp(rv, r_line, v2_n)
     phi_n_vert = phi_difference(grid, phi_n, rv, zv)
 
     radial = {"R_kpc": r_line, "Newtonian_mcgaugh_imig": v_n}
-    vertical = {"R_kpc": rv, "z_kpc": zv}
+    vertical = {"R_kpc": rv, "z_kpc": zv, "Baryonic_3D": phi_n_vert}
 
     def score(vc_line, phi):
         vc = np.interp(rr, r_line, vc_line)
@@ -119,7 +122,12 @@ def fit_scenario(
         return chi_r, chi_z, chi_r + chi_z
 
     for kind, model in (("simple", "QUMOND simple 3D"), ("standard", "QUMOND standard 3D")):
-        radial[model], vertical[model] = solve_qumond(grid, rho, mass, phi_n, kind, r_line, rv, zv)
+        vc_3d, vertical[model] = solve_qumond(grid, rho, mass, phi_n, kind, r_line, rv, zv)
+        if radial_vn is None:
+            radial[model] = vc_3d
+        else:
+            g_base = radial_base_v2 / np.maximum(r_line, 1.0e-12)
+            radial[model] = np.sqrt(np.maximum(nu_mond(g_base / A0_KMS2_PER_KPC, kind) * radial_base_v2, 0.0))
 
     phi_y_unit = solve_axisymmetric(
         grid,
@@ -134,7 +142,8 @@ def fit_scenario(
     phi_y_vert = phi_difference(grid, phi_y_unit, rv, zv)
 
     def stvg_curve(alpha):
-        v2_inner = (1.0 + alpha) * np.interp(np.minimum(r_line, 60.0), r_line, v2_n) + alpha * v2_y_inner
+        base_inner = np.interp(np.minimum(r_line, 60.0), r_line, radial_base_v2)
+        v2_inner = (1.0 + alpha) * base_inner + alpha * v2_y_inner
         inner = np.sqrt(np.maximum(v2_inner, 0.0))
         outer = point_stvg_speed(r_line, mass, alpha, MU_STVG)
         return blend_outer(r_line, inner, outer), (1.0 + alpha) * phi_n_vert + alpha * phi_y_vert
@@ -150,7 +159,7 @@ def fit_scenario(
             theta,
         )
         _, phi_h = halo_v2_phi(rot, vert, model, theta)
-        return np.sqrt(np.maximum(v2_n + v2_h, 0.0)), phi_n_vert + phi_h
+        return np.sqrt(np.maximum(radial_base_v2 + v2_h, 0.0)), phi_n_vert + phi_h
 
     nfw_fit = minimize(
         lambda x: score(*halo_curve("nfw", x))[2],
@@ -167,7 +176,7 @@ def fit_scenario(
     radial["CDM NFW"], vertical["CDM NFW"] = halo_curve("nfw", nfw_fit.x)
     radial["CDM Einasto"], vertical["CDM Einasto"] = halo_curve("einasto", ein_fit.x)
 
-    hmg_radial_v2 = v2_n if hmg_radial_vn is None else np.asarray(hmg_radial_vn, dtype=float) ** 2
+    hmg_radial_v2 = radial_base_v2 if hmg_radial_vn is None else np.asarray(hmg_radial_vn, dtype=float) ** 2
 
     def hmg_curve(log_s):
         s_r, s_z = np.exp(log_s)

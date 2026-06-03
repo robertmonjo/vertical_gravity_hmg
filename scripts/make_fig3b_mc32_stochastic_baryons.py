@@ -20,6 +20,7 @@ from run_comparisons import FIG_DIR, parse_tex_tables
 
 OUT = base.OUT
 CSV_COLUMN = {
+    "Baryonic reconstructed": "Baryonic_reconstructed",
     "QUMOND standard 3D": "QUMOND_standard_3D",
     "QUMOND simple 3D": "QUMOND_simple_3D",
     "STVG": "STVG",
@@ -182,6 +183,26 @@ def main():
         )
         idx = np.where(np.abs(rv - radius) < 1.0e-8)[0]
         order = idx[np.argsort(zv[idx])]
+        bary_col = CSV_COLUMN["Baryonic reconstructed"]
+        if f"{bary_col}_p50" in vertical.dtype.names:
+            zdense, bmin = dense_curve(zv[order], vertical[f"{bary_col}_min"][order])
+            _, b15 = dense_curve(zv[order], vertical[f"{bary_col}_p15"][order])
+            _, b50 = dense_curve(zv[order], vertical[f"{bary_col}_p50"][order])
+            _, b84 = dense_curve(zv[order], vertical[f"{bary_col}_p84"][order])
+            _, bmax = dense_curve(zv[order], vertical[f"{bary_col}_max"][order])
+            fill_dual(
+                axp,
+                zdense,
+                np.minimum(bmin, bmax),
+                np.minimum(b15, b84),
+                np.maximum(b15, b84),
+                np.maximum(bmin, bmax),
+                "#6baed6",
+                outer_alpha=0.055,
+                inner_alpha=0.12,
+                zorder=-0.4,
+            )
+            axp.plot(zdense, b50, color="#6baed6", linestyle="-", lw=3.1, alpha=0.30, zorder=-0.2)
         for model in MODELS:
             color, ls, lw, alpha = STYLES[model]
             col = CSV_COLUMN[model]

@@ -35,6 +35,7 @@ SEED = 20260603
 USE_CACHED_MODEL_DRAWS = False
 KNOT_R = np.array([1.0, 1.6, 2.5, 4.0, 6.5, 10.0, 16.0, 25.0, 40.0, 65.0, 100.0, 160.0, 250.0, 400.0])
 LOGR_CORRELATION_LENGTH = 0.72
+CSV_COLUMN["Baryonic reconstructed"] = "Baryonic_reconstructed"
 
 
 def gp_uniform_knots(rng):
@@ -180,6 +181,7 @@ def append_common_mcgaugh_imig_control(
     bary_draws,
     radial_draws,
     vertical_draws,
+    vertical_bary_draws,
     all_rows,
     draw_rows,
 ):
@@ -200,6 +202,20 @@ def append_common_mcgaugh_imig_control(
     bary = np.interp(r_line, common_radial["R_kpc"], common_radial["Newtonian_mcgaugh_3d"])
     target_draws.append(bary)
     bary_draws.append(bary)
+    vertical_bary_column = None
+    for candidate in ("Newtonian_mcgaugh_3d", "Baryonic_3D"):
+        if candidate in common_vertical:
+            vertical_bary_column = candidate
+            break
+    if vertical_bary_column is not None:
+        vertical_bary_draws.append(
+            np.array([
+                common_vertical[vertical_bary_column][
+                    np.argmin((common_vertical["R_kpc"] - r) ** 2 + (common_vertical["z_kpc"] - z) ** 2)
+                ]
+                for r, z in zip(rv, zv)
+            ])
+        )
     for model in MODELS:
         radial_draws[model].append(np.interp(r_line, common_radial["R_kpc"], common_radial[model]))
         vertical_draws[model].append(
@@ -312,6 +328,7 @@ def main():
     radial_draws = {model: [] for model in MODELS}
     vertical_draws = {model: [] for model in MODELS}
     bary_draws = []
+    vertical_bary_draws = []
     cached_rows = existing_summary_by_scenario(OUT / "fig3b_mc32_stochastic_summary.csv")
     for draw_id, (label, target_v, q_line) in enumerate(targets, start=1):
         scenario = f"mc32_{draw_id:02d}"
@@ -342,6 +359,7 @@ def main():
                 phi_obs,
                 sig_phi,
                 sig_z,
+                radial_vn=target_v,
                 hmg_radial_vn=target_v,
             )
             radial["Baryonic_3D"] = radial.pop("Newtonian_mcgaugh_imig")
@@ -349,6 +367,7 @@ def main():
             write_table(vertical_path, vertical)
         target_draws.append(target_v)
         bary_draws.append(radial["Baryonic_3D"])
+        vertical_bary_draws.append(vertical["Baryonic_3D"])
         for model in MODELS:
             radial_draws[model].append(radial[model])
             vertical_draws[model].append(vertical[model])
@@ -375,6 +394,7 @@ def main():
         bary_draws,
         radial_draws,
         vertical_draws,
+        vertical_bary_draws,
         all_rows,
         draw_rows,
     )
@@ -384,6 +404,7 @@ def main():
     bary_draws = np.asarray(bary_draws)
     radial_draws = {key: np.asarray(value) for key, value in radial_draws.items()}
     vertical_draws = {key: np.asarray(value) for key, value in vertical_draws.items()}
+    vertical_bary_draws = np.asarray(vertical_bary_draws)
 
     target_values = {"Baryonic target": target_draws}
     write_percentiles(OUT / "fig3b_mc32_stochastic_target_percentiles.csv", {"R_kpc": r_line}, target_values)
@@ -394,12 +415,14 @@ def main():
     append_minmax(radial_path, bary_draws)
     append_value_minmax(radial_path, radial_values)
     vertical_path = OUT / "fig3b_mc32_stochastic_vertical_percentiles.csv"
+    vertical_values = {"Baryonic reconstructed": vertical_bary_draws}
+    vertical_values.update(vertical_draws)
     write_percentiles(
         vertical_path,
         {"R_kpc": rv, "z_kpc": zv},
-        vertical_draws,
+        vertical_values,
     )
-    append_value_minmax(vertical_path, vertical_draws)
+    append_value_minmax(vertical_path, vertical_values)
 
     with (OUT / "fig3b_mc32_stochastic_summary.csv").open("w", encoding="utf-8") as handle:
         handle.write("scenario,rho_scale,baryonic_mass_Msun,model,k,N_primary,chi2_radial,chi2_vertical,chi2_total,chi2_nu,parameters\n")
