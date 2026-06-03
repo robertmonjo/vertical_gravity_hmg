@@ -69,14 +69,13 @@ def generate_targets(r_line, low, high):
     mid_q = np.full_like(r_line, 0.5)
     knot_logr = np.log(KNOT_R)
     line_logr = np.log(r_line)
-    old_q_knots = np.interp(knot_logr, line_logr, old_q)
     rng = np.random.default_rng(SEED)
 
     draws = []
     draws.append(("old_fig3_branch", old_q))
     draws.append(("mid_envelope", mid_q))
     for idx in range(N_DRAWS - 2):
-        z_knots = logit(old_q_knots) + smooth_random_knots(rng, len(KNOT_R))
+        z_knots = smooth_random_knots(rng, len(KNOT_R))
         q_knots = sigmoid(z_knots)
         q_line = PchipInterpolator(knot_logr, q_knots, extrapolate=True)(line_logr)
         q_line = np.clip(q_line, 0.02, 0.98)

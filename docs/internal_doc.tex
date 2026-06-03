@@ -999,11 +999,15 @@ The equally spaced low--high quadrature scan was replaced by a more realistic
 stochastic radial Monte Carlo in
 \texttt{scripts/build\_fig3b\_mc32\_stochastic\_baryons.py}.  The motivation
 is that baryonic modelling errors should not normally have the same sign at
-all radii.  The new draw model samples smooth random fields in $\log R$ inside
-the quadrature envelope.  A realization can therefore be high in the inner
-disc and low in the outskirts, or vice versa, while remaining radially
-correlated and physically smooth.  The old Fig.~3 baryonic branch and the
-mid-envelope branch are included explicitly as control draws.
+all radii.  The accepted version samples smooth random fields in $\log R$
+inside the quadrature envelope with a neutral mean at the middle of the
+allowed band.  A realization can therefore be high in the inner disc and low
+in the outskirts, or vice versa, while remaining radially correlated and
+physically smooth.  The old Fig.~3 baryonic branch and the mid-envelope branch
+are included explicitly as control draws, but the random ensemble is not
+centred on the old branch.  An earlier diagnostic version that centred the
+random field on the old Fig.~3 branch was rejected because it biased the
+ensemble toward one control curve.
 
 The corresponding figure,
 \texttt{figures/fig3b\_mc32\_stochastic\_refit.png}, displays two uncertainty
@@ -1022,19 +1026,19 @@ The current stochastic-MC reduced chi-square summaries are:
 \hline
 {\rm model} & p5 & p15 & p50 & p84 & p95\\
 \hline
-{\rm QUMOND\ simple\ 3D} & 4.95 & 5.15 & 5.57 & 5.96 & 6.12\\
-{\rm QUMOND\ standard\ 3D} & 38.87 & 39.78 & 42.02 & 43.67 & 44.37\\
-{\rm STVG} & 6.20 & 6.67 & 7.47 & 8.04 & 8.18\\
-{\rm CDM\ NFW} & 3.93 & 4.07 & 4.20 & 4.33 & 4.40\\
-{\rm CDM\ Einasto} & 3.93 & 4.10 & 4.24 & 4.36 & 4.42\\
-{\rm HMG\ anis.}\ s_R,s_z>1 & 3.60 & 3.69 & 3.92 & 4.21 & 4.29\\
+{\rm QUMOND\ simple\ 3D} & 4.80 & 5.11 & 5.63 & 6.24 & 6.48\\
+{\rm QUMOND\ standard\ 3D} & 39.11 & 40.74 & 43.52 & 46.83 & 47.40\\
+{\rm STVG} & 6.47 & 7.10 & 8.03 & 8.87 & 9.22\\
+{\rm CDM\ NFW} & 2.97 & 3.04 & 3.17 & 3.29 & 3.44\\
+{\rm CDM\ Einasto} & 2.98 & 3.08 & 3.18 & 3.35 & 3.48\\
+{\rm HMG\ anis.}\ s_R,s_z>1 & 3.36 & 3.48 & 3.75 & 4.09 & 4.23\\
 \hline
 \end{array}
 \]
 For HMG, the stochastic MC gives
 \[
-s_R=2.30^{+0.02}_{-0.03}\quad(p15{\rm --}p84),\qquad
-s_z=1.71^{+0.06}_{-0.06}\quad(p15{\rm --}p84).
+s_R=2.29^{+0.04}_{-0.04}\quad(p15{\rm --}p84),\qquad
+s_z=2.09^{+0.11}_{-0.11}\quad(p15{\rm --}p84).
 \]
 Thus the HMG radial curve remains comparatively rigid under these smooth
 radial baryonic perturbations.  The broader response is mostly in the
