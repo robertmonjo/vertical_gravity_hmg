@@ -38,11 +38,11 @@ evaluated against the same $N=196$ radial--vertical data vector and the same
 vertical uncertainty prescription. The baryonic uncertainty is summarized by
 the $p_{16}$--$p_{84}$ interval of smooth stochastic realizations constrained
 by documented Milky Way baryonic reconstructions. CDM Einasto gives the best
-median reduced chi-square, $\chi_\nu^2=2.21$, while the physical anisotropic
-HMG branch with $s_R,s_z>1$ gives $\chi_\nu^2=2.51$ and remains competitive
-with CDM NFW, $\chi_\nu^2=2.52$. QUMOND Standard and STVG are substantially
-less successful under the adopted common baseline. These results do not yet
-constitute a covariant disc test of HMG; they identify the specific
+median reduced chi-square, $\chi_\nu^2=2.21$, while the HMG with a common
+neighbourhood scale $s_R=s_z\equiv s>1$ gives $\chi_\nu^2=2.71$ and remains
+competitive with CDM NFW, $\chi_\nu^2=2.52$. QUMOND Standard and STVG are
+substantially less successful under the adopted common baseline. These results
+do not yet constitute a covariant disc test of HMG; they identify the specific
 radial--vertical anisotropic closure that must be derived from a complete
 axisymmetric HMG potential.
 \end{abstract}
@@ -184,16 +184,23 @@ McMillan prescription can ultimately be tested against more structured
 three-dimensional reconstructions \citep{Johannesson2018GALGAS}.
 
 Accordingly, the displayed comparison uses a common baryonic family rather
-than a single fixed baryonic curve. The radial Newtonian speed $v_N(R)$ is
-sampled with smooth stochastic realizations inside an envelope bounded by
-documented baryonic reconstructions. The lower envelope is anchored by the
-resolved McGaugh baryonic branch, which preserves the non-monotonic
-inner-Galaxy structure, while the upper and intermediate branches include
-mass-normalized three-dimensional reconstructions based on the Lian/Wang and
-Imig density families. The stochastic draws are correlated in $\log R$ so
-that the baryonic error need not have the same sign at every radius. The
-figure reports the $p_{16}$--$p_{84}$ interval, the usual one-sigma
-percentile convention for a nearly Gaussian distribution.
+than a single fixed baryonic curve. A baryonic branch is admitted into this
+family only when its physical content is explicit: it must represent a
+Newtonian baryonic radial contribution, a coherent three-dimensional
+baryonic density, or a quoted baryonic mass normalization. The radial
+Newtonian speed $v_N(R)$ is then sampled with smooth stochastic
+realizations inside the source-driven envelope spanned by those admissible
+branches. The lower envelope is anchored by the resolved McGaugh baryonic
+branch, which preserves the non-monotonic inner-Galaxy structure, while the
+upper and intermediate branches include mass-normalized
+three-dimensional reconstructions based on the Lian/Wang and Imig density
+families. A radially tapered mass-normalization term is included where the
+outer monopole becomes relevant, avoiding an artificial inner-disc
+inflation of the uncertainty. The stochastic draws are correlated in
+$\log R$ so that the baryonic error is smooth, but they are not forced to
+have the same sign at every radius. This makes the ensemble a controlled
+sensitivity analysis to baryonic systematics, not a hand-selected favourable
+curve.
 
 For every realization, all gravity models use the same radial $v_N(R)$
 target. The vertical predictions use the corresponding three-dimensional
@@ -502,7 +509,21 @@ QUMOND has $k=0$ once the interpolating function, $a_0$, and baryonic
 realization are fixed. STVG has $k=1$, CDM NFW has $k=2$, CDM Einasto has
 $k=3$, and the displayed HMG branch has $k=2$. The reported model
 uncertainties are the $p_{16}$, $p_{50}$, and $p_{84}$ percentiles over the
-common baryonic Monte Carlo family.
+common baryonic Monte Carlo family. These percentiles quantify sensitivity to
+the adopted baryonic uncertainty ensemble; they are not posterior credible
+intervals for the gravity parameters.
+
+The HMG result displayed in Fig.~\ref{fig:summary} and reported as the
+primary entry in Table~\ref{tab:extendedmodels} adopts a common neighbourhood
+scale,
+\begin{equation}
+ s_R=s_z\equiv s>1.
+\end{equation}
+The radial and vertical acceleration prescriptions are otherwise unchanged,
+and $s$ is fitted simultaneously to the same $N=196$ vector. This
+one-parameter closure has $k=1$. As a sensitivity extension, a two-parameter
+fit with independent $s_R$ and $s_z$ is also performed realization by
+realization on the same 36 matched stochastic baryonic reconstructions.
 
 \section{Results}
 
@@ -512,38 +533,61 @@ The joint radial--vertical comparison favours models that can provide radial
 support without over-predicting the local vertical potential
 (Fig.~\ref{fig:summary}). With the same 196-point primary vector and the same
 baryonic Monte Carlo family, CDM Einasto gives the lowest median statistic,
-$\chi_\nu^2=2.21^{+0.30}_{-0.19}$, followed by HMG
-($2.51^{+0.64}_{-0.12}$) and CDM NFW
+$\chi_\nu^2=2.21^{+0.30}_{-0.19}$, followed by HMG with $s_R=s_z\equiv s$
+($2.71^{+0.58}_{-0.27}$) and CDM NFW
 ($2.52^{+0.55}_{-0.23}$). The QUMOND Standard branch is strongly disfavoured
 ($32.15^{+7.63}_{-6.05}$), while QUMOND Simple performs better but still
 does not reach the CDM/HMG level ($4.08^{+1.01}_{-0.75}$). STVG gives
 $6.11^{+3.35}_{-1.98}$ after a common-baryon refit of $\alpha$ with fixed
 $\mu$.
 
+The primary common-scale HMG fit on 36 matched stochastic baryonic
+realizations yields
+\begin{equation}
+ s=2.414^{+0.133}_{-0.093},\qquad
+ \chi_{\nu}^2=2.707^{+0.575}_{-0.274},
+\end{equation}
+where the intervals are the $p_{16}$--$p_{84}$ variation across the 36
+matched baryonic realizations. As a sensitivity extension, relaxing to
+independent $s_R$ and $s_z$ gives a median $\chi_\nu^2=2.572$ with
+$s_R=2.419^{+0.127}_{-0.097}$ and $s_z=2.091^{+0.567}_{-0.316}$; the
+overlapping uncertainty intervals already suggest one parameter suffices. The
+paired increase in the unreduced statistic from imposing a common scale is
+$\Delta\chi^2=7.14$ at the median, with 15 of 36 realizations satisfying
+$\Delta\chi^2<3.84$. At the median realization
+$\Delta{\rm AIC}=\Delta\chi^2-2\simeq5.1$ moderately favours two scales,
+whereas $\Delta{\rm BIC}=\Delta\chi^2-\ln 196\simeq1.9$ gives only weak
+evidence once the stronger complexity penalty is applied.
+
 \begin{figure*}
  \centering
- \includegraphics[width=\textwidth]{figures/fig2_common_baryon_radial_vertical.png}
+ \includegraphics[width=\textwidth]{figures/fig2c_common_baryon_radial_vertical.png}
  \caption{Common-baryon radial--vertical comparison. The upper panel shows
  the 152 model-independent radial constraints used in the likelihood,
  together with model-dependent halo summaries displayed only for context.
  The pale-blue band is the $p_{16}$--$p_{84}$ Monte Carlo interval of the
  adopted Newtonian baryonic translation. The lower panels show the 44
  Wang et al. vertical-potential measurements. The same $p_{16}$--$p_{84}$
- baryonic family is propagated through all displayed models. Legend values
- are the median reduced chi-squares over the baryonic realizations,
- evaluated on the same $N=196$ radial--vertical vector.}
+ baryonic family is propagated through all displayed models. The HMG curve corresponds to the primary common-scale closure
+ $s_R=s_z\equiv s>1$. Legend values are the median reduced chi-squares over
+ the baryonic realizations, evaluated on the same $N=196$ radial--vertical
+ vector.}
  \label{fig:summary}
 \end{figure*}
 
 \begin{table*}
 \centering
 \caption{Model parameters and reduced chi-squares for the common-baryon
-Monte Carlo comparison shown in Fig.~\ref{fig:summary}. Values are
+Monte Carlo comparison shown in Fig.~\ref{fig:summary}, plus the nested
+common-scale HMG restriction. Values are
 $p_{50}$ with $p_{16}$--$p_{84}$ intervals over the baryonic realizations.
 QUMOND has no fitted parameter once $a_0$, $\nu(y)$, and the baryonic
 realization are specified. Logarithmic halo parameters are
 $\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
-$\log_{10}(r_s/{\rm kpc})$.}
+$\log_{10}(r_s/{\rm kpc})$. The first HMG row (common scale, $k=1$) is the
+primary result and is the model curve plotted in Fig.~\ref{fig:summary}; the
+second HMG row relaxes to independent $s_R$ and $s_z$ ($k=2$) and serves as
+a sensitivity extension not separately plotted.}
 \label{tab:extendedmodels}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
@@ -555,7 +599,8 @@ QUMOND Simple & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $4.08^{+1.01}_{
 STVG & $\alpha=4.54^{+0.41}_{-0.39}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $6.11^{+3.35}_{-1.98}$\\
 CDM NFW & $\log\rho=-0.499^{+0.013}_{-0.021}$; $\log r_s=1.326^{+0.123}_{-0.125}$ & $2.52^{+0.55}_{-0.23}$\\
 CDM Einasto & $\log\rho=-0.447^{+0.017}_{-0.020}$; $\log r_s=1.008^{+0.039}_{-0.032}$; $\alpha=0.666^{+0.229}_{-0.163}$ & $2.21^{+0.30}_{-0.19}$\\
-HMG total/spatial $s_R,s_z>1$ & $s_R=2.419^{+0.127}_{-0.097}$; $s_z=2.091^{+0.567}_{-0.316}$ & $2.51^{+0.64}_{-0.12}$\\
+HMG $s_R=s_z\equiv s>1$ (This Work) & $s=2.414^{+0.133}_{-0.093}$ & $2.71^{+0.58}_{-0.27}$\\
+HMG $s_R,s_z>1$ (This Work, sensitivity) & $s_R=2.419^{+0.127}_{-0.097}$; $s_z=2.091^{+0.567}_{-0.316}$ & $2.51^{+0.64}_{-0.12}$\\
 \hline
 \end{tabular}
 }
@@ -605,16 +650,41 @@ observed circular speed and the phase-space-spiral potential select the
 total and spatial branches used here, and must verify the global
 integrability of the resulting acceleration field.
 
+The common-scale test sharpens this interpretation. HMG already contains a
+structural radial--vertical distinction before any anisotropy is introduced
+in $s$: the rotation curve is tied to the total effective centripetal
+acceleration, whereas the vertical potential is evaluated from the spatial
+projected acceleration. Setting $s_R=s_z$ therefore does not make the HMG
+prediction isotropic in the same sense as a local algebraic interpolation
+law; it only removes an additional anisotropy in the environmental
+neighbourhood scale. The fitted value $s\simeq2.4$ is stable and close to
+the radial scale of the unrestricted model, showing that a single
+environmental neighbourhood can reproduce the overall radial--vertical data
+at a competitive level. This supports the possibility that the
+total--spatial split already accounts for much of the observed decoupling.
+On the other hand, the Milky Way disc is strongly flattened, and a local
+neighbourhood parameter could plausibly respond differently to in-plane and
+out-of-plane mass distributions. The paired likelihood generally improves
+when $s_z$ is allowed to depart from $s_R$, but this preference is not
+uniform across baryonic realizations. It should therefore be interpreted as
+moderate evidence for an additional anisotropic environmental closure, not
+as a detection of fundamental spatial anisotropy.
+
 Second, baryonic modelling remains a leading systematic. McGaugh's
 terminal-velocity inversion preserves resolved inner-Galaxy radial
 substructure and tends to make MOND-like radial predictions more favourable.
 The Lian/Wang broken-exponential disc is smoother and less massive in the
 inner Galaxy, leaving more radial support to a dark halo and therefore
-structurally favouring CDM. Our Monte Carlo family makes this dependence
-explicit by propagating a common baryonic interval through all displayed
-models. The remaining uncertainty is not only the normalization of the
-stellar mass but also the three-dimensional distribution of disc, bar, and
-gas components.
+structurally favouring CDM. The adopted envelope is therefore not a claim that
+one of these branches is the true Milky Way baryonic field; it is a
+transparent way to propagate the range of currently defensible baryonic
+translations through the same likelihood. The remaining uncertainty is not
+only the normalization of the stellar mass but also the three-dimensional
+distribution of disc, bar, and gas components. A complete hierarchical
+inference would require posterior samples, covariance information, and
+selection functions for the baryonic reconstructions themselves; the present
+analysis instead reports the more limited, but fully reproducible, response
+of each gravity model to a documented common baryonic ensemble.
 
 Third, the outer-halo points shown in the upper panel are not used in the
 likelihood. They are valuable dynamical constraints, but their published
@@ -643,15 +713,21 @@ all displayed models and report the $p_{16}$--$p_{84}$ interval as the
 one-sigma baryonic uncertainty.
 \item On this common vector, CDM Einasto gives
 $\chi_\nu^2=2.21^{+0.30}_{-0.19}$, CDM NFW gives
-$2.52^{+0.55}_{-0.23}$, and the physical anisotropic HMG branch gives
-$2.51^{+0.64}_{-0.12}$.
+$2.52^{+0.55}_{-0.23}$, and HMG with common scale $s_R=s_z\equiv s>1$
+gives $2.71^{+0.58}_{-0.27}$.
 \item QUMOND Standard and STVG are disfavoured relative to CDM/HMG under the
 same data and baryonic assumptions, with median
 $\chi_\nu^2=32.15$ and $6.11$, respectively.
 \item The HMG result is a serious phenomenological target for theory
 development, not yet a final covariant disc prediction. A complete
 axisymmetric HMG potential must derive the radial and vertical branches
-used here and test their global consistency.
+used here and test their global consistency. The primary one-parameter fit
+$s_R=s_z\equiv s$ gives $s=2.414^{+0.133}_{-0.093}$ and
+$\chi_\nu^2=2.707^{+0.575}_{-0.274}$. As a sensitivity extension, relaxing
+to independent $s_R$ and $s_z$ gives $\chi_\nu^2=2.572$; the median
+$\Delta{\rm AIC}\simeq5.1$ moderately favours two scales but
+$\Delta{\rm BIC}\simeq1.9$ provides only weak evidence once the stronger
+complexity penalty is applied.
 \end{enumerate}
 
 \appendix
@@ -753,8 +829,15 @@ model statistics used for Fig.~\ref{fig:summary} are stored in
 radial--vertical comparison is rendered by
 \texttt{scripts/make\_fig2\_common\_baryon\_radial\_vertical.py}; the model
 refits are generated by
-\texttt{scripts/build\_fig3b\_mc32\_stochastic\_baryons.py}. Public McGaugh
-model files are available at \url{https://astroweb.case.edu/ssm/models/}.
+\texttt{scripts/build\_fig3b\_mc32\_stochastic\_baryons.py}. The nested
+$s_R=s_z$ HMG calculation is generated by
+\texttt{scripts/fit\_hmg\_common\_s\_mc32.py}, with its realization-level and
+summary results stored in
+\texttt{data/hmg\_common\_s\_mc32\_fit\_detail.csv} and
+\texttt{data/hmg\_common\_s\_mc32\_fit\_summary.csv}. The ordered
+reproduction workflow and the role of each supporting module are documented
+in \texttt{scripts/README.md}. Public McGaugh model files are available at
+\url{https://astroweb.case.edu/ssm/models/}.
 
 \bibliographystyle{mnras}
 \bibliography{references}
