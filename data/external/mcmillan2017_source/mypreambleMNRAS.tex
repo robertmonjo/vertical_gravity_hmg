@@ -1,0 +1,96 @@
+
+\usepackage{multirow}
+\arraycolsep=2pt
+
+\renewcommand{\[}{\begin{equation}}
+\renewcommand{\]}{\end{equation}}
+\def\p{\partial}
+
+% Bold face Greek letters
+%
+\font\gkvecten=cmmib10
+\font\gkvecseven=cmmib7
+\let\boldgrk=\gkvecten
+\let\boldgrksc=\gkvecseven
+
+\def\gkthing#1{{\mathchoice%
+	{\hbox{{\boldgrk\char#1}}}
+	{\hbox{{\boldgrk\char#1}}}
+	{\hbox{{\boldgrksc\char#1}}}
+	{\hbox{{\boldgrksc\char#1}}}}}
+
+\def\valpha{\gkthing{11}}
+\def\vbeta{\gkthing{12}}
+\def\vgamma{\gkthing{13}}
+\def\vdelta{\gkthing{14}}
+\def\vepsilon{\gkthing{15}}
+\def\vzeta{\gkthing{16}}
+\def\veta{\gkthing{17}}
+\def\vtheta{\gkthing{18}}
+\def\viotaeta{\gkthing{19}}
+\def\vkappa{\gkthing{20}}
+\def\vlambda{\gkthing{21}}
+\def\vmu{\gkthing{22}}
+\def\vnu{\gkthing{23}}
+\def\vxi{\gkthing{24}}
+\def\vpi{\gkthing{25}}
+\def\vrho{\gkthing{26}}
+\def\vsigma{\gkthing{27}}
+\def\vtau{\gkthing{28}}
+\def\vupsilon{\gkthing{29}}
+\def\vphi{\gkthing{30}}
+\def\vchi{\gkthing{31}}
+\def\vpsi{\gkthing{32}}
+\def\vomega{\gkthing{33}}
+{\newif\ifnotend
+\notendtrue
+\def\veclist{ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.}
+\def\top#1#2.{#1}
+\def\tail#1#2.{#2.}
+\loop\expandafter\xdef\csname v\expandafter\top\veclist\endcsname%
+{{\noexpand\bf\expandafter\top\veclist}}
+\edef\veclist{\expandafter\tail\veclist}
+\if\veclist.\notendfalse\fi\ifnotend\repeat}
+\def\d{{\rm d}}
+\def\kB{k_{\rm B}}
+
+\def\df{\textsc{df}}
+\def\bolth{\mbox{\boldmath$\theta$}}
+\def\bolOm{\mbox{\boldmath$\Omega$}}
+\def\bolmu{\mbox{\boldmath$\mu$}}
+\def\LCDM{$\Lambda$CDM}
+\def\LOSI{\mathrm{LOSI}}
+\def\like{\mathcal{L}}
+\def\sel{\mathrm{S}}
+\def\Gyr{\,\mathrm{Gyr}}
+\def\Myr{\,\mathrm{Myr}}
+\def\kpc{\,\mathrm{kpc}}
+\def\Mpc{\,\mathrm{Mpc}}
+\def\mix{\mathrm{mix}}
+\def\res{\mathrm{res}}
+\def\cut{\mathrm{cut}}
+\def\const{\mathrm{const}}
+\def\kms{\,\mathrm{km\,s}^{-1}}
+\def\masyr{\,\mathrm{mas\,yr}^{-1}}
+\def\mas{\,\mathrm{mas}}
+\def\Gevdens{\,\mathrm{GeV\,cm}^{-3}}
+\def\msun{\,{\rm M}_\odot}
+\def\bolJ{\mbox{\boldmath{$J$}}}
+\def\bolx{\mbox{\boldmath{$x$}}}
+\def\bolv{\mbox{\boldmath{$v$}}}
+\def\vsol{\mbox{\boldmath{$v_\odot$}}}
+\def\vsfr{\mbox{\boldmath{$v_{\rm SFR}$}}}
+\def\alphaFe{[\alpha/\mathrm{Fe}]}
+%\def\vlos{\mbox{$v_{\rm los}$}}
+\def\vlos{{v_\parallel}}
+\def\norm{A}
+\def\rh{r_\mathrm{h}}
+%\def\bolv{\mathbf{v}}
+%\def\bolx{\mathbf{x}}
+\def\pc{\,\mathrm{pc}}
+\def\d{\mathrm{d}}\def\e{\mathrm{e}}
+\def\Rc{R_\mathrm{c}}
+\def\fracj#1#2{{\textstyle{#1\over#2}}}
+%\def\vsol{\mathbf{v_\odot}}
+\def\HI{H\,\textsc{i}}
+\def\Gaia{{\it Gaia}}

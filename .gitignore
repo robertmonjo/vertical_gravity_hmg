@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.toc
+*.lot
+*.lof
+tmp/
+outputs/*.npy
+data/external/Agama/

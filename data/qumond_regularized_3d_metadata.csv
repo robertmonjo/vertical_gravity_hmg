@@ -1,0 +1,8 @@
+quantity,value
+baryonic_mass_Msun,6.9937442e+10
+rms_vN_kms,10.061124
+solar_weight,0.59011415
+minimum_weight,0.59011415
+maximum_weight,4
+sigma_target_kms,3
+smooth_strength,3
