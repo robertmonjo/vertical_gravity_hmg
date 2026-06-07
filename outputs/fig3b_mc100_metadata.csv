@@ -1,0 +1,11 @@
+quantity,value
+draws,100
+core_draws_inside_statistical_band,68
+wide_draws_inside_total_envelope,32
+wide_equally_spaced_draws_inside_total_envelope,20
+wide_random_draws_inside_total_envelope,12
+seed,20260601
+method,cached_branch_interpolation_not_100_new_poisson_solves
+branches,Wang_Lian_low,p16,p50,p84,p95_estimated
+p95_estimation_factor_from_p50_to_p84,1.32352941
+all_baryonic_mc_curves_inside_absolute_minmax,True

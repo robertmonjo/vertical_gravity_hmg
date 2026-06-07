@@ -1,0 +1,17 @@
+quantity,value
+n_draws_mc100,100
+n_draws_mc32,36
+seed,20260603
+logR_correlation_length,0.72
+delta_p16_median_abs_kms,0.432117384
+delta_p16_p95_abs_kms,1.18844267
+delta_p16_max_abs_kms,1.32410585
+delta_p16_max_abs_R_kpc,5.7928901
+delta_p50_median_abs_kms,0.152261894
+delta_p50_p95_abs_kms,0.757152861
+delta_p50_max_abs_kms,1.55743591
+delta_p50_max_abs_R_kpc,53.387052
+delta_p84_median_abs_kms,0.359477032
+delta_p84_p95_abs_kms,0.806697931
+delta_p84_max_abs_kms,1.04667888
+delta_p84_max_abs_R_kpc,213.77585

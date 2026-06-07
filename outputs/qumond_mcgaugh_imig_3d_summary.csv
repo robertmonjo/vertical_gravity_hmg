@@ -1,0 +1,4 @@
+branch,N_radial,N_vertical,chi2_radial,chi2_vertical,chi2_total,chi2_nu_diagnostic
+simple,152,44,368.43413,457.57596,826.01009,4.2143372
+standard,152,44,7063.287,66.197163,7129.4842,36.374919
+rar,152,44,632.8971,392.46986,1025.367,5.2314641

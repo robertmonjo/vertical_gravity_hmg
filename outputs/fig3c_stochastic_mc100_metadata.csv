@@ -1,0 +1,11 @@
+quantity,value
+draws,100
+seed,20260607
+logR_correlation_length,0.72
+sigma_amp,0.2
+u_knot_low,0.12
+u_knot_high,0.88
+interp_method,linear_no_pchip_overshoot
+copula,centered_GP_knots_clipped_plus_global_amplitude
+baryonic_band,fig2c_weighted_hybrid_baryon_band.csv
+fit_vector,152_radial_plus_44_vertical_model_independent_points

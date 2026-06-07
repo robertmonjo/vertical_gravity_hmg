@@ -1,0 +1,64 @@
+model,label,group,R_kpc,vc_obs,sigma,pred,pull
+constant_s_current,inner current HMG 8 kpc,inner,8,224.19628,8,224.19628,0
+constant_s_current,inner current HMG 10 kpc,inner,10,230.42337,8,230.42337,0
+constant_s_current,inner current HMG 15 kpc,inner,15,229.23283,8,229.23283,0
+constant_s_current,inner current HMG 20 kpc,inner,20,228.55657,8,228.55657,0
+constant_s_current,inner current HMG 25 kpc,inner,25,228.60621,8,228.60621,0
+constant_s_current,halo-star M(<100 kpc),outer,100,161.57527,16.560359,222.55268,3.6821308
+constant_s_current,satellite virial scale,outer,220,151.23842,15.545897,224.19748,4.6931393
+constant_s_current,weak-lensing analogue low,outer,100,190,20,222.55268,1.6276338
+constant_s_current,weak-lensing analogue high,outer,500,190,25,241.41138,2.0564553
+constant_s_refit,inner current HMG 8 kpc,inner,8,224.19628,8,217.75083,-0.80568098
+constant_s_refit,inner current HMG 10 kpc,inner,10,230.42337,8,223.38941,-0.87924544
+constant_s_refit,inner current HMG 15 kpc,inner,15,229.23283,8,221.46157,-0.97140759
+constant_s_refit,inner current HMG 20 kpc,inner,20,228.55657,8,220.45962,-1.0121179
+constant_s_refit,inner current HMG 25 kpc,inner,25,228.60621,8,220.33026,-1.0344943
+constant_s_refit,halo-star M(<100 kpc),outer,100,161.57527,16.560359,214.24538,3.1804935
+constant_s_refit,satellite virial scale,outer,220,151.23842,15.545897,216.51473,4.1989412
+constant_s_refit,weak-lensing analogue low,outer,100,190,20,214.24538,1.2122691
+constant_s_refit,weak-lensing analogue high,outer,500,190,25,237.42285,1.8969141
+constant_epsilon,inner current HMG 8 kpc,inner,8,224.19628,8,188.37188,-4.4780494
+constant_epsilon,inner current HMG 10 kpc,inner,10,230.42337,8,198.47216,-3.9939022
+constant_epsilon,inner current HMG 15 kpc,inner,15,229.23283,8,218.54527,-1.3359452
+constant_epsilon,inner current HMG 20 kpc,inner,20,228.55657,8,240.02283,1.4332824
+constant_epsilon,inner current HMG 25 kpc,inner,25,228.60621,8,258.56802,3.7452256
+constant_epsilon,halo-star M(<100 kpc),outer,100,161.57527,16.560359,166.7412,0.31194564
+constant_epsilon,satellite virial scale,outer,220,151.23842,15.545897,131.81105,-1.2496786
+constant_epsilon,weak-lensing analogue low,outer,100,190,20,166.7412,-1.1629399
+constant_epsilon,weak-lensing analogue high,outer,500,190,25,121.31822,-2.7472713
+fixed_neighbour_radius,inner current HMG 8 kpc,inner,8,224.19628,8,185.16014,-4.8795169
+fixed_neighbour_radius,inner current HMG 10 kpc,inner,10,230.42337,8,196.7751,-4.2060346
+fixed_neighbour_radius,inner current HMG 15 kpc,inner,15,229.23283,8,217.96013,-1.409088
+fixed_neighbour_radius,inner current HMG 20 kpc,inner,20,228.55657,8,240.19908,1.4553139
+fixed_neighbour_radius,inner current HMG 25 kpc,inner,25,228.60621,8,259.33163,3.8406775
+fixed_neighbour_radius,halo-star M(<100 kpc),outer,100,161.57527,16.560359,167.66249,0.36757809
+fixed_neighbour_radius,satellite virial scale,outer,220,151.23842,15.545897,132.26612,-1.2204057
+fixed_neighbour_radius,weak-lensing analogue low,outer,100,190,20,167.66249,-1.1168753
+fixed_neighbour_radius,weak-lensing analogue high,outer,500,190,25,121.38791,-2.7444835
+s_saturated,inner current HMG 8 kpc,inner,8,224.19628,8,224.15244,-0.0054799776
+s_saturated,inner current HMG 10 kpc,inner,10,230.42337,8,230.33025,-0.01163998
+s_saturated,inner current HMG 15 kpc,inner,15,229.23283,8,228.88838,-0.043056777
+s_saturated,inner current HMG 20 kpc,inner,20,228.55657,8,227.71225,-0.10553936
+s_saturated,inner current HMG 25 kpc,inner,25,228.60621,8,226.93643,-0.20872303
+s_saturated,halo-star M(<100 kpc),outer,100,161.57527,16.560359,172.82744,0.67946441
+s_saturated,satellite virial scale,outer,220,151.23842,15.545897,165.6952,0.92994166
+s_saturated,weak-lensing analogue low,outer,100,190,20,172.82744,-0.8586278
+s_saturated,weak-lensing analogue high,outer,500,190,25,221.85994,1.2743977
+s_powerlaw_capped,inner current HMG 8 kpc,inner,8,224.19628,8,221.32999,-0.3582855
+s_powerlaw_capped,inner current HMG 10 kpc,inner,10,230.42337,8,226.53941,-0.48549568
+s_powerlaw_capped,inner current HMG 15 kpc,inner,15,229.23283,8,222.88515,-0.79346059
+s_powerlaw_capped,inner current HMG 20 kpc,inner,20,228.55657,8,219.83888,-1.089711
+s_powerlaw_capped,inner current HMG 25 kpc,inner,25,228.60621,8,217.58668,-1.3774412
+s_powerlaw_capped,halo-star M(<100 kpc),outer,100,161.57527,16.560359,184.87046,1.4066841
+s_powerlaw_capped,satellite virial scale,outer,220,151.23842,15.545897,172.83382,1.3891382
+s_powerlaw_capped,weak-lensing analogue low,outer,100,190,20,184.87046,-0.2564769
+s_powerlaw_capped,weak-lensing analogue high,outer,500,190,25,221.7473,1.2698918
+environment_density,inner current HMG 8 kpc,inner,8,224.19628,8,230.26328,0.75837615
+environment_density,inner current HMG 10 kpc,inner,10,230.42337,8,232.63854,0.27689532
+environment_density,inner current HMG 15 kpc,inner,15,229.23283,8,228.44618,-0.098330809
+environment_density,inner current HMG 20 kpc,inner,20,228.55657,8,225.32227,-0.40428688
+environment_density,inner current HMG 25 kpc,inner,25,228.60621,8,222.68064,-0.74069625
+environment_density,halo-star M(<100 kpc),outer,100,161.57527,16.560359,171.77822,0.61610654
+environment_density,satellite virial scale,outer,220,151.23842,15.545897,171.5899,1.3091224
+environment_density,weak-lensing analogue low,outer,100,190,20,171.77822,-0.91108924
+environment_density,weak-lensing analogue high,outer,500,190,25,223.86751,1.3547003

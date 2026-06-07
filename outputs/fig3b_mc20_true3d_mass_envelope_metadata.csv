@@ -1,0 +1,8 @@
+quantity,value
+mass_scale_low,0.7
+mass_scale_high,1.1
+mass_taper_inner_kpc,20
+mass_taper_outer_kpc,100
+combination,quadrature_author_branch_spread_plus_radially_tapered_total_mass_uncertainty
+radial_velocity_scaling,sqrt(M_b/M_ref)_applied_as_uncertainty_component
+purpose,diagnostic_baryonic_band_only_no_gravity_model_refit

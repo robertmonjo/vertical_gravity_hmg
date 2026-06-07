@@ -1,0 +1,9 @@
+key,value
+imig_population_count,186
+imig_requested_stellar_mass_Msun,5.2703386e+10
+sormani_axisymmetric_phi_samples,96
+grid_dz_kpc,0.0625
+lian2025_over_lian2022_wang2026_local_surface_density_scale,0.71693356
+surface_density_reporting,analytic_where_available
+potential_resolution_caution,run_gas_vertical_resolution_audit_before_physical_use
+branch_C_scope,Sormani_bar_only_not_full_Hunter2024

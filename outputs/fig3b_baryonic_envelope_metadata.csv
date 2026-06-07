@@ -1,0 +1,9 @@
+quantity,value
+statistical_source,McGaugh2018_Mstar_6.16_plusminus_0.31e10_Msun
+statistical_scope,coherent_normalisation_only_initial_audit
+mc_draws,200000
+mc_seed,20260601
+rho_scale_p16,0.9497607065
+rho_scale_p50,0.999776911
+rho_scale_p84,1.049924238
+systematic_envelope,separate_Wang_Lian_Imig_branches_not_included_in_68percent_band
