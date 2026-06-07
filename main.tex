@@ -36,8 +36,7 @@ Milky Way baselines through QUMOND, STVG, CDM, and anisotropic
 hyperconical-modified-gravity (HMG) predictions. All displayed models are
 evaluated against the same $N=196$ radial--vertical data vector and the same
 vertical uncertainty prescription. The baryonic uncertainty is summarized by
-the $p_{16}$--$p_{84}$ interval of smooth stochastic realizations constrained
-by documented Milky Way baryonic reconstructions. CDM Einasto gives the best
+the $p_{16}$--$p_{84}$ interval of smooth stochastic realizations {\color{blue}drawn from five documented Milky Way baryonic families (McGaugh/Imig, Wang/Lian, McMillan, de~Salas, and Barros), with weights reflecting internal consistency with the observed surface density near the solar circle}. CDM Einasto gives the best
 median reduced chi-square, $\chi_\nu^2=2.52$, followed by HMG with
 independent neighbourhood scales $s_R,s_z>1$ ($2.76$) and CDM NFW ($3.15$).
 The nested HMG common-scale restriction $s_R=s_z\equiv s>1$ gives
@@ -79,18 +78,29 @@ Complementary Jeans-based analyses remain less exclusive:
 \citet{LopezCorredoira2025VerticalGaiaDR3} found that spherical haloes,
 MOND-like phenomenology, and even a no-dark-matter Newtonian interpretation
 can remain compatible when tracer-systematic uncertainties are treated
-conservatively.
+conservatively. {\color{blue}The difference between these conclusions and
+those of \citet{Wang2026VerticalGravity} illustrates that the discriminating
+power of vertical-gravity tests depends critically on how baryonic
+uncertainties are propagated and which uncertainty budget is assigned to
+the vertical-potential observable.}
 
 HMG is relevant to this discussion because its correction is geometric
-rather than a universal local interpolation law. A disc galaxy motivates
-asking whether radial and vertical responses can differ. However, an
-anisotropic force prescription is physically admissible only if it derives
-from a common potential or from a complete covariant field solution. Our aim
-is therefore to place HMG, CDM, STVG, and QUMOND on a common
-radial--vertical data vector, propagate a documented baryonic uncertainty
-family through all displayed models, and state precisely what remains to be
-derived before the HMG closure can be promoted from an anisotropic
-phenomenological test to a covariant disc calculation.
+rather than a universal local interpolation law. {\color{blue}In HMG, the
+gravitational enhancement arises from the geometry of a hyperconical
+universe rather than from a local baryonic interpolation; the correction
+depends on the cosmic neighbourhood scale, not on the local density alone.}
+A disc galaxy motivates asking whether radial and vertical responses can
+differ. However, an anisotropic force prescription is physically admissible
+only if it derives from a common potential or from a complete covariant
+field solution. Our aim is therefore to place HMG, CDM, STVG, and QUMOND
+on a common radial--vertical data vector, propagate a documented baryonic
+uncertainty family through all displayed models, and state precisely what
+remains to be derived before the HMG closure can be promoted from an
+anisotropic phenomenological test to a covariant disc calculation.
+{\color{blue}Section~2 describes the data and baryonic baseline.
+Section~3 presents the gravity models and their axisymmetric closures.
+Section~4 defines the likelihood. Section~5 reports results and discusses
+their physical interpretation. Conclusions follow in Section~6.}
 
 \section{Data and baryonic baseline}
 
@@ -121,7 +131,9 @@ $h_z(R)=h_{z,\odot}\exp[A_{\rm flare}(R-R_\odot)]$. The gas follows the
 and the bulge is represented by two spherical Gaussian components.
 
 We adopt $f_{\rm gas}=1$: the H~I surface density already represents the gas
-associated with the tabulated H~I component.
+associated with the tabulated H~I component{\color{blue}; no additional
+helium or molecular-gas correction factor is applied to the McMillan
+prescription, consistent with the Wang et al. supplement}.
 
 \begin{table*}[h]
 \centering
@@ -159,7 +171,7 @@ series of \citet{Eilers2019MWCircularVelocity} as tabulated by
 vertical-potential points, the primary vector has $N_{\rm primary}=196$.
 
 Model-dependent
-outer-halo summaries were aalso collected for context. These include the Wang et al. 2020
+outer-halo summaries were also collected for context. These include the Wang et al. 2020
 compilation \citep{Wang2020MWMassReview}, the globular-cluster and halo-star
 mass estimates of \citet{Watkins2019MWGlobularClusters} and
 \citet{Deason2021MWMass100}, and KG/BHB profiles from
@@ -359,10 +371,12 @@ with fixed acceleration scale
 \begin{equation}
  a_0=1.2\times10^{-10}\ {\rm m\,s^{-2}}.
 \end{equation}
-The vertical branch is obtained by solving the QUMOND Poisson equation for
-the same three-dimensional baryonic realization. QUMOND has no fitted
-parameter in the comparison once $a_0$, $\nu(y)$, and the baryonic
-realization are fixed.
+{\color{blue}This canonical value follows from the original MOND calibration
+\citep{Milgrom1983} and is held fixed across all QUMOND realizations; no
+$a_0$ fitting is performed.} The vertical branch is obtained by solving the
+QUMOND Poisson equation for the same three-dimensional baryonic realization.
+QUMOND has no fitted parameter in the comparison once $a_0$, $\nu(y)$, and
+the baryonic realization are fixed.
 
 \subsection{STVG}
 
@@ -499,6 +513,10 @@ acceleration gives the potential comparison
  \frac{z'}{\sqrt{R^2+z'^2}}\,{\rm d}z'.
 \end{equation}
 The physical branch imposes $s_R>1$ and $s_z>1$.
+{\color{blue}The prescription above constitutes a physically motivated
+anisotropic proxy for the comparative test; the complete derivation of a
+unique $\Phi_{\rm HMG}(R,z)$ from a covariant axisymmetric disc field
+equation is deferred to future work.}
 
 
 \section{Likelihood}
@@ -753,6 +771,13 @@ $s_R=s_z\equiv s$ gives $s=2.17^{+0.49}_{-0.45}$ and
 $\chi_\nu^2=2.90^{+4.31}_{-0.57}$; the median $\Delta{\rm AIC}\simeq10.6$
 and $\Delta{\rm BIC}\simeq7.3$ provide moderate-to-strong evidence for the
 anisotropic closure.
+\item {\color{blue}The CDM and HMG rankings are stable across the
+five-family baryonic envelope. QUMOND Standard and STVG statistics vary
+by a factor of two or more across baryonic realizations, indicating that
+these models are sensitive to baryonic modelling choices in addition to
+being disfavoured at the median. A reliable test of QUMOND and STVG in
+this context therefore requires propagating the full baryonic posterior
+rather than a single adopted baryonic curve.}
 \end{enumerate}
 
 \appendix
@@ -852,7 +877,8 @@ model statistics used for Fig.~\ref{fig:summary} are stored in
 \texttt{outputs/fig2c\_weighted\_hybrid\_mc100\_target\_percentiles.csv}, and
 \texttt{outputs/fig2c\_weighted\_hybrid\_mc100\_stats\_summary.csv}. The
 radial--vertical comparison is rendered by
-\texttt{scripts/make\_fig2c\_common\_baryon\_radial\_vertical.py}; the Monte
+\texttt{scripts/make\_fig3c\_common\_baryon\_radial\_vertical.py}
+{\color{blue}(outputs \texttt{figures/fig2\_consolidated.png})}; the Monte
 Carlo baryonic family is generated by
 \texttt{scripts/build\_fig2c\_weighted\_hybrid\_models.py}. The primary
 $s_R=s_z\equiv s$ HMG fit on the matched stochastic baryonic ensemble is
