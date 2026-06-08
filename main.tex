@@ -211,23 +211,40 @@ helium or molecular-gas correction factor is applied to the McMillan
 prescription, consistent with the Wang et al. supplement}.
 
 \begin{table*}[ht!]
-\caption{Canonical observational groups considered for the study.
-The full row-level catalogue is machine readable.}
+\caption{Observational data groups entering the likelihood (upper block) and
+baryonic author families used in the stochastic MC100 ensemble (lower block).
+The full row-level data catalogue is machine readable.
+For the baryonic families, all dark-halo terms are excluded;
+$M_b^{\rm cond}$ is the total baryonic mass within $R\le70\,{\rm kpc}$,
+$|z|\le20\,{\rm kpc}$ after inner-radial conditioning to the common
+McGaugh/Imig baseline at $R\le25\,{\rm kpc}$.}
 \label{tab:catalogue}
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \hline\hline
-Plot group & Primary source & Quantity & Role\\
+\multicolumn{4}{l}{\textit{Observational data groups}}\\
 \hline
-Wang et al. 2026 RC & \citet{Wang2026VerticalGravity} & $v_c(R)$ & radial and vertical fits\\
+Group & Primary source & Observable & Role\\
+\hline
+Wang et al.\ 2026 RC & \citet{Wang2026VerticalGravity} & $v_c(R)$ & radial and vertical fits\\
 H~I terminal velocities & \citet{McClureDickey2007TerminalQ4}; \citet{McClureDickey2016TerminalQ1} & binned $v_c(R)$ & radial fit\\
 Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWSpiralArms} & adjusted $v_c(R)$ & radial fit\\
 Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$ & radial fit\\
 Solar circle & \citet{Reid2019ParallaxesMW} & $v_c(R_0)$ & radial fit\\
 \hline
-$M(<R)$ estimates & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & inferred $M(<R)$; spherical-equivalent $v_c$ shown & comparison only\\
-KG/BHB profiles & \citet{Deason2012BrokenDegeneracies, Bird2022MWMassKGBHB} & model-dependent masses converted to $v_c(R)$ & comparison only\\
+$M(<R)$ estimates & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & inferred $M(<R)$; sph.-equiv.\ $v_c$ shown & comparison only\\
+KG/BHB profiles & \citet{Deason2012BrokenDegeneracies,Bird2022MWMassKGBHB} & model-dep.\ masses to $v_c(R)$ & comparison only\\
+\hline\hline
+\multicolumn{4}{l}{\textit{Baryonic model families (MC100 stochastic ensemble)}}\\
+\hline
+Family & Reference(s) & Components (stellar disc; gas; bulge) & $M_b^{\rm cond}\;[10^{10}\,M_\odot]$\\
+\hline
+McGaugh/Imig & \citet{McGaugh2018PreciseMWRC,Imig2025GalacticSelfPortrait} & RAR-conditioned + Imig vertical; McMillan; Gaussian & 7.36\\
+Wang/Lian    & \citet{Lian2022MAPDensity,Wang2026VerticalGravity} & Broken-exp.\ 3D (Lian); McMillan; Gaussian & 7.02\\
+McMillan     & \citet{McMillan2017Mass} & Exp.\ thin+thick; ${\rm sech}^2$; truncated & 7.10\\
+de~Salas B2  & \citet{deSalas2019MWDM} & Double-exp.; double-exp.; Hernquist & 7.13\\
+Barros MI    & \citet{Barros2016MWModel} & Centrally depleted; Gaussian; Hernquist & 7.44\\
 \hline
 \end{tabular}
 }
@@ -334,55 +351,12 @@ sensitivity analysis to baryonic systematics, not a hand-selected favourable
 curve.
 
 The five author families admitted into the stochastic ensemble are
-summarized in Table~\ref{tab:baryons}. All dark-halo terms in the source
-models are explicitly excluded. Before ensemble averaging, every family is
+listed in the lower block of Table~\ref{tab:catalogue}. All dark-halo terms
+are explicitly excluded. Before ensemble averaging, every family is
 conditioned on the same inner-radial baryonic information
 ($R\le25\,\mathrm{kpc}$), so that the resulting stochastic band reflects
 vertical and outer-disc uncertainty rather than inner-Galaxy normalization
 differences between the source models.
-
-\begin{table}[ht!]
-\caption{Five baryonic author families used in the stochastic MC100 ensemble.
-$M_b^{\rm nat}$ is the native total baryonic mass within the solver domain
-($R\le70\,\mathrm{kpc}$, $|z|\le20\,\mathrm{kpc}$) with all dark-halo terms
-excluded; $M_b^{\rm cond}$ is after inner-radial conditioning to the common
-McGaugh/Imig baseline at $R\le25\,\mathrm{kpc}$.
-$\sigma_{\rm samp}$ is the inner--outer fractional density uncertainty used
-for the antithetic GP stochastic sampling within each family.}
-\label{tab:baryons}
-\centering
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{lllrrc}
-\hline\hline
-Family & Stellar disc & Gas / Bulge
-  & $M_b^{\rm nat}$ & $M_b^{\rm cond}$
-  & $\sigma_{\rm samp}$\\
- & & & \multicolumn{2}{c}{$[10^{10}\,M_\odot]$} & (inner--outer)\\
-\hline
-McGaugh/Imig \citep{McGaugh2018PreciseMWRC,Imig2025GalacticSelfPortrait}
-  & RAR-conditioned + Imig vertical
-  & McMillan / Gaussian
-  & 7.36 & 7.36 & $2.5\text{--}18\%$\\
-Wang/Lian \citep{Lian2022MAPDensity,Wang2026VerticalGravity}
-  & Broken-exp.\ 3D (Lian)
-  & McMillan / Gaussian
-  & 5.19 & 7.02 & $3.5\text{--}22\%$\\
-McMillan \citep{McMillan2017Mass}
-  & Exp.\ thin+thick
-  & $\mathrm{sech}^2$ / truncated
-  & 6.63 & 7.10 & $4\text{--}24\%$\\
-de~Salas B2 \citep{deSalas2019MWDM}
-  & Double-exp.
-  & Double-exp. / Hernquist
-  & 6.02 & 7.13 & $5\text{--}28\%$\\
-Barros MI \citep{Barros2016MWModel}
-  & Centrally depleted
-  & Gaussian / Hernquist
-  & 6.76 & 7.44 & $4\text{--}25\%$\\
-\hline
-\end{tabular}
-}
-\end{table}
 
 For every realization, all gravity models use the same radial $v_N(R)$
 target. The vertical predictions use the corresponding three-dimensional
