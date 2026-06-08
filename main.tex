@@ -10,7 +10,7 @@
 \begin{document}
 
    \title{Radial--vertical gravity decoupling in the Milky Way}
-   \subtitle{Hyperconical gravity and dark matter tests using Gaia~DR3}
+   \subtitle{Modified gravity and dark matter tests using Gaia~DR3}
 
    \author{R.~Monjo\inst{1,2}\corrauth{robert.monjo@cunef.edu}}
 
@@ -211,16 +211,16 @@ helium or molecular-gas correction factor is applied to the McMillan
 prescription, consistent with the Wang et al. supplement}.
 
 \begin{table*}[ht!]
-\caption{Canonical observational groups displayed in Fig.~\ref{fig:summary}.
+\caption{Canonical observational groups considered for the study.
 The full row-level catalogue is machine readable.}
 \label{tab:catalogue}
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \hline\hline
-Plot group & Primary source & Quantity & Fit role\\
+Plot group & Primary source & Quantity & Role\\
 \hline
-Wang et al. 2026 RC & \citet{Wang2026VerticalGravity} & $v_c(R)$ & radial fit\\
+Wang et al. 2026 RC & \citet{Wang2026VerticalGravity} & $v_c(R)$ & radial and vertical fits\\
 H~I terminal velocities & \citet{McClureDickey2007TerminalQ4}; \citet{McClureDickey2016TerminalQ1} & binned $v_c(R)$ & radial fit\\
 Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWSpiralArms} & adjusted $v_c(R)$ & radial fit\\
 Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$ & radial fit\\
@@ -232,6 +232,26 @@ KG/BHB profiles & \citet{Deason2012BrokenDegeneracies, Bird2022MWMassKGBHB} & mo
 \end{tabular}
 }
 \end{table*}
+
+\begin{figure*}[ht!]
+ \centering
+ \includegraphics[width=\textwidth]{figures/fig1_baryonic_density_spiral_tracers.png}
+ \caption{Baryonic structural template used to close the common Milky Way
+ baseline. The left panel shows the axisymmetric baryonic surface-density
+ field in the Galactic plane, with logarithmic spiral-arm loci overplotted
+ only as observed non-axisymmetric tracers; these are not added as mass in
+ the axisymmetric potential used for the likelihood. The right panel shows
+ the corresponding first-quadrant three-dimensional baryonic density
+ $\rho_b(R,z)$ used to compute the Newtonian potential and the vertical
+ response. This spatial structure serves as the common template for all
+ baryonic realizations in the stochastic MC ensemble: the five author
+ families (McGaugh/Imig, Wang/Lian, McMillan, de~Salas, Barros) share this
+ geometry but differ in amplitude, producing the weighted hybrid band shown
+ in Fig.~\ref{fig:summary}. Spiral-arm geometry is retained as a diagnostic
+ of non-axisymmetric structure not fitted in this work.}
+ \label{fig:baryonicdata}
+\end{figure*}
+
 
 \subsection{Extended radial audit}
 
@@ -372,24 +392,6 @@ construction required for a fair radial--vertical comparison. The adopted
 axisymmetric closure and the spiral-arm tracer geometry that motivates its
 systematic uncertainty are summarized in Fig.~\ref{fig:baryonicdata}.
 
-\begin{figure*}[ht!]
- \centering
- \includegraphics[width=\textwidth]{figures/fig1_baryonic_density_spiral_tracers.png}
- \caption{Baryonic structural template used to close the common Milky Way
- baseline. The left panel shows the axisymmetric baryonic surface-density
- field in the Galactic plane, with logarithmic spiral-arm loci overplotted
- only as observed non-axisymmetric tracers; these are not added as mass in
- the axisymmetric potential used for the likelihood. The right panel shows
- the corresponding first-quadrant three-dimensional baryonic density
- $\rho_b(R,z)$ used to compute the Newtonian potential and the vertical
- response. This spatial structure serves as the common template for all
- baryonic realizations in the stochastic MC ensemble: the five author
- families (McGaugh/Imig, Wang/Lian, McMillan, de~Salas, Barros) share this
- geometry but differ in amplitude, producing the weighted hybrid band shown
- in Fig.~\ref{fig:summary}. Spiral-arm geometry is retained as a diagnostic
- of non-axisymmetric structure not fitted in this work.}
- \label{fig:baryonicdata}
-\end{figure*}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
