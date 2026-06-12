@@ -43,11 +43,12 @@ LEGEND_INDEP_LOC     = "upper left"
 LEGEND_DEP_NCOL      = 2
 LEGEND_DEP_ANCHOR    = (0.995, 0.995)
 LEGEND_DEP_LOC       = "upper right"
-LEGEND_MODEL_TITLE   = "Models"
-LEGEND_MODEL_NCOL    = 1
-LEGEND_MODEL_IN_FIG  = False   # True → figure.legend at top; False → ax.legend lower-left
-LEGEND_MODEL_ANCHOR  = (0.01, 0.03)
-LEGEND_MODEL_LOC     = "lower left"
+LEGEND_MODEL_TITLE        = "Models"
+LEGEND_MODEL_NCOL         = 1
+LEGEND_MODEL_IN_FIG       = False   # True → figure.legend at top; False → ax.legend lower-left
+LEGEND_MODEL_ANCHOR       = (0.01, 0.03)
+LEGEND_MODEL_LOC          = "lower left"
+LEGEND_MODEL_LABELSPACING = 0.18
 
 # X-axis scale ("log" or "asinh")
 XSCALE             = "log"
@@ -496,7 +497,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
     ax.figure.legend(handles=independent_handles, loc=LEGEND_INDEP_LOC, bbox_to_anchor=LEGEND_INDEP_ANCHOR, ncol=LEGEND_INDEP_NCOL, frameon=False, title="Model-independent observations", fontsize=9.4, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.10)
     dependent_handles = list(EXTRA_DEPENDENT_HANDLES) + dependent_handles
     ax.figure.legend(handles=dependent_handles, loc=LEGEND_DEP_LOC, bbox_to_anchor=LEGEND_DEP_ANCHOR, ncol=LEGEND_DEP_NCOL, frameon=False, title="Model-dependent observations", fontsize=9.4, title_fontsize=11.2, handlelength=1.35, handletextpad=0.35, columnspacing=0.72, labelspacing=0.10)
-    _model_kw = dict(handles=model_handles, ncol=LEGEND_MODEL_NCOL, frameon=False, title=LEGEND_MODEL_TITLE, fontsize=9.4, title_fontsize=11.4, handlelength=2.35, handletextpad=0.38, labelspacing=0.18)
+    _model_kw = dict(handles=model_handles, ncol=LEGEND_MODEL_NCOL, frameon=False, title=LEGEND_MODEL_TITLE, fontsize=9.4, title_fontsize=11.4, handlelength=2.35, handletextpad=0.38, labelspacing=LEGEND_MODEL_LABELSPACING)
     if LEGEND_MODEL_IN_FIG:
         ax.figure.legend(loc=LEGEND_MODEL_LOC, bbox_to_anchor=LEGEND_MODEL_ANCHOR, **_model_kw)
     else:

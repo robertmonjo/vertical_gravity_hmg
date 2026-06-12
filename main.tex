@@ -87,11 +87,9 @@ holographic or entanglement thermodynamic arguments
 \citep{Verlinde2016}. As a limit case, this framework has been compared directly with MOND
 in approximately spherical systems, including Milky Way dwarf spheroidals
 \citep{milgrom2017, Diez_Tejedor2018}, and has also been discussed in the context of
-low-acceleration wide-binary anomalies \citep{Yoon2024}. \cite{Tortora2018} concluded that, although the model fits well in the central regions of some elliptical galaxies, it has limitations in describing larger-scale structures. Moreover, \cite{Hees2017} showed that VEG predictions for planetary perihelia advances clash with data by seven orders of magnitude, confidently ruling out the current weak-field formula. Finally, Hyperconical Modified Gravity \citep[HMG;][]{Monjo2023HyperconicalMOND} is a more recent competitor that derives a MOND-like geometric gravitational enhancement from a hyperconical spacetime background \cite{Monjo2017, Monjo2024}. This model is parametrized by a dimensionless neighbourhood scale $s>1$ that sets the effective coupling between the matter distribution and the
+low-acceleration wide-binary anomalies \citep{Yoon2024}. \cite{Tortora2018} concluded that, although the model fits well in the central regions of some elliptical galaxies, it has limitations in describing larger-scale structures. Moreover, \cite{Hees2017} showed that VEG predictions for planetary perihelia advances clash with data by seven orders of magnitude, confidently ruling out the current weak-field formula. An axisymmetric $\nu$-proxy implementation with free acceleration scale $a_{\rm EG}$ is nonetheless included in the extended comparison (Fig.~\ref{fig:summary_extended} and Table~\ref{tab:extendedmodels}) as an exploratory test.
+Finally, Hyperconical Modified Gravity \citep[HMG;][]{Monjo2023HyperconicalMOND} is a more recent competitor that derives a MOND-like geometric gravitational enhancement from a hyperconical spacetime background \cite{Monjo2017, Monjo2024}. This model is parametrized by a dimensionless neighbourhood scale $s>1$ that sets the effective coupling between the matter distribution and the
 local gravitational field \citep{MonjoBanik2025RAR}. HMG obtained good results in late-type galaxy dynamics \citep{Monjo2023HyperconicalMOND}, gas-rich and ultra-diffuse galaxies \citep{Monjo2026UDG}, galaxy--galaxy weak lensing up to $\sim$1\,Mpc \citep{Monjo2025WeakLensingHMG}, and radial acceleration of galaxy clusters from hydrostatic equilibrium \citep{Monjo2025Hydrostatic}.
-
-
-%We do not include it in the quantitative model set below because a common axisymmetric radial--vertical implementation for the present Milky Way data vector is not yet used here.
 
 {\color{blue}Rotation curves alone are insufficient to discriminate between
 dark matter and modified gravity. A spherical dark halo, a MOND
@@ -690,10 +688,28 @@ moderate-to-strong evidence for the anisotropic closure.
  \label{fig:summary}
 \end{figure*}
 
+\begin{figure*}[ht!]
+ \centering
+ \includegraphics[width=\textwidth]{figures/fig2b_consolidated.png}
+ \caption{Extended $\nu$-proxy model comparison using the same $N=196$
+ radial--vertical data vector and mass-constrained stochastic MC100 ensemble as
+ Fig.~\ref{fig:summary}. Nine models are shown with rainbow colours (blue to violet)
+ and progressively thicker lines. Three models require per-draw optimisation:
+ VEG with free $a_{\rm EG}$ ($k=1$), Refracted Gravity ($k=2$), and
+ f(R) screened ($k=2$). The remaining six models are plotted from the same
+ per-draw outputs as Fig.~\ref{fig:summary}. Legend values are the median
+ $\chi_\nu^2$. The Verlinde fixed-$a_{\rm EG}$ result ($k=0$,
+ $\chi_\nu^2=26.44$) is not shown in the figure but appears in
+ Table~\ref{tab:extendedmodels} for comparison.}
+ \label{fig:summary_extended}
+\end{figure*}
+
 \begin{table*}[ht!]
 \caption{Model parameters and reduced chi-squares for the mass-constrained
-stochastic MC100 comparison shown in Fig.~\ref{fig:summary}. Values are
-$p_{50}$ with $p_{16}$--$p_{84}$ intervals over the 100 baryonic realizations.
+stochastic MC100 comparison. Values are $p_{50}$ with $p_{16}$--$p_{84}$
+intervals over the 100 baryonic realizations. The upper block (QUMOND through HMG)
+corresponds to Fig.~\ref{fig:summary}; the lower block (VEG) corresponds to the
+extended comparison in Fig.~\ref{fig:summary_extended}.
 QUMOND has no fitted parameter once $a_0$, $\nu(y)$, and the baryonic
 realization are specified. Logarithmic halo parameters are
 $\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
@@ -716,6 +732,9 @@ CDM NFW & $\log\rho=-0.458^{+0.056}_{-0.070}$; $\log r_s=1.267^{+0.298}_{-0.278}
 CDM Einasto & $\log\rho=-0.414^{+0.041}_{-0.038}$; $\log r_s=0.975^{+0.064}_{-0.082}$; $\alpha=0.628^{+0.334}_{-0.118}$ & $2.52^{+1.03}_{-0.52}$\\
 HMG $s_R,s_z>1$ (This Work) & $s_R=2.18^{+0.49}_{-0.45}$; $s_z=1.72^{+0.65}_{-0.30}$ & $2.76^{+4.35}_{-0.49}$\\
 HMG $s_R=s_z\equiv s>1$ (This Work) & $s=2.17^{+0.49}_{-0.45}$ & $2.90^{+4.31}_{-0.57}$\\
+\hline
+VEG Verlinde ($k=0$) & fixed $a_{\rm EG}=cH_0/6=3498\,{\rm km^2\,s^{-2}\,kpc^{-1}}=0.944\,a_0$ & $26.44^{+23.47}_{-17.36}$\\
+VEG free $a_{\rm EG}$ ($k=1$) & $a_{\rm EG}=1821^{+1522}_{-601}\,{\rm km^2\,s^{-2}\,kpc^{-1}}=0.49^{+0.41}_{-0.16}\,a_0$ & $7.75^{+1.10}_{-1.02}$\\
 \hline
 \end{tabular}
 }
@@ -767,6 +786,66 @@ preference varies considerably across baryonic realizations
 ($p_{16}$--$p_{84}$: $1.6$--$51.2$ in $\Delta\chi^2$). It should therefore
 be interpreted as moderate-to-strong evidence for an anisotropic
 environmental closure, not as a detection of fundamental spatial anisotropy.
+
+{\color{blue}
+\textbf{VEG and the interpolation between quadratic regimes.}
+The extended comparison in Fig.~\ref{fig:summary_extended} adds three $\nu$-proxy
+models whose interpolation functions differ from QUMOND in functional form.
+All $\nu$-function families share the same two asymptotic regimes: in the Newtonian
+limit ($g_N\gg a_0$) they must satisfy $\nu\to 1$, and in the deep-MOND limit
+($g_N\ll a_0$) they must recover the quadratic Tully--Fisher relation
+$v_c^4\propto GM_b\,a_0$, which requires $\nu\to\sqrt{a_0/g_N}$.
+The ``natural'' interpolation between these two quadratic regimes is
+not unique: VEG uses $\nu_{\rm VEG}=1+\sqrt{a_{\rm EG}/g_N}$, while the effective
+HMG interpolation is $\nu_{\rm HMG}=\sqrt{1+a_{\rm eff}/g_N}$, and QUMOND Simple
+uses $\nu_{\rm QMS}=(1+\sqrt{1+4a_0/g_N})/2$. All three converge to the same
+deep-MOND limit, but in the transition region at $g_N\sim a_{\rm scale}$ they
+predict substantially different enhancements: at $g_N=a_{\rm scale}$,
+$\nu_{\rm VEG}=2.00$, $\nu_{\rm QMS}=1.62$, and $\nu_{\rm HMG}=1.41$.
+VEG therefore overshoots the rotation curve more strongly in the transition
+region---precisely where the solar-circle data are most constraining---which
+is why its fixed-parameter form fails at the median ($\chi_\nu^2=26.44$) while
+its free-parameter version ($a_{\rm EG}$ optimised per draw) recovers
+$\chi_\nu^2=7.75$, comparable to f(R) and RG.
+
+The standard Verlinde acceleration scale $a_{\rm EG}=cH_0/6$ is derived under
+the assumption that the background spacetime is quasi-de~Sitter with a
+\emph{uniform} distribution of dark-energy entanglement entropy on Hubble-sized
+holographic screens \citep{Verlinde2016}.
+This derivation is valid only in the low-acceleration cosmological regime
+($g_N\ll a_0$, $\rho\ll\rho_\Lambda$); it is not guaranteed to hold in the
+transition region of a rotationally supported disc galaxy where the local metric
+departs from the de~Sitter background at finite density.
+The best-fit scale found here, $a_{\rm EG}=1821^{+1522}_{-601}\,{\rm km^2\,s^{-2}\,kpc^{-1}}
+=0.49^{+0.41}_{-0.16}\,a_0$, is roughly half the Verlinde prediction and
+consistent with the view that the effective emergent acceleration in the disc
+transition region is below the cosmological de~Sitter value.
+Verlinde's own value lies near the $p_{84}$ of the draw distribution, meaning
+it is preferred only by the lightest ($\sim$16\,\%) baryonic realizations.
+
+\textbf{Narrow uncertainty bands of f(R) and RG.}
+The tight $p_{16}$--$p_{84}$ bands of f(R) screened and Refracted Gravity
+visible in Fig.~\ref{fig:summary_extended} require careful interpretation.
+Both models have two free parameters (amplitude $\delta$ and transition scale
+$x_c$ for f(R); $\varepsilon_\infty$ and $x_c$ for RG) that are re-optimised
+independently for every baryonic draw. Because the optimiser target is always the
+same observed rotation velocity $v_{\rm obs}(R)$, the per-draw optimal curves
+cluster tightly near $v_{\rm obs}$ regardless of which baryonic realization is
+used, producing an artificially narrow uncertainty band. This is a consequence
+of mathematical flexibility, not physical robustness: it means these models
+can absorb almost any smooth variation in the baryonic curve into their free
+parameters, effectively fitting any rotation profile.
+The residual $\chi_\nu^2\approx8$ reflects mainly the vertical-force constraints
+($\Phi_z$ measurements), which the two radially-fitted parameters cannot adjust
+once the rotation-curve fit is set.
+VEG with fixed $a_{\rm EG}$ ($k=0$, no free parameters) provides the
+complementary extreme: the full baryonic uncertainty propagates unabsorbed
+into the prediction, producing a wide band and large $\chi_\nu^2$ scatter
+($26.44^{+23.47}_{-17.36}$). When $a_{\rm EG}$ is released as a single free
+parameter ($k=1$), the band narrows to match f(R)/RG levels, confirming
+that the width difference is controlled by parameter count rather than
+theory quality.
+}
 
 Second, baryonic modelling remains a leading systematic. McGaugh's
 terminal-velocity inversion preserves resolved inner-Galaxy radial
