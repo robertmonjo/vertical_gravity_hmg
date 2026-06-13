@@ -98,10 +98,15 @@ constant) scalar potential
     \frac{dG}{dr} = \frac{c}{t_0}\frac{\cos\gamma_s(r)}{\gamma_s(r)},
   }
 \end{equation}
-with the boundary condition $G(r)\to 0$ as $r\to\infty$, giving
+with $dG/dr \to 0$ as $r\to\infty$ (since $\gamma_s\to\pi/2$). Whether $G(r)\to 0$ depends on how fast $v_N(r)\to 0$:
+\begin{itemize}
+  \item Flat rotation curve ($v_N\to v_\infty$): $f(r)\sim 1/r$, integral diverges.
+  \item Enclosed-mass regime ($v_N\sim(GM/r)^{1/2}\to 0$): $f(r)\sim r^{-3/2}$, $G(r)\sim r^{-1/2}\to 0$.
+\end{itemize}
+For realistic galaxy models (baryonic mass saturating at large $r$) the second case applies and
 \begin{equation}
   G(r) = \int_r^{\infty}
-    \frac{c}{t_0}\frac{\cos\gamma_s(r')}{\gamma_s(r')}\,\mathrm{d}r'.
+    \frac{c}{t_0}\frac{\cos\gamma_s(r')}{\gamma_s(r')}\,\mathrm{d}r' \;\to\; 0.
 \end{equation}
 The correction is purely radial: it adds a spherically symmetric term on top
 of the baryonic potential.  Both radial and vertical accelerations follow
