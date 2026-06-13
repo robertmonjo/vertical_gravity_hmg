@@ -160,7 +160,8 @@ def fit_one_draw(r_line, v_n, phi_n, rr, vv, ss, rv, zv, phi_obs, sig_phi, sig_z
             pass
     vc_fr, phi_fr = apply_nu(nu_fr(x_n, *best.x))
     cr, cz, ct = score(vc_fr, phi_fr)
-    res["f(R) screened"] = dict(vc=vc_fr, phi=phi_fr, chi_r=cr, chi_z=cz, chi_tot=ct)
+    res["f(R) screened"] = dict(vc=vc_fr, phi=phi_fr, chi_r=cr, chi_z=cz, chi_tot=ct,
+                                delta=float(best.x[0]), x_c_fr=float(best.x[1]))
 
     # Refracted Gravity
     def obj_rg(t):
@@ -179,7 +180,8 @@ def fit_one_draw(r_line, v_n, phi_n, rr, vv, ss, rv, zv, phi_obs, sig_phi, sig_z
             pass
     vc_rg, phi_rg = apply_nu(nu_rg(x_n, *best.x))
     cr, cz, ct = score(vc_rg, phi_rg)
-    res["Refracted Gravity"] = dict(vc=vc_rg, phi=phi_rg, chi_r=cr, chi_z=cz, chi_tot=ct)
+    res["Refracted Gravity"] = dict(vc=vc_rg, phi=phi_rg, chi_r=cr, chi_z=cz, chi_tot=ct,
+                                    eps_inf=float(best.x[0]), x_c_rg=float(best.x[1]))
 
     # Emergent Gravity — fixed Verlinde a_EG = cH0/6 (k=0, for table reporting only)
     nu_eg         = 1.0 + np.sqrt(np.maximum(A_EG / g_n, 0.0))
@@ -214,7 +216,8 @@ def compute_or_load(rr, vv, ss, rv, zv, phi_obs, sig_phi, sig_z):
     if CACHE.exists():
         d = np.load(CACHE, allow_pickle=False)
         # Validate that cache has all expected keys (including new VEG free)
-        expected = [f"rad_{CSV_COL_NEW[m]}" for m in ALL_FIT_MODELS]
+        expected = ([f"rad_{CSV_COL_NEW[m]}" for m in ALL_FIT_MODELS]
+                    + ["s_fR_screened_delta", "s_Refracted_Gravity_eps_inf"])
         if all(k in d for k in expected):
             r_line = d["r_line"]
             rad   = {m: d[f"rad_{CSV_COL_NEW[m]}"]  for m in ALL_FIT_MODELS}
@@ -223,13 +226,22 @@ def compute_or_load(rr, vv, ss, rv, zv, phi_obs, sig_phi, sig_z):
                      for m in ALL_FIT_MODELS}
             if f"s_{CSV_COL_NEW['VEG (free a_EG)']}_a_eg" in d:
                 stats["VEG (free a_EG)"]["a_eg"] = d[f"s_{CSV_COL_NEW['VEG (free a_EG)']}_a_eg"]
+            if "s_fR_screened_delta" in d:
+                stats["f(R) screened"]["delta"]       = d["s_fR_screened_delta"]
+                stats["f(R) screened"]["x_c_fr"]      = d["s_fR_screened_x_c_fr"]
+                stats["Refracted Gravity"]["eps_inf"] = d["s_Refracted_Gravity_eps_inf"]
+                stats["Refracted Gravity"]["x_c_rg"]  = d["s_Refracted_Gravity_x_c_rg"]
             print(f"Loaded cache from {CACHE}")
             return r_line, rad, vert, stats
 
     rad   = {m: [] for m in ALL_FIT_MODELS}
     vert  = {m: [] for m in ALL_FIT_MODELS}
     stats = {m: {"chi_r":[],"chi_z":[],"chi_tot":[]} for m in ALL_FIT_MODELS}
-    stats["VEG (free a_EG)"]["a_eg"] = []
+    stats["VEG (free a_EG)"]["a_eg"]      = []
+    stats["f(R) screened"]["delta"]        = []
+    stats["f(R) screened"]["x_c_fr"]       = []
+    stats["Refracted Gravity"]["eps_inf"]  = []
+    stats["Refracted Gravity"]["x_c_rg"]   = []
     r_line = None
 
     for i in range(1, N_DRAWS + 1):
@@ -250,6 +262,10 @@ def compute_or_load(rr, vv, ss, rv, zv, phi_obs, sig_phi, sig_z):
             stats[m]["chi_z"].append(d[m]["chi_z"])
             stats[m]["chi_tot"].append(d[m]["chi_tot"])
         stats["VEG (free a_EG)"]["a_eg"].append(d["VEG (free a_EG)"]["a_eg"])
+        stats["f(R) screened"]["delta"].append(d["f(R) screened"]["delta"])
+        stats["f(R) screened"]["x_c_fr"].append(d["f(R) screened"]["x_c_fr"])
+        stats["Refracted Gravity"]["eps_inf"].append(d["Refracted Gravity"]["eps_inf"])
+        stats["Refracted Gravity"]["x_c_rg"].append(d["Refracted Gravity"]["x_c_rg"])
         print(f"[{i:3d}/{N_DRAWS}]"
               f"  f(R)={d['f(R) screened']['chi_tot']:.0f}"
               f"  RG={d['Refracted Gravity']['chi_tot']:.0f}"
@@ -269,6 +285,10 @@ def compute_or_load(rr, vv, ss, rv, zv, phi_obs, sig_phi, sig_z):
         for k in ("chi_r","chi_z","chi_tot"):
             kw[f"s_{CSV_COL_NEW[m]}_{k}"] = stats[m][k]
     kw[f"s_{CSV_COL_NEW['VEG (free a_EG)']}_a_eg"] = stats["VEG (free a_EG)"]["a_eg"]
+    kw["s_fR_screened_delta"]         = np.array(stats["f(R) screened"]["delta"])
+    kw["s_fR_screened_x_c_fr"]        = np.array(stats["f(R) screened"]["x_c_fr"])
+    kw["s_Refracted_Gravity_eps_inf"]  = np.array(stats["Refracted Gravity"]["eps_inf"])
+    kw["s_Refracted_Gravity_x_c_rg"]   = np.array(stats["Refracted Gravity"]["x_c_rg"])
     np.savez_compressed(CACHE, **kw)
     print(f"Saved cache to {CACHE}")
     return r_line, rad, vert, stats
@@ -574,6 +594,16 @@ def _write_percentile_csvs(r_line, rv, zv, rad, vert, stats, N):
         if "a_eg" in stats.get("VEG (free a_EG)", {}):
             pv = np.percentile(stats["VEG (free a_EG)"]["a_eg"], [5,16,50,84,95])
             w.writerow(["VEG (free a_EG)", "a_eg_km2s2kpc", *[f"{x:.9g}" for x in pv]])
+        # f(R) screened best-fit parameters
+        if "delta" in stats.get("f(R) screened", {}):
+            for qty, key in [("delta_sc", "delta"), ("x_c_fr_norm", "x_c_fr")]:
+                pv = np.percentile(stats["f(R) screened"][key], [5,16,50,84,95])
+                w.writerow(["f(R) screened", qty, *[f"{x:.9g}" for x in pv]])
+        # Refracted Gravity best-fit parameters
+        if "eps_inf" in stats.get("Refracted Gravity", {}):
+            for qty, key in [("eps_inf", "eps_inf"), ("x_c_rg_norm", "x_c_rg")]:
+                pv = np.percentile(stats["Refracted Gravity"][key], [5,16,50,84,95])
+                w.writerow(["Refracted Gravity", qty, *[f"{x:.9g}" for x in pv]])
 
 
 if __name__ == "__main__":
