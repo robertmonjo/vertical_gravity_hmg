@@ -577,6 +577,35 @@ MOND-type theories, HMG produces a low-acceleration boost determined by
 the ratio $v_N/v_H$, where $v_H(r)=r/t_0$ is the local Hubble speed;
 unlike them, the transition scale is set by the cosmic age $t_0$ rather than by a fixed acceleration parameter.
 
+
+Following the hyperconical rotation-curve derivation of
+\citet{Monjo2023HyperconicalMOND} and the environmental parametrization used by \citet{MonjoBanik2025RAR}, we adopt the following bounded approximation for the HMG projective angle:
+\begin{equation}
+ \sin^2\gamma_s(r) \approx \sin^2\gamma_U+
+ \left(\sin^2\gamma_{\rm cen}-\sin^2\gamma_U\right)
+ \frac{|1-\xi_s^2(r)|}{1+\xi_s^2(r)} .
+\end{equation}
+**Here**
+\begin{equation}
+ \xi_s^2(r)\equiv\epsilon_s^2(r)\frac{v_H^2(r)}{2\,v_N^2(r)}
+ \approx \frac{1}{s^3}+\frac{v_H^2(r)}{12v_N^2(r)},\;\;\; \text{and}\;\;\;
+ v_H^2(r) =\frac{r^2}{t_0^2}.
+\end{equation}
+For a radial position $r$, **the parameter $s$ defines the neighbourhood
+scale $sr$**, with $s>1$, and **sets the mean baryonic density entering**
+$\epsilon_s^2(r)$ through
+$\rho_{{\rm nei}} = M_b(r)/(4\pi s^3r^3/3)$ relative to the hyperconical
+background density $\rho_{\rm vac} = 3/(8\pi G t_0^2)$ at cosmic age
+$t_0$ \citep{MonjoBanik2025RAR}:
+\begin{equation}
+ \epsilon_s^2(r)=
+ \frac{\rho_{{\rm nei}}}{\rho_{\rm vac}}+\frac{1}{6}
+ \;\;\xrightarrow{GM_b(r)/r\,\approx\, v_N^2}\;\;
+ \frac{2v_N^2(r)}{s^3v_H^2(r)}+\frac{1}{6}.
+\end{equation}
+
+
+
 Following the hyperconical rotation-curve derivation of
 \citet{Monjo2023HyperconicalMOND} and the environmental parametrization used by \citet{MonjoBanik2025RAR}, HMG introduces an angle that is approximately given by:
 \begin{equation}
@@ -638,7 +667,7 @@ the spatial HMG ansatz below satisfies the integrability condition}
  \frac{\partial}{\partial z}
  \left(\frac{\partial\Phi_{\rm HMG}}{\partial R}\right),
 \end{equation}
-{\color{violet}as verified symbolically (see internal note). The corresponding common potential is
+{\color{violet} The corresponding common potential is
 \begin{equation}
  \Phi_{\rm HMG}(R,z)=\Phi_N(R,z)+G(r),\qquad
  \frac{{\rm d}G}{{\rm d}r}=\frac{c}{t_0}\frac{\cos\gamma_s(r)}{\gamma_s(r)},
