@@ -379,8 +379,11 @@ def main():
     BAND_CSV = OUT / "fig2c_weighted_hybrid_baryon_band.csv"
     _FAMILIES = ["McGaugh2018_Imig2025","Wang2026_Lian2022","McMillan2017","deSalas2019_B2","Barros2016_MI"]
     _COLORS   = {
-        "McGaugh2018_Imig2025":"#2b8cbe","Wang2026_Lian2022":"#d95f02",
-        "McMillan2017":"#31a354","deSalas2019_B2":"#756bb1","Barros2016_MI":"#c51b7d",
+        "McGaugh2018_Imig2025": "#d62728",   # red
+        "Wang2026_Lian2022":    "#ff7f0e",   # orange
+        "McMillan2017":         "#2ca02c",   # green
+        "deSalas2019_B2":       "#1f77b4",   # blue
+        "Barros2016_MI":        "#9467bd",   # purple
     }
     if BAND_CSV.exists():
         band = read_csv(BAND_CSV)
@@ -430,8 +433,8 @@ def main():
     base.LEGEND_MODEL_TITLE       = "Gravity models"
     base.LEGEND_MODEL_NCOL        = 1
     base.LEGEND_MODEL_IN_FIG          = True
-    base.LEGEND_MODEL_ANCHOR          = (0.985, 0.995)
-    base.LEGEND_MODEL_LOC             = "upper right"
+    base.LEGEND_MODEL_ANCHOR          = (0.073, 0.462)
+    base.LEGEND_MODEL_LOC             = "lower left"
     base.XSCALE                       = "asinh"
     base.LEGEND_MODEL_LABELSPACING    = 0.08
     base.plot_radial_panel(ax, rot, radial_curves, chi_all)
@@ -452,11 +455,11 @@ def main():
               label=r"mass-constrained MC $p_{16}$--$p_{84}$"),
         Patch(facecolor="#6baed6", alpha=0.075,
               label=r"mass-constrained MC $p_5$--$p_{95}$"),
-        Line2D([],[],color="#2b8cbe",lw=1.4,linestyle=":",alpha=0.65,label="McGaugh/Imig"),
-        Line2D([],[],color="#d95f02",lw=1.4,linestyle=":",alpha=0.65,label="Wang/Lian"),
-        Line2D([],[],color="#31a354",lw=1.4,linestyle=":",alpha=0.65,label="McMillan 2017"),
-        Line2D([],[],color="#756bb1",lw=1.4,linestyle=":",alpha=0.65,label="de Salas 2019 B2"),
-        Line2D([],[],color="#c51b7d",lw=1.4,linestyle=":",alpha=0.65,label="Barros 2016 MI"),
+        Line2D([],[],color="#d62728",lw=1.4,linestyle=":",alpha=0.65,label="McGaugh/Imig"),
+        Line2D([],[],color="#ff7f0e",lw=1.4,linestyle=":",alpha=0.65,label="Wang/Lian"),
+        Line2D([],[],color="#2ca02c",lw=1.4,linestyle=":",alpha=0.65,label="McMillan 2017"),
+        Line2D([],[],color="#1f77b4",lw=1.4,linestyle=":",alpha=0.65,label="de Salas 2019 B2"),
+        Line2D([],[],color="#9467bd",lw=1.4,linestyle=":",alpha=0.65,label="Barros 2016 MI"),
     ]
     ax.figure.legend(
         handles=_bary_handles, loc="upper left",
@@ -487,7 +490,7 @@ def main():
         axp.errorbar(zobs, phio, yerr=sigo,
                      xerr=np.array([v["sigma_z_kpc"] for v in obs]),
                      fmt="o", ms=3.2, color="black", ecolor="black",
-                     elinewidth=0.95, capsize=2.6, capthick=0.95)
+                     elinewidth=0.95, capsize=2.6, capthick=0.95, zorder=8)
 
         # Baryonic band
         idx   = np.where(np.abs(rv_v - radius) < 1e-8)[0]

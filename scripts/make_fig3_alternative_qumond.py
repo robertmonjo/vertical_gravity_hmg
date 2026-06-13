@@ -425,7 +425,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         label="Wang et al. 2026 (Obs. Err.)",
     )
     independent_handles.append(band)
-    independent_handles.append(ax.errorbar(r_obs, vc_obs, yerr=sig_total, fmt="o", ms=3.3, color="#1a3a9c", ecolor="#1a3a9c", lw=0.8, label="Wang et al. 2026 RC"))
+    independent_handles.append(ax.errorbar(r_obs, vc_obs, yerr=sig_total, fmt="o", ms=3.3, color="#1a3a9c", ecolor="#1a3a9c", lw=0.8, label="Wang et al. 2026 RC", zorder=8))
 
     cat_path = OUT / "fig2_observational_catalog.csv"
     if cat_path.exists():
@@ -472,6 +472,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
                 alpha=0.72,
                 lw=0.7,
                 label=label,
+                zorder=8,
             )
             (independent_handles if legend_group == "independent" else dependent_handles).append(h)
 
@@ -486,7 +487,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
             "QUMOND simple 3D": "QUMOND simple 3D",
         }.get(model, model)
         label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"
-        line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label)
+        line, = ax.plot(rr, vv, color=color, linestyle=ls, lw=lw, alpha=alpha, label=label, zorder=4)
         model_handles.append(line)
 
     ax.set_xlabel(r"$R$ [kpc]", labelpad=7)
