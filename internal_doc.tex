@@ -1,0 +1,168 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Internal note: HMG integrability check\\
+\large \texttt{vertical\_gravity\_hmg} — not for publication}
+\author{R.~Monjo}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\bigskip
+\hrule
+\bigskip
+
+%─────────────────────────────────────────────────────────────────────────────
+\section{Purpose}
+
+This document records the analytic and SymPy verification that the spatial
+HMG acceleration field used in the comparative test derives from a common
+scalar potential.  It clarifies what ``future work'' actually means after the
+integrability check.  \textbf{Nothing here belongs in the main manuscript.}
+
+%─────────────────────────────────────────────────────────────────────────────
+\section{The spatial HMG acceleration field}
+
+The anisotropic disc ans\"atz of \S3.5 of the main paper defines
+\begin{align}
+  a_{R,{\rm HMG}}^{\rm spatial}(R,z)
+    &= a_{R,N}(R,z)
+       - \frac{c}{t_0}\frac{\cos\gamma_s(r)}{\gamma_s(r)}\frac{R}{r},
+  \label{eq:aR}\\
+  a_{z,{\rm HMG}}^{\rm spatial}(R,z)
+    &= a_{z,N}(R,z)
+       - \frac{c}{t_0}\frac{\cos\gamma_s(r)}{\gamma_s(r)}\frac{z}{r},
+  \label{eq:az}
+\end{align}
+where $r=\sqrt{R^2+z^2}$ and $\gamma_s=\gamma_s(r)$ depends on the local
+baryonic speed $v_N(r)$ via the $\xi_s$ formula.
+
+The total field splits as
+\begin{equation}
+  \mathbf{a}_{\rm HMG}^{\rm spatial}
+  = \mathbf{a}_N
+    - \underbrace{f(r)\,\hat{r}}_{\text{central correction}},
+  \qquad
+  f(r) \equiv \frac{c}{t_0}\frac{\cos\gamma_s(r)}{\gamma_s(r)}.
+\end{equation}
+
+%─────────────────────────────────────────────────────────────────────────────
+\section{Integrability condition}
+
+For a force field $\mathbf{a}(R,z)$ in the meridional plane to derive from
+a potential it must satisfy
+\begin{equation}
+  \frac{\partial a_R}{\partial z} = \frac{\partial a_z}{\partial R}.
+  \label{eq:integ}
+\end{equation}
+
+\paragraph{Newtonian term.}
+$\mathbf{a}_N = -\nabla\Phi_N$ is conservative by definition, so
+$\partial a_{R,N}/\partial z = \partial a_{z,N}/\partial R$ holds trivially.
+
+\paragraph{HMG correction term.}
+The correction $-f(r)\hat{r}$ is a \emph{central force}: it depends only on
+$r$ and points radially.  For any $h(r)$ that depends only on
+$r=\sqrt{R^2+z^2}$,
+\begin{equation}
+  \frac{\partial}{\partial z}\!\left[-h(r)\frac{R}{r}\right]
+  = -R\frac{d}{dr}\!\left[\frac{h}{r}\right]\frac{z}{r}
+  = \frac{\partial}{\partial R}\!\left[-h(r)\frac{z}{r}\right].
+\end{equation}
+Condition~\eqref{eq:integ} is therefore satisfied for \emph{any} smooth
+$\gamma_s(r)$, independent of its functional form.
+
+\paragraph{SymPy verification.}
+The script \texttt{scripts/check\_hmg\_integrability.py} confirms this
+symbolically with $\gamma_s$ treated as an arbitrary function of $r$:
+\begin{verbatim}
+  Difference (d(a_R)/dz - d(a_z)/dR):  0
+  RESULT: integrability condition SATISFIED.
+\end{verbatim}
+
+%─────────────────────────────────────────────────────────────────────────────
+\section{The HMG potential}
+
+Because the integrability condition holds, there exists a unique (up to a
+constant) scalar potential
+\begin{equation}
+  \boxed{
+    \Phi_{\rm HMG}(R,z) = \Phi_N(R,z) + G(r),
+    \qquad
+    \frac{dG}{dr} = \frac{c}{t_0}\frac{\cos\gamma_s(r)}{\gamma_s(r)},
+  }
+\end{equation}
+with the boundary condition $G(r)\to 0$ as $r\to\infty$, giving
+\begin{equation}
+  G(r) = \int_r^{\infty}
+    \frac{c}{t_0}\frac{\cos\gamma_s(r')}{\gamma_s(r')}\,\mathrm{d}r'.
+\end{equation}
+The correction is purely radial: it adds a spherically symmetric term on top
+of the baryonic potential.  Both radial and vertical accelerations follow
+from the same $\Phi_{\rm HMG}$:
+\begin{equation}
+  a_{R,{\rm HMG}} = -\frac{\partial\Phi_N}{\partial R} - \frac{dG}{dr}\frac{R}{r},
+  \qquad
+  a_{z,{\rm HMG}} = -\frac{\partial\Phi_N}{\partial z} - \frac{dG}{dr}\frac{z}{r}.
+\end{equation}
+
+%─────────────────────────────────────────────────────────────────────────────
+\section{What remains as future work}
+
+The integrability check closes the question about the \emph{structure} of
+the HMG force field.  The residual approximation is elsewhere:
+
+\begin{enumerate}
+  \item \textbf{Spherical mass approximation for $v_N$.}
+    The $\xi_s$ formula uses $GM_b(r)/r \approx v_N^2(r)$, which holds for a
+    spherically symmetric mass distribution.  For a flattened disc,
+    $v_N$ at position $(R,z)$ should be derived from the full disc potential
+    $\Phi_N(R,z)$, not from the enclosed spherical mass.  Replacing
+    $v_N(r)\to v_N(R,z)$ in the $\xi_s$ formula would break the central-force
+    structure: $\gamma_s$ would then depend on both $R$ and $z$ independently,
+    and the integrability condition would no longer be guaranteed.
+
+  \item \textbf{Temporal cosmic term.}
+    The full centripetal relation includes a temporal contribution
+    $\sim c/t_0$ beyond the spatial projection.  For the vertical observable
+    (a potential difference at fixed time) this term is correctly omitted
+    in the spatial ansatz; verifying this from the covariant metric is the
+    formal step still pending.
+\end{enumerate}
+
+\paragraph{Summary.}
+Under the spherical approximation for $v_N$, the current HMG spatial
+prescription is exactly integrable and derives from a well-defined
+$\Phi_{\rm HMG}(R,z) = \Phi_N(R,z) + G(r)$.
+The caveat in the main manuscript (\S3.5, ``is a hypothesis to be tested
+with a covariant axisymmetric derivation'') refers specifically to
+item~1 above: whether the spherical $v_N(r)$ is a good approximation for
+a disc at height $z\neq0$, and whether replacing it with the disc $v_N(R,z)$
+would significantly change the fitted neighbourhood scale $s$.
+
+%─────────────────────────────────────────────────────────────────────────────
+\section{Asymptotic behaviour of $G(r)$}
+
+\paragraph{Strong gravity ($v_N \gg v_H$, inner disc).}
+$\xi_s^2 \to 1/s^3$, so $\gamma_s \to \arcsin\!\sqrt{\tfrac{1}{3}+\tfrac{2}{3}\frac{|s^3-1|}{s^3+1}}$
+(constant for given $s$).  Therefore $f(r)\to$ constant and $G(r)$
+diverges logarithmically — but only in the absence of a baryonic
+core; in practice $v_N(0)$ is finite and the integral converges.
+
+\paragraph{Deep-MOND ($v_N \ll v_H$, outer disc).}
+$\xi_s^2 \to \infty$, $\gamma_s \to \pi/2$, and
+$f(r) = (c/t_0)\cos(\pi/2)/(\pi/2) = 0$.
+The correction $G(r)\to 0$: at very large radii the HMG spatial correction
+vanishes and the gravitational enhancement is entirely contained in the
+centripetal (temporal) term of the full $a_{\rm C}$, which is not present
+in the spatial projection used for the vertical observable.
+This is physically consistent: the vertical test is most sensitive at the
+solar circle, not at asymptotic radii.
+
+\end{document}
