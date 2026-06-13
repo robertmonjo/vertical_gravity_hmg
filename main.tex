@@ -433,7 +433,7 @@ $\log_{10}(r_s/{\rm kpc})$, respectively.
 
 These two models are implemented as algebraic $\nu$-proxy theories with
 two free gravity parameters fitted jointly to the 196-point
-radial--vertical vector in each of the 100 baryonic realizations ($k=2$).
+radial--vertical vector in each of the 100 baryonic realizations ($n=2$).
 
 \paragraph{f(R) screened gravity.}
 Metric theories in which the gravitational Lagrangian is a function
@@ -553,11 +553,11 @@ this yields the algebraic enhancement
 where $a_{\rm EG}=cH_0/6$ is the original Verlinde acceleration scale.  With
 $H_0=70\,{\rm km\,s^{-1}\,Mpc^{-1}}$ this gives
 $a_{\rm EG}=3498\,{\rm km^2\,s^{-2}\,kpc^{-1}}\approx0.944\,a_0$.
-This fixed-scale version (VEG original, $k=0$) has no fitted gravity
+This fixed-scale version (VEG original, $n=0$) has no fitted gravity
 parameter; both radial and vertical branches follow from $\nu_{\rm VEG}\Phi_N$.
 
 An axisymmetric $\nu$-proxy implementation with free $a_{\rm EG}$ (one
-fitted parameter per baryonic realization, $k=1$) is also included as an
+fitted parameter per baryonic realization, $n=1$) is also included as an
 exploratory test; it relaxes the $cH_0/6$ derivation to let the effective
 emergent scale be set by the data.
 
@@ -693,9 +693,9 @@ For each baryonic realization and gravity model, we minimize or evaluate
 \begin{equation}
  \chi^2=\chi^2_{\rm rot}+\chi^2_{\rm vert},
  \qquad
- \chi_\nu^2=\frac{\chi^2}{N-k},
+ \chi_\nu^2=\frac{\chi^2}{N-n},
 \end{equation}
-where $N=196$ and $k$ is the number of fitted gravity parameters. The radial
+where $N=196$ and $n$ is the number of fitted gravity parameters. The radial
 term uses the 152 model-independent circular-speed constraints,
 \begin{equation}
  \chi^2_{\rm rot}=
@@ -717,9 +717,9 @@ Thus
  {\sigma_{{\rm eff},j}}
  \right]^2.
 \end{equation}
-QUMOND has $k=0$ once the interpolating function, $a_0$, and baryonic
-realization are fixed. STVG has $k=1$, CDM NFW has $k=2$, CDM Einasto has
-$k=3$, and the displayed HMG branch has $k=2$. The reported model
+QUMOND has $n=0$ once the interpolating function, $a_0$, and baryonic
+realization are fixed. STVG has $n=1$, CDM NFW has $n=2$, CDM Einasto has
+$n=3$, and the displayed HMG branch has $n=2$. The reported model
 uncertainties are the $p_{16}$, $p_{50}$, and $p_{84}$ percentiles over the
 common baryonic Monte Carlo family. These percentiles quantify sensitivity to
 the adopted baryonic uncertainty ensemble; they are not posterior credible
@@ -733,7 +733,7 @@ scale,
 \end{equation}
 The radial and vertical acceleration prescriptions are otherwise unchanged,
 and $s$ is fitted simultaneously to the same $N=196$ vector. This
-one-parameter closure has $k=1$. As a sensitivity extension, a two-parameter
+one-parameter closure has $n=1$. As a sensitivity extension, a two-parameter
 fit with independent $s_R$ and $s_z$ is also performed realization by
 realization on the same 100 stochastic baryonic realizations.
 
@@ -788,11 +788,11 @@ moderate-to-strong evidence for the anisotropic closure.
  the $p_{16}$--$p_{84}$ baryonic family propagated through all nine displayed models.
  Nine models are shown with rainbow colours (blue to violet) and progressively
  thicker lines; three require per-draw optimisation: VEG with free $a_{\rm EG}$
- ($k=1$), Refracted Gravity ($k=2$), and f(R) screened ($k=2$).
+ ($n=1$), Refracted Gravity ($n=2$), and f(R) screened ($n=2$).
  The HMG curve corresponds to the primary anisotropic closure $s_R,s_z>1$.
  Legend values are the median reduced chi-squares over the baryonic
  realizations, evaluated on the same $N=196$ radial--vertical vector.
- The Verlinde fixed-$a_{\rm EG}$ result ($k=0$, $\chi_\nu^2=26.44$) is not
+ The Verlinde fixed-$a_{\rm EG}$ result ($n=0$, $\chi_\nu^2=26.44$) is not
  shown but appears in Table~\ref{tab:extendedmodels}.}
  \label{fig:summary}
 \end{figure*}
@@ -803,14 +803,14 @@ stochastic MC100 comparison. Values are $p_{50}$ with $p_{16}$--$p_{84}$
 intervals over the 100 baryonic realizations. The upper block (QUMOND through HMG)
 corresponds to Fig.~\ref{fig:summary}, ordered as in that figure. All models
 share the same $N=196$ radial--vertical vector and stochastic MC100 baryonic ensemble;
-$k$ counts free gravity parameters per baryonic draw. VEG Verlinde ($k=0$) is listed
+$n$ counts free gravity parameters per baryonic draw. VEG Verlinde ($n=0$) is listed
 adjacent to VEG free for comparison but is not shown in Fig.~\ref{fig:summary}.
 QUMOND has no fitted parameter once $a_0$, $\nu(y)$, and the baryonic
 realization are specified. Logarithmic halo parameters are
 $\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
-$\log_{10}(r_s/{\rm kpc})$. The first HMG row ($s_R,s_z>1$, $k=2$) is the
+$\log_{10}(r_s/{\rm kpc})$. The first HMG row ($s_R,s_z>1$, $n=2$) is the
 primary result plotted in Fig.~\ref{fig:summary}; the second HMG row is the
-nested common-scale restriction $s_R=s_z\equiv s>1$ ($k=1$), which uses one
+nested common-scale restriction $s_R=s_z\equiv s>1$ ($n=1$), which uses one
 fewer parameter and quantifies the anisotropy significance via
 $\Delta\chi^2=12.6$ at the median.}
 \label{tab:extendedmodels}
@@ -818,7 +818,7 @@ $\Delta\chi^2=12.6$ at the median.}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \hline\hline
-Model & $k$ & Parameters & $\chi_\nu^2$\\
+Model & $n$ & Parameters & $\chi_\nu^2$\\
 \hline
 QUMOND Standard & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $46.95^{+59.6}_{-26.6}$\\
 QUMOND Simple  & 0 &  fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $7.71^{+18.6}_{-3.87}$\\
@@ -950,11 +950,11 @@ parameters, effectively fitting any rotation profile.
 The residual $\chi_\nu^2\approx8$ reflects mainly the vertical-force constraints
 ($\Phi_z$ measurements), which the two radially-fitted parameters cannot adjust
 once the rotation-curve fit is set.
-VEG with fixed $a_{\rm EG}$ ($k=0$, no free parameters) provides the
+VEG with fixed $a_{\rm EG}$ ($n=0$, no free parameters) provides the
 complementary extreme: the full baryonic uncertainty propagates unabsorbed
 into the prediction, producing a wide band and large $\chi_\nu^2$ scatter
 ($26.44^{+23.47}_{-17.36}$). When $a_{\rm EG}$ is released as a single free
-parameter ($k=1$), the band narrows to match f(R)/RG levels, confirming
+parameter ($n=1$), the band narrows to match f(R)/RG levels, confirming
 that the width difference is controlled by parameter count rather than
 theory quality.
 
