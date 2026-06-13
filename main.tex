@@ -626,16 +626,24 @@ $\Phi_{\rm HMG}(R,z)$ and only then calculate both acceleration components:
  -\frac{\partial\Phi_{\rm HMG}}{\partial z}.
 \end{equation}
 
-The published radial derivation does not yet provide this
+{\color{red}\sout{The published radial derivation does not yet provide this
 $\Phi_{\rm HMG}(R,z)$ for a flattened disc. In particular, applying
 independent multiplicative corrections to the radial and vertical forces is
 not sufficient: the resulting vector field must satisfy the integrability
-condition
+condition}}
+{\color{violet}Under the spherical mass approximation $GM_b(r)/r\approx v_N^2(r)$,
+the spatial HMG ansatz below satisfies the integrability condition}
 \begin{equation}
  \frac{\partial K_z}{\partial R}=
  \frac{\partial}{\partial z}
- \left(\frac{\partial\Phi_{\rm HMG}}{\partial R}\right).
+ \left(\frac{\partial\Phi_{\rm HMG}}{\partial R}\right),
 \end{equation}
+{\color{violet}as verified symbolically (see internal note). The corresponding common potential is
+\begin{equation}
+ \Phi_{\rm HMG}(R,z)=\Phi_N(R,z)+G(r),\qquad
+ \frac{{\rm d}G}{{\rm d}r}=\frac{c}{t_0}\frac{\cos\gamma_s(r)}{\gamma_s(r)},
+\end{equation}
+where the correction $G(r)$ is spherically symmetric and vanishes as $r\to\infty$.}
 
 \paragraph{Anisotropic disc ansatz.}
 
@@ -656,8 +664,7 @@ projections,
  \end{aligned}
 \end{equation}
 The closure distinguishes the total centripetal relation, which contains the cosmic cross-term, from the instantaneous spatial projection.
-The use of the spatial projection for the vertical observable is a hypothesis to be tested with a covariant axisymmetric derivation; it does not follow
-from a timescale argument alone. The vertical phase-space-spiral observable is a potential difference evaluated at fixed time, so the displayed HMG vertical branch uses the spatial $z$-projection, where
+The use of the spatial projection for the vertical observable {\color{red}\sout{is a hypothesis to be tested with a covariant axisymmetric derivation; it does not follow from a timescale argument alone}}{\color{violet}holds under the spherical approximation $v_N=v_N(r)$ used in $\xi_s$; replacing $v_N$ with the full disc value $v_N(R,z)$ would break the central-force structure of the correction and require a fresh integrability check}. The vertical phase-space-spiral observable is a potential difference evaluated at fixed time, so the displayed HMG vertical branch uses the spatial $z$-projection, where
 \begin{equation}
  r=\sqrt{R^2+z^2},\qquad
  \xi_{s}=\xi_{s}(s,r),
