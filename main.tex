@@ -353,7 +353,7 @@ systematic uncertainty are summarized in Fig.~\ref{fig:baryonicdata}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Gravity models}
 
-\subsection{Common axisymmetric notation}
+\subsection{Standard gravity}
 
 Let $(R,z)$ denote cylindrical Galactocentric coordinates. The two
 observables considered throughout this work are the circular-speed profile
@@ -394,7 +394,7 @@ Consequently, its effective circular acceleration need not be expressible as
 the radial derivative of the same scalar potential that governs the vertical
 force, and the above integrability relation is not assumed a priori.
 
-\subsection{Newtonian baryons}
+\paragraph{Newtonian baryons.}
 
 For a baryonic density $\rho_b(R,z)$, the Newtonian potential is defined by
 \begin{equation}
@@ -410,7 +410,7 @@ The pale-blue band in Fig.~\ref{fig:summary} is the
 Monte Carlo uncertainty in the adopted Newtonian baryonic translation and
 contains no gravity-model fit parameter.
 
-\subsection{CDM haloes}
+\paragraph{CDM haloes.}
 
 The CDM models add a spherical halo potential to the baryonic Newtonian
 potential, $\Phi=\Phi_N+\Phi_{\rm h}$. For any spherical halo,
@@ -435,57 +435,6 @@ comparison, the halo parameters are fitted with one common radial--vertical
 objective. We parametrize the local halo density and scale radius as
 $\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
 $\log_{10}(r_s/{\rm kpc})$, respectively.
-
-\subsection{Milgromian and emergent modified gravity}
-
-The Wang et al. calculation uses QUMOND \citep{Milgrom2010QUMOND}. An
-axisymmetric QUMOND calculation first solves
-\begin{equation}
- \nabla^2\Phi_N=4\pi G\rho_b
-\end{equation}
-and then
-\begin{equation}
- \nabla^2\Phi_{\rm Q}=
- \nabla\!\cdot\!
- \left[
- \nu\!\left(\frac{|\nabla\Phi_N|}{a_0}\right)
- \nabla\Phi_N
- \right].
-\end{equation}
-We display two fixed QUMOND branches: the Simple and Standard choices used in
-Milky Way MOND comparisons. The radial branch is evaluated from the common
-mid-plane baryonic acceleration through
-\begin{equation}
- v_c^2(R)=\nu\!\left[\frac{g_N(R)}{a_0}\right]v_N^2(R),
-\end{equation}
-with fixed acceleration scale
-\begin{equation}
- a_0=1.2\times10^{-10}\ {\rm m\,s^{-2}}.
-\end{equation}
-{\color{blue}This canonical value follows from the original MOND calibration
-\citep{Milgrom1983} and is held fixed across all QUMOND realizations; no
-$a_0$ fitting is performed.} The vertical branch is obtained by solving the
-QUMOND Poisson equation for the same three-dimensional baryonic realization.
-QUMOND has no fitted parameter in the comparison once $a_0$, $\nu(y)$, and
-the baryonic realization are fixed.
-
-Verlinde’s Emergent Gravity \citep[VEG;][]{Verlinde2016} proposes that the
-apparent dark-matter contribution arises from the thermodynamic response of a
-de~Sitter entropic vacuum to baryonic matter.  In the sub-Newtonian regime,
-this yields the algebraic enhancement
-\begin{equation}
- \nu_{\rm VEG}(g_N)=1+\sqrt{\frac{a_{\rm EG}}{g_N}},
-\end{equation}
-where $a_{\rm EG}=cH_0/6$ is the original Verlinde acceleration scale.  With
-$H_0=70\,{\rm km\,s^{-1}\,Mpc^{-1}}$ this gives
-$a_{\rm EG}=3498\,{\rm km^2\,s^{-2}\,kpc^{-1}}\approx0.944\,a_0$.
-This fixed-scale version (VEG original, $k=0$) has no fitted gravity
-parameter; both radial and vertical branches follow from $\nu_{\rm VEG}\Phi_N$.
-
-An axisymmetric $\nu$-proxy implementation with free $a_{\rm EG}$ (one
-fitted parameter per baryonic realization, $k=1$) is also included as an
-exploratory test; it relaxes the $cH_0/6$ derivation to let the effective
-emergent scale be set by the data.
 
 \subsection{Screened modified gravity: f(R) and Refracted Gravity}
 \label{sec:screened}
@@ -539,7 +488,7 @@ The same observational constraint causes the MOND acceleration scale
 $a_0$ to emerge as the characteristic transition acceleration in both
 theories even though neither postulates it a priori.
 
-\subsection{STVG}
+\subsection{Scalar-Tensor-Vector Gravity (STVG)}
 
 In the weak-field approximation, STVG/MOG yields an effective Newtonian plus
 Yukawa potential \citep{Moffat2006,MoffatRahvar2013}:
@@ -568,7 +517,85 @@ while the vertical Yukawa correction is obtained from the three-dimensional
 Helmholtz equation above. We keep $\mu=0.0678\,{\rm kpc}^{-1}$ fixed and fit
 only $\alpha$ in each baryonic realization.
 
-\subsection{HMG}
+\subsection{MOND-type modified gravity: QUMOND and VEG}
+
+QUMOND and VEG are \emph{acceleration-scale theories}: the gravitational
+enhancement is controlled by the ratio $g_N/a_0$ with a universal fixed
+scale $a_0\simeq1.2\times10^{-10}\,{\rm m\,s^{-2}}$, and both models
+converge to $\nu\to(a_0/g_N)^{1/2}$ in the deep-MOND limit.
+
+The Wang et al. calculation uses QUMOND \citep{Milgrom2010QUMOND}. An
+axisymmetric QUMOND calculation first solves
+\begin{equation}
+ \nabla^2\Phi_N=4\pi G\rho_b
+\end{equation}
+and then
+\begin{equation}
+ \nabla^2\Phi_{\rm Q}=
+ \nabla\!\cdot\!
+ \left[
+ \nu\!\left(\frac{|\nabla\Phi_N|}{a_0}\right)
+ \nabla\Phi_N
+ \right].
+\end{equation}
+We display two fixed QUMOND branches: the Simple and Standard choices used in
+Milky Way MOND comparisons. The radial branch is evaluated from the common
+mid-plane baryonic acceleration through
+\begin{equation}
+ v_c^2(R)=\nu\!\left[\frac{g_N(R)}{a_0}\right]v_N^2(R),
+\end{equation}
+with fixed acceleration scale
+\begin{equation}
+ a_0=1.2\times10^{-10}\ {\rm m\,s^{-2}}.
+\end{equation}
+{\color{blue}This canonical value follows from the original MOND calibration
+\citep{Milgrom1983} and is held fixed across all QUMOND realizations; no
+$a_0$ fitting is performed.} The vertical branch is obtained by solving the
+QUMOND Poisson equation for the same three-dimensional baryonic realization.
+QUMOND has no fitted parameter in the comparison once $a_0$, $\nu(y)$, and
+the baryonic realization are fixed.
+
+Verlinde's Emergent Gravity \citep[VEG;][]{Verlinde2016} proposes that the
+apparent dark-matter contribution arises from the thermodynamic response of a
+de~Sitter entropic vacuum to baryonic matter.  In the sub-Newtonian regime,
+this yields the algebraic enhancement
+\begin{equation}
+ \nu_{\rm VEG}(g_N)=1+\sqrt{\frac{a_{\rm EG}}{g_N}},
+\end{equation}
+where $a_{\rm EG}=cH_0/6$ is the original Verlinde acceleration scale.  With
+$H_0=70\,{\rm km\,s^{-1}\,Mpc^{-1}}$ this gives
+$a_{\rm EG}=3498\,{\rm km^2\,s^{-2}\,kpc^{-1}}\approx0.944\,a_0$.
+This fixed-scale version (VEG original, $k=0$) has no fitted gravity
+parameter; both radial and vertical branches follow from $\nu_{\rm VEG}\Phi_N$.
+
+An axisymmetric $\nu$-proxy implementation with free $a_{\rm EG}$ (one
+fitted parameter per baryonic realization, $k=1$) is also included as an
+exploratory test; it relaxes the $cH_0/6$ derivation to let the effective
+emergent scale be set by the data.
+
+{\color{blue}\textbf{Non-relativistic status.}
+QUMOND is a non-relativistic modification of the Newtonian Poisson equation
+and does not possess a unique covariant completion.
+Relativistic extensions include Tensor-Vector-Scalar gravity
+\citep[TeVeS;][]{Bekenstein2004TeVeS} and the more recent
+Aether-Scalar-Tensor theory
+\citep[AeST;][]{Skordis2021AeST}, which passes gravitational-wave
+propagation constraints; these are not included in the present comparison.
+VEG is likewise formulated in the non-relativistic weak-field limit; its
+covariant extension remains an open problem \citep{Verlinde2016}.}
+
+\subsection{Hyperconical modified gravity}
+
+Unlike the $\nu$-proxy theories above, HMG is derived from a fully
+covariant spacetime metric---the hyperconical universe
+\citep{Monjo2017,Monjo2024}---which is a solution of the Einstein
+field equations with a time-varying cosmological term.  The
+gravitational enhancement is therefore grounded in local general
+relativity rather than a postulated interpolation function.  Like
+MOND-type theories, HMG produces a low-acceleration boost determined by
+the ratio $v_N/v_H$, where $v_H(r)=r/t_0$ is the local Hubble speed;
+unlike them, the transition scale is set by the cosmic age $t_0$ rather
+than by a fixed acceleration parameter.
 
 Following the hyperconical rotation-curve derivation of
 \citet{Monjo2023HyperconicalMOND} and the environmental parametrisation used
@@ -634,7 +661,7 @@ condition
  \left(\frac{\partial\Phi_{\rm HMG}}{\partial R}\right).
 \end{equation}
 
-\subsection{Anisotropic HMG ansatz}
+\paragraph{Anisotropic disc ansatz.}
 
 In the working HMG ansatz used here, we separate the
 two accelerations derived by \citet{Monjo2023HyperconicalMOND}. The radial
