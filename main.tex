@@ -403,11 +403,13 @@ contains no gravity-model fit parameter.
 
 \paragraph{CDM haloes.}
 
-The CDM models add a spherical halo potential to the baryonic Newtonian
-potential, $\Phi=\Phi_N+\Phi_{\rm h}$. For any spherical halo, with $r\equiv\sqrt{R^2+z^2}$ the spherical Galactocentric radius,
+{\color{blue}The CDM models add a spherically symmetric halo potential $\Phi_{\rm h}(r)$ to the baryonic Newtonian
+potential, $\Phi=\Phi_N+\Phi_{\rm h}$, where $r\equiv\sqrt{R^2+z^2}$ is the spherical Galactocentric radius.
+The enclosed halo mass $M_{\rm h}(<r)=4\pi\int_0^r\rho_{\rm h}(r')r'^2\,{\rm d}r'$ gives the halo circular speed in the disc plane ($z=0$, where $r=R$):}
 \begin{equation}
- v_{\rm h}^2(R)=\frac{GM(<R)}{R}.
+ v_{\rm h}^2(R)=\frac{GM_{\rm h}(<R)}{R},
 \end{equation}
+{\color{blue}and the vertical contribution $\Phi_{\rm h}(r)-\Phi_{\rm h}(R)$ enters $\Phi_z$ directly.}
 We consider the NFW density
 \begin{equation}
  \rho_{\rm NFW}(r)=
@@ -419,8 +421,7 @@ and the Einasto density
  \exp\left\{-\frac{2}{\alpha}
  \left[\left(\frac{r}{r_s}\right)^\alpha-1\right]\right\}.
 \end{equation}
-Their vertical potentials follow from
-$\Phi_{\rm h}(\sqrt{R^2+z^2})-\Phi_{\rm h}(R)$. The local reconstruction
+{\color{blue}Their vertical potentials follow from $\Phi_{\rm h}(r)-\Phi_{\rm h}(R)$.} The local reconstruction
 adjusts stellar-density scales and halo parameters jointly. In the extended
 comparison, the halo parameters are fitted with one common radial--vertical
 objective. We parametrize the local halo density and scale radius as
