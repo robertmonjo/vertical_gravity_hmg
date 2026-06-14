@@ -41,7 +41,7 @@
     standing of hyperconical modified gravity on this joint test. \par\smallskip}
    % methods
    {We combine the \citet{Wang2026VerticalGravity} vertical-potential table with 152 model-independent radial kinematic constraints into an $N=196$
-    primary data vector, propagating baryonic uncertainties through 100 stochastic realizations from five documented Milky Way baryonic families (McGaugh/Imig, Wang/Lian, McMillan, de~Salas, and Barros). CDM haloes (NFW and Einasto), QUMOND (Simple and Standard interpolation functions), scalar-tensor-vector gravity (STVG), f(R) screened gravity, refracted gravity, Verlinde's emergent gravity, and hyperconical modified gravity are all evaluated against the same $N=196$ data vector.\par\smallskip}
+    primary data vector, propagating baryonic uncertainties through 100 stochastic realizations from five documented Milky Way baryonic families (McGaugh/Imig, Wang/Lian, McMillan, de~Salas, and Barros). CDM haloes (NFW and Einasto), QUMOND (Simple and Standard interpolation functions), scalar-tensor-vector gravity (STVG), $f(\mathcal{R})$ screened gravity, refracted gravity, Verlinde's emergent gravity, and hyperconical modified gravity are all evaluated against the same $N=196$ data vector.\par\smallskip}
    % results
    {CDM Einasto achieves the lowest median $\chi_\nu^2=2.5^{+1.0}_{-0.5}$ with three parameters,
     followed by hyperconical modified gravity with neighbourhood scales
@@ -78,7 +78,7 @@ has accumulated a large set of successes \citep{Aghanim2020PlanckVI, Cautun2020M
 formulation \citep[QUMOND;][]{Milgrom2010QUMOND}, it has produced good performance in fitting galaxy rotation curves and the radial acceleration relation \citep{FamaeyMcGaugh2012, McGaugh2016RAR}, and it is still retained when confronted with the Bullet Cluster merger \citep{Zhang2026BulletMOND}.
 Scalar-Tensor-Vector Gravity \citep[STVG/MOG;][]{Moffat2006} is another alternative that introduces a repulsive Yukawa correction that supplements the Newtonian field at galactic scales through a vector field with mass $\mu$. STVG accumulates good results in galaxy rotation curves \citep{MoffatRahvar2013}, galaxy cluster dynamics \citep{MoffatRahvar2014Clusters}, and the Bullet Cluster merger \citep{BrownsteinMoffat2007Bullet}.
 Further $\nu$-function approaches that modify gravity at low accelerations
-include f(R) screened gravity \citep[e.g.][]{Khoury2004} and Refracted
+include $f(\mathcal{R})$ screened gravity \citep[e.g.][]{Khoury2004} and Refracted
 Gravity \citep{Matsakos2016,Cesare2020,Cesare2022E0RefractedGravity}.
 Retarded Gravity \citep{Yahalom2013} derives flat rotation curves from the
 finite propagation speed of gravity but lacks a local $\nu$-function
@@ -425,12 +425,12 @@ objective. We parametrize the local halo density and scale radius as
 $\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
 $\log_{10}(r_s/{\rm kpc})$, respectively.
 
-\subsection{Screened modified gravity: f(R) and Refracted Gravity}
+\subsection{Screened modified gravity: $f(\mathcal{R})$ and Refracted Gravity}
 \label{sec:screened}
 
-\paragraph{f(R) screened gravity.}
+\paragraph{$f(\mathcal{R})$ screened gravity.}
 Metric theories in which the gravitational Lagrangian is a function
-$f(R)$ of the Ricci scalar can produce an additional gravitational force
+$f(\mathcal{R})$ of the Ricci scalar can produce an additional gravitational force
 in sub-galactic, low-density environments while restoring General
 Relativity at Solar System scales through a screening mechanism
 \citep[e.g.\ the chameleon effect;][]{Khoury2004}.
@@ -459,7 +459,7 @@ For $u\gg1$ ($g_N\gg x_c a_0$), $\varepsilon\to1$ and $\nu\to1$
 (Newtonian limit).  For $u\ll1$, $\varepsilon\to\varepsilon_\infty$ and
 $\nu\to1/\varepsilon_\infty>1$ (enhanced gravity).  The parameter
 $\varepsilon_\infty\in(0,1)$ sets the asymptotic gravitational
-enhancement; $x_c$ plays the same role as in f(R).
+enhancement; $x_c$ plays the same role as in $f(\mathcal{R})$.
 
 \paragraph{Shared transition scale.}
 Both models share the dimensionless transition-scale parameter $x_c$ in
@@ -467,7 +467,7 @@ units of $a_0$, which controls where the gravitational enhancement switches
 from the enhanced-gravity regime ($x\ll x_c$) to the Newtonian limit
 ($x\gg x_c$).  They are implemented as algebraic $\nu$-proxy theories: the
 two free gravity parameters per model ($n=2$)---$(\delta_{\rm sc},\,x_c)$
-for f(R) and $(\varepsilon_\infty,\,x_c)$ for RG---are fitted simultaneously
+for $f(\mathcal{R})$ and $(\varepsilon_\infty,\,x_c)$ for RG---are fitted simultaneously
 to the 196-point radial--vertical vector in each of the 100 baryonic realizations.
 
 \subsection{Scalar-Tensor-Vector Gravity (STVG)}
@@ -777,7 +777,7 @@ moderate-to-strong evidence for the anisotropic closure.}{\color{violet}a margin
  the $p_{16}$--$p_{84}$ baryonic family propagated through all nine displayed models.
  Nine models are shown with rainbow colours (blue to violet) and progressively
  thicker lines; three require per-draw optimisation: VEG with free $a_{\rm EG}$
- ($n=1$), Refracted Gravity ($n=2$), and f(R) screened ($n=2$).
+ ($n=1$), Refracted Gravity ($n=2$), and $f(\mathcal{R})$ screened ($n=2$).
  The HMG curve corresponds to the {\color{red}\sout{primary anisotropic closure $s_R,s_z>1$}}{\color{violet}common-scale closure $s>1$ ($n=1$)}.
  Legend values are the median reduced chi-squares over the baryonic
  realizations, evaluated on the same $N=196$ radial--vertical vector.
@@ -817,7 +817,7 @@ QUMOND Simple  & 0 &  fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $7.7^{+18
 VEG original  & 0 &  fixed $a_{\rm EG}=cH_0/6=3498\,{\rm km^2\,s^{-2}\,kpc^{-1}}=0.944\,a_0$ & $26.4^{+23.5}_{-17.4}$\\
 VEG free $a_{\rm EG}$ & 1 & $a_{\rm EG}=1821^{+1522}_{-601}\,{\rm km^2\,s^{-2}\,kpc^{-1}}=0.49^{+0.41}_{-0.16}\,a_0$ & $7.8^{+1.1}_{-1.0}$\\
 Refracted Gravity  & 2 &  $\varepsilon_\infty=0.39^{+0.05}_{-0.05}$; $x_c=1.78^{+0.29}_{-0.14}\,a_0$ & $8.9^{+2.5}_{-1.6}$\\
-f(R) screened  & 2  & $\delta_{\rm sc}=1.8^{+0.4}_{-0.3}$; $x_c=1.35^{+0.13}_{-0.08}\,a_0$ & $8.3^{+1.4}_{-1.0}$\\
+$f(\mathcal{R})$ screened  & 2  & $\delta_{\rm sc}=1.8^{+0.4}_{-0.3}$; $x_c=1.35^{+0.13}_{-0.08}\,a_0$ & $8.3^{+1.4}_{-1.0}$\\
 STVG  & 2 &  $\alpha=5.6^{+2.7}_{-1.6}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $7.0^{+18.6}_{-4.0}$\\
 CDM NFW  & 2 &  $\log\rho=-0.46^{+0.06}_{-0.07}$; $\log r_s=1.27^{+0.30}_{-0.28}$ & $3.2^{+0.9}_{-0.5}$\\
 CDM Einasto  & 3 &  $\log\rho=-0.41^{+0.04}_{-0.04}$; $\log r_s=0.98^{+0.06}_{-0.08}$; $\alpha=0.63^{+0.33}_{-0.12}$ & $2.5^{+1.0}_{-0.5}$\\
@@ -893,7 +893,7 @@ VEG therefore overshoots the rotation curve more strongly in the transition
 region---precisely where the solar-circle data are most constraining---which
 is why its fixed-parameter form fails at the median ($\chi_\nu^2=26.4$) while
 its free-parameter version ($a_{\rm EG}$ optimised per draw) recovers
-$\chi_\nu^2=7.8$, comparable to f(R) and RG.
+$\chi_\nu^2=7.8$, comparable to $f(\mathcal{R})$ and RG.
 
 \textbf{QUMOND Standard vs Simple at the solar-circle transition.}
 The two QUMOND branches share the same fixed $a_0$ but differ in their
@@ -928,11 +928,11 @@ Verlinde's own value lies near the $p_{84}$ of the draw distribution, meaning
 it is preferred only by the lightest ($\sim$16\,\%) baryonic realizations.
 Both Verlinde's holographic derivation ($a_{\rm EG}^{\rm Verlinde}=0.94\,a_0$) and the parameter-free Machian inertia-reduction prediction of \citet{vanPutten2026} ($a_0^{\rm th}\approx1.4\,a_0$) lie a factor $\sim$2--3 above the Milky Way best-fit scale, consistent with the view that disc-plane geometry suppresses the effective emergent acceleration below the cosmological de~Sitter value.
 
-\textbf{Narrow uncertainty bands of f(R) and RG.}
-The tight $p_{16}$--$p_{84}$ bands of f(R) screened and Refracted Gravity
+\textbf{Narrow uncertainty bands of $f(\mathcal{R})$ and RG.}
+The tight $p_{16}$--$p_{84}$ bands of $f(\mathcal{R})$ screened and Refracted Gravity
 visible in Fig.~\ref{fig:summary} require careful interpretation.
 Both models have two free parameters (amplitude $\delta$ and transition scale
-$x_c$ for f(R); $\varepsilon_\infty$ and $x_c$ for RG) that are re-optimised
+$x_c$ for $f(\mathcal{R})$; $\varepsilon_\infty$ and $x_c$ for RG) that are re-optimised
 independently for every baryonic draw. Because the optimiser target is always the
 same observed rotation velocity $v_{\rm obs}(R)$, the per-draw optimal curves
 cluster tightly near $v_{\rm obs}$ regardless of which baryonic realization is
@@ -947,13 +947,13 @@ VEG with fixed $a_{\rm EG}$ ($n=0$, no free parameters) provides the
 complementary extreme: the full baryonic uncertainty propagates unabsorbed
 into the prediction, producing a wide band and large $\chi_\nu^2$ scatter
 ($26.4^{+23.5}_{-17.4}$). When $a_{\rm EG}$ is released as a single free
-parameter ($n=1$), the band narrows to match f(R)/RG levels, confirming
+parameter ($n=1$), the band narrows to match $f(\mathcal{R})$/RG levels, confirming
 that the width difference is controlled by parameter count rather than
 theory quality.
 
-\textbf{Shared transition scale of f(R) and RG.}
+\textbf{Shared transition scale of $f(\mathcal{R})$ and RG.}
 Both models return transition scales $x_c\sim O(1)$ when fitted to the
-Milky Way (f(R): $x_c=1.35^{+0.13}_{-0.08}\,a_0$;
+Milky Way ($f(\mathcal{R})$: $x_c=1.35^{+0.13}_{-0.08}\,a_0$;
 RG: $x_c=1.78^{+0.29}_{-0.14}\,a_0$; Table~\ref{tab:extendedmodels}).
 This is not a deep theoretical coincidence: the Milky Way rotation curve
 transitions from sub-Newtonian to Newtonian near the solar circle where
