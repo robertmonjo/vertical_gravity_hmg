@@ -1,0 +1,45 @@
+# pull_github.ps1 - pull text file changes made on GitHub web back to local
+# Use before starting a session if you edited on GitHub
+
+$repo   = "C:\Users\rober\OneDrive\Documents\Codex_Portatil\vertical_gravity_hmg"
+$remote = "github"
+
+Set-Location $repo
+
+$dirty = git status --porcelain 2>$null | Where-Object { $_ -notmatch "^\?\?" }
+if ($dirty) { Write-Host "ERROR: uncommitted local changes - commit or stash first"; exit 1 }
+
+Write-Host "Fetching GitHub main..."
+git fetch $remote main 2>&1 | Out-Null
+
+# List files that exist in GitHub snapshot
+$ghFiles = git ls-tree -r --name-only "$remote/main" 2>$null
+if (-not $ghFiles) { Write-Host "GitHub main is empty or unreachable"; exit 1 }
+
+# Text file extensions to sync from GitHub to local
+$textExts = @(".tex",".bib",".sty",".cls",".bst",".py",".md",".sh",".yml",".yaml",".txt",".ps1")
+
+$changed = @()
+foreach ($f in $ghFiles) {
+    $ext = [System.IO.Path]::GetExtension($f).ToLower()
+    if ($textExts -contains $ext) {
+        # Check if file differs between local HEAD and GitHub
+        $diff = git diff HEAD "$remote/main" -- $f 2>$null
+        if ($diff) { $changed += $f }
+    }
+}
+
+if ($changed.Count -eq 0) {
+    Write-Host "No text file changes on GitHub - nothing to pull"
+    exit 0
+}
+
+Write-Host "Pulling $($changed.Count) changed file(s) from GitHub:"
+foreach ($f in $changed) {
+    git checkout "$remote/main" -- $f 2>&1 | Out-Null
+    Write-Host "  $f"
+}
+
+git commit -m "Pull text changes from GitHub ($($changed.Count) files)" 2>&1 | Out-Null
+Write-Host "Done. Changes committed to local main."
+Write-Host "Run overleaf_sync.ps1 (or wait for Task Scheduler) to propagate to Overleaf."

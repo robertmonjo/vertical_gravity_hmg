@@ -11,11 +11,15 @@ function Log($msg) {
 
 Set-Location $repo
 
-# Abort if working directory is dirty (uncommitted changes)
-$dirty = git status --porcelain 2>$null
+# Abort if working directory is dirty (uncommitted changes to tracked files)
+$dirty = git status --porcelain 2>$null | Where-Object { $_ -notmatch "^\?\?" }
 if ($dirty) { Log "SKIP dirty working directory"; exit 0 }
 
-# Fetch remote silently
+# Pull any text changes from GitHub first (before pushing)
+$ghPull = & "$repo\scripts\pull_github.ps1" 2>&1
+if ($ghPull -match "Pull text changes") { Log "GitHub pull: $ghPull" }
+
+# Fetch Overleaf remote silently
 git fetch origin master:refs/remotes/origin/master 2>$null
 
 # Count commits ahead / behind
