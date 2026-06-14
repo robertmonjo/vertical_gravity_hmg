@@ -30,41 +30,35 @@ jobs:
 
           cp main.pdf /tmp/main.pdf
 
-          git fetch origin pdf-builds 2>/dev/null || true
-          if git show-ref --quiet refs/remotes/origin/pdf-builds; then
-            git checkout -B pdf-builds origin/pdf-builds
-          else
-            git checkout --orphan pdf-builds
-          fi
-
-          # Clear everything except .git
+          # Always create a fresh orphan commit — only main.pdf + index.html, no source files
+          git checkout --orphan _pdf_tmp
+          git rm -rf --cached . 2>/dev/null || true
           find . -mindepth 1 -not -path './.git' -not -path './.git/*' -delete 2>/dev/null || true
 
           cp /tmp/main.pdf ./main.pdf
 
-          COMMIT=$(git log origin/main -1 --pretty="%s (%h)" 2>/dev/null || echo "latest")
           cat > index.html << 'HTMLEOF'
-          <!DOCTYPE html>
-          <html lang="en">
-          <head><meta charset="utf-8">
-          <title>vertical_gravity_hmg — PDF preview</title>
-          <style>
-            body { margin: 0; font-family: sans-serif; background: #1e1e1e; color: #ccc; }
-            .bar { padding: 8px 16px; background: #24292e; display: flex; align-items: center; gap: 12px; }
-            .bar a { color: #58a6ff; text-decoration: none; }
-            embed { display: block; width: 100%; height: calc(100vh - 42px); }
-          </style>
-          </head>
-          <body>
-          <div class="bar">
-            <strong>vertical_gravity_hmg</strong> — PDF preview &nbsp;|&nbsp;
-            <a href="main.pdf" download>Download PDF</a>
-          </div>
-          <embed src="main.pdf" type="application/pdf">
-          </body>
-          </html>
-          HTMLEOF
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>vertical_gravity_hmg — PDF preview</title>
+<style>
+  body { margin: 0; font-family: sans-serif; background: #1e1e1e; color: #ccc; }
+  .bar { padding: 8px 16px; background: #24292e; display: flex; align-items: center; gap: 12px; }
+  .bar a { color: #58a6ff; text-decoration: none; }
+  embed { display: block; width: 100%; height: calc(100vh - 42px); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>vertical_gravity_hmg</strong> — PDF preview &nbsp;|&nbsp;
+  <a href="main.pdf" download>Download PDF</a>
+</div>
+<embed src="main.pdf" type="application/pdf">
+</body>
+</html>
+HTMLEOF
 
-          git add -f main.pdf index.html
-          git diff --cached --quiet && echo "No changes" || git commit -m "PDF compiled $(date '+%Y-%m-%d %H:%M UTC')"
-          git push origin pdf-builds --force
+          git add main.pdf index.html
+          git commit -m "PDF compiled $(date '+%Y-%m-%d %H:%M UTC')"
+          git push origin HEAD:pdf-builds --force
