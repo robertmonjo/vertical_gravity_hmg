@@ -483,7 +483,7 @@ def plot_radial_panel(ax, rot, radial_curves, chi):
         display_model = {
             "Standard MOND": "Standard MOND",
             "McGaugh 2018 MOND": "McGaugh 2018 MOND [published radial line]",
-            "HMG anis. s>1": r"HMG $s_R,s_z>1$ (This Work)",
+            "HMG anis. s>1": r"HMG (This Work)",
             "QUMOND simple 3D": "QUMOND simple 3D",
         }.get(model, model)
         label = rf"{display_model} ($\chi_\nu^2={chi[model]:.2f}$)"

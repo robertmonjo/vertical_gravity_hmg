@@ -33,7 +33,7 @@ import make_fig3_alternative_qumond as base
 from make_fig3b_alternative_common_mcgaugh_imig import MODELS
 
 OUT  = ROOT / "outputs"
-PNG  = ROOT / "figures" / "fig2b_consolidated.png"
+PNG  = ROOT / "figures" / "fig2_consolidated.png"
 
 # Same data prefix as fig2_consolidated (make_fig3c_common_baryon_radial_vertical.py)
 PREFIX   = "fig3c_stochastic_mc100"

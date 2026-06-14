@@ -148,6 +148,13 @@ def main():
     hmg_fit = minimize(lambda x: score(*hmg_curve(x))[2], np.log([1.2, 2.0]), method="Nelder-Mead", bounds=[(0.0, math.log(300.0)), (0.0, math.log(300.0))], options={"maxiter": 900, "xatol": 1e-7, "fatol": 1e-5})
     radial["HMG anis. s>1"], vertical["HMG anis. s>1"] = hmg_curve(hmg_fit.x)
 
+    # Single-parameter HMG: s_R = s_Z = s (k=1)
+    hmg1_fit = minimize_scalar(
+        lambda ls: score(*hmg_curve([ls, ls]))[2],
+        bounds=(0.0, math.log(300.0)), method="bounded",
+        options={"xatol": 1e-7})
+    radial["HMG s>1"], vertical["HMG s>1"] = hmg_curve([hmg1_fit.x, hmg1_fit.x])
+
     params = {
         "QUMOND simple 3D": "fixed McGaugh+Imig rho_b",
         "QUMOND standard 3D": "fixed McGaugh+Imig rho_b",
@@ -155,8 +162,9 @@ def main():
         "CDM NFW": f"logrho={nfw_fit.x[0]:.8g};logrs={nfw_fit.x[1]:.8g}",
         "CDM Einasto": f"logrho={ein_fit.x[0]:.8g};logrs={ein_fit.x[1]:.8g};alpha={ein_fit.x[2]:.8g}",
         "HMG anis. s>1": f"s_R={math.exp(hmg_fit.x[0]):.8g};s_z={math.exp(hmg_fit.x[1]):.8g}",
+        "HMG s>1": f"s={math.exp(hmg1_fit.x):.8g}",
     }
-    kmap = {"QUMOND simple 3D": 0, "QUMOND standard 3D": 0, "STVG": 1, "CDM NFW": 2, "CDM Einasto": 3, "HMG anis. s>1": 2}
+    kmap = {"QUMOND simple 3D": 0, "QUMOND standard 3D": 0, "STVG": 1, "CDM NFW": 2, "CDM Einasto": 3, "HMG anis. s>1": 2, "HMG s>1": 1}
     models = list(params)
     with (OUT / "fig3b_common_mcgaugh_imig_radial.csv").open("w", encoding="utf-8") as f:
         f.write(",".join(radial) + "\n")
