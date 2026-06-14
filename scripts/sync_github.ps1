@@ -8,7 +8,7 @@ Set-Location $repo
 
 # Must be clean (no uncommitted changes)
 $dirty = git status --porcelain 2>$null
-if ($dirty) { Write-Host "ERROR: uncommitted changes — commit first"; exit 1 }
+if ($dirty) { Write-Host "ERROR: uncommitted changes - commit first"; exit 1 }
 
 $current = git rev-parse --abbrev-ref HEAD
 $msg     = git log -1 --pretty="%s"
