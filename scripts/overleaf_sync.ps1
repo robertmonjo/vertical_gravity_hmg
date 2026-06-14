@@ -30,7 +30,12 @@ if ($behind -gt 0) {
 if ($ahead -gt 0) {
     Log "PUSH $ahead commit(s) to Overleaf"
     $out = git push origin main:master 2>&1
-    if ($LASTEXITCODE -eq 0) { Log "PUSH OK" } else { Log "PUSH FAILED: $out" }
+    if ($LASTEXITCODE -eq 0) {
+        Log "PUSH OK"
+        # Also sync to GitHub (triggers Actions PDF compilation)
+        $ghOut = & "$repo\scripts\sync_github.ps1" 2>&1
+        Log "GitHub: $ghOut"
+    } else { Log "PUSH FAILED: $out" }
 } else {
     Log "UP-TO-DATE"
 }
