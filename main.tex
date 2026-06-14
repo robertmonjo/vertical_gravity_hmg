@@ -697,23 +697,14 @@ Thus
 \end{equation}
 QUMOND has $n=0$ once the interpolating function, $a_0$, and baryonic
 realization are fixed. STVG has $n=1$, CDM NFW has $n=2$, CDM Einasto has
-$n=3$, and the displayed HMG branch has {\color{red}\sout{$n=2$}}{\color{violet}$n=1$}. The reported model
+$n=3$, and HMG has $n=1$. The reported model
 uncertainties are the $p_{16}$, $p_{50}$, and $p_{84}$ percentiles over the
-common baryonic Monte Carlo family. These percentiles quantify sensitivity to
+common baryonic Monte Carlo set (100 random realitzacions based on the five baryonic families). These percentiles quantify sensitivity to
 the adopted baryonic uncertainty ensemble; they are not posterior credible
 intervals for the gravity parameters.
 
-The HMG result displayed in Fig.~\ref{fig:summary} and reported as the
-primary entry in Table~\ref{tab:extendedmodels} adopts a common neighbourhood
-scale,
-\begin{equation}
- s_R=s_z\equiv s>1.
-\end{equation}
-The radial and vertical acceleration prescriptions are otherwise unchanged,
-and $s$ is fitted simultaneously to the same $N=196$ vector. This
-one-parameter closure has $n=1$. As a sensitivity extension, a two-parameter
-fit with independent $s_R$ and $s_z$ is also performed realization by
-realization on the same 100 stochastic baryonic realizations.
+
+
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -721,16 +712,11 @@ realization on the same 100 stochastic baryonic realizations.
 
 \subsection{Joint radial--vertical summary}
 
-The joint radial--vertical comparison favours models that can provide radial
-support without over-predicting the local vertical potential
-(Fig.~\ref{fig:summary}). With the same 196-point primary vector and the
-mass-constrained stochastic MC100 baryonic ensemble ($N=100$ realizations),
+The joint radial--vertical comparison favours models that can provide radial support without over-predicting the local vertical potential
+(Fig.~\ref{fig:summary}). With the same 196-point primary vector and the mass-constrained stochastic MC100 baryonic ensemble ($N=100$ realizations),
 CDM Einasto gives the lowest median statistic,
-$\chi_\nu^2=2.5^{+1.0}_{-0.5}$, followed by {\color{red}HMG with independent scales $s_R,s_z>1$ ($2.8^{+4.4}_{-0.5}$)}{\color{violet}HMG with common neighbourhood scale $s>1$ ($\chi_\nu^2=2.9^{+4.3}_{-0.6}$, $n=1$)} and CDM NFW ($3.2^{+0.9}_{-0.5}$).
-The QUMOND Standard branch is strongly disfavoured ($47^{+60}_{-27}$),
-while QUMOND Simple performs better but still does not reach the CDM/HMG
-level ($7.7^{+18.6}_{-3.9}$).
-The ${\approx}6\times$ gap between the two QUMOND branches reflects their
+$\chi_\nu^2=2.5^{+1.0}_{-0.5}$ with three free parameters, followed by HMG  ($\chi_\nu^2=2.9^{+4.3}_{-0.6}$) with only one parameter, and CDM NFW ($3.2^{+0.9}_{-0.5}$) with two. The rest of models are disfavoured ($\chi_\nu^2 \ge 7$), with special flaw of the standard QUMOND ($47^{+60}_{-27}$), while simple QUMOND performs better but still does not reach the CDM/HMG
+level ($7.7^{+18.6}_{-3.9}$). The ${\approx}6\times$ gap between the two QUMOND branches reflects their
 interpolation functions: at the solar-circle transition ($y\equiv g_N/a_0\approx1$)
 the Standard function yields $\nu_{\rm std}\approx1.27$ versus $\nu_{\rm QMS}\approx1.62$
 for Simple, a 28\% lower gravitational enhancement that propagates through all 196
@@ -738,32 +724,14 @@ radial--vertical measurements (see blue note below).
 STVG gives $7.0^{+18.6}_{-4.0}$ after a
 common-baryon refit of $\alpha$ with fixed $\mu$.
 
-{\color{violet}The primary HMG fit uses a common neighbourhood scale ($n=1$):}
-\begingroup\color{violet}%
+The primary HMG fit uses a common neighbourhood scale ($n=1$):
 \begin{equation}
  s=2.2^{+0.5}_{-0.5},\qquad \chi_{\nu}^2=2.9^{+4.3}_{-0.6},
 \end{equation}
-\endgroup
-{\color{violet}where the intervals are $p_{16}$--$p_{84}$ over the 100 baryonic
-realizations.}
-{\color{red}The primary anisotropic HMG fit yields}
-\begingroup\color{red}%
-\begin{equation}
- s_R=2.2^{+0.5}_{-0.5},\quad s_z=1.7^{+0.7}_{-0.3},\qquad
- \chi_{\nu}^2=2.8^{+4.4}_{-0.5},
-\end{equation}
-\endgroup
-{\color{red}where the intervals are $p_{16}$--$p_{84}$ over the 100 baryonic
-realizations. The nested common-scale restriction $s_R=s_z\equiv s$ gives
-$s=2.2^{+0.5}_{-0.5}$ and $\chi_\nu^2=2.9^{+4.3}_{-0.6}$.}
-{\color{violet}An exploratory two-parameter extension with independent $s_R,s_z$ yields
-$s_R=2.2^{+0.5}_{-0.5}$, $s_z=1.7^{+0.7}_{-0.3}$, $\chi_\nu^2=2.8^{+4.4}_{-0.5}$,}
-{\color{red}The paired
-increase in the unreduced statistic from imposing a common scale is
-$\Delta\chi^2=12.6$ at the median ($p_{16}$--$p_{84}$: $1.6$--$51.2$). At
-the median $\Delta{\rm AIC}=\Delta\chi^2-2\simeq10.6$ favours two scales,
-and $\Delta{\rm BIC}=\Delta\chi^2-\ln 196\simeq7.3$ provides
-moderate-to-strong evidence for the anisotropic closure.}{\color{violet}a marginal improvement ($\Delta\chi^2=12.6$ at the median, but $1.6$--$51.2$ across baryonic realizations) that does not justify a two-parameter closure at this stage.}
+where the intervals are $p_{16}$--$p_{84}$ over the 100 baryonic
+realizations. An exploratory two-parameter extension with independent $s_R,s_z$ yields
+$s_R=2.2^{+0.5}_{-0.5}$, $s_z=1.7^{+0.7}_{-0.3}$, $\chi_\nu^2=2.8^{+4.4}_{-0.5}$,
+a marginal improvement that does not justify a two-parameter closure at this stage.
 
 \begin{figure*}[ht!]
  \centering
@@ -798,14 +766,7 @@ adjacent to VEG free for comparison but is not shown in Fig.~\ref{fig:summary}.
 QUMOND has no fitted parameter once $a_0$, $\nu(y)$, and the baryonic
 realization are specified. Logarithmic halo parameters are
 $\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
-$\log_{10}(r_s/{\rm kpc})$. {\color{red}The first HMG row ($s_R,s_z>1$, $n=2$) is the
-primary result plotted in Fig.~\ref{fig:summary}; the second HMG row is the
-nested common-scale restriction $s_R=s_z\equiv s>1$ ($n=1$), which uses one
-fewer parameter and quantifies the anisotropy significance via
-$\Delta\chi^2=12.6$ at the median.}
-{\color{violet}The primary HMG row uses the common-scale closure $s_R=s_z\equiv s>1$ ($n=1$);
-the second row is an exploratory two-parameter extension ($s_R,s_z>1$, $n=2$) with
-a marginal median improvement of $\Delta\chi^2=12.6$ (range $1.6$--$51.2$ across baryonic realizations).}}
+$\log_{10}(r_s/{\rm kpc})$.}
 \label{tab:extendedmodels}
 \centering
 \resizebox{\textwidth}{!}{%
@@ -822,8 +783,7 @@ $f(\mathcal{R})$ screened  & 2  & $\delta_{\rm sc}=1.8^{+0.4}_{-0.3}$; $x_c=1.35
 STVG  & 2 &  $\alpha=5.6^{+2.7}_{-1.6}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $7.0^{+18.6}_{-4.0}$\\
 CDM NFW  & 2 &  $\log\rho=-0.46^{+0.06}_{-0.07}$; $\log r_s=1.27^{+0.30}_{-0.28}$ & $3.2^{+0.9}_{-0.5}$\\
 CDM Einasto  & 3 &  $\log\rho=-0.41^{+0.04}_{-0.04}$; $\log r_s=0.98^{+0.06}_{-0.08}$; $\alpha=0.63^{+0.33}_{-0.12}$ & $2.5^{+1.0}_{-0.5}$\\
-\textcolor{violet}{HMG $s_R=s_z\equiv s>1$ (This Work)} & \textcolor{violet}{1} & \textcolor{violet}{$s=2.2^{+0.5}_{-0.5}$} & \textcolor{violet}{$2.9^{+4.3}_{-0.6}$}\\
-\textcolor{violet}{HMG $s_R,s_z>1$ (This Work, expl.)} & \textcolor{violet}{2} & \textcolor{violet}{$s_R=2.2^{+0.5}_{-0.5}$; $s_z=1.7^{+0.7}_{-0.3}$} & \textcolor{violet}{$2.8^{+4.4}_{-0.5}$}\\
+HMG (This Work) & 1 & $s=2.2^{+0.5}_{-0.5}$ & $2.9^{+4.3}_{-0.6}$\\
 \hline
 \end{tabular}
 }
@@ -831,9 +791,9 @@ CDM Einasto  & 3 &  $\log\rho=-0.41^{+0.04}_{-0.04}$; $\log r_s=0.98^{+0.06}_{-0
 
 \subsection{Physical interpretation and systematic caveats}
 
-{\color{blue}The quantitative ranking in Table~\ref{tab:extendedmodels}
+The quantitative ranking in Table~\ref{tab:extendedmodels}
 reflects the interplay between each model's intrinsic flexibility and its
-geometric handling of the radial--vertical separation.}
+geometric handling of the radial--vertical separation.
 The comparison confirms the central point of the Wang et al. vertical test:
 radial rotation curves alone are insufficient. A model that increases the
 mid-plane radial force must also account for the comparatively weaker
@@ -846,15 +806,7 @@ the CDM bands in Fig.~\ref{fig:summary}.
 
 The result should not be read as a final ranking of fundamental theories.
 First, the HMG prescription is not yet derived from a unique covariant
-axisymmetric disc potential $\Phi_{\rm HMG}(R,z)$. The fitted {\color{red}\sout{constant
-$s_R,s_z$ values represent an anisotropic environmental closure, not a
-complete field solution. A complete HMG calculation must derive whether the
-observed circular speed and the phase-space-spiral potential select the
-total and spatial branches used here, and must verify the global
-integrability of the resulting acceleration field.
-{\color{blue}In particular, it must establish whether the fitted $s_R$
-and $s_z$ can emerge as predictions from a single field equation, rather
-than remaining free fitting parameters.}}}{\color{violet}constant $s$ represents a single-parameter environmental closure, not a complete field solution. A full HMG calculation must derive the common neighbourhood scale from a covariant axisymmetric field equation and verify the integrability of the resulting acceleration field.}
+axisymmetric disc potential $\Phi_{\rm HMG}(R,z)$. The fitted constant $s$ represents a single-parameter environmental closure, not a complete field solution. A full HMG calculation must derive the common neighbourhood scale from a covariant axisymmetric field equation and verify the integrability of the resulting acceleration field.
 
 The common-scale test sharpens this interpretation. HMG already contains a
 structural radial--vertical distinction before any anisotropy is introduced
@@ -863,17 +815,8 @@ acceleration, whereas the vertical potential is evaluated from the spatial
 projected acceleration. Setting $s_R=s_z$ therefore does not make the HMG
 prediction isotropic in the same sense as a local algebraic interpolation
 law; it only removes an additional anisotropy in the environmental
-neighbourhood scale. The nested common-scale value $s\simeq2.2^{+0.5}_{-0.5}$ is slightly lower than other galaxies ($s \sim 4$,\citealp[]{MonjoBanik2025RAR}) and close to the radial scale of the primary anisotropic fit ($s_R\simeq2.2^{+0.5}_{-0.5}$),
-showing that a single environmental neighborhood already reproduces most
-of the radial--vertical data at a competitive level. The $z$-direction
-scale $s_z\simeq1.7$ is systematically lower, reflecting the stronger
-vertical confinement of the disc potential. The paired likelihood improves
-when $s_z$ is allowed to depart from $s_R$ ($\Delta\chi^2=12.6$ at the
-median, $\Delta{\rm AIC}\simeq10.6$, $\Delta{\rm BIC}\simeq7.3$), but this
-preference varies considerably across baryonic realizations
-($p_{16}$--$p_{84}$: $1.6$--$51.2$ in $\Delta\chi^2$). It should therefore
-be interpreted as moderate-to-strong evidence for an anisotropic
-environmental closure, not as a detection of fundamental spatial anisotropy.
+neighbourhood scale. Although the common-scale value $s\simeq2.2^{+0.5}_{-0.5}$ is slightly lower than other galaxies ($s \sim 4$, \citealp[]{MonjoBanik2025RAR}), it shows that a single environmental neighborhood already reproduces most
+of the radial--vertical data at a competitive level. 
 
 {\color{blue}
 \textbf{VEG and the interpolation between quadratic regimes.}
