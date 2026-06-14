@@ -16,3 +16,24 @@ tmp/
 outputs/*.npy
 data/external/Agama/
 data/external/mw_density_imig2025/
+
+# Large binaries — only in local+Granizo, not GitHub
+*.fits
+*.npz
+*.gif
+main.pdf
+docs/internal_doc.pdf
+outputs/cache/
+old_figures/
+data/external/*.tar.gz
+data/external/*.zip
+data/external/wang2026_source/
+data/external/desalas2019_source/
+data/external/lian2025_source/
+data/external/bird2022_source/
+data/external/mcmillan2017_source/
+data/external/wang2020_mw_mass.pdf
+data/external/rgc-vcirc-lamost-sdss-Wang2020.pdf
+mw_movie.gif
+selection_func.png
+best_analogs.png
