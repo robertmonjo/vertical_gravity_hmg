@@ -535,18 +535,11 @@ QUMOND Poisson equation for the same three-dimensional baryonic realization.
 QUMOND has no fitted parameter in the comparison once $a_0$, $\nu(y)$, and
 the baryonic realization are fixed.
 
-The two QUMOND branches differ in their interpolation function. Simple uses
+The two QUMOND branches differ in their interpolation function: Simple uses
 $\nu_{\rm QMS}(y)=(1+\sqrt{1+4/y})/2$, while Standard uses
 $\nu_{\rm std}(y)=\sqrt{(1+\sqrt{1+4/y^2})/2}$.
 Both converge to the same deep-MOND limit ($\nu\to1/\sqrt{y}$ for $y\ll1$)
-and to Newtonian ($\nu\to1$ for $y\gg1$), but they differ substantially
-in the transition region. At $y=1$, $\nu_{\rm QMS}\approx1.62$ while
-$\nu_{\rm std}\approx1.27$---a 28\% reduction in gravitational enhancement
-relative to Simple. The Milky Way data span precisely this transition regime
-($g_N/a_0\sim0.5$--$3$ at the solar circle; $g_N/a_0\sim0.1$--$1$
-in the vertical direction), so both radial and vertical predictions are
-systematically weaker for Standard than for Simple. Because neither branch
-has a free parameter, there is no way to compensate for this difference.
+and to Newtonian ($\nu\to1$ for $y\gg1$).
 
 Verlinde's Emergent Gravity \citep[VEG;][]{Verlinde2016} proposes that the
 apparent dark-matter contribution arises from the thermodynamic response of a
@@ -836,6 +829,18 @@ region---precisely where the solar-circle data are most constraining---which
 is why its fixed-parameter form fails at the median ($\chi_\nu^2=26.4$) while
 its free-parameter version ($a_{\rm EG}$ optimised per draw) recovers
 $\chi_\nu^2=7.8$, comparable to $f(\mathcal{R})$ and RG.
+
+\textbf{QUMOND Standard vs Simple at the solar-circle transition.}
+The two QUMOND branches share the same fixed $a_0$ but differ in their
+interpolation function (Sect.~3).  At $y=1$, $\nu_{\rm QMS}\approx1.62$ while
+$\nu_{\rm std}\approx1.27$---a 28\% reduction in gravitational enhancement
+relative to Simple.  Since the Milky Way data span precisely this regime
+($g_N/a_0\sim0.5$--$3$ at the solar circle; $g_N/a_0\sim0.1$--$1$
+in the vertical direction), both radial and vertical predictions are
+systematically weaker for Standard than for Simple, yielding
+$\chi_\nu^2=47$ versus $7.7$.  Because neither branch has a free
+parameter, there is no way to compensate: the interpolation-function
+choice alone accounts for the $6\times$ difference in fit quality.
 
 The standard Verlinde acceleration scale $a_{\rm EG}=cH_0/6$ is derived under
 the assumption that the background spacetime is quasi-de~Sitter with a
