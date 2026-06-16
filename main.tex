@@ -167,19 +167,15 @@ BHB\,=\,blue horizontal branch; TME\,=\,tracer mass estimator.
 
 We use a primary vector of $N_{\rm primary}=196$ entries: 44 vertical-potential points and 152 rotation-curve $v_c(R)$ constraints. The vertical-potential data are from \citet{Wang2026VerticalGravity}: each entry gives $\Phi_z(R,z)$ together with the height uncertainty $\sigma_z$ and the potential uncertainty $\sigma_\Phi$; the 44 positions are concentrated in the solar neighbourhood (see Table~\ref{tab:catalogue}).
 
-The 152 rotation-curve constraints come from five complementary sources: 34 points from the \citet{Wang2026VerticalGravity} rotation curve; 38 points from the Gaia/APOGEE tabulation of \citet{Eilers2019MWCircularVelocity} as compiled by \citet{McGaugh2019MWSpiralArms}; 67 binned H~I terminal-velocity points from \citet{McClureDickey2007TerminalQ4} (34 pts) and \citet{McClureDickey2016TerminalQ1} (33 pts) covering the inner disc; 12 Gaia DR3 Cepheid velocities from \citet{Feng2026CepheidsMWRC}; and the solar-circle maser constraint of \citet{Reid2019ParallaxesMW} (1 point at $R_0$). Radial and vertical coverage per source is listed in Table~\ref{tab:catalogue}.
+The 152 rotation-curve constraints come from five complementary sources: 34 points from the \citet{Wang2026VerticalGravity} rotation curve; 38 points from the Gaia/APOGEE tabulation of \citet{Eilers2019MWCircularVelocity} as compiled by \citet{McGaugh2019MWSpiralArms}; 67 binned H~I terminal-velocity points from \citet{McClureDickey2007TerminalQ4} (34 pts) and \citet{McClureDickey2016TerminalQ1} (33 pts) covering the inner disc; 12 Gaia DR3 Cepheid velocities from \citet{Feng2026CepheidsMWRC}; and the solar-circle maser constraint of \citet{Reid2019ParallaxesMW}. %Radial and vertical coverage per source is listed in Table~\ref{tab:catalogue}.
 
 
 \begin{figure*}[ht!]
  \centering
  \includegraphics[width=\textwidth]{figures/fig1_baryonic_density_spiral_tracers.png}
- \caption{Baryonic structural template used to close the common Milky Way
- baseline. The left panel shows the axisymmetric baryonic surface-density
- field in the Galactic plane, with logarithmic spiral-arm loci overplotted
- only as observed non-axisymmetric tracers; these are not added as mass in
- the axisymmetric potential used for the likelihood. The right panel shows
- the corresponding first-quadrant three-dimensional baryonic density
- $\rho_b(R,z)$ used to compute the Newtonian potential and the vertical
+ \caption{Baryonic structural template used to close the common Milky Way  baseline. The left panel shows the axisymmetric baryonic surface-density
+ field in the Galactic plane, with logarithmic spiral-arm loci overplotted  only as observed non-axisymmetric tracers; these are not added as mass in
+ the axisymmetric potential used for the likelihood. The right panel shows  the corresponding first-quadrant three-dimensional baryonic density  $\rho_b(R,z)$ used to compute the Newtonian potential and the vertical
  response. This spatial structure serves as the common template for all
  baryonic realizations in the stochastic MC ensemble: the five author
  families (McGaugh/Imig, Wang/Lian, McMillan, de~Salas, Barros) share this
@@ -193,7 +189,7 @@ The 152 rotation-curve constraints come from five complementary sources: 34 poin
 \subsection{Extended radial audit}
 
 Model-dependent outer-halo summaries were also collected for context. These
-include the \citet{Wang2020MWMassReview} historical compilation (33 points, $R=25$--$300\,{\rm kpc}$), the
+include the \citet{Wang2020MWMassReview} historical compilation (33 points), the
 globular-cluster and halo-star mass estimates of \citet{Watkins2019MWGlobularClusters} and \citet{Deason2021MWMass100}
 (2 points at $R=39.5$ and $100\,{\rm kpc}$), and KG/BHB profiles from
 \citet{Deason2012BrokenDegeneracies,Bird2022MWMassKGBHB} (4 sph.-equiv.\ points at $R=52, 73\,{\rm kpc}$
@@ -204,7 +200,7 @@ measurement.
 \subsection{Baryonic-model dependence}
 \label{sec:baryonicmodel}
 
-Baryonic uncertainties are propagated through a stochastic ensemble of $N_{\rm MC}=100$ realizations (MC100), drawn from the five author families listed in the lower block of Table~\ref{tab:catalogue}. A family is admitted only when its physical content is explicit: a Newtonian baryonic radial contribution, a coherent three-dimensional baryonic density, or a quoted baryonic mass normalization. All dark-halo terms are excluded. Every family is conditioned on the same inner-radial baryonic information ($R\le25\,\mathrm{kpc}$), so that the stochastic band reflects vertical and outer-disc uncertainty rather than inner-Galaxy normalization differences between source models. The stochastic draws are correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
+Baryonic uncertainties are propagated through a stochastic ensemble of $N_{\rm MC}=100$ realizations (MC100), built from the five author families listed in the lower block of Table~\ref{tab:catalogue}. A family is admitted only when its physical content is explicit: a Newtonian baryonic radial contribution, a coherent three-dimensional baryonic density, or a quoted baryonic mass normalization. All dark-halo terms are excluded. Every family is conditioned on the same inner-radial baryonic information ($R\le25\,\mathrm{kpc}$), so that the stochastic band reflects vertical and outer-disc uncertainty rather than inner-Galaxy normalization differences between source models. The stochastic draws are correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
 
 For every realization, all gravity models use the same radial Newtonian speed $v_N(R)$, and the vertical predictions use the corresponding three-dimensional potential $\Phi_N(R,z)$. This is the minimal common-baryon construction required for a fair radial--vertical comparison; the axisymmetric baryonic template is shown in Fig.~\ref{fig:baryonicdata}.
 
