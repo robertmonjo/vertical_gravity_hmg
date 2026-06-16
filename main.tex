@@ -122,22 +122,7 @@ HMG is relevant to this discussion because its correction is not a fixed interpo
 The local reconstruction uses the tabulated rotation-curve ($v_c$) and vertical-potential ($\Phi_z$) data provided with \citet{Wang2026VerticalGravity}. The
 rotation table provides the values as functions of radii ($R$) and vertical distance ($z$), as well as their observational errors and total errors (incl. $\sigma_z$, and $\sigma_\Phi$). We use the 44 tabulated vertical-potential entries in the primary likelihood.
 
-The three-dimensional baryonic density follows the Wang et al. supplement.
-The stellar disc is the broken-exponential thin-plus-thick distribution of
-\citet{Lian2022MAPDensity}:
-\begin{equation}
- \rho_{\rm d}(R,z)=\frac{\Sigma(R)}{2h_z(R)}
- \exp\left[-\frac{|z|}{h_z(R)}\right],
-\end{equation}
-with flaring scale height
-$h_z(R)=h_{z,\odot}\exp[A_{\rm flare}(R-R_\odot)]$. The gas follows the
-\citet{McMillan2017Mass} form
-\begin{equation}
- \rho_{\rm gas}(R,z)=\frac{\Sigma_0}{4z_d}
- \exp\left(-\frac{R_m}{R}-\frac{R}{R_d}\right)
- {\rm sech}^2\left(\frac{z}{2z_d}\right),
-\end{equation}
-and the bulge is represented by two spherical Gaussian components.
+The three-dimensional baryonic density follows the Wang et al. supplement. The stellar disc uses the broken-exponential thin-plus-thick distribution of \citet{Lian2022MAPDensity}, with a scale height that flares exponentially with Galactic radius. The gas follows the double-exponential $\mathrm{sech}^2$ prescription of \citet{McMillan2017Mass}, and the bulge is represented by two spherical Gaussian components.
 
 We adopt $f_{\rm gas}=1$: the H~I surface density already represents the gas
 associated with the tabulated H~I component; no additional
@@ -169,7 +154,7 @@ Solar circle & \citet{Reid2019ParallaxesMW} & $v_c(R_0)$ & radial fit\\
 $M(<R)$ estimates & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & inferred $M(<R)$; sph.-equiv.\ $v_c$ shown & comparison only\\
 KG/BHB profiles & \citet{Deason2012BrokenDegeneracies,Bird2022MWMassKGBHB} & model-dep.\ masses to $v_c(R)$ & comparison only\\
 \hline\hline
-Family & Reference(s) & Baryonic cmponents (stellar disc; gas; bulge) & Role \\
+Family & Reference(s) & Baryonic components (stellar disc; gas; bulge) & Role \\
 \hline
 Barros MI  $[M_b^{\rm con} = 7.44 \times 10^{10}\,M_\odot]$ & \citet{Barros2016MWModel} & Centrally depleted; Gaussian; Hernquist & baryonic model MC100\\
 McMillan  $[M_b^{\rm con} = 7.10 \times 10^{10}\,M_\odot]$   & \citet{McMillan2017Mass} &  Exp.\ thin+thick; ${\rm sech}^2$; truncated & baryonic model MC100\\
