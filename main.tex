@@ -205,23 +205,29 @@ For every realization, all gravity models use the same radial Newtonian speed $v
 
 We evaluate eight gravity prescriptions against the common data vector: two CDM halo models (NFW and Einasto), two QUMOND implementations using the Simple and Standard interpolation functions, STVG, $f(\mathcal{R})$ screened gravity, Refracted Gravity (ReG), Verlinde's Emergent Gravity (VEG), and Hyperconical Modified Gravity (HMG). All models share the baryonic ensemble and kinematic data described above. Full field equations, interpolation functions, free parameters, and numerical procedures are given in Appendix~\ref{app:gravitymodels}.
 
+The two primary observables predicted by each model are the circular speed $v_c(R)$ at the disc mid-plane and the vertical potential difference $\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. The associated vertical restoring-force gradient is $K_z\equiv\partial\Phi_z/\partial z$ ($z>0$). Because the \citet{Wang2026VerticalGravity} measurements carry both a potential uncertainty $\sigma_\Phi$ and a height uncertainty $\sigma_z$, the effective observational uncertainty entering the vertical likelihood is
+\begin{equation}
+ \sigma_{\rm eff}^2 = \sigma_\Phi^2 + [K_{z,{\rm mod}}(R,z)\,\sigma_z]^2.
+\label{eq:sigeff}
+\end{equation}
+
 \subsection{Likelihood}
 \label{sec:likelihood}
 
-For each baryonic realization and gravity model, we minimize $\chi_\nu^2= \chi^2/(N-n)$, where $\chi^2=\chi^2_{\rm rot}+\chi^2_{\rm vert}$, $N=196$ is the number of data used, and $n$ is the number of fitted gravity parameters of each model. The radial
-term uses the 152 model-independent circular-speed constraints,
+For each baryonic realization and gravity model, we minimize
+\begin{equation}
+ \chi^2 = \chi^2_{\rm rot} + \chi^2_{\rm vert},\qquad
+ \chi_\nu^2 = \frac{\chi^2}{N-n},
+\label{eq:chi2total}
+\end{equation}
+where $N=196$ and $n$ is the number of fitted gravity parameters. The radial term uses the 152 model-independent circular-speed constraints,
 \begin{equation}
  \chi^2_{\rm rot}=
  \sum_i\left[
  \frac{v_{c,{\rm mod}}(R_i)-v_{c,i}}{\sigma_{v,i}}
- \right]^2.
+ \right]^2,
 \end{equation}
-The vertical effective uncertainty is $ \sigma_{\rm eff}^2=\sigma_\Phi^2+
- [K_{z,{\rm mod}}(R,z)\sigma_z]^2,$ for every displayed model, where
-\begin{equation}
- K_z=-a_z=\frac{\partial\Phi_z}{\partial z}\quad(z>0).
-\end{equation}
-Thus
+and the vertical term uses the 44 \citet{Wang2026VerticalGravity} potential measurements with $\sigma_{\rm eff}$ from Eq.~(\ref{eq:sigeff}):
 \begin{equation}
  \chi^2_{\rm vert}=
  \sum_j\left[
