@@ -119,14 +119,7 @@ HMG is relevant to this discussion because its correction is not a fixed interpo
 
 
 \begin{table*}[ht!]
-\caption{Observational data groups entering the likelihood (upper block) and
-baryonic author families used in the stochastic MC100 ensemble (lower block).
-The full row-level data catalogue is machine readable.
-For the baryonic families, all dark-halo terms are excluded;
-$M_b^{\rm con}$ is the total baryonic mass within $R\le70\,{\rm kpc}$,
-$|z|\le20\,{\rm kpc}$ after inner-radial conditioning to the common
-McGaugh/Imig baseline at $R\le25\,{\rm kpc}$.
-BHB = blue horizontal branch; TME = tracer mass estimator.}
+\caption{Kinematic data and baryonic model families.}
 \label{tab:catalogue}
 \centering
 \resizebox{\textwidth}{!}{%
@@ -136,15 +129,15 @@ BHB = blue horizontal branch; TME = tracer mass estimator.}
 %\hline
 Family & Reference(s) & Kinematic observable: No. of points and range\\
 \hline
-Wang et al.\ 2026 RC & \citet{Wang2026VerticalGravity} & $\Phi_z(R,z)$: 44 pts, $R=7.8$--$11.0\,{\rm kpc}$, $z=0.28$--$1.06\,{\rm kpc}$\\
-Wang et al.\ 2026 RC & \citet{Wang2026VerticalGravity} & $v_c(R)$: 34 pts, $R=6.2$--$24.7\,{\rm kpc}$\\
+Gaia DR3 phase-space spiral & \citet{Wang2026VerticalGravity} & $\Phi_z(R,z)$: 44 pts, $R=7.8$--$11.0\,{\rm kpc}$, $z=0.28$--$1.06\,{\rm kpc}$\\
+Gaia DR3 phase-space spiral & \citet{Wang2026VerticalGravity} & $v_c(R)$: 34 pts, $R=6.2$--$24.7\,{\rm kpc}$\\
 H~I terminal velocities & \citet{McClureDickey2007TerminalQ4,McClureDickey2016TerminalQ1} & $v_c(R)$: 67 pts (binned), $R=2.6$--$7.7\,{\rm kpc}$\\
 Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWSpiralArms} & $v_c(R)$: 38 pts, $R=5.3$--$24.8\,{\rm kpc}$\\
 Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$: 12 pts, $R=6.6$--$17.6\,{\rm kpc}$\\
 Solar circle & \citet{Reid2019ParallaxesMW} & $v_c(R_0)$: 1 pt\\
 %%%%%%%%%%%%%%%%%%%%%%% \hline
-Halo tracers (comparison only) & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100} & sph.-equiv.\ $v_c$: 2 pts ($R=39.5, 100\,{\rm kpc}$)\\
-K-giant+BHB stars (comparison only) & \citet{Deason2012BrokenDegeneracies}; \citet{Bird2022MWMassKGBHB} & sph.-equiv.\ $v_c$: 4 pts ($R=52, 73\,{\rm kpc}$); profiles $R\approx6$--$73\,{\rm kpc}$\\
+Halo tracers (comparison only) & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100} & sph.-equiv.\ $v_c$: 2 pts, $R=39.5, 100\,{\rm kpc}$\\
+K-giant+BHB stars (comparison only) & \citet{Deason2012BrokenDegeneracies}; \citet{Bird2022MWMassKGBHB} & sph.-equiv.\ $v_c$: 4 pts, $R=52, 73\,{\rm kpc}$; profiles $R\approx6$--$73\,{\rm kpc}$\\
 \hline\hline
 Family & Reference(s) & Baryonic components (stellar disc; gas; bulge)\\
 \hline
@@ -155,6 +148,17 @@ de~Salas B2 $[M_b^{\rm con} = 7.13 \times 10^{10}\,M_\odot]$ & \citet{deSalas201
 Wang/Lian $[M_b^{\rm con} = 7.02 \times 10^{10}\,M_\odot]$   & \citet{Lian2022MAPDensity,Wang2026VerticalGravity} & Broken-exp.\ 3D (Lian); McMillan; Gaussian\\
 \hline
 \end{tabular}
+}
+\tablefoot{
+\textit{Upper block}: data groups entering the primary $N=196$ likelihood vector
+($N_{\rm vert}=44$ vertical-potential points $+$ $N_{\rm rot}=152$ rotation-curve constraints);
+the full row-level catalogue is machine-readable.
+\textit{Lower block}: the five baryonic author families forming the stochastic MC100 ensemble
+(100 realizations each, all evaluated at the same $N=196$ data vector);
+all dark-halo terms are excluded; $M_b^{\rm con}$ is the total baryonic mass within
+$R\le70\,{\rm kpc}$, $|z|\le20\,{\rm kpc}$, conditioned on the McGaugh/Imig
+inner-disc normalisation at $R\le25\,{\rm kpc}$.
+BHB\,=\,blue horizontal branch; TME\,=\,tracer mass estimator.
 }
 \end{table*}
 
