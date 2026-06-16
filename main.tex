@@ -119,9 +119,9 @@ HMG is relevant to this discussion because its correction is not a fixed interpo
 
 \subsection{Kinematic data}
 
-We use a primary vector of $N_{\rm primary}=196$ entries: 44 vertical-potential points and 152 rotation-curve $v_c(R)$ constraints. The vertical-potential data are from \citet{Wang2026VerticalGravity}: each entry gives $\Phi_z(R,z)$ at a specific position in the radius--height plane together with the height uncertainty $\sigma_z$ and the potential uncertainty $\sigma_\Phi$. The 44 positions span $R = 7.8$--$11.0\,{\rm kpc}$ and $z = 0.28$--$1.06\,{\rm kpc}$, concentrated in the solar neighbourhood.
+We use a primary vector of $N_{\rm primary}=196$ entries: 44 vertical-potential points and 152 rotation-curve $v_c(R)$ constraints. The vertical-potential data are from \citet{Wang2026VerticalGravity}: each entry gives $\Phi_z(R,z)$ together with the height uncertainty $\sigma_z$ and the potential uncertainty $\sigma_\Phi$; the 44 positions are concentrated in the solar neighbourhood (see Table~\ref{tab:catalogue}).
 
-The 152 rotation-curve constraints come from five complementary sources: 34 points from the \citet{Wang2026VerticalGravity} rotation curve ($R = 6.2$--$24.7\,{\rm kpc}$); 38 points from the Gaia/APOGEE tabulation of \citet{Eilers2019MWCircularVelocity} as compiled by \citet{McGaugh2019MWSpiralArms} ($R = 5.3$--$24.8\,{\rm kpc}$); 67 binned H~I terminal-velocity points from \citet{McClureDickey2007TerminalQ4} (34 points, $R = 2.8$--$7.7\,{\rm kpc}$) and \citet{McClureDickey2016TerminalQ1} (33 points, $R = 2.6$--$7.4\,{\rm kpc}$) covering the inner disc; 12 Gaia DR3 Cepheid velocities from \citet{Feng2026CepheidsMWRC} ($R = 6.6$--$17.6\,{\rm kpc}$); and the solar-circle maser constraint of \citet{Reid2019ParallaxesMW} (1 point at $R_0$). Together they span $R \approx 2.6$--$24.8\,{\rm kpc}$.
+The 152 rotation-curve constraints come from five complementary sources: 34 points from the \citet{Wang2026VerticalGravity} rotation curve; 38 points from the Gaia/APOGEE tabulation of \citet{Eilers2019MWCircularVelocity} as compiled by \citet{McGaugh2019MWSpiralArms}; 67 binned H~I terminal-velocity points from \citet{McClureDickey2007TerminalQ4} (34 pts) and \citet{McClureDickey2016TerminalQ1} (33 pts) covering the inner disc; 12 Gaia DR3 Cepheid velocities from \citet{Feng2026CepheidsMWRC}; and the solar-circle maser constraint of \citet{Reid2019ParallaxesMW} (1 point at $R_0$). Radial and vertical coverage per source is listed in Table~\ref{tab:catalogue}.
 
 \begin{table*}[ht!]
 \caption{Observational data groups entering the likelihood (upper block) and
@@ -140,11 +140,11 @@ McGaugh/Imig baseline at $R\le25\,{\rm kpc}$.}
 %\hline
 Family & Reference(s) & Kinematic observable & Role\\
 \hline
-Wang et al.\ 2026 RC & \citet{Wang2026VerticalGravity} & $v_c(R)$ & radial and vertical fits\\
-H~I terminal velocities & \citet{McClureDickey2007TerminalQ4,McClureDickey2016TerminalQ1} & binned $v_c(R)$ & radial fit\\
-Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWSpiralArms} & $v_c(R)$; McGaugh tabulation & radial fit\\
-Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$ & radial fit\\
-Solar circle & \citet{Reid2019ParallaxesMW} & $v_c(R_0)$ & radial fit\\
+Wang et al.\ 2026 RC & \citet{Wang2026VerticalGravity} & $v_c(R)$: 34 pts, $R=6.2$--$24.7\,{\rm kpc}$; $\Phi_z(R,z)$: 44 pts, $R=7.8$--$11.0\,{\rm kpc}$, $z=0.28$--$1.06\,{\rm kpc}$ & radial and vertical fits\\
+H~I terminal velocities & \citet{McClureDickey2007TerminalQ4,McClureDickey2016TerminalQ1} & binned $v_c(R)$: 67 pts (Q4: 34, Q1: 33), $R=2.6$--$7.7\,{\rm kpc}$ & radial fit\\
+Gaia/APOGEE giants & \citet{Eilers2019MWCircularVelocity}; \citet{McGaugh2019MWSpiralArms} & $v_c(R)$: 38 pts, $R=5.3$--$24.8\,{\rm kpc}$ & radial fit\\
+Cepheids & \citet{Feng2026CepheidsMWRC} & $v_c(R)$: 12 pts, $R=6.6$--$17.6\,{\rm kpc}$ & radial fit\\
+Solar circle & \citet{Reid2019ParallaxesMW} & $v_c(R_0)$: 1 pt & radial fit\\
 %%%%%%%%%%%%%%%%%%%%%%% \hline
 $M(<R)$ estimates & \citet{Watkins2019MWGlobularClusters}; \citet{Deason2021MWMass100}; \citet{Bird2022MWMassKGBHB} & inferred $M(<R)$; sph.-equiv.\ $v_c$ shown & comparison only\\
 KG/BHB profiles & \citet{Deason2012BrokenDegeneracies,Bird2022MWMassKGBHB} & model-dep.\ masses to $v_c(R)$ & comparison only\\
