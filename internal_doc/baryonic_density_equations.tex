@@ -1,0 +1,25 @@
+% Baryonic density equations — removed from §2.1 (commit ff15b2e)
+% Replaced in the paper by prose referencing Lian2022/McMillan2017.
+% Kept here for reference.
+
+The three-dimensional baryonic density follows the Wang et al.\ supplement.
+The stellar disc is the broken-exponential thin-plus-thick distribution of
+\citet{Lian2022MAPDensity}:
+\begin{equation}
+ \rho_{\rm d}(R,z)=\frac{\Sigma(R)}{2h_z(R)}
+ \exp\left[-\frac{|z|}{h_z(R)}\right],
+\end{equation}
+with flaring scale height
+$h_z(R)=h_{z,\odot}\exp[A_{\rm flare}(R-R_\odot)]$. The gas follows the
+\citet{McMillan2017Mass} form
+\begin{equation}
+ \rho_{\rm gas}(R,z)=\frac{\Sigma_0}{4z_d}
+ \exp\left(-\frac{R_m}{R}-\frac{R}{R_d}\right)
+ {\rm sech}^2\left(\frac{z}{2z_d}\right),
+\end{equation}
+and the bulge is represented by two spherical Gaussian components.
+
+We adopt $f_{\rm gas}=1$: the H~I surface density already represents the gas
+associated with the tabulated H~I component; no additional
+helium or molecular-gas correction factor is applied to the McMillan prescription,
+consistent with the Wang et al.\ supplement.

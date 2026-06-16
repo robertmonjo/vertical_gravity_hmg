@@ -1,0 +1,82 @@
+% Moved from main.tex — not part of the published paper
+
+\section{Observable hierarchy and likelihood audit}
+\label{app:observables}
+
+\subsection{Disc rotation constraints}
+
+For a tracer population on nearly circular disc orbits, the measured
+line-of-sight velocities, proper motions, and distances can be transformed
+into a circular-speed constraint after correcting for Solar motion and, where
+needed, asymmetric drift. The reported quantity is then close to the
+mid-plane derivative
+\begin{equation}
+ v_c^2(R)=R\,\partial_R\Phi(R,0).
+\end{equation}
+The H~I terminal-velocity, Cepheid, Gaia/APOGEE, maser, and Wang et al.
+rotation-curve entries are treated as this class of radial constraint. Their
+systematics and covariances remain source dependent.
+
+\subsection{Vertical phase-space spiral}
+
+The vertical phase-space spiral is not an equilibrium surface-density
+measurement. Its winding encodes the vertical oscillation frequency and
+therefore constrains the potential difference
+\begin{equation}
+ \Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0).
+\end{equation}
+The Wang et al. table provides $\Phi_z$, $\sigma_\Phi$, $z$, and $\sigma_z$.
+For each model we compare its potential difference directly, propagating the
+height uncertainty through the model derivative as stated in the main text.
+
+\subsection{Halo tracers and spherical Jeans inference}
+
+Outer-halo stars and globular clusters are not generally on circular orbits.
+Their positions and three-dimensional velocities constrain the gravitational
+field statistically. Under steady state and spherical symmetry, a tracer
+population with density $\nu_\star(r)$, radial velocity dispersion
+$\sigma_r(r)$, and anisotropy
+\begin{equation}
+ \beta(r)=1-\frac{\sigma_\theta^2+\sigma_\phi^2}{2\sigma_r^2}
+\end{equation}
+obeys the spherical Jeans equation
+\begin{equation}
+ \frac{{\rm d}[\nu_\star\sigma_r^2]}{{\rm d}r}
++
+ \frac{2\beta\nu_\star\sigma_r^2}{r}
+ =
+ -\nu_\star\frac{{\rm d}\Phi}{{\rm d}r}.
+\end{equation}
+If Newtonian spherical gravity is assumed, one may rewrite the inferred
+radial force as an enclosed mass,
+\begin{equation}
+ M(<r)=
+ -\frac{r\sigma_r^2}{G}
+ \left[
+ \frac{{\rm d}\ln\nu_\star}{{\rm d}\ln r}
+ +\frac{{\rm d}\ln\sigma_r^2}{{\rm d}\ln r}
+ +2\beta
+ \right].
+\end{equation}
+This is a dynamical inference, not a direct weighing experiment.
+
+\citet{Bird2022MWMassKGBHB} also use a tracer-mass estimator (TME), which
+compresses the tracer radii and velocities into an enclosed-mass estimate
+under assumptions about the tracer distribution, orbital anisotropy, and
+potential slope. Their KG and BHB $M(<R)$ values and their extrapolated
+$M_{200}$ values therefore occupy different likelihood levels. The latter
+add a halo-profile extrapolation and should not be interpreted as local
+circular-speed measurements at $r_{200}$.
+
+\subsection{Spherical-equivalent display velocity}
+
+To place heterogeneous outer-halo summaries on one visual axis, we define
+\begin{equation}
+ v_{\rm sph}(R)\equiv\sqrt{\frac{G M(<R)}{R}}.
+\end{equation}
+For Newtonian spherical gravity this equals the circular speed. For a
+flattened system or a modified-gravity theory it is only a
+\emph{spherical-equivalent display quantity}. A rigorous MOND, STVG, or HMG
+analysis of halo tracers should predict the tracer likelihood from the
+theory-specific potential rather than fit $v_{\rm sph}$ as though it were a
+primitive observation.
