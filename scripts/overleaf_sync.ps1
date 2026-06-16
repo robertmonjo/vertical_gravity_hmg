@@ -1,5 +1,5 @@
-# overleaf_sync.ps1 — auto-push committed changes to Overleaf
-# Run by Windows Task Scheduler every 5 min; safe (only acts when WD is clean)
+# overleaf_sync.ps1 — auto-commit .tex/.bib changes and push to Overleaf
+# Run by Windows Task Scheduler every 5 min
 
 $repo = "C:\Users\rober\OneDrive\Documents\Codex_Portatil\vertical_gravity_hmg"
 $log  = "$repo\scripts\overleaf_sync.log"
@@ -11,9 +11,18 @@ function Log($msg) {
 
 Set-Location $repo
 
-# Abort if working directory is dirty (uncommitted changes to tracked files)
+# Auto-commit any modified .tex or .bib files (untracked files are ignored)
+$texDirty = git status --porcelain 2>$null | Where-Object { $_ -match "\.(tex|bib)$" -and $_ -notmatch "^\?\?" }
+if ($texDirty) {
+    git add *.tex *.bib 2>$null
+    $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm")
+    git commit -m "auto-sync $ts" 2>$null
+    Log "AUTO-COMMIT .tex/.bib changes"
+}
+
+# Abort if other tracked files are still dirty (scripts, data, etc.)
 $dirty = git status --porcelain 2>$null | Where-Object { $_ -notmatch "^\?\?" }
-if ($dirty) { Log "SKIP dirty working directory"; exit 0 }
+if ($dirty) { Log "SKIP dirty working directory (non-tex files)"; exit 0 }
 
 # Pull any text changes from GitHub first (before pushing)
 $ghPull = & "$repo\scripts\pull_github.ps1" 2>&1
