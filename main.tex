@@ -187,10 +187,9 @@ The 152 rotation-curve constraints come from five complementary sources: 34 poin
 
 \subsection{Extended radial audit}
 
-Model-dependent outer-halo summaries were also collected for context at $R\approx6$--$300\,{\rm kpc}$. These
-include the \citet{Wang2020MWMassReview} historical compilation (33 points), the globular-cluster and halo-star mass estimates of \citet{Watkins2019MWGlobularClusters} and \citet{Deason2021MWMass100}
-(2 points), and KG/BHB profiles from
-\citet{Deason2012BrokenDegeneracies,Bird2022MWMassKGBHB} (34 sph.-equiv.\ points). They are not used in the fit because their conversion to an equivalent circular speed assumes a Newtonian spherical interpretation of tracer-model mass estimates. This convention is useful for display but is not a theory-independent radial acceleration
+Model-dependent outer-halo summaries were also collected for context. These include the \citet{Wang2020MWMassReview} historical compilation (33 points), the globular-cluster and halo-star mass estimates of \citet{Watkins2019MWGlobularClusters} and \citet{Deason2021MWMass100}
+(2 points), and both K-giant (KG) star and blue horizontal-branch (BHB) star profiles from
+\citet{Deason2012BrokenDegeneracies,Bird2022MWMassKGBHB} (34 points). They are not used in the fit because their conversion to an equivalent circular speed assumes a Newtonian spherical interpretation of tracer-based mass estimates. This convention is useful for display but is not a theory-independent radial acceleration
 measurement.
 
 \subsection{Baryonic-model dependence}
@@ -205,14 +204,16 @@ For every realization, all gravity models use the same radial Newtonian speed $v
 
 We evaluate eight gravity prescriptions against the common data vector: two CDM halo models (NFW and Einasto), two QUMOND implementations using the Simple and Standard interpolation functions, STVG, $f(\mathcal{R})$ screened gravity, Refracted Gravity (ReG), Verlinde's Emergent Gravity (VEG), and Hyperconical Modified Gravity (HMG). All models share the baryonic ensemble and kinematic data described above. Full field equations, interpolation functions, free parameters, and numerical procedures are given in Appendix~\ref{app:gravitymodels}.
 
-The two primary observables predicted by each model are the circular speed $v_c(R)$ at the disc mid-plane and the vertical potential difference $\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. The associated vertical restoring-force gradient is $K_z\equiv\partial\Phi_z/\partial z$ ($z>0$). Because the \citet{Wang2026VerticalGravity} measurements carry both a potential uncertainty $\sigma_\Phi$ and a height uncertainty $\sigma_z$, the effective observational uncertainty entering the vertical likelihood is
+The two primary observables predicted by each model are the circular speed $v_c(R)$ at the disc mid-plane and the vertical potential difference $\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. The associated vertical restoring-force gradient is $K_z\equiv\partial\Phi_z/\partial z$ ($z>0$). 
+
+\subsection{Likelihood}
+\label{sec:likelihood}
+
+Because the \citet{Wang2026VerticalGravity} measurements carry both a potential uncertainty $\sigma_\Phi$ and a height uncertainty $\sigma_z$, the effective observational uncertainty entering the vertical likelihood is
 \begin{equation}
  \sigma_{\rm eff}^2 = \sigma_\Phi^2 + [K_{z,{\rm mod}}(R,z)\,\sigma_z]^2.
 \label{eq:sigeff}
 \end{equation}
-
-\subsection{Likelihood}
-\label{sec:likelihood}
 
 For each baryonic realization and gravity model, we minimize $\chi_\nu^2=\chi^2/(N-n)$ with $N=196$ and $n$ fitted gravity parameters, where
 \begin{equation}
