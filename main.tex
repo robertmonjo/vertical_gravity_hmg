@@ -202,81 +202,11 @@ They are not used in the fit because their conversion to an equivalent circular 
 measurement.
 
 \subsection{Baryonic-model dependence}
+\label{sec:baryonicmodel}
 
-The radial and vertical tests are unusually sensitive to the provenance of
-the adopted baryonic distribution. The public McGaugh reconstruction
-\citep{McGaugh2008MWMassModelsMOND,McGaugh2018PreciseMWRC,McGaugh2019MWSpiralArms} provides a
-high-resolution radial decomposition and resolves non-monotonic disc
-structure associated with spiral arms. Its interpretation requires care:
-the surface-density profile is inferred from terminal velocities using the
-radial acceleration relation (RAR), and is therefore an informative
-RAR-conditioned reconstruction rather than a theory-neutral three-dimensional
-mass measurement. Adopting it literally as the common baryonic baseline may
-favour MOND/RAR-like descriptions of the radial field.
+Baryonic uncertainties are propagated through a stochastic ensemble of $N_{\rm MC}=100$ realizations (MC100), drawn from the five author families listed in the lower block of Table~\ref{tab:catalogue}. A family is admitted only when its physical content is explicit: a Newtonian baryonic radial contribution, a coherent three-dimensional baryonic density, or a quoted baryonic mass normalization. All dark-halo terms are excluded. Every family is conditioned on the same inner-radial baryonic information ($R\le25\,\mathrm{kpc}$), so that the stochastic band reflects vertical and outer-disc uncertainty rather than inner-Galaxy normalization differences between source models. The stochastic draws are correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
 
-The Lian/Wang baseline has a complementary strength. Its broken-exponential
-stellar distribution is motivated by selection-function-corrected APOGEE
-stellar populations \citep{Lian2022MAPDensity} and is normalized by local
-stellar-density information. Relative to the McGaugh reconstruction, its
-smoother and less massive inner disc predicts a smaller Newtonian baryonic
-acceleration. A larger fraction of the observed radial acceleration must
-therefore be supplied by a dark halo, making this baryonic baseline
-structurally more favourable to CDM than to MOND-like models. Neither result
-implies that one reconstruction is intrinsically biased; it shows that
-gravity-model rankings cannot be separated from baryonic-model systematics.
-
-Recent measurements reinforce this point. Population-resolved APOGEE fits
-provide an executable three-dimensional disc model
-\citep{Imig2025GalacticSelfPortrait}, while Gaia-based work obtains a lower
-local stellar surface density and recalibrates the radial APOGEE profile
-\citep{Lian2025LessMassiveMW}. Independent Gaia measurements provide a
-further solar-neighbourhood control \citep{Everall2022LocalStellarDensity}.
-Red-clump tomography reveals additional radial breaks, azimuthal dependence,
-flaring, and a localized density enhancement \citep{Wu2026GaiaRedClumpStructure}.
-For the inner Galaxy, analytic barred models
-\citep{Sormani2022MWBar,Hunter2024RealisticMWPotential} improve upon a
-spherical bulge approximation; for the gas, the reproducible axisymmetric
-McMillan prescription can ultimately be tested against more structured
-three-dimensional reconstructions \citep{Johannesson2018GALGAS}.
-
-Accordingly, the displayed comparison uses a common baryonic family rather
-than a single fixed baryonic curve. A baryonic branch is admitted into this
-family only when its physical content is explicit: it must represent a
-Newtonian baryonic radial contribution, a coherent three-dimensional
-baryonic density, or a quoted baryonic mass normalization. The radial
-Newtonian speed $v_N(R)$ is then sampled with smooth stochastic
-realizations inside the source-driven envelope spanned by those admissible
-branches. The lower envelope is anchored by the resolved McGaugh baryonic
-branch, which preserves the non-monotonic inner-Galaxy structure, while the
-upper and intermediate branches include mass-normalized
-three-dimensional reconstructions based on the Lian/Wang and Imig density
-families. A radially tapered mass-normalization term is included where the
-outer monopole becomes relevant, avoiding an artificial inner-disc
-inflation of the uncertainty. The stochastic draws are correlated in
-$\log R$ so that the baryonic error is smooth, but they are not forced to
-have the same sign at every radius. This makes the ensemble a controlled
-sensitivity analysis to baryonic systematics, not a hand-selected favourable
-curve.
-
-The five author families admitted into the stochastic ensemble are
-listed in the lower block of Table~\ref{tab:catalogue}. All dark-halo terms
-are explicitly excluded. Before ensemble averaging, every family is
-conditioned on the same inner-radial baryonic information
-($R\le25\,\mathrm{kpc}$), so that the resulting stochastic band reflects
-vertical and outer-disc uncertainty rather than inner-Galaxy normalization
-differences between the source models.
-
-For every realization, all gravity models use the same radial $v_N(R)$
-target. The vertical predictions use the corresponding three-dimensional
-Newtonian potential $\Phi_N(R,z)$, because the vertical observable is the
-potential difference $\Phi_z(R,z)$. This is the minimal common-baryon
-construction required for a fair radial--vertical comparison. The adopted
-axisymmetric closure and the spiral-arm tracer geometry that motivates its
-systematic uncertainty are summarized in Fig.~\ref{fig:baryonicdata}.
-
-The three-dimensional baryonic density of the Wang/Lian family follows the Wang et al.\ supplement: the stellar disc uses the broken-exponential thin-plus-thick distribution of \citet{Lian2022MAPDensity} with a scale height that flares exponentially with Galactic radius; the gas follows the double-exponential $\mathrm{sech}^2$ prescription of \citet{McMillan2017Mass}; and the bulge is represented by two spherical Gaussian components. We adopt $f_{\rm gas}=1$ throughout: the H~I surface density already represents the associated gas component, so no helium or molecular-gas correction factor is applied to the McMillan prescription, consistent with the Wang et al.\ supplement.
-
-{\color{blue}The McMillan model \citep{McMillan2017Mass} employs analytic thin-plus-thick exponential disc profiles with a $\mathrm{sech}^2$ gas layer and truncated outer disc, providing a reproducible axisymmetric reference. De~Salas et al.\ \citep{deSalas2019MWDM} adopt double-exponential profiles for both the stellar disc and the gas, with a Hernquist bulge calibrated in a CDM context. The Barros model \citep{Barros2016MWModel} is structurally distinct: a centrally depleted stellar disc, Gaussian gas component, and Hernquist bulge. Together, the five families span a realistic range of inner-disc normalisation and structural shape, so that rankings between gravity models are not attributable to a single baryonic assumption.}
+For every realization, all gravity models use the same radial Newtonian speed $v_N(R)$, and the vertical predictions use the corresponding three-dimensional potential $\Phi_N(R,z)$. This is the minimal common-baryon construction required for a fair radial--vertical comparison; the axisymmetric baryonic template is shown in Fig.~\ref{fig:baryonicdata}.
 
 \subsection{Gravity models}
 \label{sec:gravitymodels}
@@ -396,6 +326,17 @@ HMG (This Work) & 1 & $s=2.2^{+0.5}_{-0.5}$ & $2.9^{+4.3}_{-0.6}$\\
 \end{tabular}
 %}
 \end{table*}
+
+\subsection{Baryonic systematics}
+\label{sec:baryonicsystematics}
+
+The joint test is sensitive to the provenance of the adopted baryonic distribution. The McGaugh reconstruction \citep{McGaugh2008MWMassModelsMOND,McGaugh2018PreciseMWRC,McGaugh2019MWSpiralArms} provides a high-resolution radial decomposition that resolves non-monotonic disc structure associated with spiral arms. Its surface-density profile is inferred from terminal velocities using the radial acceleration relation (RAR), making it an RAR-conditioned reconstruction rather than a theory-neutral mass measurement. Adopting it as the sole baseline may favour MOND/RAR-like descriptions of the radial field.
+
+The Lian/Wang baseline has a complementary strength: its broken-exponential stellar distribution is motivated by selection-function-corrected APOGEE stellar populations \citep{Lian2022MAPDensity} and normalized by local stellar-density information. Its smoother and less massive inner disc predicts a smaller Newtonian baryonic acceleration, so that a larger fraction of the observed radial acceleration must be supplied by a dark halo --- structurally more favourable to CDM. Neither result implies that one reconstruction is intrinsically biased; it shows that gravity-model rankings cannot be separated from baryonic-model systematics.
+
+The McMillan model \citep{McMillan2017Mass} employs analytic thin-plus-thick exponential disc profiles with a $\mathrm{sech}^2$ gas layer and truncated outer disc, providing a reproducible axisymmetric reference. De~Salas et al.\ \citep{deSalas2019MWDM} adopt double-exponential profiles with a Hernquist bulge calibrated in a CDM context. The Barros model \citep{Barros2016MWModel} uses a centrally depleted stellar disc, Gaussian gas component, and Hernquist bulge. Together, the five families span a realistic range of inner-disc normalization and structural shape, so that rankings between gravity models are not attributable to a single baryonic assumption.
+
+Recent measurements continue to refine this picture. Population-resolved APOGEE fits provide an executable three-dimensional disc model \citep{Imig2025GalacticSelfPortrait}, while Gaia-based work obtains a lower local stellar surface density \citep{Lian2025LessMassiveMW}. Independent Gaia measurements provide a solar-neighbourhood control \citep{Everall2022LocalStellarDensity}. Red-clump tomography reveals radial breaks, azimuthal dependence, flaring, and a localized density enhancement \citep{Wu2026GaiaRedClumpStructure}. For the inner Galaxy, analytic barred models \citep{Sormani2022MWBar,Hunter2024RealisticMWPotential} improve upon a spherical bulge approximation; for the gas, the McMillan prescription can be tested against more structured three-dimensional reconstructions \citep{Johannesson2018GALGAS}. These developments motivate the five-family MC100 envelope as a tractable lower bound on baryonic systematic uncertainty.
 
 \subsection{Physical interpretation and systematic caveats}
 
