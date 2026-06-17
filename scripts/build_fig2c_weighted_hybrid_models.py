@@ -30,8 +30,8 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from build_fig3b_baryonic_envelope_models import fit_scenario, read_table, write_table
-from build_fig3b_mc20_radialcal_mcgaugh_hybrid import (
+from build_fig2_consolidated_baryonic_models import fit_scenario, read_table, write_table
+from build_fig2_consolidated_radialcal_hybrid import (
     CSV_COLUMN,
     MODELS,
     calibrate_imig_density,

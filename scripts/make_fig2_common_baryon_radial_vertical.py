@@ -13,7 +13,7 @@ from matplotlib.patches import Patch
 from scipy.interpolate import PchipInterpolator
 
 import make_fig3_alternative_qumond as base
-from make_fig3b_alternative_common_mcgaugh_imig import MODELS, STYLES
+from old_scripts.make_fig3b_alternative_common_mcgaugh_imig import MODELS, STYLES
 from run_comparisons import FIG_DIR, parse_tex_tables
 
 

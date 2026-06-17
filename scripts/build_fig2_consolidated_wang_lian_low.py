@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from build_fig3b_baryonic_envelope_models import fit_scenario, read_table, write_table
+from build_fig2_consolidated_baryonic_models import fit_scenario, read_table, write_table
 from build_qumond_calibrated_3d import wang2026_baryon_density
 from cylindrical_solver import make_grid
 from make_fig2_radial_extended import collect_radial_fit_constraints
@@ -19,7 +19,7 @@ from run_comparisons import parse_tex_tables
 
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     out = root / "outputs"
     grid = make_grid(r_min=0.0, r_max=70.0, z_max=20.0, nR=281, nz=641)
     RR, ZZ = np.meshgrid(grid.R, grid.z, indexing="ij")
@@ -39,13 +39,13 @@ def main():
         rot, vert, rv, zv, phi_obs, sig_phi, sig_z
     )
     radial["Newtonian_wang_lian_low"] = radial.pop("Newtonian_mcgaugh_imig")
-    write_table(out / "fig3b_wang_lian_low_radial.csv", radial)
-    write_table(out / "fig3b_wang_lian_low_vertical.csv", vertical)
-    with (out / "fig3b_wang_lian_low_summary.csv").open("w", encoding="utf-8") as handle:
+    write_table(out / "fig2_consolidated_wang_lian_low_radial.csv", radial)
+    write_table(out / "fig2_consolidated_wang_lian_low_vertical.csv", vertical)
+    with (out / "fig2_consolidated_wang_lian_low_summary.csv").open("w", encoding="utf-8") as handle:
         handle.write("scenario,rho_scale,baryonic_mass_Msun,model,k,N_primary,chi2_radial,chi2_vertical,chi2_total,chi2_nu,parameters\n")
         for row in rows:
             handle.write(",".join(str(value) for value in row) + "\n")
-    with (out / "fig3b_wang_lian_low_metadata.csv").open("w", encoding="utf-8") as handle:
+    with (out / "fig2_consolidated_wang_lian_low_metadata.csv").open("w", encoding="utf-8") as handle:
         handle.write("quantity,value\n")
         handle.write("scope,self_consistent_literal_Wang_Lian_low_3D_branch\n")
         handle.write("components,Lian_Wang_stellar_discs_plus_McMillan_gas_plus_Wang_gaussian_bulge\n")

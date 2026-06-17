@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize, minimize_scalar
 
-from build_fig3b_common_mcgaugh_imig_models import (
+from build_fig2_consolidated_common_models import (
     MU_STVG,
     epsilon_from_s,
     hmg_radial,
@@ -38,6 +38,7 @@ SCENARIOS = ("p16", "p50", "p84")
 MODELS = (
     "QUMOND simple 3D",
     "QUMOND standard 3D",
+    "QUMOND rar 3D",
     "STVG",
     "CDM NFW",
     "CDM Einasto",
@@ -46,6 +47,7 @@ MODELS = (
 KMAP = {
     "QUMOND simple 3D": 0,
     "QUMOND standard 3D": 0,
+    "QUMOND rar 3D": 0,
     "STVG": 1,
     "CDM NFW": 2,
     "CDM Einasto": 3,
@@ -120,7 +122,7 @@ def fit_scenario(
         chi_z = float(np.sum(((phi - phi_obs) / sig_eff) ** 2))
         return chi_r, chi_z, chi_r + chi_z
 
-    for kind, model in (("simple", "QUMOND simple 3D"), ("standard", "QUMOND standard 3D")):
+    for kind, model in (("simple", "QUMOND simple 3D"), ("standard", "QUMOND standard 3D"), ("rar", "QUMOND rar 3D")):
         vc_3d, vertical[model] = solve_qumond(grid, rho, mass, phi_n, kind, r_line, rv, zv)
         if radial_vn is None:
             radial[model] = vc_3d
@@ -189,6 +191,7 @@ def fit_scenario(
     params = {
         "QUMOND simple 3D": "fixed",
         "QUMOND standard 3D": "fixed",
+        "QUMOND rar 3D": "fixed",
         "STVG": f"alpha={float(stvg_fit.x):.8g};mu_fixed={MU_STVG:.8g}",
         "CDM NFW": f"logrho={nfw_fit.x[0]:.8g};logrs={nfw_fit.x[1]:.8g}",
         "CDM Einasto": f"logrho={ein_fit.x[0]:.8g};logrs={ein_fit.x[1]:.8g};alpha={ein_fit.x[2]:.8g}",
@@ -225,15 +228,15 @@ def main():
             scenario, scales[scenario], grid, rho_base, r_line, rr, vv, ss,
             rot, vert, rv, zv, phi_obs, sig_phi, sig_z
         )
-        write_table(OUT / f"fig3b_baryonic_envelope_{scenario}_radial.csv", radial)
-        write_table(OUT / f"fig3b_baryonic_envelope_{scenario}_vertical.csv", vertical)
+        write_table(OUT / f"fig2_consolidated_baryonic_envelope_{scenario}_radial.csv", radial)
+        write_table(OUT / f"fig2_consolidated_baryonic_envelope_{scenario}_vertical.csv", vertical)
         all_rows.extend(rows)
 
-    with (OUT / "fig3b_baryonic_envelope_summary.csv").open("w", encoding="utf-8") as handle:
+    with (OUT / "fig2_consolidated_baryonic_envelope_summary.csv").open("w", encoding="utf-8") as handle:
         handle.write("scenario,rho_scale,baryonic_mass_Msun,model,k,N_primary,chi2_radial,chi2_vertical,chi2_total,chi2_nu,parameters\n")
         for row in all_rows:
             handle.write(",".join(str(value) for value in row) + "\n")
-    with (OUT / "fig3b_baryonic_envelope_metadata.csv").open("w", encoding="utf-8") as handle:
+    with (OUT / "fig2_consolidated_baryonic_envelope_metadata.csv").open("w", encoding="utf-8") as handle:
         handle.write("quantity,value\n")
         handle.write("statistical_source,McGaugh2018_Mstar_6.16_plusminus_0.31e10_Msun\n")
         handle.write("statistical_scope,coherent_normalisation_only_initial_audit\n")

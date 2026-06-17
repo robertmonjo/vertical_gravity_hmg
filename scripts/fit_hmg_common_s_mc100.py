@@ -15,15 +15,15 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from build_fig3b_baryonic_envelope_models import hmg_radial, read_table
-from build_fig3c_stochastic_mc100 import N_DRAWS, PREFIX as BUILD_PREFIX, generate_targets
+from build_fig2_consolidated_baryonic_models import hmg_radial, read_table
+from build_fig2_consolidated_mc100 import N_DRAWS, PREFIX as BUILD_PREFIX, generate_targets
 from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
 from make_fig2_radial_extended import collect_radial_fit_constraints
 from reproduce_fig1_fit import vertical_force_from_phi
 from run_comparisons import parse_tex_tables
 
 OUT = ROOT / "outputs"
-PREFIX = "fig3c_hmg_common_s_mc100"
+PREFIX = "fig2_consolidated_hmg_common_s_mc100"
 N_PRIMARY = 196
 
 
@@ -60,7 +60,7 @@ def main():
     vertical_curves = []
 
     for draw_id, (label, target_v, _u_line) in enumerate(targets, start=1):
-        scenario = f"fig3c_{draw_id:03d}"
+        scenario = f"{draw_id:03d}"
         radial = read_table(OUT / f"{BUILD_PREFIX}_{scenario}_radial.csv")
         vertical = read_table(OUT / f"{BUILD_PREFIX}_{scenario}_vertical.csv")
         v_n_3d = radial["Baryonic_3D"]

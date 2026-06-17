@@ -22,7 +22,7 @@ os.environ["FIG2_CENTRAL_ONLY"] = "1"
 os.environ["FIG2_MC_PREFIX"] = "fig2c_weighted_hybrid_mc100"
 
 import build_fig2c_weighted_hybrid_models as mc
-from build_fig3b_baryonic_envelope_models import hmg_radial, read_table
+from build_fig2_consolidated_baryonic_models import hmg_radial, read_table
 from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
 from make_fig2_radial_extended import collect_radial_fit_constraints
 from reproduce_fig1_fit import vertical_force_from_phi

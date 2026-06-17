@@ -19,7 +19,7 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import lsq_linear
 
-from build_fig3b_baryonic_envelope_models import fit_scenario, read_table, write_table
+from build_fig2_consolidated_baryonic_models import fit_scenario, read_table, write_table
 from build_qumond_calibrated_3d import radial_speed, radial_v2, solve_newtonian
 from build_qumond_imig2025_3d import imig_stellar_density
 from cylindrical_solver import make_grid

@@ -1,10 +1,10 @@
 """
 Patch fig3c_stochastic_mc100 per-draw CSVs with the CORRECT single-s HMG
-curves from fig3c_hmg_common_s_mc100_curves.npz (pre-computed by
+curves from fig2_consolidated_hmg_common_s_mc100_curves.npz (pre-computed by
 fit_hmg_common_s_fig3c.py using target_v from generate_targets, not v_n_3d).
 
 Also rebuilds percentile and stats-summary files using
-fig3c_hmg_common_s_mc100_detail.csv.
+fig2_consolidated_hmg_common_s_mc100_detail.csv.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import numpy as np
 
 ROOT   = Path(__file__).resolve().parents[1]
 OUT    = ROOT / "outputs"
-PREFIX = "fig3c_stochastic_mc100"
+PREFIX = "fig2_consolidated_mc100"
 HMG    = "HMG anis. s>1"
 HMG_B  = "HMG_anis_s1"
 PCTS   = [5, 16, 50, 84, 95]
@@ -24,7 +24,7 @@ PCTS   = [5, 16, 50, 84, 95]
 
 def main():
     # ── load correct single-s curves ──────────────────────────────────────────
-    npz   = np.load(OUT / "fig3c_hmg_common_s_mc100_curves.npz", allow_pickle=True)
+    npz   = np.load(OUT / "fig2_consolidated_hmg_common_s_mc100_curves.npz", allow_pickle=True)
     r_rad = npz["R_kpc"]          # (1038,)
     r_vrt = npz["R_vertical_kpc"] # (44,)
     radial_curves  = npz["radial"]    # (100, 1038) – km/s
@@ -33,7 +33,7 @@ def main():
     print(f"Loaded {N} draws from npz: radial={radial_curves.shape} vert={vertical_curves.shape}")
 
     # ── load correct chi2 stats ────────────────────────────────────────────────
-    detail = list(csv.DictReader((OUT / "fig3c_hmg_common_s_mc100_detail.csv")
+    detail = list(csv.DictReader((OUT / "fig2_consolidated_hmg_common_s_mc100_detail.csv")
                                  .open(encoding="utf-8", newline="")))
     chi2_nu_vals = np.array([float(r["chi2_nu"]) for r in detail])
     chi2_r_vals  = np.array([float(r["chi2_radial"]) for r in detail])
@@ -45,7 +45,7 @@ def main():
 
     # ── patch per-draw radial CSVs ─────────────────────────────────────────────
     for i in range(N):
-        path = OUT / f"{PREFIX}_{PREFIX[:5]}_{i+1:03d}_radial.csv"
+        path = OUT / f"{PREFIX}_{i+1:03d}_radial.csv"
         rows = list(csv.DictReader(path.open(encoding="utf-8", newline="")))
         # The npz R_kpc grid should match the CSV R_kpc; verify first row
         if abs(float(rows[0]["R_kpc"]) - r_rad[0]) > 0.01:
@@ -61,7 +61,7 @@ def main():
 
     # ── patch per-draw vertical CSVs ──────────────────────────────────────────
     for i in range(N):
-        path = OUT / f"{PREFIX}_{PREFIX[:5]}_{i+1:03d}_vertical.csv"
+        path = OUT / f"{PREFIX}_{i+1:03d}_vertical.csv"
         rows = list(csv.DictReader(path.open(encoding="utf-8", newline="")))
         for j, row in enumerate(rows):
             row[HMG] = f"{vertical_curves[i, j]:.8g}"

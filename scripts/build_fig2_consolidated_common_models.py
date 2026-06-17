@@ -166,22 +166,22 @@ def main():
     }
     kmap = {"QUMOND simple 3D": 0, "QUMOND standard 3D": 0, "STVG": 1, "CDM NFW": 2, "CDM Einasto": 3, "HMG anis. s>1": 2, "HMG s>1": 1}
     models = list(params)
-    with (OUT / "fig3b_common_mcgaugh_imig_radial.csv").open("w", encoding="utf-8") as f:
+    with (OUT / "fig2_consolidated_common_mcgaugh_imig_radial.csv").open("w", encoding="utf-8") as f:
         f.write(",".join(radial) + "\n")
         for row in zip(*radial.values()):
             f.write(",".join(f"{float(x):.8g}" for x in row) + "\n")
-    with (OUT / "fig3b_common_mcgaugh_imig_vertical.csv").open("w", encoding="utf-8") as f:
+    with (OUT / "fig2_consolidated_common_mcgaugh_imig_vertical.csv").open("w", encoding="utf-8") as f:
         f.write(",".join(vertical) + "\n")
         for row in zip(*vertical.values()):
             f.write(",".join(f"{float(x):.8g}" for x in row) + "\n")
-    with (OUT / "fig3b_common_mcgaugh_imig_summary.csv").open("w", encoding="utf-8") as f:
+    with (OUT / "fig2_consolidated_common_mcgaugh_imig_summary.csv").open("w", encoding="utf-8") as f:
         f.write("model,k,N_primary,chi2_radial,chi2_vertical,chi2_total,chi2_nu,parameters\n")
         for model in models:
             chi_r, chi_z, total = score(radial[model], vertical[model])
             k = kmap[model]
             f.write(f"{model},{k},{len(rr)+len(phi_obs)},{chi_r:.8g},{chi_z:.8g},{total:.8g},{total/max(len(rr)+len(phi_obs)-k,1):.8g},{params[model]}\n")
             print(f"{model}: chi2_r={chi_r:.4g} chi2_z={chi_z:.4g} chi2_nu={total/max(len(rr)+len(phi_obs)-k,1):.4g} {params[model]}")
-    with (OUT / "fig3b_common_mcgaugh_imig_metadata.csv").open("w", encoding="utf-8") as f:
+    with (OUT / "fig2_consolidated_common_mcgaugh_imig_metadata.csv").open("w", encoding="utf-8") as f:
         f.write("quantity,value\n")
         f.write(f"baryonic_mass_Msun,{mass:.8g}\n")
         f.write("rho_b,McGaugh_surface_densities_plus_Imig_stellar_vertical_closure\n")

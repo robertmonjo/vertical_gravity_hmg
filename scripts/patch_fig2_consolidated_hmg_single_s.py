@@ -23,14 +23,14 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from build_fig3b_baryonic_envelope_models import hmg_radial, read_table
+from build_fig2_consolidated_baryonic_models import hmg_radial, read_table
 from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
 from make_fig2_radial_extended import collect_radial_fit_constraints
 from reproduce_fig1_fit import vertical_force_from_phi
 from run_comparisons import parse_tex_tables
 
 OUT     = ROOT / "outputs"
-PREFIX  = "fig3c_stochastic_mc100"
+PREFIX  = "fig2_consolidated_mc100"
 N_DRAWS = 100
 N_OBS   = 196  # 152 radial + 44 vertical
 HMG_COL = "HMG anis. s>1"
@@ -56,7 +56,7 @@ def main():
     sig_z   = np.array([row["sigma_z_kpc"] for row in vert])
 
     # ── get R grid from first draw ───────────────────────────────────────────
-    rad0   = read_table(OUT / f"{PREFIX}_{PREFIX[:5]}_001_radial.csv")
+    rad0   = read_table(OUT / f"{PREFIX}_001_radial.csv")
     r_line = rad0["R_kpc"]  # (1038,)
 
     # ── loop over draws ──────────────────────────────────────────────────────
@@ -65,8 +65,8 @@ def main():
     chi2_rows       = []
 
     for i in range(1, N_DRAWS + 1):
-        rad_path  = OUT / f"{PREFIX}_{PREFIX[:5]}_{i:03d}_radial.csv"
-        vert_path = OUT / f"{PREFIX}_{PREFIX[:5]}_{i:03d}_vertical.csv"
+        rad_path  = OUT / f"{PREFIX}_{i:03d}_radial.csv"
+        vert_path = OUT / f"{PREFIX}_{i:03d}_vertical.csv"
 
         rad_tbl  = read_table(rad_path)
         vert_tbl = read_table(vert_path)

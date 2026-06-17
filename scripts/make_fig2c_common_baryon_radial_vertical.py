@@ -18,7 +18,7 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 import make_fig3_alternative_qumond as base
-from make_fig3b_alternative_common_mcgaugh_imig import MODELS, STYLES
+from old_scripts.make_fig3b_alternative_common_mcgaugh_imig import MODELS, STYLES
 from run_comparisons import parse_tex_tables
 
 

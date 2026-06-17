@@ -1,95 +1,54 @@
-# Publication and promoted-candidate analysis scripts
+# Publication scripts
 
-This directory contains only the scripts required to reproduce results that
-are currently reported in `main.tex`, together with explicitly identified
-strong candidates undergoing final validation. Exploratory and superseded
-programs belong in `old_scripts/`.
+This directory contains the scripts for reproducing the published results.
+Superseded and exploratory scripts are in `old_scripts/`.
 
-## Publication entry points
+## Canonical MC100 pipeline (Table 2 source)
 
-Run commands from the project root.
+Run from the project root:
 
-1. `py scripts/make_fig1_baryonic_density_spiral_tracers.py`
-   regenerates `figures/fig1_baryonic_density_spiral_tracers.png`.
-2. `py scripts/build_fig3b_mc32_stochastic_baryons.py`
-   generates the adopted MC32 baryonic realizations, simultaneous model
-   refits, percentile tables, and fit statistics in `outputs/`.
-3. `py scripts/fit_hmg_common_s_mc32.py`
-   performs the nested HMG test with `s_R = s_z = s`.
-4. `py scripts/make_fig2_common_baryon_radial_vertical.py`
-   regenerates `figures/fig2_common_baryon_radial_vertical.png` from the
-   adopted MC32 tables.
+1. `py scripts/build_fig2_consolidated_radialcal_hybrid.py`
+   Builds the Imig+2025 3D density calibration (used by MC100).
 
-The two plotting scripts can be run directly from the archived publication
-tables without repeating the expensive model refits.
+2. `py scripts/build_fig2_consolidated_mc100.py`
+   Generates 100 stochastic baryonic realizations + per-draw model fits
+   → `outputs/fig2_consolidated_mc100_NNN_radial.csv` (N=001..100)
+   → `outputs/fig2_consolidated_mc100_NNN_vertical.csv`
+   → `outputs/fig2_consolidated_mc100_summary.csv`
 
-## Promoted Fig. 2c candidate
+3. `py scripts/recompute_fig2_consolidated_weighted.py`
+   Applies Gaussian baryonic weighting to produce percentile statistics
+   → `outputs/fig2_consolidated_mc100_stats_summary.csv` (source of Table 2)
 
-The weighted multi-author, central-only MC30 candidate is reproducible in this
-order:
+4. `py scripts/make_fig2_consolidated.py`
+   Renders the consolidated radial+vertical comparison figure.
 
-```text
-build_multiauthor_baryonic_families.py --targets-only
-build_weighted_hybrid_baryon_band.py
-build_fig2c_weighted_hybrid_models.py
-fit_hmg_common_s_fig2c.py
-make_fig2c_common_baryon_radial_vertical.py
-```
+## Adding a new model to the MC100 ensemble
 
-The first step reconstructs the five native baryonic families. The second
-combines them using radius-dependent weights and separates the central
-`p16-p84` interval from the vetted-author systematic envelope. The MC30
-builder samples only the central interval using a smooth Gaussian copula in
-`log R`, converts every radial realization to a regularized three-dimensional
-density, and refits every gravity model to the same 152 radial and 44 vertical
-constraints. The renderer writes:
+Use `add_fig2_consolidated_qumond_rar.py` as the template: it patches the
+existing per-draw CSVs without rerunning all 1400 Poisson solves.
 
-`figures/fig2c_common_baryon_radial_vertical.png`
+## Supporting baryonic envelope scripts
 
-The supporting weighting diagnostic is:
+- `build_fig2_consolidated_baryonic_models.py`: common model likelihood and fit
+  implementation; writes `fig2_consolidated_baryonic_envelope_*` outputs.
+- `build_fig2_consolidated_radialcal_hybrid.py`: regularized 3D calibration
+  used by the MC100 realizations.
+- `build_fig2_consolidated_common_models.py`: McGaugh+Imig central baryonic
+  model fits; writes `fig2_consolidated_common_mcgaugh_imig_*` outputs.
+- `build_fig2_consolidated_wang_lian_low.py`: self-consistent Wang/Lian low
+  3D branch; writes `fig2_consolidated_wang_lian_low_*` outputs.
+- `build_fig2_consolidated_mc100_envelope.py`: 100-draw envelope over the
+  full systematic baryonic range; writes `fig2_consolidated_mc100_envelope_*`
+  outputs.
 
-`figures/fig2c_baryonic_weighting_diagnostic.png`
+## Other supporting modules
 
-This candidate is documented in `docs/internal_doc.tex` and is not yet used by
-`main.tex`.
-
-## Full dependency chain
-
-The MC32 analysis assumes that the baryonic reference family and its
-systematic envelope have been constructed. A full rebuild therefore follows
-this order:
-
-```text
-make_fig2_radial_extended.py
-build_fig3b_common_mcgaugh_imig_models.py
-build_fig3b_mc20_true3d_envelope.py
-build_baryonic_systematic_envelope.py
-build_fig3b_mc32_stochastic_baryons.py
-fit_hmg_common_s_mc32.py
-make_fig2_common_baryon_radial_vertical.py
-```
-
-`build_fig3b_mc32_stochastic_baryons.py` reuses cached per-realization model
-fits when they are present. Set `USE_CACHED_MODEL_DRAWS = False` in that file
-only when a complete and computationally expensive refit is intended.
-
-## Supporting modules
-
-The remaining Python files in this directory are imported by the entry points
-above. Some retain historical filenames because changing them would obscure
-the provenance of the validated calculation:
-
-- `build_fig3b_baryonic_envelope_models.py`: common model likelihood and fit
-  implementation.
-- `build_fig3b_mc20_radialcal_mcgaugh_hybrid.py`: regularized 3D calibration
-  used by the MC32 realizations.
 - `build_qumond_*.py`: Newtonian and QUMOND 3D density/potential machinery.
 - `compare_hmg_vertical_eq27_eq37.py` and `fit_hmg_sR_sZ.py`: adopted HMG
   spatial-acceleration functions used by the publication fit.
 - `cylindrical_solver.py`: axisymmetric Poisson solver.
-- `make_fig3_alternative_qumond.py` and
-  `make_fig3b_alternative_common_mcgaugh_imig.py`: shared plotting and style
-  functions used by the final radial--vertical figure.
+- `make_fig3_alternative_qumond.py`: shared plotting and style functions.
 - `make_fig2_radial_extended.py`, `reproduce_fig1_fit.py`, and
   `run_comparisons.py`: observational catalogue parsing and validated model
   primitives inherited by the final pipeline.

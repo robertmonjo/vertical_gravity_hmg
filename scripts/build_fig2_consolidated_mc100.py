@@ -43,8 +43,8 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from build_fig3b_baryonic_envelope_models import fit_scenario, read_table, write_table
-from build_fig3b_mc20_radialcal_mcgaugh_hybrid import (
+from build_fig2_consolidated_baryonic_models import fit_scenario, read_table, write_table
+from build_fig2_consolidated_radialcal_hybrid import (
     CSV_COLUMN,
     MODELS,
     calibrate_imig_density,
@@ -54,7 +54,7 @@ from make_fig2_radial_extended import collect_radial_fit_constraints
 from run_comparisons import parse_tex_tables
 
 OUT = ROOT / "outputs"
-PREFIX = "fig3c_stochastic_mc100"
+PREFIX = "fig2_consolidated_mc100"
 N_DRAWS = 100
 SEED = 20260607
 KNOT_R = np.array([1.0, 1.6, 2.5, 4.0, 6.5, 10.0, 16.0, 25.0, 40.0, 65.0, 100.0, 160.0, 250.0, 400.0])

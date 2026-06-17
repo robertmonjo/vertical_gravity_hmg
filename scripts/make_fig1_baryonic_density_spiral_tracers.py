@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 
-from build_fig3b_mc20_radialcal_mcgaugh_hybrid import calibrate_imig_density
+from build_fig2_consolidated_radialcal_hybrid import calibrate_imig_density
 from cylindrical_solver import make_grid
 from SpiralMap import models_ as spiral_models
 

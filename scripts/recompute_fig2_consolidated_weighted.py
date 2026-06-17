@@ -17,11 +17,11 @@ draws that deviate where the band is WIDE (outer R, genuine inter-author
 spread). Integration restricted to R_MIN–R_MAX (observed data range).
 
 Overwrites:
-  outputs/fig3c_stochastic_mc100_radial_percentiles.csv
-  outputs/fig3c_stochastic_mc100_vertical_percentiles.csv
-  outputs/fig3c_stochastic_mc100_target_percentiles.csv
-  outputs/fig3c_stochastic_mc100_stats_summary.csv
-  figures/fig3c_common_baryon_radial_vertical.png
+  outputs/fig2_consolidated_mc100_radial_percentiles.csv
+  outputs/fig2_consolidated_mc100_vertical_percentiles.csv
+  outputs/fig2_consolidated_mc100_target_percentiles.csv
+  outputs/fig2_consolidated_mc100_stats_summary.csv
+  figures/fig2_consolidated.png
 """
 
 from __future__ import annotations
@@ -38,8 +38,8 @@ SCRIPTS = ROOT / "scripts"
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from build_fig3b_baryonic_envelope_models import read_table
-from build_fig3c_stochastic_mc100 import N_DRAWS, PREFIX, generate_targets
+from build_fig2_consolidated_baryonic_models import read_table
+from build_fig2_consolidated_mc100 import N_DRAWS, PREFIX, generate_targets
 
 OUT    = ROOT / "outputs"
 BAND   = OUT / "fig2c_weighted_hybrid_baryon_band.csv"
@@ -191,7 +191,7 @@ def load_per_draw_csvs():
     r_line = rv = zv = None
 
     for draw_id in range(1, N_DRAWS + 1):
-        scenario = f"fig3c_{draw_id:03d}"
+        scenario = f"{draw_id:03d}"
 
         with (OUT / f"{PREFIX}_{scenario}_radial.csv").open(encoding="utf-8") as fh:
             rows = list(csv.DictReader(fh))
@@ -286,7 +286,7 @@ def main():
     # --- regenerate figure ---
     print("\nRegenerating figure...")
     result = subprocess.run(
-        [sys.executable, str(SCRIPTS / "make_fig3c_common_baryon_radial_vertical.py")],
+        [sys.executable, str(SCRIPTS / "make_fig2_consolidated.py")],
         capture_output=True, text=True, cwd=str(SCRIPTS),
     )
     if result.stdout:

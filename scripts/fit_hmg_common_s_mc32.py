@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize_scalar
 
-from build_fig3b_baryonic_envelope_models import hmg_radial, read_table
-from build_fig3b_mc32_stochastic_baryons import generate_targets
+from build_fig2_consolidated_baryonic_models import hmg_radial, read_table
+from old_scripts.build_fig3b_mc32_stochastic_baryons import generate_targets
 from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
 from make_fig2_radial_extended import collect_radial_fit_constraints
 from reproduce_fig1_fit import vertical_force_from_phi

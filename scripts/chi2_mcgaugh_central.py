@@ -16,7 +16,7 @@ if str(SCRIPTS) not in sys.path:
 
 from fit_hmg_sR_sZ import build_inputs, vertical_force_from_phi
 from run_comparisons import A0_KMS2_PER_KPC, parse_tex_tables
-from build_fig3b_common_mcgaugh_imig_models import hmg_radial, MU_STVG
+from build_fig2_consolidated_common_models import hmg_radial, MU_STVG
 from compare_hmg_vertical_eq27_eq37 import hmg_eq27_vertical
 from make_fig2_radial_extended import collect_radial_fit_constraints
 

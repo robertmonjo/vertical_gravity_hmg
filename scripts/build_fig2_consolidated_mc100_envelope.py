@@ -17,11 +17,12 @@ from pathlib import Path
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 MODELS = [
     "QUMOND standard 3D",
     "QUMOND simple 3D",
+    "QUMOND rar 3D",
     "STVG",
     "CDM NFW",
     "CDM Einasto",
@@ -30,16 +31,17 @@ MODELS = [
 CSV_COLUMN = {
     "QUMOND standard 3D": "QUMOND_standard_3D",
     "QUMOND simple 3D": "QUMOND_simple_3D",
+    "QUMOND rar 3D": "QUMOND_rar_3D",
     "STVG": "STVG",
     "CDM NFW": "CDM_NFW",
     "CDM Einasto": "CDM_Einasto",
     "HMG anis. s>1": "HMG_anis_s1",
 }
 BRANCH_FILES = {
-    "low": ("fig3b_wang_lian_low_radial.csv", "fig3b_wang_lian_low_vertical.csv", "fig3b_wang_lian_low_summary.csv", "Newtonian_wang_lian_low"),
-    "p16": ("fig3b_baryonic_envelope_p16_radial.csv", "fig3b_baryonic_envelope_p16_vertical.csv", "fig3b_baryonic_envelope_summary.csv", "Newtonian_mcgaugh_imig"),
-    "p50": ("fig3b_baryonic_envelope_p50_radial.csv", "fig3b_baryonic_envelope_p50_vertical.csv", "fig3b_baryonic_envelope_summary.csv", "Newtonian_mcgaugh_imig"),
-    "p84": ("fig3b_baryonic_envelope_p84_radial.csv", "fig3b_baryonic_envelope_p84_vertical.csv", "fig3b_baryonic_envelope_summary.csv", "Newtonian_mcgaugh_imig"),
+    "low": ("fig2_consolidated_wang_lian_low_radial.csv", "fig2_consolidated_wang_lian_low_vertical.csv", "fig2_consolidated_wang_lian_low_summary.csv", "Newtonian_wang_lian_low"),
+    "p16": ("fig2_consolidated_baryonic_envelope_p16_radial.csv", "fig2_consolidated_baryonic_envelope_p16_vertical.csv", "fig2_consolidated_baryonic_envelope_summary.csv", "Newtonian_mcgaugh_imig"),
+    "p50": ("fig2_consolidated_baryonic_envelope_p50_radial.csv", "fig2_consolidated_baryonic_envelope_p50_vertical.csv", "fig2_consolidated_baryonic_envelope_summary.csv", "Newtonian_mcgaugh_imig"),
+    "p84": ("fig2_consolidated_baryonic_envelope_p84_radial.csv", "fig2_consolidated_baryonic_envelope_p84_vertical.csv", "fig2_consolidated_baryonic_envelope_summary.csv", "Newtonian_mcgaugh_imig"),
 }
 
 
@@ -213,18 +215,18 @@ def main():
     radial_data = {"Baryonic baseline": bary_draws}
     radial_data.update(radial_draws)
     write_percentile_table(
-        OUT / "fig3b_mc100_radial_percentiles.csv",
+        OUT / "fig2_consolidated_mc100_envelope_radial_percentiles.csv",
         {"R_kpc": radial0["R_kpc"]},
         radial_data,
     )
-    append_baryonic_absolute_envelope(OUT / "fig3b_mc100_radial_percentiles.csv", branches)
+    append_baryonic_absolute_envelope(OUT / "fig2_consolidated_mc100_envelope_radial_percentiles.csv", branches)
     write_percentile_table(
-        OUT / "fig3b_mc100_vertical_percentiles.csv",
+        OUT / "fig2_consolidated_mc100_envelope_vertical_percentiles.csv",
         {"R_kpc": vertical0["R_kpc"], "z_kpc": vertical0["z_kpc"]},
         vertical_draws,
     )
 
-    with (OUT / "fig3b_mc100_draws.csv").open("w", encoding="utf-8", newline="") as handle:
+    with (OUT / "fig2_consolidated_mc100_envelope_draws.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["draw_id", "q_envelope", "class"])
         for i, (q, draw_class) in enumerate(zip(q_all, classes), start=1):
@@ -238,7 +240,7 @@ def main():
             if key == "chi2_nu":
                 continue
             by_param[model].setdefault(key, []).append(value)
-    with (OUT / "fig3b_mc100_stats_summary.csv").open("w", encoding="utf-8", newline="") as handle:
+    with (OUT / "fig2_consolidated_mc100_envelope_stats_summary.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(["model", "quantity", "p16", "p50", "p84"])
         for model in MODELS:
@@ -249,7 +251,7 @@ def main():
                     continue
                 p = np.percentile(values, [16, 50, 84])
                 writer.writerow([model, key, *[f"{x:.9g}" for x in p]])
-    with (OUT / "fig3b_mc100_metadata.csv").open("w", encoding="utf-8") as handle:
+    with (OUT / "fig2_consolidated_mc100_envelope_metadata.csv").open("w", encoding="utf-8") as handle:
         handle.write("quantity,value\n")
         handle.write("draws,100\n")
         handle.write("core_draws_inside_statistical_band,68\n")

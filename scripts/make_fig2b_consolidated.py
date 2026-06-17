@@ -30,13 +30,13 @@ from make_fig2_radial_extended import collect_radial_fit_constraints
 from reproduce_fig1_fit import vertical_force_from_phi
 from run_comparisons import A0_KMS2_PER_KPC, parse_tex_tables
 import make_fig3_alternative_qumond as base
-from make_fig3b_alternative_common_mcgaugh_imig import MODELS
+from old_scripts.make_fig3b_alternative_common_mcgaugh_imig import MODELS
 
 OUT  = ROOT / "outputs"
 PNG  = ROOT / "figures" / "fig2_consolidated.png"
 
-# Same data prefix as fig2_consolidated (make_fig3c_common_baryon_radial_vertical.py)
-PREFIX   = "fig3c_stochastic_mc100"
+# Same data prefix as fig2_consolidated (make_fig2_consolidated.py)
+PREFIX   = "fig2_consolidated_mc100"
 N_DRAWS  = 100
 CACHE    = OUT / "fig2b_new_models_fig3c_cache.npz"
 
@@ -245,7 +245,7 @@ def compute_or_load(rr, vv, ss, rv, zv, phi_obs, sig_phi, sig_z):
     r_line = None
 
     for i in range(1, N_DRAWS + 1):
-        tag   = f"fig3c_{i:03d}"
+        tag   = f"{i:03d}"
         rpath = OUT / f"{PREFIX}_{tag}_radial.csv"
         vpath = OUT / f"{PREFIX}_{tag}_vertical.csv"
         rc = read_csv(rpath)
@@ -558,7 +558,7 @@ def _write_percentile_csvs(r_line, rv, zv, rad, vert, stats, N):
     ps = (5, 16, 50, 84, 95)
 
     # Radial percentiles for displayed new models only
-    rad_path = OUT / "fig2b_new_models_fig3c_radial_percentiles.csv"
+    rad_path = OUT / "fig2b_new_models_fig2_consolidated_radial_percentiles.csv"
     fields = ["R_kpc"] + [f"{CSV_COL_NEW[m]}_p{p}" for m in NEW_MODELS for p in ps]
     with rad_path.open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh); w.writerow(fields)
@@ -569,7 +569,7 @@ def _write_percentile_csvs(r_line, rv, zv, rad, vert, stats, N):
                 row += [f"{float(q[f'p{p}'][i]):.9g}" for p in ps]
             w.writerow(row)
 
-    vert_path = OUT / "fig2b_new_models_fig3c_vertical_percentiles.csv"
+    vert_path = OUT / "fig2b_new_models_fig2_consolidated_vertical_percentiles.csv"
     fields = ["R_kpc","z_kpc"] + [f"{CSV_COL_NEW[m]}_p{p}" for m in NEW_MODELS for p in ps]
     with vert_path.open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh); w.writerow(fields)
@@ -581,7 +581,7 @@ def _write_percentile_csvs(r_line, rv, zv, rad, vert, stats, N):
             w.writerow(row)
 
     # Stats summary for ALL fitted models (includes fixed VEG for table)
-    stat_path = OUT / "fig2b_new_models_fig3c_stats_summary.csv"
+    stat_path = OUT / "fig2b_new_models_fig2_consolidated_stats_summary.csv"
     with stat_path.open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh); w.writerow(["model","quantity","p5","p16","p50","p84","p95"])
         for m in ALL_FIT_MODELS:

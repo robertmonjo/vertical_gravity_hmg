@@ -18,11 +18,11 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
 import make_fig3_alternative_qumond as base
-from make_fig3b_alternative_common_mcgaugh_imig import MODELS, STYLES
+from old_scripts.make_fig3b_alternative_common_mcgaugh_imig import MODELS, STYLES
 from run_comparisons import parse_tex_tables
 
 OUT = ROOT / "outputs"
-PREFIX = "fig3c_stochastic_mc100"
+PREFIX = "fig2_consolidated_mc100"
 PNG = ROOT / "figures" / "fig2_consolidated.png"
 
 CSV_COLUMN = {
