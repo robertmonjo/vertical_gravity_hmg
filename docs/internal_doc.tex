@@ -1757,5 +1757,70 @@ to the same data vector with the same error convention.  The $\Delta{\rm AIC}$
 values in the table should therefore be taken as the primary inference, not the
 absolute AIC values.
 
+\section{QUMOND with free $a_0$: MC100 test}
+\label{sec:qumond_freea0}
+
+We test whether freeing $a_0$ as a single fitted parameter ($k=1$) improves
+QUMOND performance relative to the Milgrom canonical value
+$a_{0,{\rm std}}=1.2\times10^{-10}\ {\rm m\,s^{-2}}$.  The test is run on all
+100 MC100 draws using the \emph{local MOND approximation}:
+\begin{align}
+  v_c(r,a_0)         &= \sqrt{\nu\!\left(\tfrac{g_N(r)}{a_0}\right)}\,v_N(r), \\
+  \Phi_{\rm Q}(R,z,a_0) &= \nu\!\left(\tfrac{g_N(R)}{a_0}\right)\Phi_N(R,z),
+\end{align}
+where $g_N(R)=v_N^2/R$ is the midplane Newtonian centripetal acceleration.
+This avoids re-running the cylindrical Poisson solver for each $a_0$ trial.
+The approximation is identical to the one used in \texttt{run\_comparisons.py}
+for the existing free-$a_0$ MOND columns.  The optimal $a_0$ is found via a
+50-point geometric grid on $[0.1\,a_{0,\rm std},\,5\,a_{0,\rm std}]$ followed
+by bounded scalar minimisation (Brent's method).
+Script: \texttt{scripts/fit\_qumond\_a0\_mc100.py}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\hline\hline
+Interp.\ function
+  & $\chi^2_\nu$ ($k{=}0$, local)
+  & $\chi^2_\nu$ ($k{=}1$, free $a_0$)
+  & $\Delta\chi^2_\nu$ (p50)
+  & $a_0/a_{0,\rm std}$ (p50) \\
+\hline
+Simple   & $6.4^{+24.5}_{-1.7}$  & $4.4^{+2.1}_{-0.4}$  & $-2.1$ & $1.19^{+0.59}_{-0.28}$ \\
+RAR/MLS  & $7.7^{+29.5}_{-3.1}$  & $4.6^{+2.6}_{-0.5}$  & $-3.9$ & $1.28^{+0.59}_{-0.27}$ \\
+Standard & $52.8^{+61.1}_{-20.4}$ & $9.2^{+4.8}_{-1.8}$ & $-45.3$ & $2.30^{+0.77}_{-0.40}$ \\
+\hline
+\end{tabular}
+\caption{QUMOND with free $a_0$ on the MC100 ensemble.  Errors are
+$p_{84}-p_{50}$ (upper) and $p_{50}-p_{16}$ (lower).  The $k{=}0$ column
+uses the local approximation at $a_{0,\rm std}$; it differs slightly from the
+full Poisson-solve values (7.7, 7.7, 47) due to the spherical approximation.
+Outputs: \texttt{outputs/fig2\_consolidated\_qumond\_*\_a0\_mc100\_*.csv}.}
+\label{tab:qumond_freea0}
+\end{table}
+
+\paragraph{Key findings.}
+\begin{itemize}
+  \item Freeing $a_0$ provides a real but modest improvement for Simple and
+    RAR (about $-2$ to $-4$ units in $\chi^2_\nu$), and a large improvement
+    for Standard (from $\approx53$ to $9.2$), which had a severe shape mismatch
+    at the fiducial $a_{0,\rm std}$.
+  \item Even the best result (Simple, $\chi^2_\nu=4.4$) remains significantly
+    above HMG $k=1$ ($\chi^2_\nu=2.9$) and CDM~Einasto $k=3$ ($\chi^2_\nu=2.5$),
+    despite using the same $k=1$ count.  The gap is $\Delta\chi^2_\nu\approx1.5$
+    vs HMG.
+  \item The optimal $a_0$ is strongly draw-dependent: draws with low baryonic
+    normalisation (early in the MC100 ordering) prefer $a_0\sim2\,a_{0,\rm std}$,
+    while draws with high baryonic normalisation converge to $a_0\sim a_{0,\rm std}$.
+    This reflects a near-perfect degeneracy between $a_0$ and the baryonic mass
+    scale; the single-parameter optimisation cannot resolve it independently.
+  \item Standard interpolation requires $a_0\approx2.3\,a_{0,\rm std}$ at the
+    median, strongly at tension with external galaxy calibrations.
+  \item \textbf{Conclusion:} the residual gap of QUMOND relative to CDM/HMG is
+    not a calibration issue.  The failure is structural---a shape mismatch in
+    the rotation curve and vertical-force residuals that no single global
+    amplitude parameter can correct.
+\end{itemize}
+
 \end{document}
 
