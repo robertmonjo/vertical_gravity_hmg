@@ -110,7 +110,7 @@ MOND-like phenomenology, and even a no-dark-matter Newtonian interpretation
 can remain compatible when tracer-systematic uncertainties are treated
 conservatively. The difference between these conclusions and those of \citet{Wang2026VerticalGravity} illustrates that the discriminating power of vertical-gravity tests depends critically on how baryonic uncertainties are propagated and which uncertainty budget is assigned to the vertical-potential observable.
 
-HMG is relevant to this discussion because its correction is not a fixed interpolation function but emerges from the spacetime structure of a hyperconical universe background; the enhancement depends on the cosmic neighbourhood scale, not on the local density alone. Unlike classical MOND, the theory passes tests at galaxy-cluster scales \textbackslash{}citep\{Monjo2025Hydrostatic\} and reproduces the Radial Acceleration Relation of external disc galaxies \textbackslash{}citep\{MonjoBanik2025RAR\}, where neighbourhood scales \$s\textbackslash{}sim4\$ provide competitive fits across a wide range of galaxy masses. The Milky Way offers a qualitatively more demanding test: both the radial circular-speed profile and the vertical potential are measured at multiple specific Galactic radii with directly constrained three-dimensional baryonic distributions, rather than inferred from global integrated photometry. A disc galaxy motivates asking whether radial and vertical responses can differ. This paper places CDM, STVG, QUMOND, VEG, ReG, $f(\mathcal{R})$ and HMG on a common radial--vertical data vector, propagating a documented baryonic uncertainty family through all models.
+HMG is relevant to this discussion because its correction is not a fixed interpolation function but emerges from the spacetime structure of a hyperconical universe background; the enhancement depends on the cosmic neighbourhood scale, not on the local density alone. Unlike classical MOND, the theory passes tests at galaxy-cluster scales \citep{Monjo2025Hydrostatic} and reproduces the Radial Acceleration Relation of external disc galaxies \citep{MonjoBanik2025RAR}, where neighbourhood scales $s\sim4$ provide competitive fits across a wide range of galaxy masses. The Milky Way offers a qualitatively more demanding test: both the radial circular-speed profile and the vertical potential are measured at multiple specific Galactic radii with directly constrained three-dimensional baryonic distributions, rather than inferred from global integrated photometry. A disc galaxy motivates asking whether radial and vertical responses can differ. This paper places CDM, STVG, QUMOND, VEG, ReG, $f(\mathcal{R})$ and HMG on a common radial--vertical data vector, propagating a documented baryonic uncertainty family through all models.
 
 %, and state precisely what remains to be derived before the HMG closure can be promoted from an anisotropic phenomenological test to a covariant disc calculation.
 
@@ -197,23 +197,23 @@ For every realization, all gravity models use the same radial Newtonian speed $v
 \subsection{Gravity models}
 \label{sec:gravitymodels}
 
-We evaluate eight gravity prescriptions against the common data vector: two CDM halo models (NFW and Einasto), two QUMOND implementations using the Simple and Standard interpolation functions, STVG, $f(\mathcal{R})$ screened gravity, Refracted Gravity (ReG), Verlinde's Emergent Gravity (VEG), and Hyperconical Modified Gravity (HMG). All models share the baryonic ensemble and kinematic data described above. Full field equations, interpolation functions, free parameters, and numerical procedures are given in Appendix~\ref{app:gravitymodels}.
+We evaluate seven gravity frameworks, comprising 11 prescriptions in total, against the common data vector: i) two CDM halo models (NFW and Einasto profiles); ii) three QUMOND implementations with Simple, Standard, and McGaugh–Lelli–Schombert (MLS) interpolation functions; iii) STVG; iv) VEG with fixed and free $a_{\rm EG}$; v) $f(\mathcal{R})$ screened gravity; vi) ReG; and vii) HMG. All models share the baryonic ensemble and kinematic data described above. Full field equations, interpolation functions, free parameters, and numerical procedures are given in Appendix~\ref{app:gravitymodels}.
 
 The two primary observables predicted by each model are the circular speed $v_c(R)$ at the disc mid-plane and the vertical potential difference $\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. The associated vertical restoring-force gradient is $K_z\equiv\partial\Phi_z/\partial z$ ($z>0$). 
 
-\subsection{Likelihood}
+\subsection{Goodness of fit}
 \label{sec:likelihood}
 
-Because the \citet{Wang2026VerticalGravity} measurements carry both a potential uncertainty $\sigma_\Phi$ and a height uncertainty $\sigma_z$, the effective observational uncertainty entering the vertical likelihood is
+Because the \citet{Wang2026VerticalGravity} measurements carry both a potential uncertainty $\sigma_\Phi$ and a height uncertainty $\sigma_z$, the effective observational uncertainty entering the vertical $\chi^2$ statistic is
 \begin{equation}
  \sigma_{\rm eff}^2 = \sigma_\Phi^2 + [K_{z,{\rm mod}}(R,z)\,\sigma_z]^2.
 \label{eq:sigeff}
 \end{equation}
 
-For each baryonic realization and gravity model, we minimize $\chi_\nu^2=\chi^2/(N-n)$ with $N=196$ and $n$ fitted gravity parameters, where
+For each baryonic realization and gravity model, we minimize the reduced chi-square, $\chi_\nu^2=\chi^2/(N-n)$, with $N=196$ and $n$ fitted gravity parameters, where
 \begin{equation}
- \chi^2 = \sum_i\left[\frac{v_{c,{\rm mod}}(R_i)-v_{c,i}}{\sigma_{v,i}}\right]^2
-        + \sum_j\left[\frac{\Phi_{z,{\rm mod}}(R_j,z_j)-\Phi_{z,j}}{\sigma_{{\rm eff},j}}\right]^2,
+ \chi^2 = \sum_{i=1}^N\left[\frac{v_{c,{\rm mod}}(R_i)-v_{c,i}}{\sigma_{v,i}}\right]^2
+        + \sum_{i=1}^N\left[\frac{\Phi_{z,{\rm mod}}(R_j,z_j)-\Phi_{z,j}}{\sigma_{{\rm eff},j}}\right]^2,
 \label{eq:chi2total}
 \end{equation}
 %The reported uncertainties are the $p_{16}$, $p_{50}$, and $p_{84}$ percentiles over the MC100 baryonic realizations, quantifying sensitivity to baryonic systematics rather than posterior credible intervals for the gravity parameters.
@@ -237,29 +237,14 @@ common-baryon refit of $\alpha$ with fixed $\mu$.
 \begin{figure*}[ht!]
  \centering
  \includegraphics[width=\textwidth]{figures/fig2_consolidated.png}
- \caption{Common-baryon radial--vertical comparison from the mass-constrained
- stochastic MC100 ensemble. The upper panel shows the 152 model-independent
- radial constraints used in the likelihood, together with model-dependent halo
- summaries for context. The pale-blue band is the $p_{16}$--$p_{84}$ interval
- of the 100 stochastic baryonic realizations; dotted curves show the five individual author baryonic families that define the weighted hybrid band.
- The lower panels show the 44 Wang et al. vertical-potential measurements, with
- the $p_{16}$--$p_{84}$ baryonic family propagated through all nine displayed models.
- Nine models are shown with rainbow colours (blue to violet) and progressively  thicker lines.  Legend values are the median reduced chi-squares over the baryonic  realizations, evaluated on the same $N=196$ radial--vertical vector.}
+ \caption{Common-baryon radial--vertical comparison based on the mass-constrained stochastic MC100 ensemble. The upper panel shows the 152 model-independent radial constraints used to assess fitting performance, with model-dependent summaries included only for context. The pale-blue band is the $p_{16}$--$p_{84}$ interval of the 100 stochastic baryonic realizations; dotted curves show the five individual author baryonic families that define the weighted hybrid band. 
+ The lower panels show the 44 Wang et al. vertical-potential measurements, with  the $p_{16}$--$p_{84}$ baryonic family propagated through all nine displayed models. Nine model versions are shown with progressively thicker lines (complete results of all the models are displayed in Table~\ref{tab:extendedmodels}). Legend values are the median $\chi^2_{\nu}$ over the baryonic realizations, evaluated on the same $N=196$ radial--vertical vector.}
  \label{fig:summary}
 \end{figure*}
 
 \begin{table*}[ht!]
 \caption{Model parameters and reduced chi-squares for the mass-constrained
-stochastic MC100 comparison. Values are $p_{50}$ with $p_{16}$--$p_{84}$
-intervals over the 100 baryonic realizations. The upper block (QUMOND through HMG)
-corresponds to Fig.~\ref{fig:summary}, ordered as in that figure. All models
-share the same $N=196$ radial--vertical vector and stochastic MC100 baryonic ensemble;
-$n$ counts free gravity parameters per baryonic draw. VEG Verlinde ($n=0$) is listed
-adjacent to VEG free for comparison but is not shown in Fig.~\ref{fig:summary}.
-QUMOND has no fitted parameter once $a_0$, $\nu(y)$, and the baryonic
-realization are specified. Logarithmic halo parameters are
-$\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
-$\log_{10}(r_s/{\rm kpc})$.}
+stochastic MC100 comparison. } 
 \label{tab:extendedmodels}
 \centering
 %\resizebox{\textwidth}{!}{%
@@ -281,6 +266,12 @@ HMG (This Work) & 1 & $s=2.2^{+0.5}_{-0.5}$ & $2.9^{+4.3}_{-0.6}$\\
 \hline
 \end{tabular}
 %}
+
+\tablefoot{
+ All models share the same $N=196$ radial--vertical vector and stochastic MC100 baryonic ensemble; $n$ counts free gravity parameters per baryonic draw; values of parameters and $\chi^2$ are $p_{50}$ with $p_{16}$--$p_{84}$ intervals over the 100 baryonic realizations. Logarithmic halo parameters are
+$\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
+$\log_{10}(r_s/{\rm kpc})$.
+}
 \end{table*}
 
 
@@ -299,9 +290,7 @@ centripetal relation for the radial circular speed and the spatial
 projection for the vertical potential. This is why the HMG band remains near
 the CDM bands in Fig.~\ref{fig:summary}.
 
-The result should not be read as a final ranking of fundamental theories.
-First, the HMG prescription is not yet derived from a unique covariant
-axisymmetric disc potential $\Phi_{\rm HMG}(R,z)$. The fitted constant $s$ represents a single-parameter environmental closure, not a complete field solution. A full HMG calculation must: (i)~derive $\Phi_{\rm HMG}(R,z)$ from a complete axisymmetric field equation; (ii)~predict the mid-plane circular speed and the vertical potential from the same potential without separate branch prescriptions; and (iii)~test whether the empirically favoured scale $s\simeq2.2$ emerges naturally from the covariant solution or requires additional physical input from the disc geometry.
+The result should not be read as a final ranking of fundamental theories. First, the HMG prescription is not yet derived from a unique covariant axisymmetric disc potential $\Phi_{\rm HMG}(R,z)$. The fitted constant $s$ represents a single-parameter environmental closure, not a complete field solution. A full HMG calculation must: (i)~derive $\Phi_{\rm HMG}(R,z)$ from a complete axisymmetric field equation; (ii)~predict the mid-plane circular speed and the vertical potential from the same potential without separate branch prescriptions; and (iii)~test whether the empirically favoured scale $s\simeq2.2$ emerges naturally from the covariant solution or requires additional physical input from the disc geometry.
 
 HMG already contains a structural radial--vertical distinction independent of
 the neighbourhood scale $s$: the rotation curve is tied to the total effective
