@@ -1,8 +1,8 @@
 """Render fig2b_consolidated: fig2_consolidated + f(R), Refracted Gravity, Emergent Gravity.
 
-Identical style and data to make_fig3c_common_baryon_radial_vertical.py (fig2_consolidated),
-but adds three new algebraic nu-proxy gravity models fitted to the same fig3c MC100 draws.
-Cache: outputs/fig2b_new_models_fig3c_cache.npz
+Same style and data as make_fig2_consolidated.py but adds three new algebraic nu-proxy
+gravity models fitted to the same fig2_consolidated MC100 draws.
+Cache: outputs/fig2b_new_models_fig2_consolidated_cache.npz
 Output: figures/fig2b_consolidated.png
 """
 
@@ -38,7 +38,7 @@ PNG  = ROOT / "figures" / "fig2_consolidated.png"
 # Same data prefix as fig2_consolidated (make_fig2_consolidated.py)
 PREFIX   = "fig2_consolidated_mc100"
 N_DRAWS  = 100
-CACHE    = OUT / "fig2b_new_models_fig3c_cache.npz"
+CACHE    = OUT / "fig2b_new_models_fig2_consolidated_cache.npz"
 
 CSV_COLUMN = {
     "Baryonic reconstructed": "Baryonic_reconstructed",

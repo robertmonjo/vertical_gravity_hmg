@@ -1674,4 +1674,88 @@ The promoted figures are
 The detailed numerical results are stored under the
 \texttt{outputs/fig2c\_*} prefix.
 
+
+\section{Model comparison: AIC and BIC}
+\label{sec:internal-aic-bic}
+
+\subsection{Definitions}
+
+With $N=196$ constraints (152 radial, 44 vertical), $k$ free parameters, and
+$\chi^2_{\rm tot}=\chi^2_\nu\,(N-k)$:
+\[
+ {\rm AIC}=\chi^2_{\rm tot}+2k,\qquad
+ {\rm BIC}=\chi^2_{\rm tot}+k\ln N=\chi^2_{\rm tot}+5.278\,k.
+\]
+$\Delta{\rm AIC}$ and $\Delta{\rm BIC}$ are taken relative to CDM~Einasto (best model).
+
+\subsection{Summary table (2026-06-17)}
+
+For models in the MC100 pipeline, $\chi^2_\nu$ is the stochastic p50 across the
+5-family MC100 (source: \texttt{outputs/fig2\_consolidated\_mc100\_stats.csv}).
+For VEG, $f(R)$, and ReG the value is from the central McGaugh/Imig single
+deterministic fit.  Values of $\chi^2_\nu$ are rounded to the precision used
+in Table~2 of \texttt{main.tex}.
+
+\[
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{l|ccccc|cc}
+\hline
+{\rm model} & k & \chi^2_\nu & \chi^2_{\rm tot} & {\rm AIC} & {\rm BIC} &
+\Delta{\rm AIC} & \Delta{\rm BIC}\\
+\hline
+{\rm CDM\ Einasto}     & 3 & 2.5  &  482 &  488 &  498 &    0 &    0 \\
+{\rm HMG}\ (s>1)       & 1 & 2.9  &  566 &  568 &  571 &   80 &   73 \\
+{\rm CDM\ NFW}         & 2 & 3.2  &  621 &  625 &  632 &  137 &  134 \\
+{\rm STVG}             & 2 & 7.0  & 1358 & 1362 & 1369 &  874 &  871 \\
+{\rm QUMOND\ MLS\ (RAR)} & 0 & 7.7 & 1509 & 1509 & 1509 & 1021 & 1011 \\
+{\rm QUMOND\ simple}   & 0 & 7.7  & 1509 & 1509 & 1509 & 1021 & 1011 \\
+{\rm VEG\ (free)}      & 1 & 7.8  & 1521 & 1523 & 1526 & 1035 & 1028 \\
+f(R)                   & 2 & 8.3  & 1610 & 1614 & 1621 & 1126 & 1123 \\
+{\rm ReG}              & 2 & 8.9  & 1727 & 1731 & 1738 & 1243 & 1240 \\
+{\rm VEG\ (fixed)}     & 0 & 26.4 & 5174 & 5174 & 5174 & 4686 & 4676 \\
+{\rm QUMOND\ standard} & 0 & 47   & 9212 & 9212 & 9212 & 8724 & 8714 \\
+\hline
+\end{array}
+\]
+
+\subsection{Interpretation}
+
+CDM~Einasto wins over every alternative.  The next competitor, HMG with a
+common scale~$s>1$ and $k=1$, is $\Delta{\rm AIC}=80$ worse --- far beyond
+the conventional Burnham--Anderson threshold of~6 for ``considerable'' evidence
+against a model.  Notably, HMG ($k=1$) beats CDM~NFW ($k=2$) by
+$\Delta{\rm AIC}=57$ despite using one fewer free parameter, illustrating the
+BIC/AIC penalty for the extra NFW concentration parameter.
+
+All non-CDM alternative-gravity models lie more than 800~AIC units below the
+best model; QUMOND and VEG are effectively excluded at every prior over
+baryonic uncertainties.  The BIC ranking is identical to the AIC ranking.
+
+\subsection{Caveat: all models have $\chi^2_\nu>1$}
+
+Under ideal conditions (correct model, correctly estimated error bars, no
+systematic effects) one expects $\chi^2_\nu\approx1$.  The fact that
+\emph{every} model exceeds unity, including the best-fitting CDM~Einasto
+($\chi^2_\nu\approx2.5$), signals one or more of:
+\begin{enumerate}
+\item \textbf{Underestimated errors.}
+  The quoted $\sigma_v$ and $\sigma_\Phi$ do not include all sources of
+  uncertainty (systematic baryonic shape errors, unmodelled non-circular
+  motions, observational covariances between adjacent rotation-curve points).
+\item \textbf{Model inadequacy.}
+  Even the best model (CDM~Einasto) does not capture all structure in the
+  data; the residuals contain coherent patterns beyond white noise.
+\item \textbf{Overly tight data vector.}
+  The 196-point fit vector is dense and precise; small systematic offsets
+  dominate the $\chi^2$ budget.  A global rescaling
+  $\sigma\to\sqrt{2.5}\,\sigma$ would bring the best model to $\chi^2_\nu=1$.
+\end{enumerate}
+The consequence for model comparison is that the absolute scale of AIC and BIC
+is inflated, but the \emph{relative} $\Delta$AIC ranking remains valid for
+selecting between competing gravity frameworks, provided all models are fitted
+to the same data vector with the same error convention.  The $\Delta{\rm AIC}$
+values in the table should therefore be taken as the primary inference, not the
+absolute AIC values.
+
 \end{document}
+

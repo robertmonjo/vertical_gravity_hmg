@@ -223,7 +223,7 @@ def main():
     draw_rows = []
 
     for draw_id, (label, target_v, u_line) in enumerate(targets, start=1):
-        scenario = f"fig3c_{draw_id:03d}"
+        scenario = f"{draw_id:03d}"
         radial_path = OUT / f"{PREFIX}_{scenario}_radial.csv"
         vertical_path = OUT / f"{PREFIX}_{scenario}_vertical.csv"
         rho, mass, weights, rms = calibrate_imig_density(grid, r_line, target_v)

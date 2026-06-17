@@ -1,4 +1,4 @@
-"""Re-weight fig3c draws with a radius-dependent Gaussian prior.
+"""Re-weight fig2_consolidated MC100 draws with a radius-dependent Gaussian prior.
 
 No new model fitting — all 100 per-draw CSVs already exist.
 
@@ -20,7 +20,7 @@ Overwrites:
   outputs/fig2_consolidated_mc100_radial_percentiles.csv
   outputs/fig2_consolidated_mc100_vertical_percentiles.csv
   outputs/fig2_consolidated_mc100_target_percentiles.csv
-  outputs/fig2_consolidated_mc100_stats_summary.csv
+  outputs/fig2_consolidated_mc100_stats.csv
   figures/fig2_consolidated.png
 """
 
@@ -166,7 +166,7 @@ def update_stats_summary(weights):
         (OUT / f"{PREFIX}_summary.csv").open(encoding="utf-8")
     ))
     all_models = sorted(set(r["model"] for r in rows))
-    with (OUT / f"{PREFIX}_stats_summary.csv").open("w", encoding="utf-8", newline="") as fh:
+    with (OUT / f"{PREFIX}_stats.csv").open("w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh)
         writer.writerow(["model", "quantity", "p5", "p16", "p50", "p84", "p95"])
         for model in all_models:
