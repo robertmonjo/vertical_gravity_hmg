@@ -269,6 +269,7 @@ Model & $n$ & Parameters & $\chi_\nu^2$\\
 \hline
 QUMOND Standard & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $47^{+60}_{-27}$\\
 QUMOND Simple  & 0 &  fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $7.7^{+18.6}_{-3.9}$\\
+QUMOND MLS  & 0 &  fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $5.24^{+2.47}_{-0.55}$\\
 VEG original  & 0 &  fixed $a_{\rm EG}=cH_0/6=3498\,{\rm km^2\,s^{-2}\,kpc^{-1}}=0.944\,a_0$ & $26.4^{+23.5}_{-17.4}$\\
 VEG free $a_{\rm EG}$ & 1 & $a_{\rm EG}=1821^{+1522}_{-601}\,{\rm km^2\,s^{-2}\,kpc^{-1}}=0.49^{+0.41}_{-0.16}\,a_0$ & $7.8^{+1.1}_{-1.0}$\\
 ReG & 2 &  $\varepsilon_\infty=0.39^{+0.05}_{-0.05}$; $x_c=1.78^{+0.29}_{-0.14}\,a_0$ & $8.9^{+2.5}_{-1.6}$\\
@@ -670,8 +671,7 @@ and then
  \nabla\Phi_N
  \right].
 \end{equation}
-We display two fixed QUMOND branches: the Simple and Standard choices used in
-Milky Way MOND comparisons. The radial branch is evaluated from the common
+We display three fixed QUMOND branches: Simple, Standard, and MLS (McGaugh--Lelli--Schombert, RAR-based). The radial branch is evaluated from the common
 mid-plane baryonic acceleration through
 \begin{equation}
  v_c^2(R)=\nu\!\left[\frac{g_N(R)}{a_0}\right]v_N^2(R),
@@ -687,10 +687,12 @@ QUMOND Poisson equation for the same three-dimensional baryonic realization.
 QUMOND has no fitted parameter in the comparison once $a_0$, $\nu(y)$, and
 the baryonic realization are fixed.
 
-The two QUMOND branches differ in their interpolation function: Simple uses
-$\nu_{\rm QMS}(y)=(1+\sqrt{1+4/y})/2$, while Standard uses
-$\nu_{\rm std}(y)=\sqrt{(1+\sqrt{1+4/y^2})/2}$.
-Both converge to the same deep-MOND limit ($\nu\to1/\sqrt{y}$ for $y\ll1$)
+The three QUMOND branches differ in their interpolation function: Simple uses
+$\nu_{\rm QMS}(y)=(1+\sqrt{1+4/y})/2$; Standard uses
+$\nu_{\rm std}(y)=\sqrt{(1+\sqrt{1+4/y^2})/2}$; and the MLS function
+\citep{McGaugh2016RAR} uses
+$\nu_{\rm MLS}(y)=1/(1-e^{-\sqrt{y}})$.
+All three converge to the same deep-MOND limit ($\nu\to1/\sqrt{y}$ for $y\ll1$)
 and to Newtonian ($\nu\to1$ for $y\gg1$).
 
 Verlinde's Emergent Gravity \citep[VEG;][]{Verlinde2016} proposes that the
