@@ -20,6 +20,7 @@ data/external/mw_density_imig2025/
 # Large binaries — only in local+Granizo, not GitHub
 *.fits
 *.npz
+!release/data/*.npz
 *.gif
 main.pdf
 docs/internal_doc.pdf
