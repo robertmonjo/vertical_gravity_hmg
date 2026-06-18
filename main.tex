@@ -307,67 +307,7 @@ CDM Einasto by a factor $\ge2$, all corresponding to realizations in which the
 fitted neighbourhood scale falls in the low range $s\approx1.9$--$2.1$, substantially
 below the empirically preferred $s\approx2.2$--$2.6$.}
 
-\subsection{Transition scale and its uncertainties}
-
-
-{\color{blue}\textbf{Interpolation between quadratic regimes.}
-All $\nu$-function families displayed in Fig.~\ref{fig:summary} share the same two asymptotic regimes: in the Newtonian
-limit ($g_N\gg a_0$) they must satisfy $\nu\to 1$, and in the deep-MOND limit
-($g_N\ll a_0$) they must recover the quadratic Tully--Fisher relation
-$v_c^4\propto GM_b\,a_0$, which requires $\nu\to\sqrt{a_0/g_N}$.
-The ``natural'' interpolation between these two quadratic regimes is
-not unique: VEG uses $\nu_{\rm VEG}=1+\sqrt{a_{\rm EG}/g_N}$, while the effective
-HMG interpolation is $\nu_{\rm HMG}=\sqrt{1+a_{\rm eff}/g_N}$, and QUMOND Simple
-uses $\nu_{\rm QMS}=(1+\sqrt{1+4a_0/g_N})/2$. All three converge to the same
-deep-MOND limit, but in the transition region at $g_N\sim a_{\rm scale}$ they
-predict substantially different enhancements: at $g_N=a_{\rm scale}$,
-$\nu_{\rm VEG}=2.00$, $\nu_{\rm QMS}=1.62$, and $\nu_{\rm HMG}=1.41$.
-VEG therefore overshoots the rotation curve more strongly in the transition region---precisely where the solar-circle data are most constraining---which
-is why its fixed-parameter form fails at the median ($\chi_\nu^2=26.4$) while its free-parameter version ($a_{\rm EG}$ optimised) recovers $\chi_\nu^2=7.8$, comparable to $f(\mathcal{R})$ and ReG.}
-
-%{\color{blue}\textbf{QUMOND Standard vs Simple at the solar-circle transition.} The two QUMOND branches share the same fixed $a_0$ but differ in their interpolation function.  At $y=1$, $\nu_{\rm QMS}\approx1.62$ while $\nu_{\rm std}\approx1.27$---a 28\% reduction in gravitational enhancement relative to Simple.  Since the Milky Way data span precisely this regime ($g_N/a_0\sim0.5$--$3$ at the solar circle; $g_N/a_0\sim0.1$--$1$ in the vertical direction), both radial and vertical predictions are systematically weaker for Standard than for Simple, yielding $\chi_\nu^2=47$ versus $7.7$.  Because neither branch has a free parameter, there is no way to compensate: the interpolation-function choice alone accounts for the $6\times$ difference in fit quality.}
-
-{\color{blue}The standard Verlinde acceleration scale $a_{\rm EG}=cH_0/6$ is derived under
-the assumption that the background spacetime is quasi-de~Sitter with a
-\emph{uniform} distribution of dark-energy entanglement entropy on Hubble-sized
-holographic screens \citep{Verlinde2016}.
-This derivation is valid only in the low-acceleration cosmological regime
-($g_N\ll a_0$, $\rho\ll\rho_\Lambda$); it is not guaranteed to hold in the
-transition region of a rotationally supported disc galaxy where the local metric
-departs from the de~Sitter background at finite density.
-The best-fit scale found here, $a_{\rm EG}=1821^{+1522}_{-601}\,{\rm km^2\,s^{-2}\,kpc^{-1}}
-=0.49^{+0.41}_{-0.16}\,a_0$, is approximately half the Verlinde prediction and
-consistent with the view that the effective emergent acceleration in the disc
-transition region is below the cosmological de~Sitter value.
-Verlinde's own value lies near the $p_{84}$ percentile of the baryonic realization ensemble, and is therefore consistent only with the lightest ($\sim$16\,\%) realizations.
-Both Verlinde's holographic derivation ($a_{\rm EG}^{\rm Verlinde}=0.94\,a_0$) and the parameter-free Machian inertia-reduction prediction of \citet{vanPutten2026} ($a_0^{\rm th}\approx1.4\,a_0$) lie a factor $\sim$2--3 above the Milky Way best-fit scale, consistent with the view that disc-plane geometry suppresses the effective emergent acceleration below the cosmological de~Sitter value.}
-
-{\color{blue}\textbf{Narrow uncertainty bands of $f(\mathcal{R})$ and ReG.}
-The tight $p_{16}$--$p_{84}$ bands of $f(\mathcal{R})$ screened and ReG
-visible in Fig.~\ref{fig:summary} require careful interpretation.
-Both models have two free parameters (amplitude $\delta$ and transition scale
-$x_c$ for $f(\mathcal{R})$; $\varepsilon_\infty$ and $x_c$ for ReG) that are re-optimised
-independently for every baryonic draw. Because the optimiser target is always the
-same observed rotation velocity $v_{\rm obs}(R)$, the per-draw optimal curves
-cluster tightly near $v_{\rm obs}$ regardless of which baryonic realization is
-used, producing an artificially narrow uncertainty band. This is a consequence
-of mathematical flexibility, not physical robustness: it means these models
-can absorb almost any smooth variation in the baryonic curve into their free
-parameters, effectively fitting any rotation profile.
-The residual $\chi_\nu^2\approx8$ reflects mainly the vertical-force constraints
-($\Phi_z$ measurements), which the two radially-fitted parameters cannot adjust
-once the rotation-curve fit is set.
-VEG with fixed $a_{\rm EG}$ ($n=0$, no free parameters) provides the
-complementary extreme: the full baryonic uncertainty propagates unabsorbed
-into the prediction, producing a wide band and large $\chi_\nu^2$ scatter
-($26.4^{+23.5}_{-17.4}$). When $a_{\rm EG}$ is released as a single free
-parameter ($n=1$), the band narrows to match $f(\mathcal{R})$/ReG levels, confirming
-that the width difference is controlled by parameter count rather than
-theory quality.}
-
 Second, baryonic modelling remains a leading systematic. McGaugh's terminal-velocity inversion preserves resolved inner-Galaxy radial substructure and tends to make MOND-like radial predictions more favourable. The Lian/Wang broken-exponential disc is smoother and less massive in the inner Galaxy, leaving more radial support to a dark halo and therefore structurally favouring CDM. The adopted envelope is therefore not a claim that one of these branches is the true Milky Way baryonic field; it is a transparent way to propagate the range of currently defensible baryonic translations through the same fitting procedure. The remaining uncertainty is not only the normalization of the stellar mass but also the three-dimensional distribution of disc, bar, and gas components. A complete hierarchical inference would require posterior samples, covariance information, and selection functions for the baryonic reconstructions themselves; {\color{blue}the five-family weighted-hybrid calibration employed here (Fig.~\ref{fig:baryonicdata}) represents a systematic step towards such an analysis, but does not replace a full propagation of baryonic posterior uncertainties;} the present analysis instead reports the fully reproducible response of each gravity model to a documented common baryonic ensemble.
-
-%Third, the outer-halo points shown in the upper panel are not used in the fitting. They are valuable dynamical constraints, but their published form is an inferred enclosed mass or spherical-equivalent circular speed. Using them for theory comparison requires returning to the tracer likelihoods and predicting those data in each gravitational model, rather than fitting $v_{\rm sph}$ as if it were a direct circular-speed observation. This limitation applies especially to theories such as HMG and STVG, in which the kinematics at halo scales are not described by a universal Newtonian mass profile and require a separate field-equation prediction.
 
 Third, all models yield $\chi_\nu^2>1$, including CDM Einasto ($\chi_\nu^2=2.5$).
 Under ideal conditions a correctly specified model with well-calibrated errors
