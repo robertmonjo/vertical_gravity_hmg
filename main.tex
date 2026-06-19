@@ -616,7 +616,7 @@ For an approximately spherical baryonic source, the published HMG derivation \ci
  a_{\rm C}(r)\simeq
  \left[a_N^2(r)+a_N(r)\frac{2c}{t_0}
  \frac{\cos\gamma_s(r)}{\gamma_s(r)}\right]^{1/2},
-\end{equation}
+\end{equation}where 
 where $a_N(r)=v_N^2(r)/r$ is the Newtonian baryonic acceleration. The corresponding circular-speed prediction is then obtained from $a_{\rm C}=v_c^2/r$:
 \begin{equation}
  v_{\rm HMG}^2(r)=r\,a_{\rm C}(r).
@@ -640,16 +640,16 @@ $\Phi_{\rm HMG}(R,z)$ and only then calculate both acceleration components:
 In the working HMG ansatz used here, we separate the
 two accelerations derived by \citet{Monjo2023HyperconicalMOND}. The radial
 circular-speed branch uses the total effective centripetal relation above, which combines the spatial geometric correction with the temporal cosmic contribution. By contrast, the spatial branch retains only the spatial HMG correction. We write its radial magnitude as
-$f_s(r)\equiv (c/t_0)\,\cos\gamma_s(r)\,/\,\gamma_s(r)$, so that the
-additional HMG acceleration is the central term $-f_s(r)\vec r/r$ along
+$a_s(r)\equiv (c/t_0)\,\cos\gamma_s(r)\,/\,\gamma_s(r)$, so that the
+additional HMG acceleration is the central term $-a_s(r)\vec r/r$ along
 the radial direction $\vec r/r=(R,z)/\sqrt{R^2+z^2}$. The spatial acceleration
 therefore has two projections \citep{Monjo2023HyperconicalMOND}:
 \begin{equation}
  \begin{aligned}
  a_{R,{\rm HMG}}^{\rm spatial}(R,z)
- &=a_{R,N}(R,z)-f_s(r)\frac{R}{r},\\
+ &=a_{R,N}(R,z)-a_s(r)\frac{R}{r},\\
  a_{z,{\rm HMG}}^{\rm spatial}(R,z)
- &=a_{z,N}(R,z)-f_s(r)\frac{z}{r},
+ &=a_{z,N}(R,z)-a_s(r)\frac{z}{r},
  \end{aligned}
  %\qquad r=\sqrt{R^2+z^2}.
 \end{equation} 
@@ -658,7 +658,7 @@ The closure distinguishes the total centripetal relation, which contains the cos
 \begingroup\color{blue}%
 \begin{equation}
  \Phi_{\rm HMG}(R,z)=\Phi_N(R,z)+G(r),\qquad
- \frac{{\rm d}G}{{\rm d}r}=\frac{c}{t_0}\frac{\cos\gamma_s(r)}{\gamma_s(r)},
+ \frac{{\rm d}G}{{\rm d}r}=a_s(r),
 \end{equation}
 \endgroup
 where $G(r)$ is spherically symmetric and $dG/dr\to 0$ as $r\to\infty$ (since $\gamma_s\to\pi/2$); {\color{red}\sout{$G$ itself vanishes provided $v_N(r)\to 0$ at large $r$.}}{\color{blue}the additive constant of $G$ is fixed by the same potential-zero convention used for $\Phi_N$.} The vertical phase-space-spiral observable is a potential difference evaluated at fixed time, so the displayed HMG vertical branch uses the spatial $z$-projection, where $r=\sqrt{R^2+z^2}$ and $\xi_{s}=\xi_{s}(s,r)$ is evaluated from the local baryonic spatial speed $v_N$ through the environmental prescription above. The observational convention is
