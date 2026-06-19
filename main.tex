@@ -42,11 +42,11 @@
    {We combine the \citet{Wang2026VerticalGravity} vertical-potential estimates (44 points) with 152 model-independent radial kinematic constraints into an $N=196$
     primary data vector, propagating baryonic uncertainties through 100 stochastic realizations from five documented Milky Way baryonic families (McGaugh/Imig, Wang/Lian, McMillan, de~Salas, and Barros). CDM haloes (NFW and Einasto), QUMOND (Simple, Standard and MLS interpolation functions), scalar-tensor-vector gravity (STVG), $f(\mathcal{R})$ screened gravity, refracted gravity, Verlinde's emergent gravity, and hyperconical modified gravity are all evaluated against the same data vector.\par\smallskip}
    % results
-   {CDM Einasto achieves the lowest median $\chi_\nu^2=2.5^{+1.0}_{-0.5}$ with three parameters,
+   {CDM-Einasto achieves the lowest median $\chi_\nu^2=2.5^{+1.0}_{-0.5}$ with three parameters,
     followed by hyperconical modified gravity 
     ($\chi_\nu^2=2.9^{+4.3}_{-0.6}$ with one parameter) and CDM NFW
     ($3.2^{+0.9}_{-0.5}$, two parameters), where superscripts and subscripts span the
-    $p_{84}$--$p_{16}$ baryonic percentile range. The remaining modified gravity models are disfavoured on this joint data vector ($\chi_\nu^2 \ge 7.0$). Across the 100 baryonic realizations, HMG outperforms CDM Einasto in 30\% of cases and remains within 10\% in half, establishing it as a viable dark-matter-free alternative for a majority of plausible Milky Way mass models.\par\smallskip}
+    $p_{84}$--$p_{16}$ baryonic percentile range. The remaining modified gravity models are disfavoured on this joint data vector ($\chi_\nu^2 \ge 7.0$). Across the 100 baryonic realizations, HMG outperforms CDM-Einasto in 30\% of cases and remains within 10\% in half, establishing it as a viable dark-matter-free alternative for a majority of plausible Milky Way mass models.\par\smallskip}
    % conclusions
    {Among the modified-gravity prescriptions tested here, hyperconical modified gravity (even with one free parameter) is the most competitive with CDM haloes (two or three free parameters) on the joint radial--vertical test, motivating a full covariant axisymmetric derivation of the disc field equation. The neighbourhood scale (about twice the distance) identified here constitutes the quantitative target that such a derivation must reproduce.}
 
@@ -220,7 +220,7 @@ For each baryonic realization and gravity model, we minimize the reduced chi-squ
 \subsection{Joint radial--vertical summary}
 
 The joint radial--vertical comparison favours models that can provide radial support without over-predicting the local vertical potential
-(Fig.~\ref{fig:summary}). With the same 196-point primary vector and the mass-constrained stochastic MC100 baryonic ensemble ($p_{16}$--$p_{84}$ uncertainty), CDM Einasto gives the lowest median statistic,
+(Fig.~\ref{fig:summary}). With the same 196-point primary vector and the mass-constrained stochastic MC100 baryonic ensemble ($p_{16}$--$p_{84}$ uncertainty), CDM-Einasto gives the lowest median statistic,
 $\chi_\nu^2=2.5^{+1.0}_{-0.5}$ with three free parameters, followed by HMG  ($\chi_\nu^2=2.9^{+4.3}_{-0.6}$) with only one parameter, and CDM NFW ($3.2^{+0.9}_{-0.5}$) with two. The remaining models are disfavoured at $\chi_\nu^2 \ge 7$ (Table~\ref{tab:extendedmodels}), with QUMOND Standard being most severely disfavoured ($\chi_\nu^2=47^{+60}_{-27}$); QUMOND Simple is less disfavoured ($7.7^{+18.6}_{-3.9}$) but does not reach the CDM/HMG level. The large gap between the QUMOND versions is driven mainly by their different interpolation functions (Appendix~\ref{app:gravitymodels}). Allowing $a_0$ to vary as a single fitted parameter reduces the best QUMOND branch to $\chi_\nu^2=4.4^{+2.1}_{-0.4}$ (Simple interpolation at $a_0\simeq1.19\,a_0^{\rm std}$), still $\Delta\chi_\nu^2\approx1.5$ above HMG with also one free parameter.
 STVG gives $7.0^{+18.6}_{-4.0}$ after a
 common-baryon refit of $\alpha$ with fixed $\mu$.
@@ -253,7 +253,7 @@ ReG & 2 &  $\varepsilon_\infty=0.39^{+0.05}_{-0.05}$; $x_c=1.78^{+0.29}_{-0.14}\
 $f(\mathcal{R})$ screened  & 2  & $\delta_{\rm sc}=1.8^{+0.4}_{-0.3}$; $x_c=1.35^{+0.13}_{-0.08}\,a_0$ & $8.3^{+1.4}_{-1.0}$\\
 STVG  & 2 &  $\alpha=5.6^{+2.7}_{-1.6}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $7.0^{+18.6}_{-4.0}$\\
 CDM NFW  & 2 &  $\log\rho=-0.46^{+0.06}_{-0.07}$; $\log r_s=1.27^{+0.30}_{-0.28}$ & $3.2^{+0.9}_{-0.5}$\\
-CDM Einasto  & 3 &  $\log\rho=-0.41^{+0.04}_{-0.04}$; $\log r_s=0.98^{+0.06}_{-0.08}$; $\alpha=0.63^{+0.33}_{-0.12}$ & $2.5^{+1.0}_{-0.5}$\\
+CDM-Einasto  & 3 &  $\log\rho=-0.41^{+0.04}_{-0.04}$; $\log r_s=0.98^{+0.06}_{-0.08}$; $\alpha=0.63^{+0.33}_{-0.12}$ & $2.5^{+1.0}_{-0.5}$\\
 HMG (This Work) & 1 & $s=2.2^{+0.5}_{-0.5}$ & $2.9^{+4.3}_{-0.6}$\\
 \hline
 \end{tabular}
@@ -278,12 +278,12 @@ The result should not be read as a final ranking of fundamental theories. The fi
 
 HMG already contains a structural radial--vertical distinction independent of the neighbourhood scale $s$: the rotation curve is tied to the total effective centripetal acceleration, whereas the vertical potential is evaluated from the spatially projected acceleration. Even with a global value of $s$, the HMG prediction is not isotropic in the same sense as a local algebraic interpolation law.
 Although the fitted value $s\simeq2.2^{+0.5}_{-0.5}$ is somewhat lower than in external galaxies ($s \sim 4$, \citealp[]{MonjoBanik2025RAR}), a single neighbourhood scale already reproduces most of the radial--vertical data at a competitive level.
-A per-realization comparison on the same matched baryonic ensemble confirms the competitive behaviour of HMG, which is preferred over CDM Einasto in 30\% of baryonic realizations. The median ratio $\chi_{\nu,\rm HMG}^2/\chi_{\nu,\rm Einasto}^2$ is $1.11$, and the relative difference between HMG and CDM Einasto is $\leq 10\%$ in 47 of 100 realizations, despite using one free parameter instead of three. The remaining disadvantage is concentrated in 12 realizations where HMG exceeds CDM Einasto by a factor $\ge2$, all corresponding to realizations in which the fitted neighbourhood scale falls in the low range $s\approx1.9$--$2.1$. These realizations preferentially resemble the McMillan (2017) baryonic family ($6/12$, versus 26\% of the full ensemble), which features a more centrally concentrated rotation curve peak; the stronger inner Newtonian field forces a lower $s$ to avoid over-correcting the radial observable, at the cost of the vertical fit. %{\color{blue}This pattern identifies the baryonic realizations that drive the HMG tail and provides a concrete target for future baryonic and covariant-HMG refinements.}
+A per-realization comparison on the same matched baryonic ensemble confirms the competitive behaviour of HMG, which is preferred over CDM-Einasto in 30\% of baryonic realizations. The median ratio $\chi_{\nu,\rm HMG}^2/\chi_{\nu,\rm Einasto}^2$ is $1.11$, and the relative difference between HMG and CDM-Einasto is $\leq 10\%$ in 47 of 100 realizations, despite using one free parameter instead of three. The remaining disadvantage is concentrated in 12 realizations where HMG exceeds CDM-Einasto by a factor $\ge2$, all corresponding to realizations in which the fitted neighbourhood scale falls in the low range $s\approx1.9$--$2.1$. These realizations preferentially resemble the McMillan (2017) baryonic family ($6/12$, versus 26\% of the full ensemble), which features a more centrally concentrated rotation curve peak; the stronger inner Newtonian field forces a lower $s$ to avoid over-correcting the radial observable, at the cost of the vertical fit. %{\color{blue}This pattern identifies the baryonic realizations that drive the HMG tail and provides a concrete target for future baryonic and covariant-HMG refinements.}
 %, substantially below the empirically preferred $s\approx2.2$--$2.6$.
 
 \paragraph{Baryonic systematics.} Baryonic modelling remains a leading systematic. McGaugh's terminal-velocity inversion preserves resolved inner-Galaxy radial substructure and tends to make MOND-like radial predictions more favourable. The Lian/Wang broken-exponential disc is smoother and less massive in the inner Galaxy, leaving more radial support to a dark halo and therefore structurally favouring CDM. {\color{red}\sout{ç}}This contrast is not treated as a nuisance to be hidden, but as part of the systematic uncertainty that the common-baryon ensemble is designed to expose. The adopted envelope is therefore not a claim that one of these branches is the true Milky Way baryonic field; it is a transparent way to propagate the range of currently defensible baryonic translations through the same fitting procedure. The remaining uncertainty is not only the normalization of the stellar mass but also the three-dimensional distribution of disc, bar, and gas components. A complete hierarchical inference would require posterior samples, covariance information, and selection functions for the baryonic reconstructions themselves; the five-family weighted-hybrid calibration employed here (Fig.~\ref{fig:baryonicdata}) represents a systematic step towards such an analysis, but does not replace a full propagation of baryonic posterior uncertainties; the present analysis instead reports the fully reproducible response of each gravity model to a documented common baryonic ensemble.
 
-\paragraph{Absolute scale of the statistic.} All models yield $\chi_\nu^2>1$, including CDM Einasto ($\chi_\nu^2=2.5$).
+\paragraph{Absolute scale of the statistic.} All models yield $\chi_\nu^2>1$, including CDM-Einasto ($\chi_\nu^2=2.5$).
 Under ideal conditions a correctly specified model with well-calibrated errors returns $\chi_\nu^2\approx1$; the systematic excess here signals a combination
 of underestimated uncertainties (baryonic shape errors, non-circular motions,
 and covariances between adjacent rotation-curve points) and model incompleteness
@@ -302,7 +302,7 @@ through the same stochastic MC100 baryonic ensemble, so that the reported
 uncertainties quantify sensitivity to the adopted baryonic reconstruction
 rather than posterior parameter errors.
 
-Within this framework, CDM Einasto gives the lowest median statistic,
+Within this framework, CDM-Einasto gives the lowest median statistic,
 followed by HMG and CDM-NFW. The HMG model remains competitive despite using
 a single neighbourhood-scale parameter, and in a substantial fraction of
 baryonic realizations its performance is close to that of CDM-Einasto. By
