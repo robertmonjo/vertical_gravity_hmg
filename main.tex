@@ -245,13 +245,8 @@ stochastic MC100 comparison.}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{llllll}
 \hline\hline
-% Fila 1: Las primeras 3 columnas se preparan para el multirow. 
-% Las últimas 3 columnas se fusionan en una sola para el chi^2_\nu principal.
-& & & \multicolumn{3}{c}{$\chi^2_\nu$} \\
-
-% Fila 2: Se definen los nombres. Las primeras 3 usan \multirow{2}{*}{Texto} 
-% para abarcar la fila de arriba y esta misma fila.
-\multirow{-2}{*}{Model} & \multirow{-2}{*}{$n$} & \multirow{-2}{*}{Parameters (4-fam)} & 1-fam & 2-fam & 4-fam \\
+& & & \multicolumn{3}{c}{$\boldsymbol{\chi^2_\nu}$ (\textit{\textbf{wins}})} \\
+\multirow{-2}{*}{\textbf{Model}} & \multirow{-2}{*}{$\boldsymbol{n}$} & \multirow{-2}{*}{\textbf{Parameters (4-fam)}} & \textbf{1-fam} & \textbf{2-fam} & \textbf{4-fam} \\
 \hline
 Baryonic Newtonian & 0 & --- & $148.9^{172.1}_{133.0}$ & $192.2^{285.1}_{134.0}$ & $208.1^{289.9}_{154.0}$\\
 \hline
@@ -264,26 +259,18 @@ $f(\mathcal{R})$ screened & 2 & $\delta_{\rm sc}=1.8^{+0.4}_{-0.3}$; $x_c=1.35^{
 ReG                & 2 & $\varepsilon_\infty=0.39^{+0.05}_{-0.05}$; $x_c=1.78^{+0.29}_{-0.14}\,a_0$ & $9.02^{9.69}_{8.41}$ & $9.38^{11.59}_{7.02}$ & $8.60^{10.83}_{6.59}$\\
 STVG               & 2 & $\alpha=5.6^{+1.2}_{-1.1}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $-^{\ddagger}$ & $8.26^{14.67}_{4.41}\ (2)$ & $-^{\ddagger}$\\
 CDM-NFW            & 2 & $\log\rho=-0.46^{+0.04}_{-0.04}$; $\log r_s=1.24^{+0.23}_{-0.14}$ & $3.02^{3.13}_{2.91}\ (10)$ & $3.54^{3.98}_{2.99}\ (3)$ & $3.22^{3.97}_{2.82}\ (1)$\\
-\textbf{CDM-Einasto} & \textbf{3} & $\log\rho=-0.41^{+0.04}_{-0.05}$; $\log r_s=0.99^{+0.09}_{-0.08}$; $\alpha=0.66^{+0.31}_{-0.28}$ & $3.03^{3.15}_{2.93}\ (7)$ & $3.39^{3.89}_{2.97}\ (44)$ & $\mathbf{2.89^{3.40}_{2.58}\ (75)}$\\
-\textbf{HMG (This Work)} & \textbf{1} & $s=2.15^{+0.30}_{-0.21}$                 & $\mathbf{2.56^{3.03}_{2.34}\ (83)}$ & $\mathbf{3.32^{5.63}_{2.53}\ (51)}$ & $3.69^{5.78}_{2.60}\ (24)$\\
+CDM-Einasto & \textbf{3} & $\log\rho=-0.41^{+0.04}_{-0.05}$; $\log r_s=0.99^{+0.09}_{-0.08}$; $\alpha=0.66^{+0.31}_{-0.28}$ & $3.03^{3.15}_{2.93}\ (7)$ & $3.39^{3.89}_{2.97}\ (44)$ & $\mathbf{2.89^{3.40}_{2.58}\ (75)}$\\
+HMG (This Work) & \textbf{1} & $s=2.15^{+0.30}_{-0.21}$                 & $\mathbf{2.56^{3.03}_{2.34}\ (83)}$ & $\mathbf{3.32^{5.63}_{2.53}\ (51)}$ & $3.69^{5.78}_{2.60}\ (24)$\\
 \hline
 \end{tabular}
 
 \tablefoot{
 All models share the same $N=196$ radial--vertical vector and stochastic 
 MC100 baryonic ensemble; $n$ counts free gravity parameters per baryonic 
-draw; values of parameters and $\chi^2$ are $p_{50}$ with 
-$p_{16}$--$p_{84}$ intervals over the 100 baryonic realizations.   Configurations: single McGaugh-Imig\,2025 family (1-fam); two-family kernel (2-fam); four-family kernel (4-fam).
-Logarithmic halo parameters are 
+realization; \textit{wins} counts number of model realizations that achieve the minimum $\chi^2_\nu$ among all tested models; values of parameters and $\chi^2$ are $p_{50}$ with 
+$p_{16}$--$p_{84}$ intervals over the 100 baryonic realizations. Baryonic configurations are: single McGaugh-Imig\,2025 family (1-fam); two-family kernel (2-fam); and four-family kernel (4-fam). Logarithmic halo parameters are 
 $\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and 
-$\log_{10}(r_s/{\rm kpc})$.
-
-
- All models share $N=196$ ($N_{\rm rot}=152$ + $N_{\rm vert}=44$); $k$ counts free gravity parameters per draw.
- Values are $p_{50}^{p_{84}}_{p_{16}}$ over 100 MC draws; win count $W$ = number of draws in which that model achieves the minimum $\tilde{\chi}^2_\nu$ among competing models (HMG, CDM-NFW, CDM-Einasto, STVG, $f(R)$, ReG).
- Logarithmic halo parameters: $\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and $\log_{10}(r_s/{\rm kpc})$.
- HMG parameter $s$ is the neighbourhood-scale ratio.
-}
+$\log_{10}(r_s/{\rm kpc})$.}
 \end{table*}
 
 
