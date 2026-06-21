@@ -6,6 +6,7 @@
 \usepackage{xcolor}
 \usepackage[normalem]{ulem}
 \usepackage{url}
+\usepackage{multirow}
 
 \begin{document}
 
@@ -244,7 +245,13 @@ stochastic MC100 comparison.}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{llllll}
 \hline\hline
-Model & $n$ & Parameters (4-fam) &  $\chi^2_\nu$ (1-fam) & $\chi^2_\nu$ (2-fam) & $\chi^2_\nu$ (4-fam)\\
+% Fila 1: Las primeras 3 columnas se preparan para el multirow. 
+% Las últimas 3 columnas se fusionan en una sola para el chi^2_\nu principal.
+& & & \multicolumn{3}{c}{$\chi^2_\nu$} \\
+
+% Fila 2: Se definen los nombres. Las primeras 3 usan \multirow{2}{*}{Texto} 
+% para abarcar la fila de arriba y esta misma fila.
+\multirow{-2}{*}{Model} & \multirow{-2}{*}{$n$} & \multirow{-2}{*}{Parameters (4-fam)} & 1-fam & 2-fam & 4-fam \\
 \hline
 Baryonic Newtonian & 0 & --- & $148.9^{172.1}_{133.0}$ & $192.2^{285.1}_{134.0}$ & $208.1^{289.9}_{154.0}$\\
 \hline
