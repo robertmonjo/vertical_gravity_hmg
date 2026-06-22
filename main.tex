@@ -4,8 +4,10 @@
 \usepackage{txfonts}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\definecolor{darkgreen}{HTML}{006400}
 \usepackage[normalem]{ulem}
 \usepackage{url}
+\usepackage{multirow}
 
 \begin{document}
 
@@ -36,18 +38,13 @@
    {The vertical gravitational field of the Milky Way provides a joint test of radial and vertical gravity that is sensitive to how different theories decouple these two responses. The Gaia Data Release~3 phase-space spiral
     enables spatially resolved measurements of the vertical potential difference at multiple Galactic radii, offering a constraint orthogonal to and independent of the rotation curve. \par\smallskip}
    % aims
-   { We assess whether cold dark matter haloes and modified-gravity prescriptions can simultaneously satisfy radial and vertical Milky Way kinematic constraints. \par\smallskip}
+   {We assess whether cold dark matter haloes and modified-gravity prescriptions can simultaneously satisfy radial and vertical Milky Way kinematic constraints. \par\smallskip}
    % methods
-   {We combine the \citet{Wang2026VerticalGravity} vertical-potential estimates (44 points) with 152 model-independent radial kinematic constraints into an $N=196$
-    data vector, propagating baryonic uncertainties through 100 stochastic realizations from five documented Milky Way baryonic families (McGaugh/Imig, Wang/Lian, McMillan, de~Salas, and Barros). CDM haloes (NFW and Einasto), QUMOND (Simple, Standard and MLS interpolation functions), scalar-tensor-vector gravity (STVG), $f(\mathcal{R})$ screened gravity, refracted gravity, Verlinde's emergent gravity, and hyperconical modified gravity (HMG) are all evaluated against the same data vector.\par\smallskip}
+   {We combine the \citet{Wang2026VerticalGravity} vertical-potential estimates (44 points) with 152 model-independent radial kinematic constraints into an $N=196$ data vector, propagating baryonic uncertainties through $4 \times 100$ stochastic realizations from up to four documented Milky Way baryonic constructions (McGaugh/Imig, Wang/Lian, McMillan, and de~Salas). CDM haloes (NFW and Einasto), QUMOND (three interpolation functions), scalar-tensor-vector gravity (STVG), $f(\mathcal{R})$ screened gravity, refracted gravity, Verlinde's emergent gravity, and hyperconical modified gravity (HMG) are all evaluated against the same data vector.\par\smallskip}
    % results
-   {CDM-Einasto achieves the lowest median $\chi_\nu^2=2.8^{+0.8}_{-0.6}$ with three parameters,
-    followed by HMG 
-    ($\chi_\nu^2=2.9^{+4.3}_{-0.6}$ with one parameter) and CDM-NFW
-    ($3.3^{+1.2}_{-0.7}$, two parameters), where superscripts and subscripts span the
-    $p_{84}$--$p_{16}$ baryonic percentile range. The remaining modified-gravity models give median $\chi_\nu^2 \ge 5.9$ on this joint data vector. Across the 100 baryonic realizations, HMG outperforms CDM-Einasto in 36\% of cases; their absolute relative difference is $\leq10\%$ in 20\%.\par\smallskip}
+   {Under the maximum-likelihood baryonic construction (McGaugh/Imig), HMG achieves the lowest median $\chi_\nu^2=2.56^{+0.47}_{-0.22}$ (one parameter), leading in 83\% of baryonic realizations. Broadening the ensemble to include other baryonic reconstructions progressively transfers the lead to CDM-Einasto ($\chi_\nu^2=2.89^{+0.51}_{-0.31}$, three parameters, in four baryon constructions). The remaining modified-gravity models give median $\chi_\nu^2 \ge 6.8$ in all configurations.}
    % conclusions
-   {Among the modified-gravity prescriptions tested here, HMG (one free parameter) is the most competitive with CDM haloes (two or three free parameters) on the joint radial--vertical test, motivating a full covariant axisymmetric derivation of the disc field equation. The neighbourhood scale (about twice the distance) identified here constitutes the quantitative target that such a derivation must reproduce.}
+   {Among the modified-gravity prescriptions tested here, HMG (one free parameter) \textcolor{violet}{\sout{is the most competitive with}}\textcolor{darkgreen}{best rivals} CDM haloes (two or three free parameters) on the joint radial--vertical test, motivating a full covariant axisymmetric derivation of the disc field equation. The neighbourhood scale (about twice the distance) identified here constitutes the quantitative \textcolor{violet}{\sout{target}}\textcolor{darkgreen}{constraint} that such a derivation must reproduce.}
 
    \keywords{gravitation -- Galaxy: kinematics and dynamics -- Galaxy: disc
              -- dark matter -- methods: numerical}
@@ -66,25 +63,27 @@ Beyond the stellar disc, Milky Way mass estimates are not derived from direct ci
 Bird2022MWMassKGBHB}.  They are therefore sensitive to assumptions about orbital anisotropy, dynamical equilibrium, and the geometry of any hypothetical halo of \textit{dark matter}. Dark matter refers here to any non-luminous mass component not accounted for by the observed baryonic distribution \citep{Bertone2005, Aghanim2020PlanckVI}. 
 
 
-Several gravitational frameworks currently compete for empirical support from Milky Way kinematics. The standard Cold Dark Matter (CDM) supplements the Newtonian baryonic field with a spherical dark halo, modeled as a Navarro-Frenk-White (NFW, \citealp[]{NavarroFrenkWhite1996NFW}) or Einasto \citep{Einasto1965Profile} profile, among others, with successes ranging from the cosmic microwave background power spectrum \citep{Aghanim2020PlanckVI} to the Milky Way mass profile \citep{Cautun2020MWMass} and its vertical gravitational field \citep{Wang2026VerticalGravity}. Alternatively, Modified Newtonian Dynamics \citep[MOND;][]{Milgrom1983} replaces the dark halo with a modification of gravity that activates below a characteristic acceleration scale $a_0\simeq1.2\times10^{-10}\,{\rm m\,s}^{-2}$, interpolating between the deep-MOND and Newtonian regimes. Together with its Poisson-equation formulation \citep[QUMOND;][]{Milgrom2010QUMOND}, it provides accurate fits to galaxy rotation curves and reproduces the radial acceleration relation \citep{FamaeyMcGaugh2012, McGaugh2016RAR}, except for some clusters \citep{MonjoBanik2025RAR}, while remaining compatible with recent analyzes of the Bullet Cluster merger \citep{Zhang2026BulletMOND}.
-Scalar-Tensor-Vector Gravity \citep[STVG/MOG;][]{Moffat2006} is another classical alternative that introduces a repulsive Yukawa correction that supplements the Newtonian field at galactic scales through a vector field with mass $\mu$. STVG provides competitive fits to galaxy rotation curves \citep{MoffatRahvar2013}, galaxy cluster dynamics \citep{MoffatRahvar2014Clusters}, and also the Bullet Cluster merger \citep{BrownsteinMoffat2007Bullet}.
+\textcolor{violet}{\sout{Several gravitational frameworks currently compete for empirical support from Milky Way kinematics. }}\textcolor{darkgreen}{In the standard model, cold dark matter (CDM)} supplements the Newtonian baryonic field with a spherical dark halo, modeled as a Navarro-Frenk-White (NFW, \citealp[]{NavarroFrenkWhite1996NFW}) or Einasto \citep{Einasto1965Profile} profile, among others, with successes ranging from the cosmic microwave background power spectrum \citep{Aghanim2020PlanckVI} to the Milky Way mass profile \citep{Cautun2020MWMass} and its vertical gravitational field \citep{Wang2026VerticalGravity}. Alternatively, Modified Newtonian Dynamics \citep[MOND;][]{Milgrom1983} replaces the dark halo with a modification of gravity that activates below a characteristic acceleration scale $a_0\simeq1.2\times10^{-10}\,{\rm m\,s}^{-2}$, interpolating between the deep-MOND and Newtonian regimes. Together with its Poisson-equation formulation \citep[QUMOND;][]{Milgrom2010QUMOND}, it provides accurate fits to galaxy rotation curves and reproduces the radial acceleration relation \citep{FamaeyMcGaugh2012, McGaugh2016RAR}, except for some clusters \citep{MonjoBanik2025RAR}, while remaining compatible with recent analyzes of the Bullet Cluster merger \citep{Zhang2026BulletMOND}.
+\textcolor{violet}{\sout{Scalar-Tensor-Vector Gravity}}\textcolor{darkgreen}{Scalar-tensor-vector gravity} \citep[STVG/MOG;][]{Moffat2006} is another classical alternative that introduces a repulsive Yukawa correction that supplements the Newtonian field at galactic scales through a vector field with mass $\mu$. STVG \textcolor{violet}{\sout{provides competitive fits to}}\textcolor{darkgreen}{reproduces} galaxy rotation curves \citep{MoffatRahvar2013}, galaxy cluster dynamics \citep{MoffatRahvar2014Clusters}, and also the Bullet Cluster merger \citep{BrownsteinMoffat2007Bullet}.
 
 
-Other theories also produce special regimes at low accelerations through an interpolation function. This is the case of $f(\mathcal{R})$ screened gravity \citep[e.g.][]{Khoury2004}, which evades Solar System constraints through a density-dependent screening mechanism while modifying gravity at galactic scales; and Refracted Gravity (ReG, \citealp[]{Matsakos2016,Cesare2020,Cesare2022E0RefractedGravity}), which fits late-type and elliptical galaxy rotation curves through a variable gravitational permittivity.
+\textcolor{violet}{\sout{Other theories also produce special regimes at low accelerations through an interpolation function.}}\textcolor{darkgreen}{Special low-acceleration regimes are also produced by other theories through interpolation functions.} This is the case of $f(\mathcal{R})$ screened gravity \citep[e.g.][]{Khoury2004}, which evades Solar System constraints through a density-dependent screening mechanism while modifying gravity at galactic scales; and \textcolor{violet}{\sout{Refracted Gravity}}\textcolor{darkgreen}{Refracted gravity} (ReG, \citealp[]{Matsakos2016,Cesare2020,Cesare2022E0RefractedGravity}), which fits late-type and elliptical galaxy rotation curves through a variable gravitational permittivity.
 
 
-A thermodynamically motivated route connects the anomalous acceleration directly to the cosmological expansion. For example, Verlinde's Emergent Gravity (VEG) develops an apparent dark component that arises from
+\textcolor{violet}{\sout{A thermodynamically motivated route connects the anomalous acceleration directly to the cosmological expansion. For example, Verlinde's Emergent Gravity (VEG) develops an apparent dark component that arises from}}
+\textcolor{darkgreen}{The anomalous acceleration can be directly connected to the cosmological expansion. In the Verlinde's Emergent Gravity (VEG), apparent dark component arises from}
 holographic or entanglement thermodynamic arguments
 \citep{Verlinde2016}. In this framework, the effective
-emergent acceleration is predicted to be $a_{\rm EG}=cH_0/6$, where $H_0$ is the present-day Hubble parameter, directly linking the
+emergent acceleration is predicted to be $a_{\rm EG}=cH_0/6$\textcolor{darkgreen}{ \sim 10^{-10}\,{\rm m\,s}^{-2}}, where $H_0$ is the present-day Hubble parameter, directly linking the
 gravitational anomaly to the cosmological expansion rate. As a limit case, it has been compared directly with MOND
 in approximately spherical systems, including Milky Way dwarf spheroidals
 \citep{milgrom2017, Diez_Tejedor2018}, and has also been discussed in the context of low-acceleration wide-binary anomalies \citep{Yoon2024}. \cite{Tortora2018} concluded that, although the model fits well in the central regions of some elliptical galaxies, it has limitations in describing larger-scale structures. Moreover, \cite{Hees2017} showed that VEG predictions for planetary perihelia advances clash with data by seven orders of magnitude, confidently ruling out the current weak-field formula.
 
 
-A related approach \citep{vanPutten2026} derives a similar de~Sitter transition scale $a_{\rm dS} = cH_0$ from Machian inertia reduction: when a particle's Rindler horizon $c^2/a$ exceeds the cosmological horizon, its effective inertia is reduced by $a/a_{\rm dS}$, yielding the deep-MOND law without free parameters.
-Finally, Hyperconical Modified Gravity \citep[HMG;][]{Monjo2023HyperconicalMOND} is a more recent competitor that derives a MOND-like geometric gravitational enhancement from a hyperconical spacetime background \citep{Monjo2017}, also proportional to $cH_0$ \citep{Monjo2024}. This model is parametrized by a dimensionless neighbourhood scale that sets the effective coupling between the matter distribution and the
-local gravitational field \citep{MonjoBanik2025RAR}. HMG has yielded competitive fits to late-type galaxy rotation curves \citep{Monjo2023HyperconicalMOND}, gas-rich ultra-diffuse galaxies \citep{Monjo2026UDG}, galaxy--galaxy weak lensing \citep{Monjo2025WeakLensingHMG}, and cluster radial acceleration from hydrostatic equilibrium \citep{Monjo2025Hydrostatic}. Despite their different physical motivations, QUMOND, VEG and HMG all converge to the same deep-MOND limit: when $g_N\ll a_0$ each model predicts a gravitational enhancement scaling as $(a_0/g_N)^{1/2}$, recovering the baryonic Tully--Fisher relation $v_c^4\propto G M_b a_0$. Retarded Gravity \citep{Yahalom2019, Yahalom2024}, by contrast, produces MOND-like flat rotation curves from the finite propagation speed of gravity rather than from a local interpolation function, and therefore lacks a prescription suitable for a joint radial--vertical disc test.
+\textcolor{violet}{\sout{A related approach \citep{vanPutten2026} derives a similar de~Sitter transition scale $a_{\rm dS} = cH_0$ from Machian inertia reduction:}}
+\textcolor{darkgreen}{A related de~Sitter transition scale $a_{\rm dS} = cH_0$ is derived from Machian inertia reduction \citep{vanPutten2026}:} when a particle's Rindler horizon $c^2/a$ exceeds the cosmological horizon, its effective inertia is reduced by $a/a_{\rm dS}$, yielding the deep-MOND law without free parameters.
+Finally, \textcolor{violet}{\sout{Hyperconical Modified Gravity}}\textcolor{darkgreen}{hyperconical modified gravity} \citep[HMG;][]{Monjo2023HyperconicalMOND} is a more recent competitor that derives a MOND-like geometric gravitational enhancement from a hyperconical spacetime background \citep{Monjo2017}, also proportional to $cH_0$ \citep{Monjo2024}. This model is parametrized by a dimensionless neighbourhood scale that sets the effective coupling between the matter distribution and the
+local gravitational field \citep{MonjoBanik2025RAR}. HMG \textcolor{violet}{\sout{has yielded competitive fits to}}\textcolor{darkgreen}{reproduces} late-type galaxy rotation curves \citep{Monjo2023HyperconicalMOND}, gas-rich ultra-diffuse galaxies \citep{Monjo2026UDG}, galaxy--galaxy weak lensing \citep{Monjo2025WeakLensingHMG}, and cluster radial acceleration from hydrostatic equilibrium \citep{Monjo2025Hydrostatic}. Despite their different physical motivations, QUMOND, VEG and HMG all converge to the same deep-MOND limit: when $g_N\ll a_0$ each model predicts a gravitational enhancement scaling as $(a_0/g_N)^{1/2}$, recovering the baryonic Tully--Fisher relation $v_c^4\propto G M_b a_0$. \textcolor{violet}{\sout{Retarded Gravity}}\textcolor{darkgreen}{Retarded gravity} \citep{Yahalom2019, Yahalom2024}, by contrast, produces MOND-like flat rotation curves from the finite propagation speed of gravity rather than from a local interpolation function, and therefore lacks a prescription suitable for a joint radial--vertical disc test.
 
 Rotation curves alone are insufficient to discriminate between dark matter and modified gravity. A spherical dark halo, a MOND-like interpolation function, or a Yukawa correction can each be tuned to fita broad class of smooth rotation profiles given a fixed baryonic baseline. The discriminating power of the vertical test comes from the tight coupling between radial and vertical predictions that modified-gravity theories
 impose. Under QUMOND \citep{Milgrom2010QUMOND}, the same interpolation function that amplifies the radial acceleration also amplifies the vertical restoring force: once the baryonic distribution and $a_0$ are fixed, both observables are predicted without any free parameter \citep{Wang2026VerticalGravity}. Under
@@ -96,12 +95,10 @@ Way rotation curve and a broken-exponential stellar disc. Their main result
 is that CDM haloes can fit the radial and vertical constraints simultaneously,
 whereas MOND-like and STVG-like prescriptions are strongly disfavoured.
 Complementary Jeans-based analyses remain less exclusive:
-\citet{LopezCorredoira2025VerticalGaiaDR3} found that spherical haloes,
-MOND-like phenomenology, and even a no-dark-matter Newtonian interpretation
-can remain compatible when tracer-systematic uncertainties are treated
-conservatively. The difference between these conclusions and those of \citet{Wang2026VerticalGravity} illustrates that the discriminating power of vertical-gravity tests depends critically on how baryonic uncertainties are propagated and which uncertainty budget is assigned to the vertical-potential observable.
+\textcolor{violet}{\sout{\citet{LopezCorredoira2025VerticalGaiaDR3} found that spherical haloes, MOND-like phenomenology, and even a no-dark-matter Newtonian interpretation can remain compatible when tracer-systematic uncertainties are treated conservatively. The difference between these conclusions and those of \citet{Wang2026VerticalGravity} illustrates that the discriminating power of vertical-gravity tests depends critically on how baryonic uncertainties are propagated and which uncertainty budget is assigned to the vertical-potential observable.}}
+\textcolor{darkgreen}{\citet{LopezCorredoira2025VerticalGaiaDR3} argued that current Gaia DR3 vertical-kinematic constraints remain sensitive to tracer-systematic uncertainties, such that spherical dark-matter haloes, MOND-like approaches, and even purely baryonic Newtonian models cannot yet be robustly distinguished. This conclusion contrasts with \citet{Wang2026VerticalGravity}, illustrating that the discriminating power of vertical-gravity tests depends critically on the treatment of baryonic uncertainties and the adopted error budget for the vertical-potential observable.}
 
-HMG is relevant to this discussion because its correction is not a fixed interpolation function but emerges from the spacetime structure of a hyperconical universe background; the enhancement depends on the cosmic neighbourhood scale, not on the local density alone. Unlike classical MOND, the HMG model retains good performance at galaxy-cluster scales \citep{Monjo2025Hydrostatic} and on the radial acceleration relation (RAR) of external disc galaxies \citep{MonjoBanik2025RAR}, where neighbourhood scales $s\sim4$ provide competitive fits across a wide range of galaxy masses. The Milky Way offers a qualitatively more demanding test: both the radial circular-speed profile and the vertical potential are measured at multiple specific Galactic radii with explicit three-dimensional baryonic reconstructions, rather than inferred from global integrated photometry. A disc galaxy motivates asking whether radial and vertical responses can differ. This paper places CDM, STVG, QUMOND, VEG, ReG, $f(\mathcal{R})$ and HMG on a common radial--vertical data vector, propagating a documented baryonic uncertainty family through all models.
+HMG is relevant to this discussion because its correction is not a fixed interpolation function but emerges from the spacetime structure of a hyperconical universe background; the enhancement depends on the cosmic neighbourhood scale, not on the local density alone. Unlike classical MOND, the HMG model retains good performance at galaxy-cluster scales \citep{Monjo2025Hydrostatic} and on the radial acceleration relation (RAR) of external disc galaxies \citep{MonjoBanik2025RAR}, where neighbourhood scales $s\sim4$ provide \textcolor{violet}{\sout{competitive}}\textcolor{darkgreen}{good} fits across a wide range of galaxy masses. The Milky Way offers a qualitatively more demanding test: both the radial circular-speed profile and the vertical potential are measured at multiple specific Galactic radii with explicit three-dimensional baryonic reconstructions, rather than inferred from global integrated photometry. A disc galaxy motivates asking whether radial and vertical responses can differ. This paper places CDM, STVG, QUMOND, VEG, ReG, $f(\mathcal{R})$ and HMG on a common radial--vertical data vector, propagating a documented baryonic uncertainty family through all models.
 
 %, and state precisely what remains to be derived before the HMG closure can be promoted from an anisotropic phenomenological test to a covariant disc calculation.
 
@@ -131,13 +128,12 @@ Halo tracers (comparison only) & \citet{Watkins2019MWGlobularClusters}; \citet{D
 K-giant+BHB stars (comparison only) & \citet{Deason2012BrokenDegeneracies}; \citet{Bird2022MWMassKGBHB} & sph.-equiv.\ $v_c$: 4 pts, $R=52, 73\,{\rm kpc}$; profiles: 30 pts, $R\approx6$--$73\,{\rm kpc}$\\
 Historical $M(<R)$ compilation (comparison only) & \citet{Wang2020MWMassReview} & sph.-equiv.\ $v_c$: 33 pts, $R=25$--$300\,{\rm kpc}$\\
 \hline\hline
-Baryonic model & Reference(s) & Components (stellar disc; gas; bulge)\\
+Baryonic configuration & Reference(s) & Components (stellar disc; gas; bulge)\\
 \hline
-Barros MI  $[M_b^{\rm con} = 7.44 \times 10^{10}\,M_\odot]$ & \citet{Barros2016MWModel} & Centrally depleted; Gaussian; Hernquist\\
-McMillan  $[M_b^{\rm con} = 7.10 \times 10^{10}\,M_\odot]$   & \citet{McMillan2017Mass} &  Exp.\ thin+thick; ${\rm sech}^2$; truncated\\
-McGaugh/Imig  $[M_b^{\rm con} = 7.36 \times 10^{10}\,M_\odot]$ & \citet{McGaugh2018PreciseMWRC,Imig2025GalacticSelfPortrait} & RAR-conditioned + Imig vertical; McMillan; Gaussian\\
-de~Salas B2 $[M_b^{\rm con} = 7.13 \times 10^{10}\,M_\odot]$ & \citet{deSalas2019MWDM} & Double-exp.; double-exp.; Hernquist\\
-Wang/Lian $[M_b^{\rm con} = 7.02 \times 10^{10}\,M_\odot]$   & \citet{Lian2022MAPDensity,Wang2026VerticalGravity} & Broken-exp.\ 3D (Lian); McMillan; Gaussian\\
+1-fam: McGaugh/Imig  $[M_b^{\rm con} = 7.36 \times 10^{10}\,M_\odot]$ & \citet{McGaugh2018PreciseMWRC,Imig2025GalacticSelfPortrait} & RAR-conditioned + Imig vertical; McMillan; Gaussian\\
+2-fam: +Wang/Lian $[M_b^{\rm con} = 7.02 \times 10^{10}\,M_\odot]$   & \citet{Lian2022MAPDensity,Wang2026VerticalGravity} & Broken-exp.\ 3D (Lian); McMillan; Gaussian\\
+3-fam: +de~Salas B2 $[M_b^{\rm con} = 7.13 \times 10^{10}\,M_\odot]$ & \citet{deSalas2019MWDM} & Double-exp.; double-exp.; Hernquist\\
+4-fam: +McMillan  $[M_b^{\rm con} = 7.10 \times 10^{10}\,M_\odot]$   & \citet{McMillan2017Mass} &  Exp.\ thin+thick; ${\rm sech}^2$; truncated\\
 \hline
 \end{tabular}
 }
@@ -145,15 +141,15 @@ Wang/Lian $[M_b^{\rm con} = 7.02 \times 10^{10}\,M_\odot]$   & \citet{Lian2022MA
 \textit{Upper block}: data groups entering the primary $N=196$ data vector
 ($N_{\rm vert}=44$ vertical-potential points $+$ $N_{\rm rot}=152$ rotation-curve constraints);
 the full row-level catalogue is machine-readable.
-\textit{Lower block}: the five baryonic author families forming the stochastic MC100 ensemble
-(100 realizations each, all evaluated at the same $N=196$ data vector); $M_b^{\rm con}$ is the total baryonic mass within
-$R\le70\,{\rm kpc}$, $|z|\le20\,{\rm kpc}$, conditioned on the McGaugh/Imig
-inner-disc normalisation at $R\le25\,{\rm kpc}$.
+\textit{Lower block}: four baryonic MC100 ensembles with 1 to 4 cumulative author families; $M_b^{\rm con}$ is the total baryonic mass within
+$R\le70\,{\rm kpc}$, $|z|\le20\,{\rm kpc}$.
 BHB\,=\,blue horizontal branch; TME\,=\,tracer mass estimator.
 }
 \end{table*}
 
 \subsection{Kinematic data}
+
+%Barros MI  $[M_b^{\rm con} = 7.44 \times 10^{10}\,M_\odot]$ & \citet{Barros2016MWModel} & Centrally depleted; Gaussian; Hernquist\\
 
 We use a primary vector of $N_{\rm primary}=196$ entries: 44 vertical-potential points and 152 rotation-curve $v_c(R)$ constraints. The vertical-potential data are from \citet{Wang2026VerticalGravity}: each entry gives $\Phi_z(R,z)$ together with the height uncertainty $\sigma_z$ and the potential uncertainty $\sigma_\Phi$; the 44 positions are concentrated in the solar neighbourhood (see Table~\ref{tab:catalogue}).
 
@@ -166,8 +162,7 @@ The 152 rotation-curve constraints come from five complementary sources: 34 poin
  \caption{Baryonic structural template used to close the common Milky Way  baseline \citep{ Reid2019ParallaxesMW, Wang2026VerticalGravity}. The left panel shows the axisymmetric baryonic surface-density
  field in the Galactic plane, with logarithmic spiral-arm loci overplotted  only as observed non-axisymmetric tracers; these are not added as mass in
  the axisymmetric potential used for the fitting. The right panel shows  the corresponding first-quadrant three-dimensional baryonic density $\rho_b(R,z)$ used to compute the Newtonian potential and the vertical
- response. This spatial structure serves as the common template for all baryonic realizations in the stochastic MC100 ensemble: the five author families (McGaugh/Imig, Wang/Lian, McMillan, de~Salas, Barros) share this geometry but differ in amplitude, producing the weighted hybrid band shown in Fig.~\ref{fig:summary}. Spiral-arm geometry is retained as a diagnostic
- of non-axisymmetric structure not fitted in this work.}
+ response. This spatial structure serves as the common template for all baryonic realizations in the four stochastic MC100 ensembles: the four author families (McGaugh/Imig, Wang/Lian, McMillan, de~Salas) share this geometry but differ in amplitude, producing the weighted hybrid band shown in Fig.~\ref{fig:summary}. Spiral-arm geometry is displayed as a diagnostic of non-axisymmetric structure not fitted in this work.}
  \label{fig:baryonicdata}
 \end{figure*}
 
@@ -181,14 +176,16 @@ measurement.
 \subsection{Baryonic-model dependence}
 \label{sec:baryonicmodel}
 
-A common-baryon construction is used for a fair radial--vertical comparison using five author families (Table~\ref{tab:catalogue}, and Appendix~\ref{sec:baryonicsystematics}). A family is admitted only when its physical content is explicit: a Newtonian baryonic radial contribution, a coherent three-dimensional baryonic density, or a quoted baryonic mass normalization. Every family is conditioned on the same inner-radial baryonic information ($R\le25\,\mathrm{kpc}$), so that the stochastic band reflects vertical and outer-disc uncertainty rather than inner-Galaxy normalization differences between source models. Baryonic uncertainties were propagated through 100 Monte Carlo realizations (MC100). The stochastic ensemble members are correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
+Common-baryon constructions were used for a fair radial--vertical comparison using up to four author families (see Table~\ref{tab:catalogue} for details, and Appendix~\ref{sec:baryonicsystematics} for discussion). A family was admitted only when its physical content is explicit: a Newtonian baryonic radial contribution, a coherent three-dimensional baryonic density, or a quoted baryonic mass normalization. 
+
+Baryonic uncertainties were propagated through four configurations of 100 Monte Carlo realizations (MC100) each, built from up to  the four families. Multi-family configurations use a locally likelihood-weighted average of the baryonic models \citep{Weyant_2011}. In particular, the ensembles were built from: McGaugh/Imig baryonic curve (1-fam); McGaugh/Imig and Wang/Lian (2-fam); McGaugh/Imig, Wang/Lian and de~Salas (3-fam); and McGaugh/Imig, Wang/Lian, de~Salas and McMillan (4-fam). The stochastic ensemble members were correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
 
 For every realization, all gravity models use the same radial Newtonian speed $v_N(R)$, and the vertical predictions use the corresponding three-dimensional potential $\Phi_N(R,z)$. The axisymmetric baryonic template (Fig.~\ref{fig:baryonicdata}) was constructed following the \citet{Wang2026VerticalGravity} density prescription with spiral-arm geometry from \citet{Reid2019ParallaxesMW}. 
 
 \subsection{Gravity models}
 \label{sec:gravitymodels}
 
-We evaluate seven gravity frameworks, comprising 11 prescriptions in total, against the common data vector: i) two CDM halo models (NFW and Einasto profiles); ii) three QUMOND implementations with Simple, Standard, and McGaugh–Lelli–Schombert (MLS) interpolation functions; iii) STVG; iv) VEG with fixed and free $a_{\rm EG}$; v) $f(\mathcal{R})$ screened gravity; vi) ReG; and vii) HMG. All models share the baryonic ensemble and kinematic data described above. Full field equations, interpolation functions, free parameters, and numerical procedures are given in Appendix~\ref{app:gravitymodels}.
+We evaluate seven gravity frameworks, comprising 11 prescriptions in total, against the common data vector: i) two CDM halo models (NFW and Einasto profiles); ii) three QUMOND implementations with Simple, Standard, and McGaugh-Lell-Schombert (MLS) interpolation functions; iii) STVG; iv) VEG with fixed and free $a_{\rm EG}$; v) $f(\mathcal{R})$ screened gravity; vi) ReG; and vii) HMG. All models share the baryonic ensemble and kinematic data described above. Full field equations, interpolation functions, free parameters, and numerical procedures are given in Appendix~\ref{app:gravitymodels}.
 
 The two primary observables predicted by each model are the circular speed $v_c(R)$ at the disc mid-plane and the vertical potential difference $\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. The associated vertical restoring-force gradient is $K_z\equiv\partial\Phi_z/\partial z$ ($z>0$). 
 
@@ -219,70 +216,77 @@ For each baryonic realization and gravity model, we minimize the reduced chi-squ
 \subsection{Joint radial--vertical summary}
 
 The joint radial--vertical comparison favours models that can provide radial support without over-predicting the local vertical potential
-(Fig.~\ref{fig:summary}). With the same 196-point primary vector and the mass-constrained stochastic MC100 baryonic ensemble ($p_{16}$--$p_{84}$ uncertainty), CDM-Einasto gives the lowest median statistic,
-$\chi_\nu^2=2.8^{+0.8}_{-0.6}$ with three free parameters, followed by HMG  ($\chi_\nu^2=2.9^{+4.3}_{-0.6}$) with only one parameter, and CDM-NFW ($3.3^{+1.2}_{-0.7}$) with two. The remaining models have median $\chi_\nu^2 \ge 5.9$ (Table~\ref{tab:extendedmodels}), with QUMOND Standard being most severely disfavoured ($\chi_\nu^2=50.6^{+20.7}_{-20.7}$); QUMOND Simple is less disfavoured ($5.9^{+5.6}_{-1.9}$) but does not reach the CDM/HMG level. The large gap between the QUMOND versions is driven mainly by their different interpolation functions (Appendix~\ref{app:gravitymodels}).
-STVG gives $8.2^{+6.4}_{-3.8}$ after a
+(Fig.~\ref{fig:summary}). With the same 196-point primary vector and the mass-constrained stochastic MC100 baryonic ensemble ($p_{16}$--$p_{84}$ uncertainty), \textcolor{red}{\sout{CDM-Einasto gives the lowest median statistic, $\chi_\nu^2=2.8^{+0.8}_{-0.6}$ with three free parameters, followed by HMG ($\chi_\nu^2=2.9^{+4.3}_{-0.6}$) with only one parameter, and CDM-NFW ($3.3^{+1.2}_{-0.7}$) with two.}}\textcolor{blue}{Results depend on the baryonic configuration: under the self-consistent single-family (Wang/Imig) ensemble, HMG leads all models ($\chi_\nu^2=2.56^{+0.47}_{-0.22}$, one parameter); in the four-family likelihood-weighted configuration (including the older McMillan\,2017 family), CDM-Einasto has the lowest median ($\chi_\nu^2=2.89^{+0.51}_{-0.31}$, three parameters), followed by CDM-NFW ($3.22^{+0.75}_{-0.40}$) and HMG ($3.69^{+2.09}_{-1.09}$).} The remaining models have median $\chi_\nu^2 \ge 6.8$ (Table~\ref{tab:extendedmodels}), with QUMOND Standard being most severely disfavoured (\textcolor{red}{\sout{$\chi_\nu^2=93^{+52}_{-32}$}}\textcolor{blue}{$\chi_\nu^2=70^{+48}_{-28}$}); QUMOND Simple is less disfavoured (\textcolor{red}{\sout{$20.0^{+27}_{-11}$}}\textcolor{blue}{$10.7^{+22}_{-6.5}$}) but does not reach the CDM/HMG level. The large gap between the QUMOND versions is driven mainly by their different interpolation functions (Appendix~\ref{app:gravitymodels}).
+STVG gives $8.3^{+6.4}_{-3.9}$ after a
 common-baryon refit of $\alpha$ with fixed $\mu$.
 %% The Verlinde fixed-$a_{\rm EG}$ result ($n=0$, $\chi_\nu^2=26.4$).
 
 \begin{figure*}[ht!]
  \centering
- \includegraphics[width=\textwidth]{figures/fig2_consolidated.png}
- \caption{Common-baryon radial--vertical comparison based on the mass-constrained stochastic MC100 ensemble. The upper panel shows the 152 model-independent radial constraints used to assess fitting performance, with model-dependent summaries included only for context. The pale-blue band is the $p_{16}$--$p_{84}$ interval of the 100 stochastic baryonic realizations; dotted curves show the five individual author baryonic families that define the weighted hybrid band. 
- The lower panels show the 44 Wang et al. vertical-potential measurements, with  the $p_{16}$--$p_{84}$ baryonic family propagated through all nine displayed models. Nine model versions are shown with progressively thicker lines (complete results of all the models are displayed in Table~\ref{tab:extendedmodels}). Legend values are the median $\chi^2_{\nu}$ over the baryonic realizations, evaluated on the same $N=196$ radial--vertical vector.}
+ \includegraphics[width=\textwidth]{figures/fig2_reproduced_4fam.png}
+ \caption{Common-baryon radial--vertical comparison for the four-family likelihood-weighted configuration (4-fam) based on the mass-constrained stochastic MC100 ensemble. The upper panel shows the 152 model-independent radial constraints; the pale-blue band is the $p_{16}$--$p_{84}$ interval of the 100 stochastic baryonic realizations; dotted curves show the four individual author baryonic families (McGaugh/Imig, Wang/Lian, McMillan, de\,Salas) that define the likelihood-weighted band \citep{Weyant_2011}. The dashed green curve labeled ``HMG+Imig (This Work)'' shows the HMG prediction for the self-consistent single-family configuration (1-fam), where HMG leads CDM-Einasto in 83/100 realizations.
+ The lower panels show the 44 Wang et al. vertical-potential measurements, with the $p_{16}$--$p_{84}$ baryonic band propagated through all displayed models. Legend values are the median $\tilde{\chi}^2_\nu$ over the 100 baryonic realizations, evaluated on the $N=196$ radial--vertical vector.}
  \label{fig:summary}
 \end{figure*}
 
+%p{5.4cm}
+
 \begin{table*}[ht!]
-\caption{Model parameters and reduced chi-squares for the mass-constrained
-stochastic MC100 comparison. } 
+\caption{Model parameters and reduced chi-squares according to four baryonic-constrained
+stochastic MC100 ensembles.}
 \label{tab:extendedmodels}
 \centering
-%\resizebox{\textwidth}{!}{%
-\begin{tabular}{llll}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
 \hline\hline
-Model & $n$ & Parameters & $\chi_\nu^2$\\
+& & & \multicolumn{4}{c}{$\boldsymbol{\chi^2_\nu}$ (\textit{\textbf{leads}})} \\
+\multirow{-2}{*}{\textbf{Model}} & \multirow{-2}{*}{$\boldsymbol{n}$} & \multirow{-2}{*}{\textbf{Parameters (4-fam)}} & \textbf{1-fam} & \textbf{2-fam} & \textbf{3-fam} & \textbf{4-fam} \\
 \hline
-QUMOND Standard & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $50.6^{+20.7}_{-20.7}$\\
-QUMOND Simple  & 0 &  fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $5.9^{+5.6}_{-1.9}$\\
-QUMOND MLS  & 0 &  fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $7.4^{+7.8}_{-4.1}$\\
-VEG original  & 0 &  fixed $a_{\rm EG}=cH_0/6=3498\,{\rm km^2\,s^{-2}\,kpc^{-1}}=0.944\,a_0$ & $26.4^{+23.5}_{-17.4}$\\
-VEG free $a_{\rm EG}$ & 1 & $a_{\rm EG}=1821^{+1522}_{-601}\,{\rm km^2\,s^{-2}\,kpc^{-1}}=0.49^{+0.41}_{-0.16}\,a_0$ & $7.7^{+1.1}_{-1.0}$\\
-ReG & 2 &  $\varepsilon_\infty=0.39^{+0.05}_{-0.05}$; $x_c=1.78^{+0.29}_{-0.14}\,a_0$ & $8.9^{+2.5}_{-1.6}$\\
-$f(\mathcal{R})$ screened  & 2  & $\delta_{\rm sc}=1.8^{+0.4}_{-0.3}$; $x_c=1.35^{+0.13}_{-0.08}\,a_0$ & $8.3^{+1.4}_{-1.0}$\\
-STVG  & 1 &  $\alpha=5.6^{+1.2}_{-1.1}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $8.2^{+6.4}_{-3.8}$\\
-CDM-NFW  & 2 &  $\log\rho=-0.46^{+0.04}_{-0.04}$; $\log r_s=1.24^{+0.23}_{-0.14}$ & $3.3^{+1.2}_{-0.7}$\\
-CDM-Einasto  & 3 &  $\log\rho=-0.41^{+0.04}_{-0.05}$; $\log r_s=0.99^{+0.09}_{-0.08}$; $\alpha=0.66^{+0.31}_{-0.28}$ & $2.8^{+0.8}_{-0.6}$\\
-HMG (This Work) & 1 & $s=2.2^{+0.5}_{-0.5}$ & $2.9^{+4.3}_{-0.6}$\\
+Baryonic Newtonian & 0 & --- & $149^{+23}_{-16}$ & $192^{+93}_{-58}$ & $205^{+88}_{-56}$ & $208^{+82}_{-54}$\\
+\hline
+QUMOND Simple      & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $6.1^{+1.3}_{-0.6}$ & $16.4^{+29}_{-8.4}$ & $9.8^{+23}_{-5.8}$ & $10.7^{+22}_{-6.5}$\\
+QUMOND Standard    & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $43^{+11}_{-7.6}$ & $85^{+59}_{-34}$ & $68^{+50}_{-30}$ & $70^{+48}_{-28}$\\
+QUMOND MLS         & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $12.4^{+5.1}_{-2.6}$ & $22^{+33}_{-12}$ & $14^{+27}_{-9.2}$ & $15.1^{+25}_{-9.5}$\\
+VEG original       & 0 & fixed $a_{\rm EG}=cH_0/6$                              & $39.5^{+9.6}_{-11}$ & $21.9^{+30}_{-15}$ & $19.0^{+24}_{-12}$ & $17.8^{+21}_{-11}$\\
+VEG free $a_{\rm EG}$ & 1 & $a_{\rm EG}=1821^{+1522}_{-601}\,{\rm km^2\,s^{-2}\,kpc^{-1}}$ & $7.43^{+0.55}_{-0.60}$ & $7.3^{+2.5}_{-1.5}$ & $7.3^{+2.1}_{-1.1}$ & $6.8^{+1.6}_{-0.7}$\\
+$f(\mathcal{R})$ screened & 2 & $\delta_{\rm sc}=1.8^{+0.4}_{-0.3}$; $x_c=1.35^{+0.13}_{-0.08}\,a_0$ & $8.51^{+0.38}_{-0.37}$ & $8.3^{+1.2}_{-1.1}$ & $7.2^{+1.5}_{-1.2}$ & $7.6^{+1.5}_{-1.2}$\\
+ReG                & 2 & $\varepsilon_\infty=0.39^{+0.05}_{-0.05}$; $x_c=1.78^{+0.29}_{-0.14}\,a_0$ & $9.02^{+0.67}_{-0.61}$ & $9.4^{+2.2}_{-2.4}$ & $8.1^{+2.3}_{-2.3}$ & $8.6^{+2.2}_{-2.0}$\\
+STVG               & 2 & $\alpha=5.6^{+1.2}_{-1.1}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $-^{\ddagger}$ & $8.3^{+6.4}_{-3.9}\ (2)$ & $-^{\ddagger}$ & $-^{\ddagger}$\\
+CDM-NFW            & 2 & $\log\rho=-0.46^{+0.04}_{-0.04}$; $\log r_s=1.24^{+0.23}_{-0.14}$ & $3.02^{+0.11}_{-0.11}\ (10)$ & $3.54^{+0.44}_{-0.55}\ (3)$ & $3.50^{+0.90}_{-0.49}\ (1)$ & $3.22^{+0.75}_{-0.40}\ (1)$\\
+CDM-Einasto & \textbf{3} & $\log\rho=-0.41^{+0.04}_{-0.05}$; $\log r_s=0.99^{+0.09}_{-0.08}$; $\alpha=0.66^{+0.31}_{-0.28}$ & $3.03^{+0.12}_{-0.10}\ (7)$ & $3.39^{+0.50}_{-0.42}\ (44)$ & $\mathbf{3.16^{+0.58}_{-0.40}\ (71)}$ & $\mathbf{2.89^{+0.51}_{-0.31}\ (75)}$\\
+HMG (This Work) & \textbf{1} & $s=2.15^{+0.30}_{-0.21}$                 & $\mathbf{2.56^{+0.47}_{-0.22}\ (83)}$ & $\mathbf{3.32^{+2.31}_{-0.79}\ (51)}$ & $3.76^{+1.74}_{-0.97}\ (28)$ & $3.69^{+2.09}_{-1.09}\ (24)$\\
 \hline
 \end{tabular}
-%}
-
-\tablefoot{
- All models share the same $N=196$ radial--vertical vector and stochastic MC100 baryonic ensemble; $n$ counts free gravity parameters per baryonic draw; values of parameters and $\chi^2$ are $p_{50}$ with $p_{16}$--$p_{84}$ intervals over the 100 baryonic realizations. Logarithmic halo parameters are
-$\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and
-$\log_{10}(r_s/{\rm kpc})$.
 }
+\tablefoot{
+All models share the same $N=196$ radial--vertical vector and stochastic 
+MC100 baryonic ensemble; $n$ counts free gravity parameters per baryonic 
+realization; \textit{leads} counts number of model realizations that achieve the minimum $\chi^2_\nu$ among all tested models (this number is shown in parenthesis together $\chi^2_\nu$); values of parameters and $\chi^2$ are $p_{50}$ with 
+$p_{16}$--$p_{84}$ error intervals over an specific MC100 baryonic ensemble. Halo parameters are 
+$\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and 
+$\log_{10}(r_s/{\rm kpc})$.}
 \end{table*}
 
 
 \subsection{Physical interpretation and systematic caveats}
 
 \paragraph{Radial--vertical decoupling.}
-The quantitative comparison summarized in Table~\ref{tab:extendedmodels} reflects the interplay between each model's intrinsic flexibility and its geometric handling of the radial--vertical separation. The comparison confirms the central point of the Wang et al. vertical test: radial rotation curves alone are insufficient. A model that increases the mid-plane radial force must also account for the comparatively weaker vertical potential near the solar circle. CDM can separate these responses through the geometry of a quasi-spherical shape within the adopted halo parametrization. The HMG closure tested here achieves a comparable separation by using the total hyperconical
+The quantitative comparison summarized in Table~\ref{tab:extendedmodels} reflects the \textcolor{violet}{\sout{interplay}}\textcolor{darkgreen}{balance} between each model's intrinsic flexibility\textcolor{darkgreen}{ (parametric freedom)} and its geometric handling of the radial--vertical separation. The comparison confirms the central point of the Wang et al. vertical test: radial rotation curves alone are insufficient. A model that increases the mid-plane radial force must also account for the comparatively weaker vertical potential near the solar circle. CDM can separate these responses through the geometry of a quasi-spherical shape within the adopted halo parametrization. The HMG closure tested here achieves a comparable separation by using the total hyperconical
 centripetal relation for the radial circular speed and the spatial
 projection for the vertical potential. This geometrical split, rather than an independent vertical tuning, is the reason why the HMG band overlaps the CDM region for a substantial fraction of the baryonic ensemble. 
 
-The result should not be read as a final ranking of fundamental theories. The fitted constant $s$ is a single-parameter environmental closure; an open question is whether the empirically favoured scale $s\sim 2$ emerges naturally from the covariant axisymmetric field solution or requires additional physical input from the disc geometry. Furthermore, the bounded approximation adopted for the projective angle $\gamma_s(r)$ is one specific parametric form motivated by the published HMG approximation; a full covariant axisymmetric derivation may yield a different interpolation function, so the present $\chi_\nu^2\approx2.9$ should be interpreted as stemming from an approximation rather than a final theoretical limit.
+The result should not be read as a final ranking of fundamental theories. The fitted constant $s$ is a single-parameter environmental closure; an open question is whether the empirically favoured scale $s\sim 2$ emerges naturally from the covariant axisymmetric field solution or requires additional physical input from the disc geometry. Furthermore, the bounded approximation adopted for the projective angle $\gamma_s(r)$ is one specific parametric form motivated by the published HMG approximation; a full covariant axisymmetric derivation may yield a different interpolation function, so the present \textcolor{red}{\sout{$\chi_\nu^2\approx2.9$}}\textcolor{blue}{$\chi_\nu^2\approx2.56$ (single-family) to $3.69$ (four-family)} should be interpreted as stemming from an approximation rather than a final theoretical limit.
 
 HMG already contains a structural radial--vertical distinction independent of the neighbourhood scale $s$: the rotation curve is tied to the total effective centripetal acceleration, whereas the vertical potential is evaluated from the spatially projected acceleration. Even with a global value of $s$, the HMG prediction is not isotropic in the same sense as a local algebraic interpolation law.
-Although the fitted value $s\simeq2.2^{+0.5}_{-0.5}$ is somewhat lower than in external galaxies ($s \sim 4$, \citealp[]{MonjoBanik2025RAR}), a single neighbourhood scale already reproduces most of the radial--vertical data at a competitive level.
-A per-realization comparison on the same matched baryonic ensemble confirms the competitive behaviour of HMG, which has a lower reduced chi-square than CDM-Einasto in 36\% of baryonic realizations. The median ratio $\chi_{\nu,\rm HMG}^2/\chi_{\nu,\rm Einasto}^2$ is $1.10$, and the absolute relative difference $|\chi_{\nu,\rm HMG}^2-\chi_{\nu,\rm Einasto}^2|/\chi_{\nu,\rm Einasto}^2$ is $\leq 10\%$ in 20 of 100 realizations, despite HMG using one free parameter instead of three. A less restrictive one-sided criterion, requiring only that HMG be no more than 10\% worse than Einasto, is satisfied in 50 realizations. %{\color{blue}This pattern identifies the baryonic realizations that drive the HMG tail and provides a concrete target for future baryonic and covariant-HMG refinements.}
+Although the fitted value $s\simeq2.15^{+0.30}_{-0.21}$ is somewhat lower than in external galaxies ($s \sim 4$, \citealp[]{MonjoBanik2025RAR}), a single neighbourhood scale already reproduces most of the radial--vertical data at a \textcolor{violet}{\sout{competitive level}}\textcolor{darkgreen}{level comparable to CDM haloes}.
+\textcolor{red}{\sout{A per-realization comparison on the same matched baryonic ensemble confirms the \textcolor{violet}{\sout{competitive behaviour}}\textcolor{darkgreen}{good performance} of HMG, which \textcolor{violet}{\sout{has a lower reduced chi-square than}}\textcolor{darkgreen}{is preferred over} CDM-Einasto in \textcolor{violet}{\sout{36\%}}\textcolor{darkgreen}{30\%} of baryonic realizations. The median ratio $\chi_{\nu,\rm HMG}^2/\chi_{\nu,\rm Einasto}^2$ is $1.10$, and the absolute relative difference $|\chi_{\nu,\rm HMG}^2-\chi_{\nu,\rm Einasto}^2|/\chi_{\nu,\rm Einasto}^2$ is $\leq 10\%$ in 20 of 100 realizations, despite HMG using one free parameter instead of three. A less restrictive one-sided criterion, requiring only that HMG be no more than 10\% worse than Einasto, is satisfied in 50 realizations.}}\textcolor{blue}{A per-realization comparison reveals strong configuration dependence: under the single-family self-consistent (Imig\,+\,2025) ensemble, HMG leads CDM-Einasto in 83 of 100 realizations (median ratio $\chi_{\nu,\rm HMG}^2/\chi_{\nu,\rm Einasto}^2\approx0.84$), despite using one free parameter instead of three; in the four-family configuration (including McMillan\,2017), HMG leads in only 24 of 100 realizations ($\approx1.28$), reflecting the systematic misalignment between the Imig\,+\,2025 Poisson calibration and the non-Imig baryonic families.} %{\color{blue}This pattern identifies the baryonic realizations that drive the HMG tail and provides a concrete target for future baryonic and covariant-HMG refinements.}
 %, substantially below the empirically preferred $s\approx2.2$--$2.6$.
 
-\paragraph{Baryonic systematics.} Baryonic modelling remains a leading systematic (detailed in Appendix~\ref{sec:baryonicsystematics}). For example, McGaugh's terminal-velocity inversion preserves resolved inner-Galaxy radial substructure and tends to make MOND-like radial predictions more favourable. The Lian/Wang broken-exponential disc is smoother and less massive in the inner Galaxy, leaving more radial support to a dark halo and therefore structurally favouring CDM. This contrast is not treated as a nuisance to be hidden, but as part of the systematic uncertainty that the common-baryon ensemble is designed to expose. The adopted envelope is therefore not a claim that one of these branches is the true Milky Way baryonic field; it is a transparent way to propagate the range of currently defensible baryonic translations through the same fitting procedure. The remaining uncertainty is not only the normalization of the stellar mass but also the three-dimensional distribution of disc, bar, and gas components. A complete hierarchical inference would require posterior samples, covariance information, and selection functions for the baryonic reconstructions themselves; the five-family weighted-hybrid calibration employed here (Fig.~\ref{fig:baryonicdata}) represents a systematic step towards such an analysis, but does not replace a full propagation of baryonic posterior uncertainties; the present analysis instead reports the fully reproducible response of each gravity model to a documented common baryonic ensemble.
+\paragraph{Baryonic systematics.} Baryonic modelling remains a leading systematic (detailed in Appendix~\ref{sec:baryonicsystematics}). For example, McGaugh's terminal-velocity inversion preserves resolved inner-Galaxy radial substructure and tends to make MOND-like radial predictions more favourable. The Lian/Wang broken-exponential disc is smoother and less massive in the inner Galaxy, leaving more radial support to a dark halo and therefore structurally favouring CDM. This contrast is not treated as a nuisance to be hidden, but as part of the systematic uncertainty that the common-baryon ensemble is designed to expose. The adopted envelope is therefore not a claim that one of these \textcolor{violet}{\sout{models}}\textcolor{darkgreen}{estimates} is the true Milky Way baryonic field; it is a transparent way to propagate the range of currently defensible baryonic translations through the same fitting procedure. The remaining uncertainty is not only the normalization of the stellar mass but also the three-dimensional distribution of disc, bar, and gas components. A complete hierarchical inference would require posterior samples, covariance information, and selection functions for the baryonic reconstructions themselves; the five-family \textcolor{violet}{\sout{weighted-hybrid}}\textcolor{darkgreen}{multi-source} calibration employed here (Fig.~\ref{fig:baryonicdata}) represents a systematic step towards such an analysis, but does not replace a full propagation of baryonic posterior uncertainties; the present analysis instead reports the fully reproducible response of each gravity model to a documented common baryonic ensemble.
 
-\paragraph{Absolute scale of the statistic.} All models yield $\chi_\nu^2>1$, including CDM-Einasto ($\chi_\nu^2=2.8$).
+\paragraph{Absolute scale of the statistic.} All models yield $\chi_\nu^2>1$, including CDM-Einasto (\textcolor{red}{\sout{$\chi_\nu^2=2.8$}} \textcolor{blue}{$\tilde{\chi}^2_\nu=2.89$ in config.~3}).
 Under ideal conditions a correctly specified model with well-calibrated errors returns $\chi_\nu^2\approx1$; the systematic excess here signals a combination
 of underestimated uncertainties (baryonic shape errors, non-circular motions,
 and covariances between adjacent rotation-curve points) and model incompleteness
@@ -295,11 +299,11 @@ but the differences $\Delta\chi^2$ between models are invariant to this rescalin
 
 We have implemented a common Milky Way radial--vertical gravity test by combining 152 model-independent radial kinematic constraints with 44 vertical-potential measurements from the Gaia DR3 phase-space spiral. All gravity prescriptions were evaluated on the same data vector and propagated through the same stochastic MC100 baryonic ensemble, so that the reported uncertainties quantify sensitivity to the adopted baryonic reconstruction rather than posterior parameter errors.
 
-Within this framework, CDM-Einasto gives the lowest median statistic, followed by HMG and CDM-NFW. The HMG model remains competitive despite using a single neighbourhood-scale parameter, and in a substantial fraction of baryonic realizations its performance is close to that of CDM-Einasto. By contrast, the QUMOND, STVG, VEG, ReG, and screened-gravity prescriptions tested here are less successful on the joint radial--vertical vector under the same baryonic and statistical assumptions.
+Within this framework, \textcolor{red}{\sout{CDM-Einasto gives the lowest median statistic, followed by HMG and CDM-NFW. The HMG model remains competitive despite using a single neighbourhood-scale parameter, and in a substantial fraction of baryonic realizations its performance is close to that of CDM-Einasto.}} \textcolor{blue}{results depend on the choice of baryonic configuration. Under the self-consistent single-family (McGaugh/Imig\,2025) configuration, HMG achieves the lowest median $\tilde{\chi}^2_\nu=2.56$ and leads CDM-Einasto in 83/100 baryonic realizations. When the ensemble is broadened to two or four baryonic families via likelihood-weighted averaging, CDM-Einasto progressively takes the lead ($\tilde{\chi}^2_\nu=2.89$ in the four-family configuration, 75/100 wins), while HMG's median rises to $3.69$. The progressive shift reflects the systematic misalignment between the Imig\,+\,2025 Poisson calibration and non-Imig disc parametrisations.} By contrast, the QUMOND, STVG, VEG, ReG, and screened-gravity prescriptions tested here are less successful on the joint radial--vertical vector under the same baryonic and statistical assumptions.
 
 The main physical lesson is that fitting the Milky Way rotation curve is not sufficient. A successful model must also avoid over-predicting the vertical potential near the solar circle. CDM achieves this through the geometry of a quasi-spherical halo, whereas the HMG closure tested here obtains a comparable radial--vertical separation from the distinction between the total effective centripetal acceleration and the spatially projected vertical acceleration.
 
-The present HMG implementation should therefore be interpreted as a phenomenological but quantitatively constrained closure, not yet as a final covariant axisymmetric disc solution. The empirically favoured neighbourhood scale, $s\simeq2.2$, provides a concrete target for a first-principles HMG derivation in a flattened Galactic potential. A more definitive comparison will require both such a derivation and a full hierarchical propagation of baryonic posterior uncertainties.
+The present HMG implementation should therefore be interpreted as a phenomenological but quantitatively constrained closure, not yet as a final covariant axisymmetric disc solution. The empirically favoured neighbourhood scale, $s\simeq2.15$, \textcolor{violet}{\sout{provides a concrete target}}\textcolor{darkgreen}{sets a quantitative constraint} for a first-principles HMG derivation in a flattened Galactic potential. A more definitive comparison will require both such a derivation and a full hierarchical propagation of baryonic posterior uncertainties.
 
 
 
@@ -314,16 +318,19 @@ This research made use of the Gaia DR3 data products.
 
 The full reproducibility package is archived at {\color{blue}(permanent DOI to be inserted before submission)} and mirrored at \url{https://github.com/robertmonjo/vertical\_gravity}.
 The observational source catalogue is stored in
-\texttt{data/fig2\_observational\_catalog.csv}. The publication-default entry
-point is \texttt{release2/scripts/run\_publication\_from\_zero.py}, which
-rebuilds the five-family baryonic source curves, the weighted-hybrid MC100
-ensemble, the three-dimensional baryonic potentials, all model fits, and the
-machine-readable table products without using pre-computed model predictions.
-The resulting fit mask and model statistics are exported to
-\texttt{release2/outputs/fig2\_observational\_data.csv} and
-\texttt{release2/outputs/mc100\_chi2\_all\_models.csv}, respectively.
+\texttt{data/fig2\_observational\_catalog.csv}. The package contains three pipeline directories:
+\texttt{release\_1fam\_imig/} (single McGaugh/Imig\,2025 family, self-consistent),
+\texttt{release\_2fam\_mw\_kernel/} (two-family kernel), and
+\texttt{release\_4fam\_kernel/} (four-family kernel, publication default).
+The publication-default entry point is
+\texttt{release\_4fam\_kernel/scripts/run\_publication\_from\_zero.py}, which
+rebuilds the baryonic source curves, the kernel-weighted MC100 ensemble, the
+three-dimensional baryonic potentials, all model fits, and the machine-readable
+table products without using pre-computed predictions.
+Model statistics are exported to
+\texttt{release\_4fam\_kernel/outputs/mc100\_chi2\_all\_models.csv}.
 Figure~\ref{fig:summary} is saved as
-\texttt{release2/figs/fig2\_reproduced.png}. The baryonic-density figure
+\texttt{release\_4fam\_kernel/figs/fig2\_reproduced.png}. The baryonic-density figure
 (Fig.~\ref{fig:baryonicdata}) is reproduced separately by
 \texttt{scripts/step0\_reproduce\_fig1.py}.
 Public McGaugh model files are available at
@@ -452,7 +459,7 @@ deep regime and $x_c$ is the dimensionless transition scale in units of
 $a_0$: for $x\gg x_c$ the modification is exponentially suppressed
 ($\nu\to1$, Newtonian); for $x\ll x_c$, $\nu\to1+\delta_{\rm sc}$.
 
-\paragraph{Refracted Gravity.}
+\paragraph{\textcolor{violet}{\sout{Refracted Gravity}}\textcolor{darkgreen}{Refracted gravity}.}
 Refracted Gravity (ReG, \citealp[]{Matsakos2016,Cesare2020,Cesare2022E0RefractedGravity}) models the modification
 of gravity through a variable gravitational permittivity $\varepsilon$ of
 the vacuum, in analogy with the refraction of light in a dielectric
@@ -509,13 +516,10 @@ only $\alpha$ in each baryonic realization.
 
 \subsection{MOND-type modified gravity: QUMOND and VEG}
 
-QUMOND and VEG are \emph{acceleration-scale theories}: the gravitational
-enhancement is controlled by the ratio $g_N/a_0$ with a universal fixed
-scale $a_0\simeq1.2\times10^{-10}\,{\rm m\,s^{-2}}$, and both models
-converge to $\nu\to(a_0/g_N)^{1/2}$ in the deep-MOND limit.
+\textcolor{violet}{\sout{QUMOND and VEG are \emph{acceleration-scale theories}: the gravitational enhancement is controlled by the ratio $g_N/a_0$ with a universal fixed scale $a_0\simeq1.2\times10^{-10}\,{\rm m\,s^{-2}}$, and both models converge to $\nu\to(a_0/g_N)^{1/2}$ in the deep-MOND limit.}}
 
-The Wang et al. calculation uses QUMOND \citep{Milgrom2010QUMOND}. An
-axisymmetric QUMOND calculation first solves
+\textcolor{violet}{\sout{The Wang et al. calculation uses QUMOND \citep{Milgrom2010QUMOND}. An axisymmetric QUMOND calculation first solves}}
+\textcolor{darkgreen}{\paragraph{QUMOND gravity.} The quasi-linear Poisson formulation of MOND (QUMOND), proceeds in two steps \citep{Milgrom2010QUMOND}: An axisymmetric calculation first solves}
 \begin{equation}
  \nabla^2\Phi_N=4\pi G\rho_b
 \end{equation}
@@ -528,8 +532,8 @@ and then
  \nabla\Phi_N
  \right].
 \end{equation}
-We display three fixed QUMOND branches: Simple, Standard, and MLS (McGaugh--Lelli--Schombert, RAR-based). The radial branch is evaluated from the common
-mid-plane baryonic acceleration through
+\textcolor{violet}{\sout{We display three fixed QUMOND versions: Simple, Standard, and MLS (McGaugh--Lelli--Schombert, RAR-based). The radial branch is evaluated from the common mid-plane baryonic acceleration through}}
+\textcolor{darkgreen}{We implemented three MOND interpolation functions in the QUMOND modeling: Simple, Standard, and McGaugh--Lelli--Schombert (MLS). Since the gravitational acceleration of MOND/QUMOND is given by $a_\text{MOND} = \hat \nu(g_N/a_0)\, g_N$, the (radial) rotation curve $v_\text{MOND}^2(R) = R\,a_\text{MOND}(R)$ is evaluated from the common mid-plane baryonic acceleration $g_N(R)$ through}
 \begin{equation}
  v_c^2(R)=\nu\!\left[\frac{g_N(R)}{a_0}\right]v_N^2(R),
 \end{equation}
@@ -537,10 +541,10 @@ with fixed acceleration scale
 \begin{equation}
  a_0=1.2\times10^{-10}\ {\rm m\,s^{-2}}.
 \end{equation}
-This canonical value follows from the original MOND calibration
-\citep{Milgrom1983} and is held fixed across all QUMOND realizations; no $a_0$ fitting is performed. The vertical field is obtained by solving the QUMOND Poisson equation for the same three-dimensional baryonic realization. QUMOND has no fitted parameter in the comparison once $a_0$, $\nu(y)$, and the baryonic realization are fixed.
+This \textcolor{violet}{\sout{canonical }}value follows from the original MOND calibration
+\citep{Milgrom1983} and is held fixed across all QUMOND realizations\textcolor{violet}{\sout{; no $a_0$ fitting is performed}}. The vertical field is obtained by solving the QUMOND Poisson equation for the same three-dimensional baryonic realization. \textcolor{darkgreen}{Therefore, }QUMOND has no fitted parameter in the comparison once $a_0$, \textcolor{violet}{\sout{$\nu(y)$}}\textcolor{darkgreen}{$\hat{\nu}(y)$}, and the baryonic realization are fixed.
 
-The three QUMOND branches differ in their interpolation function: Simple uses
+The three QUMOND versions differ in their interpolation function: Simple uses
 $\nu_{\rm QMS}(y)=(1+(1+4/y)^{\frac{1}{2}})/2$; Standard uses
 $\nu_{\rm std}(y)= ((1+(1+4/y^2)^{\frac{1}{2}})/2)^\frac{1}{2}$; and the MLS function
 \citep{McGaugh2016RAR} uses
@@ -548,7 +552,7 @@ $\nu_{\rm MLS}(y)=1/(1-e^{-\sqrt{y}})$.
 All three converge to the same deep-MOND limit ($\nu\to1/\sqrt{y}$ for $y\ll1$)
 and to Newtonian ($\nu\to1$ for $y\gg1$).
 
-Verlinde's Emergent Gravity \citep[VEG;][]{Verlinde2016} proposes that the
+\textcolor{darkgreen}{\paragraph{VEG.} }Verlinde's Emergent Gravity \citep[VEG;][]{Verlinde2016} proposes that the
 apparent dark-matter contribution arises from the thermodynamic response of a
 de~Sitter entropic vacuum to baryonic matter.  In the sub-Newtonian regime,
 this yields the algebraic enhancement
@@ -558,26 +562,24 @@ this yields the algebraic enhancement
 where $a_{\rm EG}=cH_0/6$ is the original Verlinde acceleration scale.  With
 $H_0=70\,{\rm km\,s^{-1}\,Mpc^{-1}}$ this gives
 $a_{\rm EG}=3498\,{\rm km^2\,s^{-2}\,kpc^{-1}}\approx0.944\,a_0$.
-This fixed-scale version (VEG original, $n=0$) has no fitted gravity
-parameter; both radial and vertical branches follow from $\nu_{\rm VEG}\Phi_N$.
+This fixed-scale version \textcolor{violet}{\sout{(VEG original, $n=0$)}}\textcolor{darkgreen}{(VEG original)} has no fitted gravity
+parameter; both radial and vertical \textcolor{violet}{\sout{branches}}\textcolor{darkgreen}{fields} follow from \textcolor{violet}{\sout{$\nu_{\rm VEG}\Phi_N$}}\textcolor{darkgreen}{$\hat\nu_{\rm VEG}(g_N)\,\nabla\Phi_N$}.
 
 An axisymmetric $\nu$-proxy implementation with free $a_{\rm EG}$ (one
 fitted parameter per baryonic realization, $n=1$) is also included as an
 exploratory test; it relaxes the $cH_0/6$ derivation to let the effective
-emergent scale be set by the data.
+emergent scale be set by the data. \textcolor{darkgreen}{In any case, VEG remains an \emph{acceleration-scale theory} and converges to the same $(a_0/g_N)^{1/2}$ deep-MOND scaling as QUMOND, given $a_{\rm EG}\approx a_0$.}
 
 %{\color{blue}\textbf{Non-relativistic status.} QUMOND is a non-relativistic modification of the Newtonian Poisson equation and does not possess a unique covariant completion. Relativistic extensions include Tensor-Vector-Scalar gravity \citep[TeVeS;][]{Bekenstein2004TeVeS} and the more recent Aether-Scalar-Tensor theory \citep[AeST;][]{Skordis2021AeST}, which passes gravitational-wave propagation constraints; these are not included in the present comparison. VEG is likewise formulated in the non-relativistic weak-field limit; its covariant extension remains an open problem \citep{Verlinde2016}.}
 
 \subsection{Hyperconical modified gravity}
 
-Unlike the $\nu$-proxy theories above, HMG is derived from a fully
+Unlike the \textcolor{violet}{\sout{$\nu$-proxy }}theories above, HMG is derived from a fully
 covariant spacetime metric with a time-varying cosmological term, the hyperconical universe
 \citep{Monjo2017,Monjo2024}.  The
 gravitational enhancement is therefore grounded in local general
-relativity rather than a postulated interpolation function.  Like
-MOND-type theories, HMG produces a low-acceleration boost determined by
-the ratio $v_N/v_H$, where $v_H(r)=r/t_0$ is the local Hubble speed;
-unlike them, the transition scale is set by the cosmic age $t_0$ rather than by a fixed acceleration parameter.
+relativity rather than a postulated interpolation function. \textcolor{violet}{\sout{Like MOND-type theories, HMG produces a low-acceleration boost determined by the ratio $v_N/v_H$, where $v_H(r)=r/t_0$ is the local Hubble speed; unlike them, the transition scale is set by the cosmic age $t_0$ rather than by a fixed acceleration parameter.}}
+\textcolor{darkgreen}{HMG produces a low-acceleration boost determined not only by a VEG/MOND-like $g_N/a_s$ ratio with $a_s \sim cH_0$, but also by $v_N/v_H$, where $v_H(r)=rH_0 = r/t_0$ is the local Hubble speed with cosmic age $t_0$.}
 
 
 Following the hyperconical rotation-curve derivation of
