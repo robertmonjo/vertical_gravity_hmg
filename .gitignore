@@ -38,3 +38,15 @@ data/external/rgc-vcirc-lamost-sdss-Wang2020.pdf
 mw_movie.gif
 selection_func.png
 best_analogs.png
+
+# === Non-LaTeX files: block from local git/Overleaf ===
+*.csv
+*.npz
+*.npy
+*.pkl
+*.fits
+*.h5
+*.hdf5
+*.bin
+*.pyc
+__pycache__/
