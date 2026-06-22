@@ -182,7 +182,7 @@ For every realization, all gravity models use the same radial Newtonian speed $v
 \subsection{Gravity models}
 \label{sec:gravitymodels}
 
-We evaluate seven gravity frameworks, comprising 11 prescriptions in total, against the common data vector: i) two CDM halo models (NFW and Einasto profiles); ii) three QUMOND implementations with Simple, Standard, and McGaugh–Lelli–Schombert (MLS) interpolation functions; iii) STVG; iv) VEG with fixed and free $a_{\rm EG}$; v) $f(\mathcal{R})$ screened gravity; vi) ReG; and vii) HMG. All models share the baryonic ensemble and kinematic data described above. Full field equations, interpolation functions, free parameters, and numerical procedures are given in Appendix~\ref{app:gravitymodels}.
+We evaluate seven gravity frameworks, comprising 11 prescriptions in total, against the common data vector: i) two CDM halo models (NFW and Einasto profiles); ii) three QUMOND implementations with Simple, Standard, and McGaughâ€“Lelliâ€“Schombert (MLS) interpolation functions; iii) STVG; iv) VEG with fixed and free $a_{\rm EG}$; v) $f(\mathcal{R})$ screened gravity; vi) ReG; and vii) HMG. All models share the baryonic ensemble and kinematic data described above. Full field equations, interpolation functions, free parameters, and numerical procedures are given in Appendix~\ref{app:gravitymodels}.
 
 The two primary observables predicted by each model are the circular speed $v_c(R)$ at the disc mid-plane and the vertical potential difference $\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. The associated vertical restoring-force gradient is $K_z\equiv\partial\Phi_z/\partial z$ ($z>0$). 
 
@@ -236,24 +236,24 @@ stochastic MC100 comparison.}
 \setlength{\tabcolsep}{6pt}
 \renewcommand{\arraystretch}{1.2}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llllll}
+\begin{tabular}{lllllll}
 \hline\hline
-& & & \multicolumn{3}{c}{$\boldsymbol{\chi^2_\nu}$ (\textit{\textbf{leads}})} \\
-\multirow{-2}{*}{\textbf{Model}} & \multirow{-2}{*}{$\boldsymbol{n}$} & \multirow{-2}{*}{\textbf{Parameters (4-fam)}} & \textbf{1-fam} & \textbf{2-fam} & \textbf{4-fam} \\
+& & & \multicolumn{4}{c}{$\boldsymbol{\chi^2_\nu}$ (\textit{\textbf{leads}})} \\
+\multirow{-2}{*}{\textbf{Model}} & \multirow{-2}{*}{$\boldsymbol{n}$} & \multirow{-2}{*}{\textbf{Parameters (4-fam)}} & \textbf{1-fam} & \textbf{2-fam} & \textcolor{blue}{\textbf{3-fam}} & \textbf{4-fam} \\
 \hline
-Baryonic Newtonian & 0 & --- & $149^{+23}_{-16}$ & $192^{+93}_{-58}$ & $208^{+82}_{-54}$\\
+Baryonic Newtonian & 0 & --- & $149^{+23}_{-16}$ & $192^{+93}_{-58}$ & \textcolor{blue}{$205^{+88}_{-56}$} & $208^{+82}_{-54}$\\
 \hline
-QUMOND Simple      & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $9.3^{+3.8}_{-1.6}$ & $16.4^{+29}_{-8.4}$ & $20.0^{+27}_{-11}$\\
-QUMOND Standard    & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $61^{+13}_{-9}$ & $85^{+59}_{-34}$ & $93^{+52}_{-32}$\\
-QUMOND MLS         & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $12.4^{+5.1}_{-2.6}$ & $22^{+33}_{-12}$ & $25^{+30}_{-14}$\\
-VEG original       & 0 & fixed $a_{\rm EG}=cH_0/6$                              & $39.5^{+9.6}_{-11}$ & $21.9^{+30}_{-15}$ & $17.8^{+21}_{-11}$\\
-VEG free $a_{\rm EG}$ & 1 & $a_{\rm EG}=1821^{+1522}_{-601}\,{\rm km^2\,s^{-2}\,kpc^{-1}}$ & $7.43^{+0.55}_{-0.60}$ & $7.3^{+2.5}_{-1.5}$ & $6.8^{+1.6}_{-0.7}$\\
-$f(\mathcal{R})$ screened & 2 & $\delta_{\rm sc}=1.8^{+0.4}_{-0.3}$; $x_c=1.35^{+0.13}_{-0.08}\,a_0$ & $8.51^{+0.38}_{-0.37}$ & $8.3^{+1.2}_{-1.1}$ & $7.6^{+1.5}_{-1.2}$\\
-ReG                & 2 & $\varepsilon_\infty=0.39^{+0.05}_{-0.05}$; $x_c=1.78^{+0.29}_{-0.14}\,a_0$ & $9.02^{+0.67}_{-0.61}$ & $9.4^{+2.2}_{-2.4}$ & $8.6^{+2.2}_{-2.0}$\\
-STVG               & 2 & $\alpha=5.6^{+1.2}_{-1.1}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $-^{\ddagger}$ & $8.3^{+6.4}_{-3.9}\ (2)$ & $-^{\ddagger}$\\
-CDM-NFW            & 2 & $\log\rho=-0.46^{+0.04}_{-0.04}$; $\log r_s=1.24^{+0.23}_{-0.14}$ & $3.02^{+0.11}_{-0.11}\ (10)$ & $3.54^{+0.44}_{-0.55}\ (3)$ & $3.22^{+0.75}_{-0.40}\ (1)$\\
-CDM-Einasto & \textbf{3} & $\log\rho=-0.41^{+0.04}_{-0.05}$; $\log r_s=0.99^{+0.09}_{-0.08}$; $\alpha=0.66^{+0.31}_{-0.28}$ & $3.03^{+0.12}_{-0.10}\ (7)$ & $3.39^{+0.50}_{-0.42}\ (44)$ & $\mathbf{2.89^{+0.51}_{-0.31}\ (75)}$\\
-HMG (This Work) & \textbf{1} & $s=2.15^{+0.30}_{-0.21}$                 & $\mathbf{2.56^{+0.47}_{-0.22}\ (83)}$ & $\mathbf{3.32^{+2.31}_{-0.79}\ (51)}$ & $3.69^{+2.09}_{-1.09}\ (24)$\\
+QUMOND Simple      & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $9.3^{+3.8}_{-1.6}$ & $16.4^{+29}_{-8.4}$ & \textcolor{blue}{$9.8^{+23}_{-5.8}$} & $20.0^{+27}_{-11}$\\
+QUMOND Standard    & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $61^{+13}_{-9}$ & $85^{+59}_{-34}$ & \textcolor{blue}{$68^{+50}_{-30}$} & $93^{+52}_{-32}$\\
+QUMOND MLS         & 0 & fixed $a_0=1.2\times10^{-10}\,{\rm m\,s^{-2}}$ & $12.4^{+5.1}_{-2.6}$ & $22^{+33}_{-12}$ & \textcolor{blue}{$14^{+27}_{-9.2}$} & $25^{+30}_{-14}$\\
+VEG original       & 0 & fixed $a_{\rm EG}=cH_0/6$                              & $39.5^{+9.6}_{-11}$ & $21.9^{+30}_{-15}$ & \textcolor{blue}{$19.0^{+24}_{-12}$} & $17.8^{+21}_{-11}$\\
+VEG free $a_{\rm EG}$ & 1 & $a_{\rm EG}=1821^{+1522}_{-601}\,{\rm km^2\,s^{-2}\,kpc^{-1}}$ & $7.43^{+0.55}_{-0.60}$ & $7.3^{+2.5}_{-1.5}$ & \textcolor{blue}{$7.3^{+2.1}_{-1.1}$} & $6.8^{+1.6}_{-0.7}$\\
+$f(\mathcal{R})$ screened & 2 & $\delta_{\rm sc}=1.8^{+0.4}_{-0.3}$; $x_c=1.35^{+0.13}_{-0.08}\,a_0$ & $8.51^{+0.38}_{-0.37}$ & $8.3^{+1.2}_{-1.1}$ & \textcolor{blue}{$7.2^{+1.5}_{-1.2}$} & $7.6^{+1.5}_{-1.2}$\\
+ReG                & 2 & $\varepsilon_\infty=0.39^{+0.05}_{-0.05}$; $x_c=1.78^{+0.29}_{-0.14}\,a_0$ & $9.02^{+0.67}_{-0.61}$ & $9.4^{+2.2}_{-2.4}$ & \textcolor{blue}{$8.1^{+2.3}_{-2.3}$} & $8.6^{+2.2}_{-2.0}$\\
+STVG               & 2 & $\alpha=5.6^{+1.2}_{-1.1}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $-^{\ddagger}$ & $8.3^{+6.4}_{-3.9}\ (2)$ & \textcolor{blue}{$-^{\ddagger}$} & $-^{\ddagger}$\\
+CDM-NFW            & 2 & $\log\rho=-0.46^{+0.04}_{-0.04}$; $\log r_s=1.24^{+0.23}_{-0.14}$ & $3.02^{+0.11}_{-0.11}\ (10)$ & $3.54^{+0.44}_{-0.55}\ (3)$ & \textcolor{blue}{$3.50^{+0.90}_{-0.49}\ (1)$} & $3.22^{+0.75}_{-0.40}\ (1)$\\
+CDM-Einasto & \textbf{3} & $\log\rho=-0.41^{+0.04}_{-0.05}$; $\log r_s=0.99^{+0.09}_{-0.08}$; $\alpha=0.66^{+0.31}_{-0.28}$ & $3.03^{+0.12}_{-0.10}\ (7)$ & $3.39^{+0.50}_{-0.42}\ (44)$ & \textcolor{blue}{$\mathbf{3.16^{+0.58}_{-0.40}\ (71)}$} & $\mathbf{2.89^{+0.51}_{-0.31}\ (75)}$\\
+HMG (This Work) & \textbf{1} & $s=2.15^{+0.30}_{-0.21}$                 & $\mathbf{2.56^{+0.47}_{-0.22}\ (83)}$ & $\mathbf{3.32^{+2.31}_{-0.79}\ (51)}$ & \textcolor{blue}{$3.76^{+1.74}_{-0.97}\ (28)$} & $3.69^{+2.09}_{-1.09}\ (24)$\\
 \hline
 \end{tabular}
 }
@@ -261,7 +261,7 @@ HMG (This Work) & \textbf{1} & $s=2.15^{+0.30}_{-0.21}$                 & $\math
 All models share the same $N=196$ radial--vertical vector and stochastic 
 MC100 baryonic ensemble; $n$ counts free gravity parameters per baryonic 
 realization; \textit{leads} counts number of model realizations that achieve the minimum $\chi^2_\nu$ among all tested models; values of parameters and $\chi^2$ are $p_{50}$ with 
-$p_{16}$--$p_{84}$ intervals over the 100 baryonic realizations. Baryonic configurations are: single McGaugh-Imig\,2025 family (1-fam); two-family likelihood-weighted average \citep{Weyant_2011} of McGaugh/Imig and Wang/Lian (2-fam); and four-family likelihood-weighted average of McGaugh/Imig, Wang/Lian, McMillan, and de~Salas (4-fam). Logarithmic halo parameters are 
+$p_{16}$--$p_{84}$ intervals over the 100 baryonic realizations. Baryonic configurations are: single McGaugh-Imig\,2025 family (1-fam); two-family likelihood-weighted average \citep{Weyant_2011} of McGaugh/Imig and Wang/Lian (2-fam); three-family likelihood-weighted average of McGaugh/Imig, Wang/Lian, and de~Salas (3-fam); and four-family likelihood-weighted average of McGaugh/Imig, Wang/Lian, McMillan, and de~Salas (4-fam). Logarithmic halo parameters are 
 $\log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and 
 $\log_{10}(r_s/{\rm kpc})$.}
 \end{table*}
