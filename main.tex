@@ -132,13 +132,12 @@ Halo tracers (comparison only) & \citet{Watkins2019MWGlobularClusters}; \citet{D
 K-giant+BHB stars (comparison only) & \citet{Deason2012BrokenDegeneracies}; \citet{Bird2022MWMassKGBHB} & sph.-equiv.\ $v_c$: 4 pts, $R=52, 73\,{\rm kpc}$; profiles: 30 pts, $R\approx6$--$73\,{\rm kpc}$\\
 Historical $M(<R)$ compilation (comparison only) & \citet{Wang2020MWMassReview} & sph.-equiv.\ $v_c$: 33 pts, $R=25$--$300\,{\rm kpc}$\\
 \hline\hline
-Baryonic model & Reference(s) & Components (stellar disc; gas; bulge)\\
+Baryonic configuration & Reference(s) & Components (stellar disc; gas; bulge)\\
 \hline
-Barros MI  $[M_b^{\rm con} = 7.44 \times 10^{10}\,M_\odot]$ & \citet{Barros2016MWModel} & Centrally depleted; Gaussian; Hernquist\\
-McMillan  $[M_b^{\rm con} = 7.10 \times 10^{10}\,M_\odot]$   & \citet{McMillan2017Mass} &  Exp.\ thin+thick; ${\rm sech}^2$; truncated\\
-McGaugh/Imig  $[M_b^{\rm con} = 7.36 \times 10^{10}\,M_\odot]$ & \citet{McGaugh2018PreciseMWRC,Imig2025GalacticSelfPortrait} & RAR-conditioned + Imig vertical; McMillan; Gaussian\\
-de~Salas B2 $[M_b^{\rm con} = 7.13 \times 10^{10}\,M_\odot]$ & \citet{deSalas2019MWDM} & Double-exp.; double-exp.; Hernquist\\
-Wang/Lian $[M_b^{\rm con} = 7.02 \times 10^{10}\,M_\odot]$   & \citet{Lian2022MAPDensity,Wang2026VerticalGravity} & Broken-exp.\ 3D (Lian); McMillan; Gaussian\\
+1-fam: McGaugh/Imig  $[M_b^{\rm con} = 7.36 \times 10^{10}\,M_\odot]$ & \citet{McGaugh2018PreciseMWRC,Imig2025GalacticSelfPortrait} & RAR-conditioned + Imig vertical; McMillan; Gaussian\\
+2-fam: +Wang/Lian $[M_b^{\rm con} = 7.02 \times 10^{10}\,M_\odot]$   & \citet{Lian2022MAPDensity,Wang2026VerticalGravity} & Broken-exp.\ 3D (Lian); McMillan; Gaussian\\
+3-fam: +de~Salas B2 $[M_b^{\rm con} = 7.13 \times 10^{10}\,M_\odot]$ & \citet{deSalas2019MWDM} & Double-exp.; double-exp.; Hernquist\\
+4-fam: +McMillan  $[M_b^{\rm con} = 7.10 \times 10^{10}\,M_\odot]$   & \citet{McMillan2017Mass} &  Exp.\ thin+thick; ${\rm sech}^2$; truncated\\
 \hline
 \end{tabular}
 }
@@ -146,15 +145,16 @@ Wang/Lian $[M_b^{\rm con} = 7.02 \times 10^{10}\,M_\odot]$   & \citet{Lian2022MA
 \textit{Upper block}: data groups entering the primary $N=196$ data vector
 ($N_{\rm vert}=44$ vertical-potential points $+$ $N_{\rm rot}=152$ rotation-curve constraints);
 the full row-level catalogue is machine-readable.
-\textit{Lower block}: the five baryonic author families forming the stochastic MC100 ensemble
+\textit{Lower block}: four baryonic configurations corresponding to progressively adding four author families, which were gathered to form a stochastic MC100 ensemble
 (100 realizations each, all evaluated at the same $N=196$ data vector); $M_b^{\rm con}$ is the total baryonic mass within
-$R\le70\,{\rm kpc}$, $|z|\le20\,{\rm kpc}$, conditioned on the McGaugh/Imig
-inner-disc normalisation at $R\le25\,{\rm kpc}$.
+$R\le70\,{\rm kpc}$, $|z|\le20\,{\rm kpc}$.
 BHB\,=\,blue horizontal branch; TME\,=\,tracer mass estimator.
 }
 \end{table*}
 
 \subsection{Kinematic data}
+
+%Barros MI  $[M_b^{\rm con} = 7.44 \times 10^{10}\,M_\odot]$ & \citet{Barros2016MWModel} & Centrally depleted; Gaussian; Hernquist\\
 
 We use a primary vector of $N_{\rm primary}=196$ entries: 44 vertical-potential points and 152 rotation-curve $v_c(R)$ constraints. The vertical-potential data are from \citet{Wang2026VerticalGravity}: each entry gives $\Phi_z(R,z)$ together with the height uncertainty $\sigma_z$ and the potential uncertainty $\sigma_\Phi$; the 44 positions are concentrated in the solar neighbourhood (see Table~\ref{tab:catalogue}).
 
@@ -182,7 +182,7 @@ measurement.
 \subsection{Baryonic-model dependence}
 \label{sec:baryonicmodel}
 
-A common-baryon construction is used for a fair radial--vertical comparison using five author families (Table~\ref{tab:catalogue}, and Appendix~\ref{sec:baryonicsystematics}). A family is admitted only when its physical content is explicit: a Newtonian baryonic radial contribution, a coherent three-dimensional baryonic density, or a quoted baryonic mass normalization. Every family is conditioned on the same inner-radial baryonic information ($R\le25\,\mathrm{kpc}$), so that the stochastic band reflects vertical and outer-disc uncertainty rather than inner-Galaxy normalization differences between source models. Baryonic uncertainties were propagated through 100 Monte Carlo realizations (MC100). \textcolor{blue}{Three baryonic configurations are compared (1-fam, 2-fam, 4-fam; see Table~\ref{tab:extendedmodels}); multi-family configurations use a locally likelihood-weighted average of the family predictions \citep{Weyant_2011}.} The stochastic ensemble members are correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
+A common-baryon construction is used for a fair radial--vertical comparison using four author families (Table~\ref{tab:catalogue}, and Appendix~\ref{sec:baryonicsystematics}). A family is admitted only when its physical content is explicit: a Newtonian baryonic radial contribution, a coherent three-dimensional baryonic density, or a quoted baryonic mass normalization.  Baryonic uncertainties were propagated through 100 Monte Carlo realizations (MC100). \textcolor{blue}{Three baryonic configurations are compared (1-fam, 2-fam, 4-fam); multi-family configurations use a locally likelihood-weighted average of the family predictions \citep{Weyant_2011}.} The stochastic ensemble members are correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
 
 For every realization, all gravity models use the same radial Newtonian speed $v_N(R)$, and the vertical predictions use the corresponding three-dimensional potential $\Phi_N(R,z)$. The axisymmetric baryonic template (Fig.~\ref{fig:baryonicdata}) was constructed following the \citet{Wang2026VerticalGravity} density prescription with spiral-arm geometry from \citet{Reid2019ParallaxesMW}. 
 
