@@ -39,6 +39,10 @@ mw_movie.gif
 selection_func.png
 best_analogs.png
 
+# === Deprecated release directories ===
+release_old/
+release_alt/
+
 # === Non-LaTeX files: block from local git/Overleaf ===
 *.csv
 *.npz
