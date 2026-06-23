@@ -1,0 +1,38 @@
+Step 1 — Regenerating baryonic draws from scratch (all draws)
+  Observations: 152 radial + 44 vertical points
+  Loading hybrid baryonic band...
+  Processing 100 MC target curves  (seed=20260607)
+  Building cylindrical grid and computing Imig+2025 calibration basis (13 Poisson solves — one-time cost)...
+  [imig_precompute] Loading Imig+2025 stellar density...
+  [imig_precompute] Computing gas + bulge density...
+  [imig_precompute] Solving phi_fixed (1/13 Poisson solves)...
+  [imig_precompute] Solving 12 basis potentials...
+    basis 1/12 done.
+    basis 2/12 done.
+    basis 3/12 done.
+    basis 4/12 done.
+    basis 5/12 done.
+    basis 6/12 done.
+    basis 7/12 done.
+    basis 8/12 done.
+    basis 9/12 done.
+    basis 10/12 done.
+    basis 11/12 done.
+    basis 12/12 done.
+  [imig_precompute] Complete (13 Poisson solves done).
+  Calibration basis ready.
+  10/100  chi2_rad=59117.0  chi2_vert=853.5
+  20/100  chi2_rad=54526.6  chi2_vert=537.0
+  30/100  chi2_rad=52308.1  chi2_vert=411.3
+  40/100  chi2_rad=42174.7  chi2_vert=439.5
+  50/100  chi2_rad=42214.8  chi2_vert=408.9
+  60/100  chi2_rad=34384.0  chi2_vert=367.8
+  70/100  chi2_rad=27633.6  chi2_vert=309.1
+  80/100  chi2_rad=27938.6  chi2_vert=348.0
+  90/100  chi2_rad=25131.4  chi2_vert=297.0
+  100/100  chi2_rad=21713.2  chi2_vert=187.9
+
+Written: mc100_baryonic_radial.csv  (449 rows incl. chi2)
+Written: mc100_baryonic_vertical.csv  (45 rows incl. chi2)
+chi2_total (k=0): p50 = 37665.5
+chi2_nu   (k=0): p50 = 192.171

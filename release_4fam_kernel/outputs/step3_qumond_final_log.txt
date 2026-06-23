@@ -1,0 +1,27 @@
+Step 3 — Reproducing Fig. 2 and Table 2
+  Reading from: C:\Users\rober\OneDrive\Documents\Codex_Portatil\vertical_gravity_hmg\release\outputs
+Written: mc100_chi2_all_models.csv  (1200 rows)
+
+====================================================================
+  Table 2 -- chi2_nu (unweighted percentiles)
+  N_PRIMARY = 196  (152 radial + 44 vertical obs points)
+--------------------------------------------------------------------
+  Model                              k      p16     p50     p84
+--------------------------------------------------------------------
+  Baryonic Newtonian                 0  153.965 208.102 289.906
+  QUMOND simple                      0    8.764  19.956  46.773
+  QUMOND standard                    0   61.350  93.333 145.104
+  QUMOND MLS/RAR                     0   11.466  25.492  55.276
+  VEG original                       0    6.882  17.774  38.562
+  VEG free a_EG                      1    6.121   6.793   8.354
+  STVG                               2    2.944   6.997  25.692
+  CDM NFW                            2    2.816   3.223   3.965
+  CDM Einasto                        3    2.575   2.892   3.400
+  HMG (This Work)                    1    2.596   3.692   5.776
+  f(R) screened                      2    6.393   7.576   9.058
+  Refracted Gravity                  2    6.593   8.598  10.825
+--------------------------------------------------------------------
+====================================================================
+
+Figure saved: C:\Users\rober\OneDrive\Documents\Codex_Portatil\vertical_gravity_hmg\release\figs\fig2_reproduced.png
+Step 3 complete.  Run step4 for HMG competitive analysis.

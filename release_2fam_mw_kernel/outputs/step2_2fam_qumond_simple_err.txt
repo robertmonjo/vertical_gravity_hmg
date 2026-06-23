@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "C:\Users\rober\OneDrive\Documents\Codex_Portatil\vertical_gravity_hmg\release_2fam_mw_kernel\scripts\step2_qumond_simple.py", line 13, in <module>
+    subprocess.run(
+    ~~~~~~~~~~~~~~^
+        [sys.executable,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        check=True,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Users\\rober\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe', 'C:\\Users\\rober\\OneDrive\\Documents\\Codex_Portatil\\vertical_gravity_hmg\\release_2fam_mw_kernel\\scripts\\step2_fit_all_models.py', '--full', '--models', 'qumond_simple']' returned non-zero exit status 3221225786.

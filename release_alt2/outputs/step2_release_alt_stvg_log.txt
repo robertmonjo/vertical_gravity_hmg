@@ -1,0 +1,48 @@
+Step 2 — Fitting gravity models (all draws)
+  QUMOND mode : 3D Poisson solver
+  STVG        : included (~2 h)
+  Loaded 100 baryonic draws; processing 100.
+  r_grid=448 pts, rz_grid=44 pts.
+  Computing Imig+2025 calibration basis for cyl_grid_c...
+  [imig_precompute] Loading Imig+2025 stellar density...
+  [imig_precompute] Computing gas + bulge density...
+  [imig_precompute] Solving phi_fixed (1/13 Poisson solves)...
+  [imig_precompute] Solving 12 basis potentials...
+    basis 1/12 done.
+    basis 2/12 done.
+    basis 3/12 done.
+    basis 4/12 done.
+    basis 5/12 done.
+    basis 6/12 done.
+    basis 7/12 done.
+    basis 8/12 done.
+    basis 9/12 done.
+    basis 10/12 done.
+    basis 11/12 done.
+    basis 12/12 done.
+  [imig_precompute] Complete (13 Poisson solves done).
+  Calibration grid (r_min=0.0) done.
+  Computing Imig+2025 calibration basis for cyl_grid_q...
+  [imig_precompute] Loading Imig+2025 stellar density...
+  [imig_precompute] Computing gas + bulge density...
+  [imig_precompute] Solving phi_fixed (1/13 Poisson solves)...
+  [imig_precompute] Solving 12 basis potentials...
+    basis 1/12 done.
+    basis 2/12 done.
+    basis 3/12 done.
+    basis 4/12 done.
+    basis 5/12 done.
+    basis 6/12 done.
+    basis 7/12 done.
+    basis 8/12 done.
+    basis 9/12 done.
+    basis 10/12 done.
+    basis 11/12 done.
+    basis 12/12 done.
+  [imig_precompute] Complete (13 Poisson solves done).
+  QUMOND Poisson grid (r_min=0.1) done.
+  Imig+2025 basis ready.
+  Calibrating Imig density weights for all draws...
+  Imig weights: done (100 draws).
+
+  --- stvg (k=2) ---

@@ -1,0 +1,92 @@
+Step 2 — Fitting gravity models (all draws)
+  QUMOND mode : 3D Poisson solver
+  STVG        : included (~2 h)
+  Loaded 100 baryonic draws; processing 100.
+  r_grid=448 pts, rz_grid=44 pts.
+  Computing Imig+2025 calibration basis (r_min=0.0)...
+  [imig_precompute] Loading Imig+2025 stellar density...
+  [imig_precompute] Computing gas + bulge density...
+  [imig_precompute] Solving phi_fixed (1/13 Poisson solves)...
+  [imig_precompute] Solving 12 basis potentials...
+    basis 1/12 done.
+    basis 2/12 done.
+    basis 3/12 done.
+    basis 4/12 done.
+    basis 5/12 done.
+    basis 6/12 done.
+    basis 7/12 done.
+    basis 8/12 done.
+    basis 9/12 done.
+    basis 10/12 done.
+    basis 11/12 done.
+    basis 12/12 done.
+  [imig_precompute] Complete (13 Poisson solves done).
+  Imig+2025 basis ready (r_min=0.0).
+  Calibrating Imig density weights for all draws...
+  Computing Imig+2025 density basis (r_min=0.1, QUMOND Poisson)...
+  [imig_precompute] Loading Imig+2025 stellar density...
+  [imig_precompute] Computing gas + bulge density...
+  [imig_precompute] Solving phi_fixed (1/13 Poisson solves)...
+  [imig_precompute] Solving 12 basis potentials...
+    basis 1/12 done.
+    basis 2/12 done.
+    basis 3/12 done.
+    basis 4/12 done.
+    basis 5/12 done.
+    basis 6/12 done.
+    basis 7/12 done.
+    basis 8/12 done.
+    basis 9/12 done.
+    basis 10/12 done.
+    basis 11/12 done.
+    basis 12/12 done.
+  [imig_precompute] Complete (13 Poisson solves done).
+  Imig+2025 basis ready (r_min=0.1).
+  Imig weights: done (100 draws).
+
+  --- qumond_simple (k=0) ---
+    draw  10/100  chi2_nu=100.15
+    draw  20/100  chi2_nu=117.42
+    draw  30/100  chi2_nu=132.03
+    draw  40/100  chi2_nu=162.29
+    draw  50/100  chi2_nu=168.00
+    draw  60/100  chi2_nu=204.11
+    draw  70/100  chi2_nu=251.02
+    draw  80/100  chi2_nu=244.87
+    draw  90/100  chi2_nu=272.65
+    draw 100/100  chi2_nu=322.99
+    >>> qumond_simple done: chi2_nu p50=187.533
+  Written: model_qumond_simple_radial.csv + _vertical.csv
+    Written: model_qumond_simple_radial/vertical.csv
+
+  --- qumond_standard (k=0) ---
+    draw  10/100  chi2_nu=108.05
+    draw  20/100  chi2_nu=115.99
+    draw  30/100  chi2_nu=125.49
+    draw  40/100  chi2_nu=142.97
+    draw  50/100  chi2_nu=148.51
+    draw  60/100  chi2_nu=171.12
+    draw  70/100  chi2_nu=205.97
+    draw  80/100  chi2_nu=201.62
+    draw  90/100  chi2_nu=223.42
+    draw 100/100  chi2_nu=261.76
+    >>> qumond_standard done: chi2_nu p50=161.328
+  Written: model_qumond_standard_radial.csv + _vertical.csv
+    Written: model_qumond_standard_radial/vertical.csv
+
+  --- qumond_mls (k=0) ---
+    draw  10/100  chi2_nu=85.19
+    draw  20/100  chi2_nu=99.39
+    draw  30/100  chi2_nu=111.99
+    draw  40/100  chi2_nu=137.58
+    draw  50/100  chi2_nu=142.89
+    draw  60/100  chi2_nu=173.97
+    draw  70/100  chi2_nu=215.65
+    draw  80/100  chi2_nu=210.04
+    draw  90/100  chi2_nu=235.01
+    draw 100/100  chi2_nu=280.09
+    >>> qumond_mls done: chi2_nu p50=159.756
+  Written: model_qumond_mls_radial.csv + _vertical.csv
+    Written: model_qumond_mls_radial/vertical.csv
+
+Step 2 complete (100 draws, 3 models).

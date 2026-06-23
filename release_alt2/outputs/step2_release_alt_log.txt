@@ -1,0 +1,189 @@
+Step 2 — Fitting gravity models (all draws)
+  QUMOND mode : 3D Poisson solver
+  STVG        : SKIPPED (--no-stvg)
+  Loaded 100 baryonic draws; processing 100.
+  r_grid=448 pts, rz_grid=44 pts.
+  Computing Imig+2025 calibration basis for cyl_grid_c...
+  [imig_precompute] Loading Imig+2025 stellar density...
+  [imig_precompute] Computing gas + bulge density...
+  [imig_precompute] Solving phi_fixed (1/13 Poisson solves)...
+  [imig_precompute] Solving 12 basis potentials...
+    basis 1/12 done.
+    basis 2/12 done.
+    basis 3/12 done.
+    basis 4/12 done.
+    basis 5/12 done.
+    basis 6/12 done.
+    basis 7/12 done.
+    basis 8/12 done.
+    basis 9/12 done.
+    basis 10/12 done.
+    basis 11/12 done.
+    basis 12/12 done.
+  [imig_precompute] Complete (13 Poisson solves done).
+  Calibration grid (r_min=0.0) done.
+  Computing Imig+2025 calibration basis for cyl_grid_q...
+  [imig_precompute] Loading Imig+2025 stellar density...
+  [imig_precompute] Computing gas + bulge density...
+  [imig_precompute] Solving phi_fixed (1/13 Poisson solves)...
+  [imig_precompute] Solving 12 basis potentials...
+    basis 1/12 done.
+    basis 2/12 done.
+    basis 3/12 done.
+    basis 4/12 done.
+    basis 5/12 done.
+    basis 6/12 done.
+    basis 7/12 done.
+    basis 8/12 done.
+    basis 9/12 done.
+    basis 10/12 done.
+    basis 11/12 done.
+    basis 12/12 done.
+  [imig_precompute] Complete (13 Poisson solves done).
+  QUMOND Poisson grid (r_min=0.1) done.
+  Imig+2025 basis ready.
+  Calibrating Imig density weights for all draws...
+  Imig weights: done (100 draws).
+
+  --- baryonic (k=0) ---
+    draw  10/100  chi2_nu=266.62
+    draw  20/100  chi2_nu=243.08
+    draw  30/100  chi2_nu=232.28
+    draw  40/100  chi2_nu=200.49
+    draw  50/100  chi2_nu=198.60
+    draw  60/100  chi2_nu=174.92
+    draw  70/100  chi2_nu=148.82
+    draw  80/100  chi2_nu=153.77
+    draw  90/100  chi2_nu=141.75
+    draw 100/100  chi2_nu=131.34
+    >>> baryonic done: chi2_nu p50=184.793
+  Written: model_baryonic_radial.csv + _vertical.csv
+    Written: model_baryonic_radial/vertical.csv
+
+  --- veg_fixed (k=0) ---
+    draw  10/100  chi2_nu=7.46
+    draw  20/100  chi2_nu=10.09
+    draw  30/100  chi2_nu=11.65
+    draw  40/100  chi2_nu=19.35
+    draw  50/100  chi2_nu=19.69
+    draw  60/100  chi2_nu=28.30
+    draw  70/100  chi2_nu=41.24
+    draw  80/100  chi2_nu=38.96
+    draw  90/100  chi2_nu=45.32
+    draw 100/100  chi2_nu=52.19
+    >>> veg_fixed done: chi2_nu p50=25.246
+  Written: model_veg_fixed_radial.csv + _vertical.csv
+    Written: model_veg_fixed_radial/vertical.csv
+
+  --- veg_free (k=1) ---
+    draw  10/100  chi2_nu=6.24
+    draw  20/100  chi2_nu=6.39
+    draw  30/100  chi2_nu=6.34
+    draw  40/100  chi2_nu=7.02
+    draw  50/100  chi2_nu=6.84
+    draw  60/100  chi2_nu=7.57
+    draw  70/100  chi2_nu=8.51
+    draw  80/100  chi2_nu=8.64
+    draw  90/100  chi2_nu=8.66
+    draw 100/100  chi2_nu=9.23
+    >>> veg_free done: chi2_nu p50=7.435
+  Written: model_veg_free_radial.csv + _vertical.csv
+    Written: model_veg_free_radial/vertical.csv
+
+  --- hmg_k1 (k=1) ---
+    draw  10/100  chi2_nu=3.69
+    draw  20/100  chi2_nu=3.97
+    draw  30/100  chi2_nu=4.16
+    draw  40/100  chi2_nu=3.00
+    draw  50/100  chi2_nu=3.08
+    draw  60/100  chi2_nu=2.43
+    draw  70/100  chi2_nu=2.22
+    draw  80/100  chi2_nu=2.20
+    draw  90/100  chi2_nu=2.30
+    draw 100/100  chi2_nu=2.29
+    >>> hmg_k1 done: chi2_nu p50=2.789
+  Written: model_hmg_k1_radial.csv + _vertical.csv
+    Written: model_hmg_k1_radial/vertical.csv
+
+  --- fr_screened (k=2) ---
+    draw  10/100  chi2_nu=9.32
+    draw  20/100  chi2_nu=9.35
+    draw  30/100  chi2_nu=9.13
+    draw  40/100  chi2_nu=8.69
+    draw  50/100  chi2_nu=7.83
+    draw  60/100  chi2_nu=8.71
+    draw  70/100  chi2_nu=7.92
+    draw  80/100  chi2_nu=8.11
+    draw  90/100  chi2_nu=7.39
+    draw 100/100  chi2_nu=9.89
+    >>> fr_screened done: chi2_nu p50=8.132
+  Written: model_fr_screened_radial.csv + _vertical.csv
+    Written: model_fr_screened_radial/vertical.csv
+
+  --- refracted_gravity (k=2) ---
+    draw  10/100  chi2_nu=10.59
+    draw  20/100  chi2_nu=10.71
+    draw  30/100  chi2_nu=10.57
+    draw  40/100  chi2_nu=9.50
+    draw  50/100  chi2_nu=8.67
+    draw  60/100  chi2_nu=9.22
+    draw  70/100  chi2_nu=7.97
+    draw  80/100  chi2_nu=8.15
+    draw  90/100  chi2_nu=7.37
+    draw 100/100  chi2_nu=10.17
+    >>> refracted_gravity done: chi2_nu p50=8.784
+  Written: model_refracted_gravity_radial.csv + _vertical.csv
+    Written: model_refracted_gravity_radial/vertical.csv
+
+  --- cdm_nfw (k=2) ---
+    draw  10/100  chi2_nu=4.36
+    draw  20/100  chi2_nu=3.54
+    draw  30/100  chi2_nu=3.20
+    draw  40/100  chi2_nu=3.25
+    draw  50/100  chi2_nu=3.12
+    draw  60/100  chi2_nu=3.24
+    draw  70/100  chi2_nu=3.22
+    draw  80/100  chi2_nu=3.35
+    draw  90/100  chi2_nu=3.21
+    draw 100/100  chi2_nu=4.04
+    >>> cdm_nfw done: chi2_nu p50=3.307
+  Written: model_cdm_nfw_radial.csv + _vertical.csv
+    Written: model_cdm_nfw_radial/vertical.csv
+
+  --- cdm_einasto (k=3) ---
+    draw  10/100  chi2_nu=4.35
+    draw  20/100  chi2_nu=3.48
+    draw  30/100  chi2_nu=3.09
+    draw  40/100  chi2_nu=3.26
+    draw  50/100  chi2_nu=3.00
+    draw  60/100  chi2_nu=3.28
+    draw  70/100  chi2_nu=3.27
+    draw  80/100  chi2_nu=3.41
+    draw  90/100  chi2_nu=3.26
+    draw 100/100  chi2_nu=3.91
+    >>> cdm_einasto done: chi2_nu p50=3.269
+  Written: model_cdm_einasto_radial.csv + _vertical.csv
+    Written: model_cdm_einasto_radial/vertical.csv
+
+  --- qumond_simple (k=0) ---
+    draw  10/100  chi2_nu=144.22
+    draw  20/100  chi2_nu=172.04
+    draw  30/100  chi2_nu=187.64
+    draw  40/100  chi2_nu=223.71
+    draw  50/100  chi2_nu=231.02
+    draw  60/100  chi2_nu=269.53
+    draw  70/100  chi2_nu=320.14
+    draw  80/100  chi2_nu=314.00
+    draw  90/100  chi2_nu=344.31
+    draw 100/100  chi2_nu=390.97
+    >>> qumond_simple done: chi2_nu p50=248.790
+  Written: model_qumond_simple_radial.csv + _vertical.csv
+    Written: model_qumond_simple_radial/vertical.csv
+
+  --- qumond_standard (k=0) ---
+    draw  10/100  chi2_nu=120.90
+    draw  20/100  chi2_nu=139.90
+    draw  30/100  chi2_nu=151.10
+    draw  40/100  chi2_nu=176.65
+    draw  50/100  chi2_nu=183.15
+    draw  60/100  chi2_nu=210.96
