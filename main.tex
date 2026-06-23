@@ -147,7 +147,7 @@ BHB\,=\,blue horizontal branch; TME\,=\,tracer mass estimator.
 
 %Barros MI  $[M_b^{\rm con} = 7.44 \times 10^{10}\,M_\odot]$ & \citet{Barros2016MWModel} & Centrally depleted; Gaussian; Hernquist\\
 
-We use a primary vector of $N_{\rm primary}=196$ entries: 44 vertical-potential points and 152 rotation-curve $v_c(R)$ constraints. The vertical-potential data are from \citet{Wang2026VerticalGravity}: each entry gives $\Phi_z(R,z)$ together with the height uncertainty $\sigma_z$ and the potential uncertainty $\sigma_\Phi$; the 44 positions are concentrated in the solar neighbourhood (see Table~\ref{tab:catalogue}).
+We use a primary vector of $N=196$ entries: 44 vertical-potential points and 152 rotation-curve $v_c(R)$ constraints. The vertical-potential data are from \citet{Wang2026VerticalGravity}: each entry gives $\Phi_z(R,z)$ together with the height uncertainty $\sigma_z$ and the potential uncertainty $\sigma_\Phi$; the 44 positions are concentrated in the solar neighbourhood (see Table~\ref{tab:catalogue}).
 
 The 152 rotation-curve constraints come from five complementary sources: 34 points from the \citet{Wang2026VerticalGravity} rotation curve; 38 points from the Gaia/APOGEE tabulation of \citet{Eilers2019MWCircularVelocity} as compiled by \citet{McGaugh2019MWSpiralArms}; 67 binned H~I terminal-velocity points from \citeauthor{McClureDickey2007TerminalQ4} (\citeyear{McClureDickey2007TerminalQ4}, 34 pts) and \citeauthor{McClureDickey2016TerminalQ1} (\citeyear{McClureDickey2016TerminalQ1}, 33 pts) covering the inner disc; 12 Gaia DR3 Cepheid velocities from \citet{Feng2026CepheidsMWRC}; and the solar-circle maser constraint of \citet{Reid2019ParallaxesMW}. %Radial and vertical coverage per source is listed in Table~\ref{tab:catalogue}.
 
@@ -512,11 +512,7 @@ only $\alpha$ in each baryonic realization.
 
 \subsection{MOND-type modified gravity: QUMOND and VEG}
 
-\paragraph{QUMOND gravity.} The quasi-linear Poisson formulation of MOND (QUMOND), proceeds in two steps \citep{Milgrom2010QUMOND}: An axisymmetric calculation first solves
-\begin{equation}
- \nabla^2\Phi_N=4\pi G\rho_b
-\end{equation}
-and then
+\paragraph{QUMOND gravity.} The quasi-linear Poisson formulation of MOND (QUMOND), proceeds in two steps \citep{Milgrom2010QUMOND}: An axisymmetric calculation first solves $\nabla^2\Phi_N=4\pi G\rho_b$ and then
 \begin{equation}
  \nabla^2\Phi_{\rm Q}=
  \nabla\!\cdot\!
@@ -529,12 +525,7 @@ We implemented three MOND interpolation functions in the QUMOND modeling: Simple
 \begin{equation}
  v_c^2(R)=\hat \nu\!\left[\frac{g_N(R)}{a_0}\right]v_N^2(R),
 \end{equation}
-with fixed acceleration scale
-\begin{equation}
- a_0=1.2\times10^{-10}\ {\rm m\,s^{-2}}.
-\end{equation}
-This value follows from the original MOND calibration
-\citep{Milgrom1983} and is held fixed across all QUMOND realizations. The vertical field is obtained by solving the QUMOND Poisson equation for the same three-dimensional baryonic realization. Therefore, QUMOND has no fitted parameter in the comparison once $a_0$, $\hat{\nu}(y)$, and the baryonic realization are fixed.
+with fixed acceleration scale $a_0=1.2\times10^{-10}\ {\rm m\,s^{-2}}$. This value follows from the original MOND calibration \citep{Milgrom1983} and is held fixed across all QUMOND realizations. The vertical field is obtained by solving the QUMOND Poisson equation for the same three-dimensional baryonic realization. Therefore, QUMOND has no fitted parameter in the comparison once $a_0$, $\hat{\nu}(y)$, and the baryonic realization are fixed.
 
 The three QUMOND versions differ in their interpolation function: Simple uses
 $\hat\nu_{\rm QMS}(y)=(1+(1+4/y)^{\frac{1}{2}})/2$; Standard uses
