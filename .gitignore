@@ -42,6 +42,7 @@ best_analogs.png
 # === Deprecated release directories ===
 release_old/
 release_alt/
+release_alt2/
 
 # === Non-LaTeX files: block from local git/Overleaf ===
 *.csv
