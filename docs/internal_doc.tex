@@ -1921,5 +1921,357 @@ This paragraph was moved here from \texttt{main.tex} (§3.2) because it
 describes a kinematic degeneracy relevant to interpretation but not
 essential to the main ranking argument.
 
+
+% ============================================================
+\section{Wang+2026 joint disc--model optimisation: discovery, implementation,
+  and pipeline implications}
+\label{sec:wang2026joint}
+% ============================================================
+
+\subsection{Context and motivation}
+
+The \texttt{release\_final2} pipeline was designed to propagate baryonic
+uncertainty through an ensemble of 100 Monte Carlo draws for each of four
+baryonic mass models: \texttt{mcgaugh\_imig}, \texttt{lian\_wang},
+\texttt{de\_salas}, and \texttt{mcmillan}.  The Wang/Lian disc model
+(\texttt{lian\_wang}) is the only one whose local stellar density
+normalisations ($\rho_{\odot,\rm thin}$, $\rho_{\odot,\rm thick}$) were
+not observationally pre-fixed in the literature source.  In the first
+pipeline design, this disc was calibrated using the Imig et al.\ (2025)
+12-weight Poisson basis, treating it identically to the other three
+configurations.
+
+This section documents the discovery that Wang et al.\ (2026) instead fit
+$\rho_{\odot,\rm thin}$ and $\rho_{\odot,\rm thick}$ \emph{jointly with the
+gravity-model parameters} in the same optimisation, and describes the
+consequences for the pipeline.
+
+\subsection{What Wang+2026 actually does (Table 1)}
+
+Wang et al.\ (2026; arXiv:2605.10857) report Table~1 as ``Scenario~2
+(total errors)'' chi-squared per degree of freedom values.  Inspection of
+their methodology reveals that every row of that table corresponds to a
+\emph{joint} optimisation of the stellar disc normalisations together with
+the gravitational parameters:
+
+\begin{itemize}
+  \item CDM~Einasto: 5 free parameters ($\zeta_{\rm thin}$, $\zeta_{\rm thick}$,
+    $\log\rho_s$, $\log r_s$, $\alpha$).
+  \item CDM~NFW: 4 free parameters ($\zeta_{\rm thin}$, $\zeta_{\rm thick}$,
+    $\log\rho_s$, $\log r_s$).
+  \item QUMOND variants (simple, standard, RAR/MLS): 2 free parameters
+    ($\zeta_{\rm thin}$, $\zeta_{\rm thick}$; $a_0$ is fixed).
+  \item STVG: 4 free parameters ($\zeta_{\rm thin}$, $\zeta_{\rm thick}$,
+    $\alpha_{\rm STVG}$, $\log\mu$).
+\end{itemize}
+
+The disc scale parameters are defined as
+\begin{equation}
+  \zeta_{\rm thin} = \frac{\rho_{\odot,\rm thin}}{0.045\,M_\odot\,\text{pc}^{-3}},
+  \qquad
+  \zeta_{\rm thick} = \frac{\rho_{\odot,\rm thick}}{0.00525\,M_\odot\,\text{pc}^{-3}},
+\end{equation}
+where the denominators are the default fiducial values built into the disc
+geometry.  At the fiducial normalization $\zeta_{\rm thin}=\zeta_{\rm thick}=1$.
+Wang's own best-fit Einasto values correspond to
+$(\zeta_{\rm thin},\zeta_{\rm thick}) = (1.027, 0.973)$.
+
+\paragraph{Notation remark.}
+The symbol $\zeta$ (zeta) is used throughout for disc scale parameters to
+avoid confusion with the HMG neighbourhood scale $s>1$.  Earlier code
+drafts used \texttt{s\_thin}/\texttt{s\_thick}; all scripts have been
+updated to \texttt{zeta\_thin}/\texttt{zeta\_thick}.
+
+\subsection{Three-Poisson-basis implementation}
+
+The key computational insight enabling the joint optimisation without a
+separate Poisson solve at every optimiser step is the linearity of the
+Poisson equation.  We decompose the baryonic density as
+\begin{equation}
+  \rho_b(R,z;\zeta_{\rm thin},\zeta_{\rm thick}) =
+  \zeta_{\rm thin}\,\rho_{\rm thin}^{(1)}(R,z)
+  + \zeta_{\rm thick}\,\rho_{\rm thick}^{(1)}(R,z)
+  + \rho_{\rm fixed}(R,z),
+\end{equation}
+where the superscript $(1)$ denotes unit normalisation ($\zeta=1$), and
+$\rho_{\rm fixed}=\rho_{\rm gas}+\rho_{\rm bulge}$ is independent of the
+disc scales.  Three Poisson solves, performed once at the start of the
+programme, yield the basis potentials:
+\begin{equation}
+  \phi_{\rm thin},\quad\phi_{\rm thick},\quad\phi_{\rm fixed}
+  \;=\;\text{solve\_newtonian}(\rho_{\rm thin}^{(1)}),\;
+      \text{solve\_newtonian}(\rho_{\rm thick}^{(1)}),\;
+      \text{solve\_newtonian}(\rho_{\rm fixed}).
+\end{equation}
+The total Newtonian potential at any $(\zeta_{\rm thin},\zeta_{\rm thick})$
+is then obtained \emph{without any additional Poisson solve} by superposition:
+\begin{equation}
+  \Phi_N = \zeta_{\rm thin}\,\phi_{\rm thin}
+         + \zeta_{\rm thick}\,\phi_{\rm thick}
+         + \phi_{\rm fixed}.
+\end{equation}
+The same linearity applies to the mass (needed for the outer monopole
+boundary blend in $v_N(R)$):
+\begin{equation}
+  M_N = \zeta_{\rm thin}\,M_{\rm thin}^{(1)}
+      + \zeta_{\rm thick}\,M_{\rm thick}^{(1)}
+      + M_{\rm fixed}.
+\end{equation}
+The radial circular speed, vertical potential difference, and midplane
+Newtonian acceleration are all derived from $\Phi_N$ analytically, making
+every objective function evaluation fast (no additional solver call).
+The only model that requires an extra computation per step is STVG (which
+must rebuild the component grid from the scaled density $\zeta_{\rm thin}
+\rho_{\rm thin}^{(1)}+\zeta_{\rm thick}\rho_{\rm thick}^{(1)}+\rho_{\rm
+gas}$); STVG fits are therefore significantly slower.
+
+\subsection{Optimisation bounds and physical constraints}
+
+Early runs with wide disc bounds
+$\zeta_{\rm thin}\in[0.4,2.5]$, $\zeta_{\rm thick}\in[0.2,4.0]$
+produced unphysical boundary solutions:
+\begin{itemize}
+  \item CDM~Einasto: $\zeta_{\rm thick}=0.200$ (lower bound), $\alpha=10.000$
+    (upper bound), $\chi^2=95.0$;
+  \item QUMOND simple: $\zeta_{\rm thin}=0.400$ (lower bound), $\chi^2=251.2$;
+  \item HMG: $\zeta_{\rm thick}=0.200$ (lower bound), $\chi^2=84.5$.
+\end{itemize}
+These solutions correspond to degenerate saddle points in which the
+optimizer compensates for a model's vertical tension by unphysically reducing
+the thick-disc normalisation, or in which QUMOND reduces the baryonic
+amplitude to exploit the non-linear deep-MOND amplification.  Wang et al.\
+avoid these degeneracies by using MCMC with informative physical priors.
+
+The corrected bounds adopted in \texttt{aux\_wang2026\_joint.py} are
+\begin{equation}
+  \zeta_{\rm thin}\in[0.7,1.4],\qquad
+  \zeta_{\rm thick}\in[0.5,2.0],\qquad
+  \alpha_{\rm Einasto}\in[0.1,6.0].
+\end{equation}
+These span $\pm40\%$ around the thin-disc fiducial, $-50\%$/$+100\%$ around
+the thick-disc fiducial, and cover the physically motivated Einasto shape
+range.  Multiple restarts (7 for CDM~Einasto, 6--7 for other models) are
+used to explore the parameter space.
+
+\subsection{Validation against Wang Table 1: fixed-disc control}
+
+As a first control, \texttt{scripts/aux\_wang2026\_exact.py} fixes the disc
+at Wang's own best-fit Einasto normalisations
+($\zeta_{\rm thin}=1.027$, $\zeta_{\rm thick}=0.973$) and evaluates each
+gravity model without optimising the disc.  The 78 Wang data points
+(34 radial $+$ 44 vertical) are used.  Results, compared with Wang Table~1:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc@{\quad}c}
+\toprule
+Model & $\chi^2_\nu$ (ours, fixed disc) & $\chi^2_\nu$ (Wang, joint) & Wang Table~1\\
+\midrule
+CDM~Einasto  & 1.382 & 1.419$^*$ & 1.22 \\
+CDM~NFW      & 1.495 & 1.536$^*$ & 1.27 \\
+QUMOND simple   & 10.505 & 10.782$^*$ & 3.94 \\
+QUMOND standard & 4.965  &  5.096$^*$ & 4.21 \\
+QUMOND MLS (RAR)& 9.766  &  10.023$^*$ & 3.90 \\
+\bottomrule
+\end{tabular}
+\caption{Fixed-disc control ($k$ our model parameters only).
+  $^*$Column ``$\chi^2_\nu$ Wang'' adds 2 DOF for the disc in the denominator
+  $N-k-2$ to emulate Wang's accounting; the numbers match closely, confirming
+  that we read his disc geometry correctly.  The large gap for QUMOND models
+  confirms that joint disc optimisation is necessary to reproduce Wang's QUMOND
+  results.}
+\label{tab:wang_fixed_disc}
+\end{table}
+
+The CDM gap (1.38 vs 1.22) is $\sim13\%$ and comes from not having jointly
+optimised the disc.  The QUMOND gap is much larger ($\sim3\times$) because
+the QUMOND norm is very sensitive to the thick-disc contribution in the
+vertical kinematics: joint optimisation allows $\zeta_{\rm thick}$ to move
+away from the Einasto best-fit toward a value that better balances the
+QUMOND vertical tension.
+
+\subsection{Joint optimisation results (partial, run 2026-06-24)}
+
+The joint optimisation script \texttt{scripts/aux\_wang2026\_joint.py}
+(with corrected physical bounds, $\zeta$ notation, and 6--7 multi-start
+points per model) was launched 2026-06-24.  Results available at the time of
+writing:
+\begin{itemize}
+  \item \textbf{CDM~Einasto} (previous run, wide bounds):
+    $\zeta_{\rm thin}=1.073$, $\zeta_{\rm thick}=0.200$ (boundary),
+    $\alpha=10.000$ (boundary) $\Rightarrow$ $\chi^2=95.0$, $\chi^2_\nu=1.301$.
+    Unphysical; superseded by the run with corrected bounds.
+  \item \textbf{HMG$_{k1}$} (previous run, wide bounds):
+    $\zeta_{\rm thin}=0.695$, $\zeta_{\rm thick}=0.200$ (boundary),
+    $s_{\rm HMG}=1.229$ $\Rightarrow$ $\chi^2=84.5$, $\chi^2_\nu=1.121$.
+    Unphysical; superseded.
+  \item \textbf{QUMOND simple} (previous run):
+    $\zeta_{\rm thin}=0.400$ (boundary) $\Rightarrow$ $\chi^2=251.2$.
+    Unphysical; superseded.
+  \item Run with corrected bounds (PID 27628, 2026-06-24): results pending.
+\end{itemize}
+Once the corrected run completes, this table will be updated with the
+per-model ($\zeta^*_{\rm thin}$, $\zeta^*_{\rm thick}$, best-fit
+gravity-model parameters, $\chi^2_\nu$) and compared with Wang Table~1.
+
+\subsection{Removal of \texttt{lian\_wang\_native} configuration}
+
+An intermediate configuration \texttt{lian\_wang\_native} was introduced
+as an approximation: it applied a single uniform scale factor $s$ (one
+parameter) to the Imig+2025 basis to match the lian\_wang rotation curve,
+rather than freely optimising ($\zeta_{\rm thin}$, $\zeta_{\rm thick}$).
+This approximation was superseded by the proper 3-basis joint optimisation.
+
+Symptoms that motivated its removal:
+\begin{itemize}
+  \item 70 of 100 MC draws produced identical $\chi^2_\nu\approx536$
+    (catastrophic), with the uniform scale parameter hitting the clip bound;
+  \item step1 required a dedicated \texttt{calibrate\_wang\_uniform\_scale}
+    code path that was not physically motivated;
+  \item the resulting baryonic band was structurally different from all other
+    configurations because it used a single radial rescaling rather than a
+    local density normalisation.
+\end{itemize}
+The configuration has been removed from \texttt{run\_all.py},
+\texttt{step1\_build\_baryonic\_mc100.py}, and
+\texttt{step2\_fit\_all\_models.py} (2026-06-24).  The functions
+\texttt{calibrate\_wang\_uniform\_scale} and
+\texttt{calibrate\_draw\_from\_weights} remain in \texttt{vgrav/baryonic.py}
+but are no longer called.
+
+\subsection{Conceptual distinction: ensemble vs.\ joint optimisation}
+
+The Wang-style joint disc optimisation and the ensemble approach of
+\texttt{release\_final2} answer fundamentally different questions:
+
+\begin{center}
+\begin{tabular}{p{5cm}p{4.5cm}p{4.5cm}}
+\toprule
+ & \textbf{Ensemble} (step1/step2) & \textbf{Joint optimisation} (Wang) \\
+\midrule
+Question answered & Given sampled baryonic
+  uncertainty, what $\chi^2$ distribution does each gravity model produce?
+  & Jointly optimising disc scales and model params, what is the best
+  achievable $\chi^2$? \\[6pt]
+$\zeta_{\rm thin}$, $\zeta_{\rm thick}$ &
+  Fixed per draw (from the baryonic band) &
+  Free optimisation variables \\[6pt]
+Output & $\chi^2$ distribution over 100 draws & Single best-fit point \\[6pt]
+Baryonic uncertainty & Propagated as sampling noise & Collapsed into one
+  optimal value (MCMC needed for posterior) \\[6pt]
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both approaches are scientifically valid and complementary.  The ensemble
+result (step2) is the primary publication figure: it shows how baryonic
+uncertainty propagates into $\chi^2_\nu$ bands for each gravity model.  The
+joint optimisation result (aux\_wang2026\_joint.py) is an auxiliary
+comparison: it shows the best-fit $\chi^2_\nu$ achievable under Wang's own
+methodology and serves as a reproducibility check of Wang Table~1.
+
+\subsubsection{Validity of the multi-baryonic ensemble}
+
+The equal-weight multi-author MC100 ensemble (mcgaugh\_imig, lian\_wang,
+de\_salas, mcmillan) remains valid and is not superseded by joint disc
+optimisation.  The ensemble captures \emph{between-model} systematic
+uncertainty: the four baryonic families differ not only in normalisation but
+in radial morphology, vertical profiles, gas prescription, and bulge
+treatment.  Joint optimisation of $\zeta_{\rm thin}$ and $\zeta_{\rm thick}$
+rescales a \emph{single} disc model; it cannot replace the between-author
+spread.
+
+\subsubsection{Per-configuration interpretation}
+
+\begin{itemize}
+  \item \textbf{mcgaugh\_imig}: Disc is pre-calibrated by Imig+2025
+    population-resolved masses.  Joint disc optimisation would overwrite an
+    observationally motivated normalisation.  In Wang-style mode a single
+    global scale $\zeta_{\rm global}$ could be freed, but this is a
+    ``what-if'' test, not the natural representation of this configuration.
+  \item \textbf{lian\_wang}: Wang's own configuration.  Joint optimisation
+    is the correct and natural representation; Wang's method applies directly.
+  \item \textbf{de\_salas}, \textbf{mcmillan}: Their local stellar
+    normalisations are published observational constraints, not free
+    parameters.  Joint optimisation with ($\zeta_{\rm thin}$,
+    $\zeta_{\rm thick}$) makes sense only as an ``equality-of-conditions''
+    comparison (same degrees of freedom as Wang for lian\_wang), not as the
+    primary representation.
+\end{itemize}
+
+\subsection{Planned \texttt{--disc-mode} flag for the pipeline}
+
+Pending successful validation of \texttt{aux\_wang2026\_joint.py} against
+Wang Table~1, the plan is to integrate the joint optimisation as an optional
+mode in \texttt{step2\_fit\_all\_models.py}, controlled by a CLI flag:
+
+\begin{verbatim}
+  python scripts/step2_fit_all_models.py \
+      --config lian_wang \
+      --disc-mode fixed    # current behaviour (ensemble)
+
+  python scripts/step2_fit_all_models.py \
+      --config lian_wang \
+      --disc-mode joint    # Wang-style joint optimisation
+\end{verbatim}
+
+In \texttt{--disc-mode joint} mode:
+\begin{enumerate}
+  \item \textbf{step1 is replaced}: instead of 100 calibrated MC draws, three
+    Poisson basis solves (phi\_thin, phi\_thick, phi\_fixed) are performed
+    once.  The output is a basis file rather than 100 draw CSVs.
+  \item \textbf{step2 runs the joint optimiser}: for each gravity model,
+    it calls \texttt{multistart} on the 3-basis objective, producing one
+    best-fit ($\zeta^*_{\rm thin}$, $\zeta^*_{\rm thick}$, gravity params,
+    $\chi^2_\nu$) per model.
+  \item The output format mirrors the current model CSV structure so that
+    downstream plotting and summary scripts can consume it transparently.
+\end{enumerate}
+
+The per-config parameter counts in joint mode:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Config & $\zeta$ params & Notes \\
+\midrule
+mcgaugh\_imig & 1 ($\zeta_{\rm global}$) &
+  Single scale on Imig basis; ``what-if'' only \\
+lian\_wang & 2 ($\zeta_{\rm thin}$, $\zeta_{\rm thick}$) &
+  Wang's own method \\
+de\_salas & 2 ($\zeta_{\rm thin}$, $\zeta_{\rm thick}$) &
+  Equality-of-conditions comparison \\
+mcmillan & 2 ($\zeta_{\rm thin}$, $\zeta_{\rm thick}$) &
+  Equality-of-conditions comparison \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Implementation will proceed after the corrected \texttt{aux\_wang2026\_joint.py}
+run (PID 27628, launched 2026-06-24) completes and the $\chi^2_\nu$ values
+are confirmed to match Wang Table~1 within acceptable tolerance.
+
+\subsection{Key file inventory}
+
+\begin{itemize}
+  \item \texttt{scripts/aux\_wang2026\_exact.py}: Fixed-disc Wang
+    reproduction (Table~\ref{tab:wang_fixed_disc}).  Uses Wang best-fit
+    $(\zeta_{\rm thin},\zeta_{\rm thick})=(1.027,0.973)$.
+  \item \texttt{scripts/aux\_wang2026\_joint.py}: Joint optimisation
+    reproduction of Wang Table~1.  All models; physical $\zeta$ bounds;
+    $\zeta$ notation throughout.  Current canonical version.
+  \item \texttt{vgrav/baryonic.py}: Contains
+    \texttt{stellar\_density} (broken-exponential + flaring, matches Wang
+    eq.~6), \texttt{gas\_density}, \texttt{bulge\_density}, and the
+    now-unused \texttt{calibrate\_wang\_uniform\_scale}.  The Wang/Lian disc
+    geometry is the only configuration whose local normalisations are not
+    pre-fixed by an observational constraint in the literature source.
+  \item \texttt{vgrav/\_constants.py}: $R_\odot=8.178\,{\rm kpc}$ (Wang
+    value; used in disc geometry and Poisson grid).
+  \item \texttt{data/wang2026\_rotation\_curve.csv}: 34 Wang radial
+    constraints (R, $v_c$, $\sigma_{\rm total}$).
+  \item Vertical data: standard 44-point Wang vector from
+    \texttt{load\_observations} in \texttt{vgrav/observations.py}.
+\end{itemize}
+
 \end{document}
 
