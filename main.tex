@@ -228,29 +228,52 @@ common-baryon refit of $\alpha$ with fixed $\mu$.
 \end{figure*}
 
 \begin{table}[ht!]
-\caption{Reduced chi-squares for HMG and CDM-Einasto under Scenario~D
+\caption{\textcolor{red}{\sout{Reduced chi-squares for HMG and CDM-Einasto under Scenario~D
 ($z_t$ and $z_k$ both free) evaluated on the Wang 78-point dataset
 ($N=78$: 34 radial $+$ 44 vertical), median baryonic draw (b50).
-Boldface marks the lower $\chi^2_\nu$ per baryonic column.}
+Boldface marks the lower $\chi^2_\nu$ per baryonic column.}}\textcolor{blue}{Reduced $\chi^2_\nu$ for all gravity models under Scenario~D
+($z_t$ and $z_k$ both free, McMillan disc fractions) on the Wang 78-point dataset
+($N=78$: 34 radial $+$ 44 vertical), median baryonic draw (b50).
+Boldface marks the minimum $\chi^2_\nu$ per baryonic column.}}
 \label{tab:wang78scenD}
 \centering
-\setlength{\tabcolsep}{8pt}
+\setlength{\tabcolsep}{6pt}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{llcccc}
 \hline\hline
 & & \multicolumn{4}{c}{$\chi^2_\nu$ (baryonic reconstruction)} \\
-\textbf{Model} & $\boldsymbol{n}$ & \textbf{MI} & \textbf{LW} & \textbf{B2} & \textbf{MM} \\
+\textbf{Model} & $\boldsymbol{n_{\rm D}}$ & \textbf{MI} & \textbf{LW} & \textbf{B2} & \textbf{MM} \\
 \hline
-HMG (This Work) & 3 & 1.263 & \textbf{1.373} & \textbf{1.995} & 1.110 \\
-CDM-Einasto     & 5 & \textbf{1.193} & 1.441 & 2.265 & \textbf{1.082} \\
+\textcolor{blue}{Baryonic Newtonian} & \textcolor{blue}{2} & \textcolor{blue}{4.967} & \textcolor{blue}{10.301} & \textcolor{blue}{11.421} & \textcolor{blue}{6.091} \\
+\hline
+\textcolor{blue}{QUMOND simple}    & \textcolor{blue}{2} & \textcolor{blue}{1.466} & \textcolor{blue}{3.532} & \textcolor{blue}{1.495} & \textcolor{blue}{2.034} \\
+\textcolor{blue}{QUMOND standard}  & \textcolor{blue}{2} & \textcolor{blue}{1.573} & \textcolor{blue}{4.048} & \textcolor{blue}{2.577} & \textcolor{blue}{2.186} \\
+\textcolor{blue}{QUMOND (RAR)}     & \textcolor{blue}{2} & \textcolor{blue}{1.315} & \textcolor{blue}{3.475} & \textcolor{blue}{1.493} & \textcolor{blue}{1.897} \\
+\hline
+\textcolor{blue}{VEG (fixed)}      & \textcolor{blue}{2} & \textcolor{blue}{5.732} & \textcolor{blue}{6.376} & \textcolor{blue}{1.286} & \textcolor{blue}{6.065} \\
+\textcolor{blue}{VEG (free)}       & \textcolor{blue}{3} & \textcolor{blue}{1.551} & \textcolor{blue}{3.899} & \textcolor{blue}{1.294} & \textcolor{blue}{2.157} \\
+\textcolor{blue}{$f(R)$ screened}  & \textcolor{blue}{4} & \textcolor{blue}{1.019} & \textcolor{blue}{2.779} & \textcolor{blue}{0.836} & \textcolor{blue}{1.544} \\
+\textcolor{blue}{Refracted gravity} & \textcolor{blue}{4} & \textcolor{blue}{\textbf{1.010}} & \textcolor{blue}{2.815} & \textcolor{blue}{\textbf{0.829}} & \textcolor{blue}{1.534} \\
+\hline
+\textcolor{blue}{CDM-NFW}          & \textcolor{blue}{4} & \textcolor{blue}{1.363} & \textcolor{blue}{1.593} & \textcolor{blue}{2.723} & \textcolor{blue}{1.233} \\
+CDM-Einasto     & 5 & 1.193 & 1.441 & 2.265 & \textbf{1.082} \\
+\hline
+HMG (This Work) & 3 & 1.263 & \textbf{1.373} & 1.995 & 1.110 \\
+\textcolor{blue}{STVG}             & \textcolor{blue}{--} & \textcolor{blue}{--} & \textcolor{blue}{--} & \textcolor{blue}{--} & \textcolor{blue}{--} \\
 \hline
 \end{tabular}
-\tablefoot{$n$ counts all free parameters: HMG has $s$, $z_t$, $z_k$
+\tablefoot{\textcolor{red}{\sout{$n$ counts all free parameters: HMG has $s$, $z_t$, $z_k$
 ($n{=}3$); CDM-Einasto has $^{\log}\rho_{\rm local}$, $^{\log} r_s$, $\alpha$,
 $z_t$, $z_k$ ($n{=}5$). Disc-scaling bounds $z_t,z_k\in[0.70,1.30]$,
 using McMillan surface-density fractions as proxy for the thin/thick disc split.
 Baryonic reconstructions: MI = McGaugh--Imig, LW = Wang--Lian,
-B2 = de\,Salas, MM = McMillan (same as Table~\ref{tab:catalogue}).}
+B2 = de\,Salas, MM = McMillan (same as Table~\ref{tab:catalogue}).}}
+\textcolor{blue}{$n_{\rm D}$ = total free parameters including disc-scale factors: $z_t$ and $z_k$
+contribute 2 to every model. Gravity-only parameter counts match Table~\ref{tab:extendedmodels}:
+0 for Baryonic/QUMOND/VEG\,(fixed); 1 for VEG\,(free) and HMG; 2 for $f(R)$, Refracted gravity,
+and CDM-NFW; 3 for CDM-Einasto. STVG omitted: requires the 3-D baryonic component grid (not
+available for single-family Scenario~D fits). Baryonic reconstructions: MI = McGaugh--Imig,
+LW = Wang--Lian, B2 = de\,Salas, MM = McMillan (same as Table~\ref{tab:catalogue}).}}
 \end{table}
 
 %p{5.4cm}
