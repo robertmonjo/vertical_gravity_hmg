@@ -172,9 +172,9 @@ measurement.
 \subsection{Baryonic-model dependence}
 \label{sec:baryonicmodel}
 
-\textcolor{red}{\sout{Common-baryon constructions were used for a fair radial--vertical comparison using up to four baryonic mass models (see Table~\ref{tab:catalogue} for details, and Appendix~\ref{sec:baryonicsystematics} for discussion). A reconstruction was admitted only when its physical content is explicit}}\textcolor{blue}{All gravity models share a common baryonic field constructed from up to four author families (Table~\ref{tab:catalogue}; Appendix~\ref{sec:baryonicsystematics}). A family was admitted only if its physical content is explicit}: a Newtonian baryonic radial contribution, a coherent three-dimensional baryonic density, or a quoted baryonic mass normalization.
+Common-baryon constructions were used for a fair radial--vertical comparison using up to four baryonic mass models (see Table~\ref{tab:catalogue} for details, and Appendix~\ref{sec:baryonicsystematics} for discussion). A reconstruction was admitted only when its physical content is explicit: a Newtonian baryonic radial contribution, a coherent three-dimensional baryonic density, or a quoted baryonic mass normalization.
 
-Baryonic uncertainties were propagated through four configurations of 100 Monte Carlo realizations (MC100) each, \textcolor{red}{\sout{built from up to  the four baryonic reconstructions. Multi-source configurations use a locally likelihood-weighted average of the baryonic models (Weyant et al.\ 2011). In particular, the ensembles were built from:}}\textcolor{blue}{built progressively from one to four families; multi-family configurations combine them via a locally likelihood-weighted average \citep{Weyant_2011}. The four nested configurations are:} McGaugh--Imig baryonic curve (1-bar); McGaugh--Imig and Wang--Lian (2-bar); McGaugh--Imig, Wang--Lian and de~Salas (3-bar); and McGaugh--Imig, Wang--Lian, de~Salas and McMillan (4-bar). The stochastic ensemble members were correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
+Baryonic uncertainties were propagated through four configurations of 100 Monte Carlo realizations (MC100) each, built from up to  the four baryonic reconstructions. Multi-source configurations use a locally likelihood-weighted average of the baryonic models (Weyant et al.\ 2011). In particular, the ensembles were built from: McGaugh--Imig baryonic curve (1-bar); McGaugh--Imig and Wang--Lian (2-bar); McGaugh--Imig, Wang--Lian and de~Salas (3-bar); and McGaugh--Imig, Wang--Lian, de~Salas and McMillan (4-bar). The stochastic ensemble members were correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
 
 \textcolor{blue}{The axisymmetric baryonic template (Fig.~\ref{fig:baryonicdata}) follows the \citet{Wang2026VerticalGravity} density prescription with spiral-arm geometry from \citet{Reid2019ParallaxesMW}.} For every realization, all gravity models use the same radial Newtonian speed $v_N(R)$, and the vertical predictions use the corresponding three-dimensional potential $\Phi_N(R,z)$.\textcolor{red}{\sout{ The axisymmetric baryonic template (Fig.~\ref{fig:baryonicdata}) was constructed following the Wang et al.\ (2026) density prescription with spiral-arm geometry from Reid et al.\ (2019).}}
 
@@ -194,7 +194,7 @@ Because the \citet{Wang2026VerticalGravity} measurements carry both a potential 
 \label{eq:sigeff}
 \end{equation}
 
-For each baryonic realization and gravity model, we \textcolor{red}{\sout{minimize the reduced chi-square, $\chi_\nu^2=\chi^2/(N-n)$, with $N=196$ and $n$ fitted gravity parameters}}\textcolor{blue}{minimize $\chi^2$ and report $\chi_\nu^2 \equiv \chi^2/(N-n)$, with $N=196$ primary constraints and $n$ gravity-model parameters}, where
+For each baryonic realization and gravity model, we minimize $\chi^2$ and report $\chi_\nu^2 \equiv \chi^2/(N-n)$, with $N=196$ primary constraints and $n$ gravity-model parameters, where
 \begin{equation}
  \chi^2 = \sum_{i=1}^{N_{\rm rot}}\left[\frac{v_{c,{\rm mod}}(R_i)-v_{c,i}}{\sigma_{v,i}}\right]^2
         + \sum_{j=1}^{N_{\rm vert}}\left[\frac{\Phi_{z,{\rm mod}}(R_j,z_j)-\Phi_{z,j}}{\sigma_{{\rm eff},j}}\right]^2,
@@ -219,22 +219,10 @@ STVG gives $8.3^{+6.4}_{-3.9}$ after a
 common-baryon refit of $\alpha$ with fixed $\mu$.
 %% The Verlinde fixed-$a_{\rm EG}$ result ($n=0$, $\chi_\nu^2=26.4$).
 
-\begin{figure*}[ht!]
- \centering
- \includegraphics[width=\textwidth]{figures/fig2_reproduced_4fam.png}
- \caption{Common-baryon radial--vertical comparison for the four-source likelihood-weighted configuration (4-bar) based on the mass-constrained stochastic MC100 ensemble. The upper panel shows the 152 model-independent radial constraints; the pale-blue band is the $p_{16}$--$p_{84}$ interval of the 100 stochastic baryonic realizations; dotted curves show the four individual author baryonic reconstructions (McGaugh--Imig, Wang--Lian, McMillan, de\,Salas) that define the likelihood-weighted band \citep{Weyant_2011}. The dashed green curve labeled ``HMG+Imig (This Work)'' shows the HMG prediction for the McGaugh-Imig configuration (1-bar), where HMG leads CDM-Einasto in \textcolor{red}{\sout{83}}\textcolor{blue}{80}/100 realizations.
- The lower panels show the 44 Wang et al. vertical-potential measurements, with the $p_{16}$--$p_{84}$ baryonic band propagated through all displayed models. Legend values are the median $\chi^2_\nu$ over the 100 baryonic realizations, evaluated on the $N=196$ radial--vertical vector.}
- \label{fig:summary}
-\end{figure*}
 
-\begin{table}[ht!]
-\caption{\textcolor{red}{\sout{Reduced chi-squares for HMG and CDM-Einasto under Scenario~D
-($z_t$ and $z_k$ both free) evaluated on the Wang 78-point dataset
-($N=78$: 34 radial $+$ 44 vertical), median baryonic draw (b50).
-Boldface marks the lower $\chi^2_\nu$ per baryonic column.}}\textcolor{blue}{Reduced $\chi^2_\nu$ for all gravity models under Scenario~D
-($z_t$ and $z_k$ both free, McMillan disc fractions) on the Wang 78-point dataset
-($N=78$: 34 radial $+$ 44 vertical), median baryonic draw (b50).
-Boldface marks the minimum $\chi^2_\nu$ per baryonic column.}}
+\begin{table}[h]
+\caption{Model performance using the \citet{Wang2026VerticalGravity} dataset ($N=78$, consisting of 34 radial and 44 vertical) with free 2 disk parameters.}
+%\caption{\textcolor{red}{\sout{Reduced chi-squares for HMG and CDM-Einasto under Scenario~D ($z_t$ and $z_k$ both free) evaluated on the Wang 78-point dataset($N=78$: 34 radial $+$ 44 vertical), median baryonic draw (b50). Boldface marks the lower $\chi^2_\nu$ per baryonic column.}}\textcolor{blue}{Reduced $\chi^2_\nu$ for all gravity models under Scenario~D ($z_t$ and $z_k$ both free, McMillan disc fractions) on the Wang 78-point dataset ($N=78$: 34 radial $+$ 44 vertical), median baryonic draw (b50). Boldface marks the minimum $\chi^2_\nu$ per baryonic column.}}
 \label{tab:wang78scenD}
 \centering
 \setlength{\tabcolsep}{6pt}
@@ -242,39 +230,34 @@ Boldface marks the minimum $\chi^2_\nu$ per baryonic column.}}
 \begin{tabular}{llcccc}
 \hline\hline
 & & \multicolumn{4}{c}{$\chi^2_\nu$ (baryonic reconstruction)} \\
-\textbf{Model} & $\boldsymbol{n_{\rm D}}$ & \textbf{MI} & \textbf{LW} & \textbf{B2} & \textbf{MM} \\
+\textbf{Model} & $\boldsymbol{n}$ & \textbf{MI} & \textbf{LW} & \textbf{B2} & \textbf{MM} \\
 \hline
 \textcolor{blue}{Baryonic Newtonian} & \textcolor{blue}{2} & \textcolor{blue}{4.967} & \textcolor{blue}{10.301} & \textcolor{blue}{11.421} & \textcolor{blue}{6.091} \\
-\hline
 \textcolor{blue}{QUMOND simple}    & \textcolor{blue}{2} & \textcolor{blue}{1.466} & \textcolor{blue}{3.532} & \textcolor{blue}{1.495} & \textcolor{blue}{2.034} \\
 \textcolor{blue}{QUMOND standard}  & \textcolor{blue}{2} & \textcolor{blue}{1.573} & \textcolor{blue}{4.048} & \textcolor{blue}{2.577} & \textcolor{blue}{2.186} \\
 \textcolor{blue}{QUMOND (RAR)}     & \textcolor{blue}{2} & \textcolor{blue}{1.315} & \textcolor{blue}{3.475} & \textcolor{blue}{1.493} & \textcolor{blue}{1.897} \\
-\hline
 \textcolor{blue}{VEG (fixed)}      & \textcolor{blue}{2} & \textcolor{blue}{5.732} & \textcolor{blue}{6.376} & \textcolor{blue}{1.286} & \textcolor{blue}{6.065} \\
 \textcolor{blue}{VEG (free)}       & \textcolor{blue}{3} & \textcolor{blue}{1.551} & \textcolor{blue}{3.899} & \textcolor{blue}{1.294} & \textcolor{blue}{2.157} \\
-\textcolor{blue}{$f(R)$ screened}  & \textcolor{blue}{4} & \textcolor{blue}{1.019} & \textcolor{blue}{2.779} & \textcolor{blue}{0.836} & \textcolor{blue}{1.544} \\
+\textcolor{blue}{$f(R)$ screened}  & \textcolor{blue}{4} & \textcolor{blue}{\textbf{1.019}} & \textcolor{blue}{2.779} & \textcolor{blue}{\textbf{0.836}} & \textcolor{blue}{1.544} \\
 \textcolor{blue}{Refracted gravity} & \textcolor{blue}{4} & \textcolor{blue}{\textbf{1.010}} & \textcolor{blue}{2.815} & \textcolor{blue}{\textbf{0.829}} & \textcolor{blue}{1.534} \\
-\hline
 \textcolor{blue}{CDM-NFW}          & \textcolor{blue}{4} & \textcolor{blue}{1.363} & \textcolor{blue}{1.593} & \textcolor{blue}{2.723} & \textcolor{blue}{1.233} \\
-CDM-Einasto     & 5 & 1.193 & 1.441 & 2.265 & \textbf{1.082} \\
-\hline
-HMG (This Work) & 3 & 1.263 & \textbf{1.373} & 1.995 & 1.110 \\
+CDM-Einasto     & 5 & 1.193 & \textbf{1.441} & 2.265 & \textbf{1.082} \\
+HMG (This Work) & 3 & 1.263 & \textbf{1.373} & 1.995 & \textbf{1.110} \\
 \textcolor{blue}{STVG}             & \textcolor{blue}{--} & \textcolor{blue}{--} & \textcolor{blue}{--} & \textcolor{blue}{--} & \textcolor{blue}{--} \\
 \hline
 \end{tabular}
-\tablefoot{\textcolor{red}{\sout{$n$ counts all free parameters: HMG has $s$, $z_t$, $z_k$
-($n{=}3$); CDM-Einasto has $^{\log}\rho_{\rm local}$, $^{\log} r_s$, $\alpha$,
-$z_t$, $z_k$ ($n{=}5$). Disc-scaling bounds $z_t,z_k\in[0.70,1.30]$,
-using McMillan surface-density fractions as proxy for the thin/thick disc split.
-Baryonic reconstructions: MI = McGaugh--Imig, LW = Wang--Lian,
-B2 = de\,Salas, MM = McMillan (same as Table~\ref{tab:catalogue}).}}
-\textcolor{blue}{$n_{\rm D}$ = total free parameters including disc-scale factors: $z_t$ and $z_k$
-contribute 2 to every model. Gravity-only parameter counts match Table~\ref{tab:extendedmodels}:
-0 for Baryonic/QUMOND/VEG\,(fixed); 1 for VEG\,(free) and HMG; 2 for $f(R)$, Refracted gravity,
-and CDM-NFW; 3 for CDM-Einasto. STVG omitted: requires the 3-D baryonic component grid (not
-available for single-family Scenario~D fits). Baryonic reconstructions: MI = McGaugh--Imig,
-LW = Wang--Lian, B2 = de\,Salas, MM = McMillan (same as Table~\ref{tab:catalogue}).}}
+\tablefoot{$n$ counts all free parameters, including both the two disk parameters and the gravity models. Disk parameters ($\rho_{\text{thin},R_\odot}$ and $\rho_{\text{thick},R_\odot}$) are modulled by $\zeta_\text{thin} = \zeta_\text{thick}=1$, as $\rho_{\text{thin},R_\odot} = \zeta_\text{thin} \cdot 0.045 M_\odot/pc^3$ and $\rho_{\text{thick},R_\odot} = \zeta_\text{thick} \cdot 0.00525  M_\odot/pc^3$. Baryonic reconstructions: MI = McGaugh--Imig,
+LW = Wang--Lian, B2 = de\,Salas, MM = McMillan defined in Table~\ref{tab:catalogue}.}
 \end{table}
+
+
+\begin{figure*}[ht!]
+ \centering
+ \includegraphics[width=\textwidth]{figures/fig2_reproduced_4fam.png}
+ \caption{Common-baryon radial--vertical comparison for the four-source likelihood-weighted configuration (4-bar) based on the mass-constrained stochastic MC100 ensemble. The upper panel shows the 152 model-independent radial constraints; the pale-blue band is the $p_{16}$--$p_{84}$ interval of the 100 stochastic baryonic realizations; dotted curves show the four individual author baryonic reconstructions (McGaugh--Imig, Wang--Lian, McMillan, de\,Salas) that define the likelihood-weighted band \citep{Weyant_2011}. The dashed green curve labeled ``HMG+Imig (This Work)'' shows the HMG prediction for the McGaugh-Imig configuration (1-bar), where HMG leads CDM-Einasto in \textcolor{red}{\sout{83}}\textcolor{blue}{80}/100 realizations.
+ The lower panels show the 44 Wang et al. vertical-potential measurements, with the $p_{16}$--$p_{84}$ baryonic band propagated through all displayed models. Legend values are the median $\chi^2_\nu$ over the 100 baryonic realizations, evaluated on the $N=196$ radial--vertical vector.}
+ \label{fig:summary}
+\end{figure*}
 
 %p{5.4cm}
 
@@ -299,10 +282,10 @@ VEG original       & 0 & fixed $a_{\rm EG}=cH_0/6$                           & $
 VEG free $a_{\rm EG}$ & 1 & $a_{\rm EG}=1821^{+1522}_{-601}\,{\rm km^2\,s^{-2}\,kpc^{-1}}$ & $7.43^{+0.55}_{-0.60}$ &  - & $7.3^{+2.5}_{-1.5}$ & $7.3^{+2.1}_{-1.1}$ & $6.8^{+1.6}_{-0.7}$\\
 $f(\mathcal{R})$ screened & 2 & $\delta_{\rm sc}=1.8^{+0.4}_{-0.3}$; $x_c=1.35^{+0.13}_{-0.08}\,a_0$ & $8.51^{+0.38}_{-0.37}$ &  - &  $8.3^{+1.2}_{-1.1}$ & $7.2^{+1.5}_{-1.2}$ & $7.6^{+1.5}_{-1.2}$\\
 ReG                & 2 & $\varepsilon_\infty=0.39^{+0.05}_{-0.05}$; $x_c=1.78^{+0.29}_{-0.14}\,a_0$ & $9.02^{+0.67}_{-0.61}$&  - &  $9.4^{+2.2}_{-2.4}$ & $8.1^{+2.3}_{-2.3}$ & $8.6^{+2.2}_{-2.0}$\\
-STVG               & 2 & $\alpha=5.6^{+1.2}_{-1.1}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $-^{\ddagger}$ &  - &  $8.3^{+6.4}_{-3.9}\ (2)$ & $-^{\ddagger}$ & 	$7.0^{+19}_{-4.1}\ (12)$\\
+STVG               & 2 & $\alpha=5.6^{+1.2}_{-1.1}$; $\mu=0.0678\,{\rm kpc}^{-1}$ fixed & $10.1^{+0.27}_{-0.32}$ &  - &  $8.3^{+6.4}_{-3.9}\ (2)$ & $7.99^{+0.63}_{-0.54}$ & 	$7.0^{+19}_{-4.1}\ (12)$\\
 CDM-NFW            & 2 & ${}^{\log} \rho=-0.46^{+0.04}_{-0.04}$; ${}^{\log} r_s=1.24^{+0.23}_{-0.14}$ & $3.02^{+0.11}_{-0.11}\ (10)$ &  - &  $3.54^{+0.44}_{-0.55}\ (3)$ & $3.50^{+0.90}_{-0.49}\ (1)$ & $3.22^{+0.75}_{-0.40}\ (1)$\\
-CDM-Einasto & \textbf{3} & $^{\log}\rho=-0.41^{+0.04}_{-0.05}$; $^{\log} r_s=0.99^{+0.09}_{-0.08}$; $\alpha=0.66^{+0.31}_{-0.28}$ & $3.03^{+0.12}_{-0.10}\ (7)$ &  - &  $\mathbf{3.39^{+0.49}_{-0.42}\ (49)}$ & $\mathbf{3.16^{+0.58}_{-0.40}\ (71)}$ & $\mathbf{2.89^{+0.51}_{-0.32}\ (82)}$\\
-HMG (This Work) & \textbf{1} & $s=2.15^{+0.30}_{-0.21}$               &  $\mathbf{2.63^{+0.50}_{-0.26}\ (80)}$   &  - & $3.55^{+2.42}_{-0.87}\ (48)$ & $3.76^{+1.74}_{-0.97}\ (28)$ & $3.91^{+2.04}_{-1.14}\ (17)$\\
+CDM-Einasto & \textbf{3} & $^{\log}\rho=-0.41^{+0.04}_{-0.05}$; $^{\log} r_s=0.99^{+0.09}_{-0.08}$; $\alpha=0.66^{+0.31}_{-0.28}$ & $3.03^{+0.12}_{-0.10}\ (7)$ &  - &  $3.39^{+0.49}_{-0.42}\ (44)$ & $\mathbf{3.16^{+0.58}_{-0.40}\ (71)}$ & $\mathbf{2.89^{+0.51}_{-0.32}\ (69)}$\\
+HMG (This Work) & \textbf{1} & $s=2.15^{+0.30}_{-0.21}$               &  $\mathbf{2.63^{+0.50}_{-0.26}\ (83)}$   &  - & $\mathbf{3.55^{+2.42}_{-0.87}\ (51)}$ & $3.76^{+1.74}_{-0.97}\ (28)$ & $3.91^{+2.04}_{-1.14}\ (18)$\\
 \hline
 \end{tabular}
 }
@@ -310,8 +293,7 @@ HMG (This Work) & \textbf{1} & $s=2.15^{+0.30}_{-0.21}$               &  $\mathb
 All models share the same $N=196$ radial--vertical vector and stochastic 
 MC100 baryonic ensemble; $n$ counts free gravity parameters per baryonic 
 realization; \textit{leads} counts number of model realizations that achieve the minimum $\chi^2_\nu$ among all tested models (this number is shown in parenthesis together $\chi^2_\nu$); values of parameters and $\chi^2$ are $p_{50}$ with 
-$p_{16}$--$p_{84}$ error intervals over an specific MC100 baryonic ensemble. The maximum-liklihood ensemble is marked by [\textbf{*}], according to the minimum $\chi^2_\nu$ among the diferent baryonic constructions. Disk parameters () are fixed here by $\zeta_\text{thin} = \zeta_\text{thick}=1$, as $\rho_{\text{thin},R_\odot} = \zeta_\text{thin} \cdot 0.045 M_\odot/pc^3$ and $\rho_{\text{thick},R_\odot} = \zeta_\text{thick} \cdot 0.00525  M_\odot/pc^3$. Halo parameters are 
-${}^{\log} \rho \equiv \log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and 
+$p_{16}$--$p_{84}$ error intervals over an specific MC100 baryonic ensemble. The maximum-liklihood ensemble is marked by [\textbf{*}], according to the minimum $\chi^2_\nu$ among the diferent baryonic constructions. Disk parameters ($\rho_{\text{thin},R_\odot}$ and $\rho_{\text{thick},R_\odot}$) are fixed here by $\zeta_\text{thin} = \zeta_\text{thick}=1$, as $\rho_{\text{thin},R_\odot} = \zeta_\text{thin} \cdot 0.045 M_\odot/pc^3$ and $\rho_{\text{thick},R_\odot} = \zeta_\text{thick} \cdot 0.00525  M_\odot/pc^3$. Halo parameters are ${}^{\log} \rho \equiv \log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and 
 ${}^{\log} r_s \equiv \log_{10}(r_s/{\rm kpc})$.}
 \end{table*}
 
