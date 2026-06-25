@@ -371,19 +371,7 @@ This research made use of the Gaia DR3 data products.
 
 The full reproducibility package is archived at {\color{blue}(permanent DOI to be inserted before submission)} and mirrored at \url{https://github.com/robertmonjo/vertical\_gravity}.
 The observational source catalogue is stored in
-\texttt{data/fig2\_observational\_catalog.csv}. The package contains three pipeline directories:
-\texttt{release\_1fam\_imig/} (single McGaugh--Imig\,2025 family, self-consistent),
-\texttt{release\_2fam\_mw\_kernel/} (two-barily kernel), and
-\texttt{release\_4fam\_kernel/} (four-barily kernel, publication default).
-The publication-default entry point is
-\texttt{release\_4fam\_kernel/scripts/run\_publication\_from\_zero.py}, which
-rebuilds the baryonic source curves, the kernel-weighted MC100 ensemble, the
-three-dimensional baryonic potentials, all model fits, and the machine-readable
-table products without using pre-computed predictions.
-Model statistics are exported to
-\texttt{release\_4fam\_kernel/outputs/mc100\_chi2\_all\_models.csv}.
-Figure~\ref{fig:summary} is saved as
-\texttt{release\_4fam\_kernel/figs/fig2\_reproduced.png}. The baryonic-density figure
+\texttt{data/fig2\_observational\_catalog.csv}. The baryonic-density figure
 (Fig.~\ref{fig:baryonicdata}) is reproduced separately by
 \texttt{scripts/step0\_reproduce\_fig1.py}.
 Public McGaugh model files are available at
