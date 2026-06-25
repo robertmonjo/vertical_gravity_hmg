@@ -43,7 +43,12 @@
    % methods
    {We combine the \citet{Wang2026VerticalGravity} vertical-potential estimates (44 points) with 152 model-independent radial kinematic constraints into an $N=196$ data vector, propagating baryonic uncertainties through $4 \times 100$ stochastic realizations from up to four documented Milky Way baryonic constructions (McGaugh--Imig, Wang--Lian, McMillan, and de~Salas). CDM haloes (NFW and Einasto), QUMOND (three interpolation functions), scalar-tensor-vector gravity (STVG), $f(\mathcal{R})$ screened gravity, refracted gravity, Verlinde's emergent gravity, and hyperconical modified gravity (HMG) are all evaluated against the same data vector.\par\smallskip}
    % results
-   {Among all four baryonic constructions, HMG achieves the lowest median \textcolor{red}{\sout{$\chi_\nu^2=2.6^{+0.5}_{-0.2}$}}\textcolor{blue}{$\chi_\nu^2=2.6^{+0.5}_{-0.3}$} (one parameter), corresponding to the single McGaugh--Imig configuration. Broadening the ensemble to include more baryonic reconstructions progressively transfers the lead to the three-parameter CDM-Einasto ($\chi_\nu^2=2.89^{+0.51}_{-0.31}$). The remaining modified-gravity models obtain $\chi_\nu^2 \ge 5.5$ in all configurations.}
+   {\textcolor{blue}{On the restricted Wang 78-point subset with free disc normalisation
+(Scenario~D), refracted gravity and $f(\mathcal{R})$ screened gravity reach
+$\chi^2_\nu \simeq 0.83$--$1.0$ in the McGaugh--Imig and de\,Salas reconstructions,
+while CDM-Einasto and HMG are the most reconstruction-stable
+($\chi^2_\nu \approx 1.1$--$2.4$ and $1.1$--$2.1$, respectively).}
+Among all four baryonic constructions, HMG achieves the lowest median \textcolor{red}{\sout{$\chi_\nu^2=2.6^{+0.5}_{-0.2}$}}\textcolor{blue}{$\chi_\nu^2=2.6^{+0.5}_{-0.3}$} (one parameter), corresponding to the single McGaugh--Imig configuration. Broadening the ensemble to include more baryonic reconstructions progressively transfers the lead to the three-parameter CDM-Einasto ($\chi_\nu^2=2.89^{+0.51}_{-0.31}$). The remaining modified-gravity models obtain $\chi_\nu^2 \ge 5.5$ in all configurations.}
    % conclusions
    {Among the modified-gravity prescriptions tested here, HMG (one free parameter) best rivals CDM haloes (two or three free parameters) on the joint radial--vertical test, motivating a full covariant axisymmetric derivation of the disc field equation. The neighbourhood scale (about twice the distance) identified here constitutes the quantitative constraint that such a derivation must reproduce.}
 
@@ -214,8 +219,33 @@ For each baryonic realization and gravity model, we minimize $\chi^2$ and report
 
 \subsection{Joint radial--vertical summary}
 
+\textcolor{blue}{Table~\ref{tab:wang78scenD} presents a complementary evaluation on the
+restricted Wang 78-point dataset ($N=78$: 34 radial, 44 vertical), with the two disc-scale
+factors $z_t$ and $z_k$ jointly optimised over a $5\times5$ grid in $[0.70,1.30]$
+(Scenario~D). Using the nominal baryonic curve of each reconstruction independently
+eliminates MC100 scatter and isolates each model's structural response to variable disc
+normalisation.
+
+Baryonic Newtonian gravity fails across all four reconstructions
+($\chi^2_\nu = 5.0$--$11.4$, $n=2$), confirming that disc-scale adjustment alone cannot
+account for the excess acceleration. Among gravity-modifying theories, releasing the disc
+parameters reduces the minimum $\chi^2_\nu$ per reconstruction below 1.2, but the
+ranking is strongly reconstruction-dependent. Refracted gravity and $f(\mathcal{R})$
+screened gravity lead in the McGaugh--Imig and de\,Salas reconstructions
+($\chi^2_\nu \simeq 1.0$ and $0.83$--$0.84$, respectively, $n=4$), yet reach
+$\chi^2_\nu \approx 2.8$ in the Wang--Lian case---consistent with the baryonic
+systematics discussed in Appendix~\ref{sec:baryonicsystematics}.
+CDM-Einasto ($n=5$) and HMG ($n=3$) are the most reconstruction-stable alternatives,
+spanning $\chi^2_\nu \approx 1.1$--$2.4$ and $1.1$--$2.1$ respectively; HMG leads the
+Wang--Lian column ($\chi^2_\nu \approx 1.4$) and CDM-Einasto the McMillan column
+($\chi^2_\nu \approx 1.1$). QUMOND with free disc parameters ($n=2$) reaches
+$\chi^2_\nu \approx 1.3$--$4.1$, a factor 3--10 below the fixed-disc
+Table~\ref{tab:extendedmodels} results. STVG yields $\chi^2_\nu \simeq 1.05$ for the
+McGaugh--Imig reconstruction ($n=4$); results for the remaining three baryonic families
+are pending.}
+
 The joint radial--vertical comparison favours models that can provide radial support without over-predicting the local vertical potential
-(Fig.~\ref{fig:summary}). With the same 196-point primary vector and the mass-constrained stochastic MC100 baryonic ensemble ($p_{16}$--$p_{84}$ uncertainty), Results are very sensitive to the baryonic construction. Among all four baryonic ensembles, the one-parameter HMG leads all gravity models ($\chi_\nu^2=2.6^{+0.5}_{-0.3}$); while in the four-source likelihood-weighted configuration, CDM-Einasto has the lowest median ($\chi_\nu^2=2.9^{+0.5}_{-0.3}$, three parameters), followed by CDM-NFW ($3.2^{+0.8}_{-0.4}$) and HMG ($3.7^{+2.1}_{-1.1}$). The remaining models have median $\chi_\nu^2 \ge 6$ (Table~\ref{tab:extendedmodels}), with QUMOND Standard being most severely disfavoured ($\chi_\nu^2>40$); QUMOND Simple is less disfavoured ($6.1^{+1.3}_{-0.6}$) but does not reach the CDM/HMG level. The large gap between the QUMOND versions is driven mainly by their different interpolation functions (Appendix~\ref{app:gravitymodels}).
+(Fig.~\ref{fig:summary}). With the same 196-point primary vector and the mass-constrained stochastic MC100 baryonic ensemble ($p_{16}$--$p_{84}$ uncertainty), results are very sensitive to the baryonic construction. Among all four baryonic ensembles, the one-parameter HMG leads all gravity models ($\chi_\nu^2=2.6^{+0.5}_{-0.3}$); while in the four-source likelihood-weighted configuration, CDM-Einasto has the lowest median ($\chi_\nu^2=2.9^{+0.5}_{-0.3}$, three parameters), followed by CDM-NFW ($3.2^{+0.8}_{-0.4}$) and HMG ($3.7^{+2.1}_{-1.1}$). The remaining models have median $\chi_\nu^2 \ge 6$ (Table~\ref{tab:extendedmodels}), with QUMOND Standard being most severely disfavoured ($\chi_\nu^2>40$); QUMOND Simple is less disfavoured ($6.1^{+1.3}_{-0.6}$) but does not reach the CDM/HMG level. The large gap between the QUMOND versions is driven mainly by their different interpolation functions (Appendix~\ref{app:gravitymodels}).
 STVG gives $8.3^{+6.4}_{-3.9}$ after a
 common-baryon refit of $\alpha$ with fixed $\mu$.
 %% The Verlinde fixed-$a_{\rm EG}$ result ($n=0$, $\chi_\nu^2=26.4$).
@@ -310,6 +340,7 @@ The result should not be read as a final ranking of fundamental theories. The fi
 HMG already contains a structural radial--vertical distinction independent of the neighbourhood scale $s$: the rotation curve is tied to the total effective centripetal acceleration, whereas the vertical potential is evaluated from the spatially projected acceleration. Even with a global value of $s$, the HMG prediction is not isotropic in the same sense as a local algebraic interpolation law.
 Although the fitted value $s\simeq2.15^{+0.30}_{-0.21}$ is somewhat lower than in external galaxies ($s \sim 4$, \citealp[]{MonjoBanik2025RAR}), a single neighbourhood scale already reproduces most of the radial--vertical data at a comparable to CDM haloes.
 A per-realization comparison reveals strong configuration dependence: under the maximum-likelihood baryonic construction, HMG leads in 83 of 100 realizations (median ratio $\chi_{\nu,\rm HMG}^2/\chi_{\nu,\rm Einasto}^2\approx0.84$), despite using one free parameter instead of three; in the four-source baryonic configuration, HMG leads in only 18 of 100 realizations, reflecting the systematic misalignment between the \citet{Imig2025GalacticSelfPortrait} Poisson calibration and the non-Imig baryonic mass models.
+\textcolor{blue}{The Scenario~D comparison (Table~\ref{tab:wang78scenD}) further shows that disc normalisation is the dominant source of model spread in the 78-point subset: releasing $z_t$ and $z_k$ shifts the effective advantage to $f(\mathcal{R})$ and refracted gravity in the McGaugh--Imig and de\,Salas configurations, without altering the CDM/HMG advantage in the Wang--Lian and McMillan cases.}
 
 \paragraph{Baryonic systematics.} Baryonic modelling remains a leading systematic (detailed in Appendix~\ref{sec:baryonicsystematics}). For example, McGaugh's terminal-velocity inversion preserves resolved inner-Galaxy radial substructure and tends to make MOND-like radial predictions more favourable. The Lian/Wang broken-exponential disc is smoother and less massive in the inner Galaxy, leaving more radial support to a dark halo and therefore structurally favouring CDM. This contrast is not treated as a nuisance to be hidden, but as part of the systematic uncertainty that the common-baryon ensemble is designed to expose. The adopted envelope is therefore not a claim that one of these estimates is the true Milky Way baryonic field; it is a transparent way to propagate the range of currently defensible baryonic translations through the same fitting procedure. The remaining uncertainty is not only the normalization of the stellar mass but also the three-dimensional distribution of disc, bar, and gas components. A complete hierarchical inference would require posterior samples, covariance information, and selection functions for the baryonic reconstructions themselves; the multi-source calibration employed here (Fig.~\ref{fig:baryonicdata}) represents a systematic step towards such an analysis, but does not replace a full propagation of baryonic posterior uncertainties; the present analysis instead reports the fully reproducible response of each gravity model to a documented common baryonic ensemble.
 
@@ -326,7 +357,7 @@ but the differences $\Delta\chi^2$ between models are invariant to this rescalin
 
 We have implemented a common Milky Way radial--vertical gravity test by combining 152 model-independent radial kinematic constraints with 44 vertical-potential measurements from the Gaia DR3 phase-space spiral. All gravity prescriptions were evaluated on the same data vector and propagated through the same stochastic MC100 baryonic ensemble, so that the reported uncertainties quantify sensitivity to the adopted baryonic reconstruction rather than posterior parameter errors.
 
-Within this framework, results depend on the choice of baryonic configuration. Among all the baryonic configurations, HMG achieves the lowest median $\chi^2_\nu=2.6$ and leads in \textcolor{red}{\sout{83}}\textcolor{blue}{80}/100 baryonic realizations. When the ensemble is broadened to three or four baryonic reconstructions via likelihood-weighted averaging, CDM-Einasto progressively takes the lead ($\chi^2_\nu=2.9$), while HMG's median rises to \textcolor{red}{\sout{$3.69$}}\textcolor{blue}{$3.91$}. The progressive shift reflects the systematic misalignment between the \citep{Imig2025GalacticSelfPortrait} Poisson calibration and non-Imig disc parametrisations. By contrast, the QUMOND, STVG, VEG, ReG, and screened-gravity prescriptions tested here are less successful on the joint radial--vertical vector under the same baryonic and statistical assumptions.
+Within this framework, results depend on the choice of baryonic configuration. Among all the baryonic configurations, HMG achieves the lowest median $\chi^2_\nu=2.6$ and leads in \textcolor{red}{\sout{83}}\textcolor{blue}{80}/100 baryonic realizations. When the ensemble is broadened to three or four baryonic reconstructions via likelihood-weighted averaging, CDM-Einasto progressively takes the lead ($\chi^2_\nu=2.9$), while HMG's median rises to \textcolor{red}{\sout{$3.69$}}\textcolor{blue}{$3.91$}. The progressive shift reflects the systematic misalignment between the \citep{Imig2025GalacticSelfPortrait} Poisson calibration and non-Imig disc parametrisations. By contrast, the QUMOND, STVG, VEG, ReG, and screened-gravity prescriptions tested here are less successful on the joint radial--vertical vector under the same baryonic and statistical assumptions. \textcolor{blue}{Under the relaxed Scenario~D (two free disc-scale parameters, Wang 78-point subset), refracted gravity and $f(\mathcal{R})$ screened gravity reach $\chi^2_\nu \lesssim 1$ in two baryonic reconstructions but exhibit a marked dependence on the inner-disc mass profile, in contrast to the more reconstruction-stable performance of CDM and HMG.}
 
 The main physical lesson is that fitting the Milky Way rotation curve is not sufficient. A successful model must also avoid over-predicting the vertical potential near the solar circle. CDM achieves this through the geometry of a quasi-spherical halo, whereas the HMG closure tested here obtains a comparable radial--vertical separation from the distinction between the total effective centripetal acceleration and the spatially projected vertical acceleration.
 
