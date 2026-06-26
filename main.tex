@@ -41,11 +41,16 @@
    % aims
    {We assess whether cold dark matter haloes and modified-gravity prescriptions can simultaneously satisfy radial and vertical Milky Way kinematic constraints. \par\smallskip}
    % methods
-   {We combine the \citet{Wang2026VerticalGravity} vertical-potential estimates (44 points) with 152 model-independent radial kinematic constraints into an $N=196$ data vector, propagating baryonic uncertainties through $4 \times 100$ stochastic realizations from up to four documented Milky Way baryonic constructions (McGaugh--Imig, Wang--Lian, McMillan, and de~Salas). CDM haloes (NFW and Einasto), QUMOND (three interpolation functions), scalar-tensor-vector gravity (STVG), $f(\mathcal{R})$ screened gravity, refracted gravity (ReG), Verlinde's emergent gravity, and hyperconical modified gravity (HMG) are all evaluated against the same data vector.\par\smallskip}
+   {We combine the \citet{Wang2026VerticalGravity} vertical-potential estimates (44 points) with 152 model-independent radial kinematic constraints into an $N=196$ data vector, propagating baryonic uncertainties through $4 \times 100$ stochastic realizations from up to four documented Milky Way baryonic constructions (McGaugh--Imig, Wang--Lian, McMillan, and de~Salas). CDM haloes (NFW and Einasto), QUMOND (three interpolation functions), scalar-tensor-vector gravity (STVG), $f(\mathcal{R})$ screened gravity, refracted gravity, Verlinde's emergent gravity, and hyperconical modified gravity (HMG) are all evaluated against the same data vector.\par\smallskip}
    % results
-   {On the restricted Wang 78-point subset with free disc normalisation, ReG and $f(\mathcal{R})$ reach the best results ($\chi^2_\nu \simeq 0.83$--$1.0$). However, among all four baryonic-construction ensembles, HMG achieves the lowest median $\chi_\nu^2=2.6^{+0.5}_{-0.3}$ (one parameter), corresponding to the single McGaugh--Imig configuration. Broadening the ensemble to include more baryonic reconstructions progressively transfers the lead to the three-parameter CDM-Einasto ($\chi_\nu^2=2.89^{+0.51}_{-0.31}$). The remaining modified-gravity models obtain $\chi_\nu^2 \ge 5.5$ in all configurations.\par\smallskip}
+   {\textcolor{blue}{On the restricted Wang 78-point subset with free disc normalisation
+(Scenario~D), refracted gravity and $f(\mathcal{R})$ screened gravity reach
+$\chi^2_\nu \simeq 0.83$--$1.0$ in the McGaugh--Imig and de\,Salas reconstructions,
+while CDM-Einasto and HMG are the most reconstruction-stable
+($\chi^2_\nu \approx 1.1$--$2.4$ and $1.1$--$2.1$, respectively).}
+Among all four baryonic constructions, HMG achieves the lowest median \textcolor{red}{\sout{$\chi_\nu^2=2.6^{+0.5}_{-0.2}$}}\textcolor{blue}{$\chi_\nu^2=2.6^{+0.5}_{-0.3}$} (one parameter), corresponding to the single McGaugh--Imig configuration. Broadening the ensemble to include more baryonic reconstructions progressively transfers the lead to the three-parameter CDM-Einasto ($\chi_\nu^2=2.89^{+0.51}_{-0.31}$). The remaining modified-gravity models obtain $\chi_\nu^2 \ge 5.5$ in all configurations.}
    % conclusions
-   {Among the modified-gravity prescriptions tested here, HMG (one free parameter) best rivals CDM haloes (two or three free parameters) on the joint radial--vertical test. The neighbourhood scale (about twice the distance) identified here constitutes the quantitative constraint that such a derivation must reproduce.}
+   {Among the modified-gravity prescriptions tested here, HMG (one free parameter) best rivals CDM haloes (two or three free parameters) on the joint radial--vertical test, motivating a full covariant axisymmetric derivation of the disc field equation. The neighbourhood scale (about twice the distance) identified here constitutes the quantitative constraint that such a derivation must reproduce.}
 
    \keywords{gravitation -- Galaxy: kinematics and dynamics -- Galaxy: disc
              -- dark matter -- methods: numerical}
@@ -205,7 +210,7 @@ For each baryonic realization and gravity model, we minimize $\chi^2$ and report
 
 %The reported uncertainties are the $p_{16}$, $p_{50}$, and $p_{84}$ percentiles over the MC100 baryonic realizations, quantifying sensitivity to baryonic systematics rather than posterior credible intervals for the gravity parameters.
 
-%Allowing the thin- and thick-disc scale factors $z_t$ and $z_k$ to vary jointly over a $5\times5$ grid in $[0.70,1.30]$, using the nominal baryonic curve of each reconstruction independently , compresses $\chi^2_\nu$ across all gravity-modifying theories to below 4 and reveals a strong dependence of the relative ranking on the assumed baryonic reconstruction.
+
 
 
 
@@ -214,13 +219,28 @@ For each baryonic realization and gravity model, we minimize $\chi^2$ and report
 
 \subsection{Joint radial--vertical summary}
 
-As expected, although disc-scale normalisation is the dominant source of mass-reconstruction spread in the Wang 78-point subset, this adjustment alone cannot account for the excess acceleration (Table~\ref{tab:wang78scenD}). Baryonic Newtonian gravity fails across all four reconstructions even in the best two-parameter calibration, with McGaugh--Imig yielding $\chi^2_\nu = 5.0$. 
+\textcolor{blue}{Disc-scale normalisation is the dominant source of model spread in the Wang
+78-point subset. Allowing the thin- and thick-disc scale factors $z_t$ and $z_k$ to vary
+jointly over a $5\times5$ grid in $[0.70,1.30]$, using the nominal baryonic curve of each
+reconstruction independently (Scenario~D; Table~\ref{tab:wang78scenD}), compresses
+$\chi^2_\nu$ across all gravity-modifying theories to below 4 and reveals a strong
+dependence of the relative ranking on the assumed baryonic reconstruction.
 
-Among gravity-modifying theories, releasing the disc parameters reduces the minimum $\chi^2_\nu$ below 1.2, but the ranking is strongly reconstruction-dependent. Refracted gravity and $f(\mathcal{R})$
+Baryonic Newtonian gravity fails across all four reconstructions
+($\chi^2_\nu = 5.0$--$11.4$, $n=2$), confirming that disc-scale adjustment alone cannot
+account for the excess acceleration. Among gravity-modifying theories, releasing the disc
+parameters reduces the minimum $\chi^2_\nu$ per reconstruction below 1.2, but the
+ranking is strongly reconstruction-dependent. Refracted gravity and $f(\mathcal{R})$
 screened gravity lead in the McGaugh--Imig and de\,Salas reconstructions
-($\chi^2_\nu \simeq 1.0$ and $0.8$, respectively, $n=4$), yet reach
-$\chi^2_\nu \approx 2.8$ in the Wang--Lian case. This disparity is consistent with the baryonic systematics discussed in Appendix~\ref{sec:baryonicsystematics}. CDM-Einasto ($n=5$) and HMG ($n=3$) are slightly most stable, spanning $\chi^2_\nu \approx 1.1$--$2.4$ and $1.1$--$2.1$ respectively; HMG leads the Wang--Lian column ($\chi^2_\nu \approx 1.4$) and CDM-Einasto the McMillan column ($\chi^2_\nu \approx 1.1$). QUMOND with free disc parameters ($n=2$) reaches $\chi^2_\nu \approx 1.3$--$4.1$, a factor 3--10 below the fixed-disc Table~\ref{tab:extendedmodels} results. STVG yields $\chi^2_\nu \simeq 1.05$ for the McGaugh--Imig reconstruction ($n=4$); results for the remaining three baryonic families
-are pending.
+($\chi^2_\nu \simeq 1.0$ and $0.83$--$0.84$, respectively, $n=4$), yet reach
+$\chi^2_\nu \approx 2.8$ in the Wang--Lian case---consistent with the baryonic
+systematics discussed in Appendix~\ref{sec:baryonicsystematics}.
+CDM-Einasto ($n=5$) and HMG ($n=3$) are the most reconstruction-stable alternatives,
+spanning $\chi^2_\nu \approx 1.1$--$2.4$ and $1.1$--$2.1$ respectively; HMG leads the
+Wang--Lian column ($\chi^2_\nu \approx 1.4$) and CDM-Einasto the McMillan column
+($\chi^2_\nu \approx 1.1$). QUMOND with free disc parameters ($n=2$) reaches
+$\chi^2_\nu \approx 1.3$--$4.1$, a factor 3--10 below the fixed-disc
+Table~\ref{tab:extendedmodels} results. \textcolor{red}{\sout{STVG yields $\chi^2_\nu \simeq 1.05$ for the McGaugh--Imig reconstruction ($n=4$); results for the remaining three baryonic families are pending.}}\textcolor{blue}{STVG yields $\chi^2_\nu = 1.05$, $2.64$, $1.00$, and $1.42$ for the MI, LW, B2, and MM reconstructions respectively ($n=4$).}}
 
 The joint radial--vertical comparison favours models that can provide radial support without over-predicting the local vertical potential
 (Fig.~\ref{fig:summary}). With the same 196-point primary vector and the mass-constrained stochastic MC100 baryonic ensemble ($p_{16}$--$p_{84}$ uncertainty), results are very sensitive to the baryonic construction. Among all four baryonic ensembles, the one-parameter HMG leads all gravity models ($\chi_\nu^2=2.6^{+0.5}_{-0.3}$); while in the four-source likelihood-weighted configuration, CDM-Einasto has the lowest median ($\chi_\nu^2=2.9^{+0.5}_{-0.3}$, three parameters), followed by CDM-NFW ($3.2^{+0.8}_{-0.4}$) and HMG ($3.7^{+2.1}_{-1.1}$). The remaining models have median $\chi_\nu^2 \ge 6$ (Table~\ref{tab:extendedmodels}), with QUMOND Standard being most severely disfavoured ($\chi_\nu^2>40$); QUMOND Simple is less disfavoured ($6.1^{+1.3}_{-0.6}$) but does not reach the CDM/HMG level. The large gap between the QUMOND versions is driven mainly by their different interpolation functions (Appendix~\ref{app:gravitymodels}).
@@ -241,19 +261,19 @@ common-baryon refit of $\alpha$ with fixed $\mu$.
 & & \multicolumn{4}{c}{\textbf{Baryonic+gravity model} $\boldsymbol{\chi^2_\nu}$ } \\
 \multirow{-2}{*}{\textbf{Model}} & \multirow{-2}{*}{$\boldsymbol{n}$} & \textbf{MI} & \textbf{LW} & \textbf{B2} & \textbf{MM} \\
 \hline
-Baryonic Newtonian & 2 & 4.97 [$\boldsymbol{*}$] & 10.30 & 11.42 & 6.09 \\
+Baryonic Newtonian & 2 & \textcolor{red}{\sout{4.97}}\textcolor{blue}{5.00} [$\boldsymbol{*}$] & \textcolor{red}{\sout{10.30}}\textcolor{blue}{10.25} & 11.42 & \textcolor{red}{\sout{6.09}}\textcolor{blue}{6.10} \\
 \hline
-QUMOND simple    & 2 & 1.47 & 3.53  & 1.50  & 2.03 \\
-QUMOND standard  & 2 & 1.57 & 4.05  & 2.58  & 2.19 \\
-QUMOND (RAR)     & 2 & 1.32 & 3.48  & 1.49  & 1.90 \\
-VEG (fixed)      & 2 & 5.73 & 6.38  & 1.29  & 6.07 \\
-VEG (free)       & 3 & 1.55 & 3.90  & 1.29  & 2.16 \\
-$f(R)$ screened  & 4 & \textbf{1.02} & 2.78  & \textbf{0.84}  & 1.54 \\
-Refracted gravity & 4 & \textbf{1.01} & 2.82 & \textbf{0.83} & 1.53 \\
-STVG             & 4 & 1.05  & --    & --    & -- \\
-CDM-NFW          & 4 & 1.36 & 1.59  & 2.72  & 1.23 \\
-CDM-Einasto      & 5 & 1.19 & \textbf{1.44}  & 2.27  & \textbf{1.08} \\
-HMG (This Work)  & 3 & 1.26 & \textbf{1.37} & 2.00 & \textbf{1.11} \\
+QUMOND simple    & 2 & \textcolor{red}{\sout{1.47}}\textcolor{blue}{1.82} & \textcolor{red}{\sout{3.53}}\textcolor{blue}{4.23}  & \textcolor{red}{\sout{1.50}}\textcolor{blue}{1.59}  & \textcolor{red}{\sout{2.03}}\textcolor{blue}{2.48} \\
+QUMOND standard  & 2 & \textcolor{red}{\sout{1.57}}\textcolor{blue}{1.68} & \textcolor{red}{\sout{4.05}}\textcolor{blue}{3.88}  & \textcolor{red}{\sout{2.58}}\textcolor{blue}{2.29}  & \textcolor{red}{\sout{2.19}}\textcolor{blue}{2.20} \\
+QUMOND (RAR)     & 2 & \textcolor{red}{\sout{1.32}}\textcolor{blue}{1.69} & \textcolor{red}{\sout{3.48}}\textcolor{blue}{4.12}  & \textcolor{red}{\sout{1.49}}\textcolor{blue}{1.53}  & \textcolor{red}{\sout{1.90}}\textcolor{blue}{2.37} \\
+VEG (fixed)      & 2 & \textcolor{red}{\sout{5.73}}\textcolor{blue}{5.72} & \textcolor{red}{\sout{6.38}}\textcolor{blue}{6.44}  & \textcolor{red}{\sout{1.29}}\textcolor{blue}{1.31}  & \textcolor{red}{\sout{6.07}}\textcolor{blue}{6.06} \\
+VEG (free)       & 3 & \textcolor{red}{\sout{1.55}}\textcolor{blue}{1.56} & \textcolor{red}{\sout{3.90}}\textcolor{blue}{3.92}  & \textcolor{red}{\sout{1.29}}\textcolor{blue}{1.32}  & \textcolor{red}{\sout{2.16}}\textcolor{blue}{2.15} \\
+$f(R)$ screened  & 4 & \textbf{\textcolor{red}{\sout{1.02}}\textcolor{blue}{1.00}} & \textcolor{red}{\sout{2.78}}\textcolor{blue}{2.76}  & \textbf{\textcolor{red}{\sout{0.84}}\textcolor{blue}{0.83}}  & \textcolor{red}{\sout{1.54}}\textcolor{blue}{1.51} \\
+Refracted gravity & 4 & \textbf{\textcolor{red}{\sout{1.01}}\textcolor{blue}{0.99}} & \textcolor{red}{\sout{2.82}}\textcolor{blue}{2.80} & \textbf{0.83} & \textcolor{red}{\sout{1.53}}\textcolor{blue}{1.50} \\
+STVG             & 4 & 1.05  & \textcolor{red}{\sout{--}}\textcolor{blue}{2.64}    & \textcolor{red}{\sout{--}}\textcolor{blue}{1.00}    & \textcolor{red}{\sout{--}}\textcolor{blue}{1.42} \\
+CDM-NFW          & 4 & \textcolor{red}{\sout{1.36}}\textcolor{blue}{1.44} & \textcolor{red}{\sout{1.59}}\textcolor{blue}{1.66}  & \textcolor{red}{\sout{2.72}}\textcolor{blue}{2.83}  & \textcolor{red}{\sout{1.23}}\textcolor{blue}{1.30} \\
+CDM-Einasto      & 5 & \textcolor{red}{\sout{1.19}}\textcolor{blue}{1.26} & \textbf{\textcolor{red}{\sout{1.44}}\textcolor{blue}{1.49}}  & \textcolor{red}{\sout{2.27}}\textcolor{blue}{2.36}  & \textbf{\textcolor{red}{\sout{1.08}}\textcolor{blue}{1.14}} \\
+HMG (This Work)  & 3 & \textcolor{red}{\sout{1.26}}\textcolor{blue}{1.30} & \textbf{\textcolor{red}{\sout{1.37}}\textcolor{blue}{1.41}} & \textcolor{red}{\sout{2.00}}\textcolor{blue}{2.08} & \textbf{\textcolor{red}{\sout{1.11}}\textcolor{blue}{1.16}} \\
 \hline
 \end{tabular}
 \tablefoot{$n$ counts all free parameters, including the two disc parameters ($\rho_{\text{thin},R_\odot}$ and $\rho_{\text{thick},R_\odot}$) and any fitted gravity-model parameters. Baryonic reconstructions: MI = McGaugh--Imig,
@@ -354,7 +374,19 @@ This research made use of the Gaia DR3 data products.
 
 The full reproducibility package is archived at {\color{blue}(permanent DOI to be inserted before submission)} and mirrored at \url{https://github.com/robertmonjo/vertical\_gravity}.
 The observational source catalogue is stored in
-\texttt{data/fig2\_observational\_catalog.csv}. The baryonic-density figure
+\texttt{data/fig2\_observational\_catalog.csv}. The package contains three pipeline directories:
+\texttt{release\_1fam\_imig/} (single McGaugh--Imig\,2025 family, self-consistent),
+\texttt{release\_2fam\_mw\_kernel/} (two-barily kernel), and
+\texttt{release\_4fam\_kernel/} (four-barily kernel, publication default).
+The publication-default entry point is
+\texttt{release\_4fam\_kernel/scripts/run\_publication\_from\_zero.py}, which
+rebuilds the baryonic source curves, the kernel-weighted MC100 ensemble, the
+three-dimensional baryonic potentials, all model fits, and the machine-readable
+table products without using pre-computed predictions.
+Model statistics are exported to
+\texttt{release\_4fam\_kernel/outputs/mc100\_chi2\_all\_models.csv}.
+Figure~\ref{fig:summary} is saved as
+\texttt{release\_4fam\_kernel/figs/fig2\_reproduced.png}. The baryonic-density figure
 (Fig.~\ref{fig:baryonicdata}) is reproduced separately by
 \texttt{scripts/step0\_reproduce\_fig1.py}.
 Public McGaugh model files are available at
