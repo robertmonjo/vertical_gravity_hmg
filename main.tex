@@ -172,14 +172,14 @@ Common-baryon reconstructions were used for a fair radial--vertical comparison u
 
 %A reconstruction was admitted only when its physical content is explicit: a Newtonian baryonic radial contribution, a coherent three-dimensional baryonic density, or a quoted baryonic mass normalization.
 
-In parallel, we fixed the \textcolor{red}{\sout{disk}}\textcolor{blue}{disc} parameters according to their original settings from each author (Table~\ref{tab:catalogue}), while baryonic uncertainties were propagated through four configurations of 100 Monte Carlo realizations \textcolor{blue}{(hereafter MC100)} each, built from up to four baryonic reconstructions. Multi-source configurations use a locally likelihood-weighted average of the baryonic models (Weyant et al.\ 2011). In particular, the ensembles were built from: (1) MI; (2) MI+LW; (3) MI+LW+B2; and (4) MI+LW+B2+MM. The stochastic ensemble members were correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
+In parallel, we fixed the disc parameters according to their original settings from each author (Table~\ref{tab:catalogue}), while baryonic uncertainties were propagated through four configurations of 100 Monte Carlo realizations (hereafter MC100) each, built from up to four baryonic reconstructions. Multi-source configurations use a locally likelihood-weighted average of the baryonic models (Weyant et al.\ 2011). In particular, the ensembles were built from: (1) MI; (2) MI+LW; (3) MI+LW+B2; and (4) MI+LW+B2+MM. The stochastic ensemble members were correlated in $\log R$, keeping the baryonic error smooth without forcing the same sign at every radius.
 
 For every realization, all gravity models use the same radial Newtonian speed $v_N(R)$, and the vertical predictions use the corresponding three-dimensional potential $\Phi_N(R,z)$. The axisymmetric baryonic template (Fig.~\ref{fig:baryonicdata}) was constructed following the \citet{Wang2026VerticalGravity} density prescription with spiral-arm geometry from \citet{Reid2019ParallaxesMW}.
 
 \subsection{Gravity models}
 \label{sec:gravitymodels}
 
-We evaluate seven gravity \textcolor{red}{\sout{frameworks}}\textcolor{blue}{prescriptions}, comprising 11 \textcolor{red}{\sout{prescriptions}}\textcolor{blue}{implementations} in total, against the common data vector: i) two CDM halo models (NFW and Einasto profiles); ii) three QUMOND implementations with Simple, Standard, and McGaugh-Lell-Schombert (MLS) interpolation functions; iii) STVG; iv) VEG with fixed and free $a_{\rm EG}$; v) $f(\mathcal{R})$ screened gravity; vi) ReG; and vii) HMG. All models share the baryonic ensemble and kinematic data described above. Full field equations, interpolation functions, free parameters, and numerical procedures are given in Appendix~\ref{app:gravitymodels}.
+We evaluate seven gravity theories, comprising 11 implementations in total, against the common data vector: i) two CDM halo models (NFW and Einasto profiles); ii) three QUMOND implementations with Simple, Standard, and McGaugh-Lell-Schombert (MLS) interpolation functions; iii) STVG; iv) VEG with fixed and free $a_{\rm EG}$; v) $f(\mathcal{R})$ screened gravity; vi) ReG; and vii) HMG. All models share the baryonic ensemble and kinematic data described above. Full field equations, interpolation functions, free parameters, and numerical procedures are given in Appendix~\ref{app:gravitymodels}.
 
 The two primary observables predicted by each model are the circular speed $v_c(R)$ at the disc mid-plane and the vertical potential difference $\Phi_z(R,z)\equiv\Phi(R,z)-\Phi(R,0)$. The associated vertical restoring-force gradient is $K_z\equiv\partial\Phi_z/\partial z$ ($z>0$). 
 
@@ -197,7 +197,7 @@ For each baryonic realization and gravity model, we minimize $\chi^2$ and report
  \chi^2 = \sum_{i=1}^{N_{\rm rot}}\left[\frac{v_{c,{\rm mod}}(R_i)-v_{c,i}}{\sigma_{v,i}}\right]^2
         + \sum_{j=1}^{N_{\rm vert}}\left[\frac{\Phi_{z,{\rm mod}}(R_j,z_j)-\Phi_{z,j}}{\sigma_{{\rm eff},j}}\right]^2\,.
 \label{eq:chi2total}
-\end{equation} \textcolor{red}{\sout{Values of $p_{16}$, $p_{50}$, and $p_{84}$ percentiles were reported to span the MC100 baryonic realizations; they quantify sensitivity to baryonic systematics.}}
+\end{equation} 
 
 %The reported uncertainties are the $p_{16}$, $p_{50}$, and $p_{84}$ percentiles over the MC100 baryonic realizations, quantifying sensitivity to baryonic systematics rather than posterior credible intervals for the gravity parameters.
 
@@ -266,7 +266,7 @@ LW = Wang--Lian, B2 = de\,Salas, and MM = McMillan, as defined in Table~\ref{tab
 %p{5.4cm}
 
 \begin{table*}[ht!]
-\caption{Model performance according to several baryonic-constrained MC100 ensembles with fixed \textcolor{red}{\sout{disk}}\textcolor{blue}{disc} parameters.}
+\caption{Model performance according to several baryonic-constrained MC100 ensembles with fixed disc parameters.}
 \label{tab:extendedmodels}
 \centering
 \setlength{\tabcolsep}{6pt}
@@ -294,7 +294,7 @@ HMG (This Work) & \textbf{1} & $s=2.02^{+0.38}_{-0.33}$ & $\mathbf{2.63^{+0.50}_
 \end{tabular}
 }
 \tablefoot{
-All models share the same $N=196$ radial--vertical vector and stochastic MC100 baryonic ensemble; \textcolor{red}{\sout{disk}}\textcolor{blue}{disc} parameters ($\rho_{\text{thin},R_\odot}$ and $\rho_{\text{thick},R_\odot}$) are fixed here by $\zeta_\text{thin} = \zeta_\text{thick}=1$; $n$ counts free gravity parameters per baryonic
+All models share the same $N=196$ radial--vertical vector and stochastic MC100 baryonic ensemble; disc parameters ($\rho_{\text{thin},R_\odot}$ and $\rho_{\text{thick},R_\odot}$) are fixed here by $\zeta_\text{thin} = \zeta_\text{thick}=1$; $n$ counts free gravity parameters per baryonic
 realization; \textit{leads} counts number of model realizations that achieve the minimum $\chi^2_\nu$ among all tested models (this number is shown in \textcolor{red}{\sout{parenthesis together}}\textcolor{blue}{parentheses with} $\chi^2_\nu$); values of parameters and $\chi_\nu^2$ are $p_{50}$ with
 $p_{16}$--$p_{84}$ error intervals over \textcolor{red}{\sout{an}}\textcolor{blue}{a} specific MC100 baryonic ensemble. The maximum-likelihood ensemble is marked by [$\boldsymbol{*}$], according to the minimum $\chi^2_\nu$ among the \textcolor{red}{\sout{diferent}}\textcolor{blue}{different} baryonic \textcolor{red}{\sout{constructions}}\textcolor{blue}{reconstructions}. Halo parameters are ${}^{\log} \rho \equiv \log_{10}[\rho_{\rm local}/({\rm GeV\,cm^{-3}})]$ and 
 ${}^{\log} r_s \equiv \log_{10}(r_s/{\rm kpc})$.}
