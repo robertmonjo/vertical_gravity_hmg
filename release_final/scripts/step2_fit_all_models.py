@@ -180,6 +180,39 @@ def _write_model_csvs(
     print(f"  Written: model_{key}_radial.csv + _vertical.csv")
 
 
+# Parameter column specs per model tag
+_PARAM_COLS: dict[str, list[str]] = {
+    "hmg":         ["s"],
+    "cdm_nfw":     ["log_rho", "log_rs"],
+    "cdm_einasto": ["log_rho", "log_rs", "alpha"],
+    "veg_free":    ["a_eg"],
+    "fr":          ["delta_sc", "xc"],
+    "rg":          ["eps_inf", "xc"],
+    "stvg":        ["alpha", "mu"],
+}
+
+
+def _write_params_csv(key: str, tag: str, params_out: list) -> None:
+    """Write per-draw fitted parameters to model_{key}_params.csv."""
+    cols = _PARAM_COLS.get(tag)
+    if not cols or not any(p is not None for p in params_out):
+        return
+    path = OUT / f"model_{key}_params.csv"
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["draw_id", "draw_label"] + cols)
+        for i, theta in enumerate(params_out):
+            label = f"b{i+1}"
+            if theta is None:
+                row = [i + 1, label] + [""] * len(cols)
+            elif len(cols) == 1:
+                row = [i + 1, label, f"{theta:.8g}"]
+            else:
+                row = [i + 1, label] + [f"{v:.8g}" for v in theta]
+            w.writerow(row)
+    print(f"  Written: model_{key}_params.csv ({len(cols)} param(s): {', '.join(cols)})")
+
+
 # ── Per-draw fitters ──────────────────────────────────────────────────────────
 
 def _fit_fr(
@@ -214,7 +247,7 @@ def _fit_fr(
     nu = nu_fr(x_n, d_opt, xc_opt)
     vc_out = np.sqrt(np.maximum(nu * vc_n ** 2, 0.0))
     nu_obs = np.interp(rv_obs, r_grid, nu, left=nu[0], right=nu[-1])
-    return vc_out, nu_obs * phi_n
+    return vc_out, nu_obs * phi_n, (d_opt, xc_opt)
 
 
 def _fit_rg(
@@ -249,7 +282,7 @@ def _fit_rg(
     nu = nu_rg(x_n, ei_opt, xc_opt)
     vc_out = np.sqrt(np.maximum(nu * vc_n ** 2, 0.0))
     nu_obs = np.interp(rv_obs, r_grid, nu, left=nu[0], right=nu[-1])
-    return vc_out, nu_obs * phi_n
+    return vc_out, nu_obs * phi_n, (ei_opt, xc_opt)
 
 
 def _fit_veg(
@@ -276,7 +309,7 @@ def _fit_veg(
     nu = nu_eg(g_n, a_opt)
     vc_out = np.sqrt(np.maximum(nu * vc_n ** 2, 0.0))
     nu_at_obs = np.interp(rv_obs, r_grid, nu, left=nu[0], right=nu[-1])
-    return vc_out, nu_at_obs * phi_n
+    return vc_out, nu_at_obs * phi_n, a_opt
 
 
 def _fit_stvg(
@@ -313,7 +346,8 @@ def _fit_stvg(
             pass
     alpha_opt = math.exp(best.x[0]) if best is not None else math.exp(starts[0][0])
     mu_opt = math.exp(best.x[1]) if best is not None else mu0
-    return predict_stvg(r_grid, vc_n, phi_n, rv_obs, zv_obs, comp_grid, alpha_opt, mu_opt)
+    vc_out, phi_out = predict_stvg(r_grid, vc_n, phi_n, rv_obs, zv_obs, comp_grid, alpha_opt, mu_opt)
+    return vc_out, phi_out, (alpha_opt, mu_opt)
 
 
 # ── Full mode ─────────────────────────────────────────────────────────────────
@@ -385,7 +419,7 @@ def _run_full(
     else:
         cyl_grid_q = precomp_q = weights_q_per_draw = None  # type: ignore[assignment]
     # Smooth MC100 band targets on r_line — used as v_N input for HMG radial,
-    # matching the canonical fit_hmg_common_s_mc100.py which uses target_v (not Poisson).
+    # matching the default fit_hmg_common_s_mc100.py which uses target_v (not Poisson).
     target_v_per_draw = [vc_tgt for _, vc_tgt, _ in band_draws[:n_draws]]
     print(f"  Imig weights: done ({n_draws} draws).", flush=True)
 
@@ -418,12 +452,14 @@ def _run_full(
         vert_out: list[np.ndarray] = []
         chi2_r_list: list[float] = []
         chi2_z_list: list[float] = []
+        params_out: list = []
 
         for i in range(n_draws):
             vc_n = rad_bary[i]
             phi_n = vert_bary[i]
             g_n = vc_n ** 2 / np.maximum(r_grid, 1e-8)
             weights_i = weights_per_draw[i]
+            theta = None  # fitted parameter(s) for this draw; None if model has no free params
 
             if tag == "bary":
                 vc_m, phi_m = vc_n.copy(), phi_n.copy()
@@ -456,7 +492,7 @@ def _run_full(
                 phi_m = nu_at_obs * phi_n
 
             elif tag == "veg_free":
-                vc_m, phi_m = _fit_veg(
+                vc_m, phi_m, theta = _fit_veg(
                     r_grid, vc_n, phi_n, rv_obs, zv_obs,
                     rr, vv, ss, phi_obs, sig_phi, sig_z,
                 )
@@ -464,19 +500,19 @@ def _run_full(
             elif tag == "stvg":
                 rho_disc_i = disc_rho_from_weights(weights_i, precomp_c)
                 comp_grid = build_component_grid_from_rho_cyl(rho_disc_i, cyl_grid_c)
-                vc_m, phi_m = _fit_stvg(
+                vc_m, phi_m, theta = _fit_stvg(
                     r_grid, vc_n, phi_n, rv_obs, zv_obs, comp_grid,
                     rr, vv, ss, phi_obs, sig_phi, sig_z,
                 )
 
             elif tag == "cdm_nfw":
-                vc_m, phi_m, _ = predict_cdm_nfw_per_draw(
+                vc_m, phi_m, theta = predict_cdm_nfw_per_draw(
                     r_grid, vc_n, phi_n, rv_obs, zv_obs,
                     rr, vv, ss, phi_obs, sig_phi, sig_z,
                 )
 
             elif tag == "cdm_einasto":
-                vc_m, phi_m, _ = predict_cdm_einasto_per_draw(
+                vc_m, phi_m, theta = predict_cdm_einasto_per_draw(
                     r_grid, vc_n, phi_n, rv_obs, zv_obs,
                     rr, vv, ss, phi_obs, sig_phi, sig_z,
                 )
@@ -486,7 +522,7 @@ def _run_full(
                 # for hmg_radial, and 3D Poisson vc_n for hmg_eq27_vertical.
                 v2_n_rad = target_v_per_draw[i] ** 2     # smooth target on r_line
                 v2_n_vert = np.interp(rv_obs, r_grid, vc_n) ** 2  # Poisson at obs
-                vc_m_rline, phi_m, _ = predict_hmg_common_s(
+                vc_m_rline, phi_m, theta = predict_hmg_common_s(
                     r_line, v2_n_rad, v2_n_vert, phi_n,
                     rv_obs, zv_obs, rr, vv, ss, phi_obs, sig_phi, sig_z,
                 )
@@ -494,13 +530,13 @@ def _run_full(
                 vc_m = np.interp(r_grid, r_line, vc_m_rline)
 
             elif tag == "fr":
-                vc_m, phi_m = _fit_fr(
+                vc_m, phi_m, theta = _fit_fr(
                     r_grid, vc_n, phi_n, rv_obs, zv_obs,
                     rr, vv, ss, phi_obs, sig_phi, sig_z,
                 )
 
             elif tag == "rg":
-                vc_m, phi_m = _fit_rg(
+                vc_m, phi_m, theta = _fit_rg(
                     r_grid, vc_n, phi_n, rv_obs, zv_obs,
                     rr, vv, ss, phi_obs, sig_phi, sig_z,
                 )
@@ -508,6 +544,7 @@ def _run_full(
             else:
                 vc_m, phi_m = vc_n.copy(), phi_n.copy()
 
+            params_out.append(theta)
             rad_out.append(vc_m)
             vert_out.append(phi_m)
             cr = chi2_radial(vc_m, r_grid, rr, vv, ss)
@@ -523,6 +560,7 @@ def _run_full(
         print(f"    >>> {key} done: chi2_nu p50={chi2_med / max(N_PRIMARY - k_val, 1):.3f}",
               flush=True)
         _write_model_csvs(key, r_grid, rz_grid, rad_out, vert_out, chi2_r_list, chi2_z_list)
+        _write_params_csv(key, tag, params_out)
         print(f"    Written: model_{key}_radial/vertical.csv", flush=True)
 
     print(f"\nStep 2 complete ({n_draws} draws, {len(model_specs)} models).", flush=True)
@@ -551,7 +589,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--baryon-band", default=None, metavar="PATH",
-        help="Path to baryon_band.csv (for parallel nfam mode; overrides data/baryon_band.csv).",
+        help="Path to baryon_band.csv (for parallel nbar mode; overrides data/baryon_band.csv).",
     )
     args = parser.parse_args()
 

@@ -185,7 +185,7 @@ def load_baryon_band(path: Optional[Path] = None) -> dict[str, np.ndarray]:
     """Load the weighted hybrid baryonic band from a CSV.
 
     Returns a dict with keys: R_kpc, hybrid_center, hybrid_p5, hybrid_p16,
-    hybrid_p50, hybrid_p84, hybrid_p95 (and family center columns).
+    hybrid_p50, hybrid_p84, hybrid_p95 (and reconstruction center columns).
     """
     p = Path(path) if path is not None else _DATA_DIR / "baryon_band.csv"
     if not p.exists():
@@ -475,7 +475,7 @@ _R_OBS_MAX = 20.0        # kpc — outer radius of APOGEE constraint domain
 _R_TAPER_MAX = 30.0      # kpc — outer taper fully zero here
 _IMIG_FITS = _DATA_DIR / "mw_density_params.fits"
 
-# Calibration hyperparameters — canonical build_fig2_consolidated_radialcal_hybrid.py
+# Calibration hyperparameters — default build_fig2_consolidated_radialcal_hybrid.py
 _CONTROL_R = np.array([0.0, 2.0, 4.0, 6.0, R_SUN, 10.0, 14.0, 20.0, 30.0, 45.0, 60.0, 70.0])
 _FIT_R = np.geomspace(1.0, 60.0, 140)
 _SIGMA_TARGET_KMS = 2.5
@@ -732,7 +732,7 @@ def calibrate_imig_draw(
 ) -> tuple:
     """Calibrate Imig+2025 density for one draw: lsq_linear + 1 Poisson solve.
 
-    Matches canonical calibrate_imig_density() exactly.
+    Matches default calibrate_imig_density() exactly.
 
     Parameters
     ----------

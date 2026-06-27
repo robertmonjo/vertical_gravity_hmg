@@ -179,8 +179,8 @@ def main() -> None:
     parser.add_argument("--n-draws", type=int, default=None, metavar="N",
                         help="Generate only the first N draws (for quick validation)")
     parser.add_argument(
-        "--nfam", type=int, default=None, choices=[1, 2, 3, 4], metavar="N",
-        help="Rebuild baryon_band.csv with N families before generating draws "
+        "--nbar", type=int, default=None, choices=[1, 2, 3, 4], metavar="N",
+        help="Rebuild baryon_band.csv with N baryonic reconstructions before generating draws "
              "(1=McGaugh, 2=+Wang, 3=+deSalas, 4=+McMillan). "
              "Requires --full or --n-draws.",
     )
@@ -191,7 +191,7 @@ def main() -> None:
     parser.add_argument(
         "--baryon-band", default=None, metavar="PATH",
         help="Path to baryon_band.csv to use instead of data/baryon_band.csv. "
-             "When given, skips the internal --nfam rebuild (band is pre-generated).",
+             "When given, skips the internal --nbar rebuild (band is pre-generated).",
     )
     args = parser.parse_args()
 
@@ -201,13 +201,13 @@ def main() -> None:
 
     band_path = Path(args.baryon_band) if args.baryon_band else None
 
-    if args.nfam is not None and band_path is None:
+    if args.nbar is not None and band_path is None:
         if not (args.full or args.n_draws):
-            parser.error("--nfam requires --full or --n-draws")
+            parser.error("--nbar requires --full or --n-draws")
         import subprocess
         rebuild = Path(__file__).parent / "rebuild_baryon_band.py"
-        print(f"Running rebuild_baryon_band.py --nfam {args.nfam} ...")
-        subprocess.run([sys.executable, str(rebuild), "--nfam", str(args.nfam)], check=True)
+        print(f"Running rebuild_baryon_band.py --nbar {args.nbar} ...")
+        subprocess.run([sys.executable, str(rebuild), "--nbar", str(args.nbar)], check=True)
 
     if args.full or args.n_draws:
         _run_full(n_draws_limit=args.n_draws, band_path=band_path)

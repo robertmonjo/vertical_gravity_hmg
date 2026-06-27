@@ -1,6 +1,6 @@
 # Final reproduction criteria for the vertical-gravity HMG paper
 
-This document is the canonical checklist for `release2`.  Its purpose is to
+This document is the default checklist for `release2`.  Its purpose is to
 prevent the release pipeline from drifting away from the manuscript analysis.
 
 ## Primary rule
@@ -17,12 +17,11 @@ The default reproduction path must:
 
 1. Start from the documented observational and baryonic input sources, not
    from final model CSVs.
-2. Regenerate the five-family baryonic ensemble:
-   - McGaugh/Imig;
-   - Wang/Lian;
-   - McMillan;
-   - de Salas;
-   - Barros.
+2. Regenerate the four baryonic reconstructions:
+   - McGaugh/Imig (MI);
+   - Wang/Lian (LW);
+   - de Salas (B2);
+   - McMillan (MM).
 3. Apply the manuscript conditioning of the baryonic families:
    - common inner-radial baryonic information;
    - mass-constrained MC100 stochastic realizations;
@@ -62,7 +61,7 @@ The following are not publication-default operations:
 - loading QUMOND MLS/RAR from an older stochastic ensemble instead of the
   same MC100 qcopula realization family used by QUMOND simple/standard;
 - using a single-template radial-weighted baryonic reconstruction in place of
-  the five-family MC100 construction;
+  the MC100 construction from all four baryonic reconstructions (MI + LW + B2 + MM);
 - skipping STVG;
 - reducing the number of MC draws;
 - changing the fit vector;

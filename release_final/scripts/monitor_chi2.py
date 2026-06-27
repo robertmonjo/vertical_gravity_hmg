@@ -1,4 +1,4 @@
-"""Monitor progress of run_all_nfam.py sequential run.
+"""Monitor progress of run_all_nbar.py sequential run.
 
 Usage (run from release_final/ or any subdirectory):
     python scripts/monitor_chi2.py             # one-shot snapshot
@@ -6,9 +6,9 @@ Usage (run from release_final/ or any subdirectory):
 
 Reads:
   outputs/run_sequential.log    — live tail of the running process
-  outputs/nfamN/mc100_baryonic_*.csv — step1 chi2 (appears after ~2 h)
-  outputs/nfamN/model_*.csv     — step2 chi2 per model (~2-8 h later)
-  outputs/nfamN/mc100_chi2_all_models.csv — final step3 summary
+  outputs/nbarN/mc100_baryonic_*.csv — step1 chi2 (appears after ~2 h)
+  outputs/nbarN/model_*.csv     — step2 chi2 per model (~2-8 h later)
+  outputs/nbarN/mc100_chi2_all_models.csv — final step3 summary
 """
 from __future__ import annotations
 
@@ -119,9 +119,9 @@ def snapshot() -> None:
     print(f"  vertical_gravity_hmg — chi2 monitor  [{now}]")
     print(f"{'='*70}\n")
 
-    for nfam in [1, 2, 3, 4]:
-        outdir = OUT / f"nfam{nfam}"
-        print(f"nfam={nfam}  {'-'*60}")
+    for nbar in [1, 2, 3, 4]:
+        outdir = OUT / f"nbar{nbar}"
+        print(f"nbar={nbar}  {'-'*60}")
         if not outdir.exists():
             print("  (no output directory yet)\n")
             continue

@@ -1,94 +1,92 @@
-# Vertical Gravity HMG Benchmark
+# Vertical Gravity HMG — Milky Way Radial–Vertical Gravity Analysis
 
-This folder contains a first reproducible benchmark against Wang et al. (2026),
-arXiv:2605.10857, using the numerical tables and baryonic model stated in the
-paper supplement.
+Reproducibility code for Monjo & Banik (2026, in preparation): a joint radial
+and vertical gravity benchmark of multiple dark-matter and modified-gravity
+models against Milky Way kinematic data.
 
-## Inputs
+## Overview
 
-The script parses the arXiv source file downloaded to:
+The pipeline fits 11 gravity model variants to 196 observational constraints
+(152 radial rotation-curve points + 44 vertical-potential points from Wang et
+al. 2026) using a 100-draw Monte Carlo baryonic ensemble.  Goodness of fit is
+reported as reduced chi-squared (chi²_nu = chi² / (N − k)).
 
-`tmp/wang2026_source/prl_.tex`
+### Models benchmarked
 
-and writes:
+| Model | k | Notes |
+|---|---|---|
+| Baryonic Newtonian | 0 | baseline, no dark matter or modified gravity |
+| QUMOND simple | 0 | algebraic MOND proxy, simple interpolation function |
+| QUMOND standard | 0 | algebraic MOND proxy, standard interpolation function |
+| QUMOND MLS/RAR | 0 | algebraic MOND proxy, RAR interpolation function |
+| VEG (fixed a_EG) | 0 | Verlinde emergent gravity, fixed coupling |
+| VEG (free a_EG) | 1 | Verlinde emergent gravity, optimised coupling |
+| STVG | 2 | Scalar–tensor–vector gravity (Moffat 2006) |
+| CDM NFW | 2 | cold dark matter with NFW halo profile |
+| CDM Einasto | 3 | cold dark matter with Einasto halo profile |
+| HMG (This Work) | 1 | hyperconical modified gravity, single free parameter s |
+| f(R) screened | 2 | screened f(R) gravity |
+| Refracted Gravity | 2 | refracted-gravity model |
 
-- `data/wang2026_rotation_curve.csv`
-- `data/wang2026_vertical_potential.csv`
+### Baryonic reconstructions
 
-These correspond to the paper's Tables S1 and S2.
+The baryonic band is built from up to four Milky Way mass models combined by a
+log-radius kernel weighting (sigma_log = 0.50):
 
-## Baryonic Model
+| Label | Reconstruction |
+|---|---|
+| MI | McGaugh (2018) + Imig (2025) |
+| LW | Wang (2026) + Lian (2022) |
+| B2 | de Salas (2019, model B2) |
+| MM | McMillan (2017) |
 
-The implemented Milky Way baryonic model follows the supplement:
+The default publication run uses all four (MI + LW + B2 + MM, `nbar=4`).
 
-- thin and thick stellar disks with broken-exponential radial profiles;
-- flaring exponential vertical profiles;
-- HI and H2 gas disks from the fixed McMillan-like formula;
-- a two-component spherical Gaussian bulge.
+## Repository layout
 
-The disk and gas fields are computed by direct axisymmetric volume integration.
-The bulge is handled analytically.
+```
+release_final/          main publication pipeline
+  scripts/              step0 … step4 + run_all_nbar.py
+  vgrav/                shared Python library (chi2, figures, solvers)
+  data/                 observational catalog + baryonic band CSV
+  figs/                 generated figures
+  outputs/              computed model CSVs (generated, not committed)
 
-## Compared Models
-
-- Newtonian baryons.
-- Algebraic MOND proxies: simple, standard, and RAR interpolation functions.
-- MOND with a free global `a0` scale.
-- HMG scalar proxy using the published local acceleration expression.
-- HMG scalar proxy with a free amplitude `beta`.
-- HMG anisotropic diagnostic with radial amplitude `beta` and vertical coupling
-  `lambda_z`.
-- Experimental finite-difference solvers:
-  - `Newton-solver`: cylindrical Poisson solve.
-  - `QUMOND-standard-solver`: Newtonian Poisson solve plus phantom-density
-    Poisson solve for the standard interpolation function.
-  - `STVG-solver`: cylindrical Helmholtz solve for the Yukawa field.
-
-The MOND entries are scalar proxies, not a full QUMOND Poisson solve. They are
-included as a sanity check and qualitative comparison. The HMG anisotropic model
-is a diagnostic parameterization, not yet a derived galactic HMG field equation.
-The solver entries are first-pass numerical diagnostics. The STVG Helmholtz
-solver still needs validation against the direct Yukawa integral before being
-used as a publication-grade curve.
-
-## Run
-
-From the repository root:
-
-```powershell
-python vertical_gravity_hmg\run_comparisons.py
+release_sensitivity/    sigma_log sensitivity study
+  outputs/              nbar variants at sigma=0.35, 0.50, 1.00, inf
 ```
 
-Outputs:
+## Quickstart
 
-- `outputs/model_comparison_summary.csv`
-- `outputs/rotation_model_predictions.csv`
-- `outputs/vertical_potential_model_predictions.csv`
-- `figures/rotation_comparison.png`
-- `figures/vertical_potential_comparison.png`
+```bash
+cd release_final
 
-For the detailed Fig. 1 reproduction workflow, including the STVG low-radius
-kernel correction and the Einasto MAP-vs-median issue, see:
+# Step 0: rebuild baryonic band (4 reconstructions, sigma_log=0.50)
+python scripts/rebuild_baryon_band.py --nbar 4
 
-`FIG1_REPRODUCTION_METHODOLOGY.md`
+# Step 1: build 100-draw stochastic baryonic ensemble
+python scripts/step1_build_baryonic_mc100.py
 
-## Canonical article project
+# Step 2: fit all gravity models to the MC100 ensemble
+python scripts/step2_fit_all_models.py
 
-This directory is the canonical local and synchronized project. There is no
-separate working clone. The manuscript is `main.tex`, publication figures are
-in `figures/`, promoted reproducibility scripts are in `scripts/`, and
-exploratory or superseded programs are in `old_scripts/`.
+# Step 3: compute chi2_nu summary and reproduce Fig. 2
+python scripts/step3_reproduce_fig2_table2.py
 
-The full working methodology, rejected alternatives, and candidate analyses
-are documented in:
+# Or run all nbar variants in sequence:
+python scripts/run_all_nbar.py
+```
 
-`docs/internal_doc.tex`
+## Publication outputs
 
-The current article figures are:
+After a successful run with `nbar=4`:
 
-- Fig. 1: `figures/fig1_baryonic_density_spiral_tracers.png` — face-on surface
-  density (hybrid-centre calibration) with Reid+2019 spiral arm loci.
-- Fig. 2: `figures/fig2_consolidated.png` — consolidated radial+vertical
-  comparison across all gravity models (MC100 stochastic ensemble).
+- `outputs/nbar4/mc100_chi2_all_models.csv` — chi²_nu per draw per model
+- `outputs/nbar4/model_*_radial.csv` / `model_*_vertical.csv` — per-draw fits
+- `figs/fig2_nbar4.png` — reproduction of Fig. 2
 
-Superseded intermediate figures have been moved to `figures/old_figures/`.
+## Data sources
+
+- Rotation curve: compiled observational catalog in `data/fig2_observational_catalog.csv`
+- Vertical potential: Wang et al. (2026, arXiv:2605.10857) Tables S1–S2
+- Baryonic band: see `data/baryon_band.csv` (rebuilt by step 0)

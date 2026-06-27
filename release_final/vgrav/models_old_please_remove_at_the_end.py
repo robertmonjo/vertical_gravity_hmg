@@ -237,7 +237,7 @@ def predict_hmg_common_s(
 ) -> tuple[np.ndarray, np.ndarray, float]:
     """Fit HMG with a single common neighbourhood scale s (k=1).
 
-    Replicates the canonical fit_hmg_common_s_mc100.py pipeline:
+    Replicates the default fit_hmg_common_s_mc100.py pipeline:
     one scalar s governs both Eq. 37 (radial) and Eq. 27 (vertical).
     Optimised via bounded 1-D search (minimize_scalar).
 
@@ -853,7 +853,7 @@ def predict_cdm_einasto_per_draw(
         return val
 
     starts = [
-        (-0.27, 0.99, 0.97),   # canonical MAP
+        (-0.27, 0.99, 0.97),   # default MAP
         (-0.41, 0.98, 0.63),   # alternative
         (-0.5,  1.3,  0.5),
         (-0.1,  1.5,  1.5),
