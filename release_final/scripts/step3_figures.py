@@ -216,7 +216,7 @@ def main() -> None:
 
     if not args.no_figure:
         FIGS.mkdir(exist_ok=True)
-        obs_path = outputs_dir / "fig2_observational_data.csv"
+        obs_path = ROOT / "data" / "fig2_observational_data.csv"
         fig_path = FIGS / "fig2_reproduced.png"
         try:
             fig = plot_fig2(outputs_dir, obs_path=obs_path, output_path=fig_path, dpi=220)

@@ -59,3 +59,7 @@ release_sensitivity/outputs/nbar*/
 *.bin
 *.pyc
 __pycache__/
+
+# === Exceptions: input data CSVs needed to run the pipeline ===
+!release_final/data/*.csv
+!release_final/data/*.npz
