@@ -621,33 +621,43 @@ def stvg_disk_accel_and_phi(
     eps            : gravitational softening [kpc]
     """
     g = component_grid
-    accel = np.zeros(len(Rrot))
-    for k_i, rr in enumerate(Rrot):
-        total = 0.0
-        for s in range(0, g.mass.size, chunk):
-            dx = rr - g.x[s: s + chunk]
-            dy = -g.y[s: s + chunk]
-            dz = -g.z[s: s + chunk]
-            dist2 = dx * dx + dy * dy + dz * dz + eps ** 2
-            dist = np.sqrt(dist2)
-            total += float(np.sum(
-                G * alpha * g.mass[s: s + chunk] * dx * np.exp(-mu * dist) * (1.0 + mu * dist) / (dist2 * dist)
-            ))
-        accel[k_i] = total
+    n_cells = g.mass.size
 
-    phi = np.zeros(len(Rv))
-    for k_i, (R, z) in enumerate(zip(Rv, zv)):
-        vals = []
-        for zz in (z, 0.0):
-            total = 0.0
-            for s in range(0, g.mass.size, chunk):
-                dx = R - g.x[s: s + chunk]
-                dy = -g.y[s: s + chunk]
-                dz = zz - g.z[s: s + chunk]
-                dist = np.sqrt(dx * dx + dy * dy + dz * dz + eps ** 2)
-                total += float(np.sum(G * alpha * g.mass[s: s + chunk] * np.exp(-mu * dist) / dist))
-            vals.append(total)
-        phi[k_i] = vals[0] - vals[1]
+    # Vectorized over obs × cells; fall back to row-by-row chunks when the
+    # full matrix would exceed ~300 MB to keep peak memory manageable.
+    obs_chunk = max(1, 300_000_000 // (n_cells * 8))  # rows per batch
+
+    # ── Accel (radial circular-speed points at y=0, z=0) ──────────────────
+    Rrot = np.asarray(Rrot)
+    accel = np.empty(len(Rrot))
+    for i0 in range(0, len(Rrot), obs_chunk):
+        rr = Rrot[i0: i0 + obs_chunk, None]   # (batch, 1)
+        dx = rr - g.x                          # (batch, n_cells)
+        dy = -g.y                              # (n_cells,) — broadcasts
+        dz = -g.z
+        dist2 = dx * dx + dy * dy + dz * dz + eps * eps
+        dist = np.sqrt(dist2)
+        accel[i0: i0 + obs_chunk] = np.sum(
+            G * alpha * g.mass * dx * np.exp(-mu * dist) * (1.0 + mu * dist) / (dist2 * dist),
+            axis=1,
+        )
+
+    # ── Phi (vertical obs points: difference at z=zv vs z=0) ─────────────
+    Rv = np.asarray(Rv)
+    zv = np.asarray(zv)
+    phi = np.empty(len(Rv))
+    for i0 in range(0, len(Rv), obs_chunk):
+        R = Rv[i0: i0 + obs_chunk, None]
+        z = zv[i0: i0 + obs_chunk, None]
+        dx_v = R - g.x
+        dy_v = -g.y
+        dist_zv = np.sqrt(dx_v * dx_v + dy_v * dy_v + (z - g.z) ** 2 + eps * eps)
+        dist_z0 = np.sqrt(dx_v * dx_v + dy_v * dy_v + g.z * g.z + eps * eps)
+        phi[i0: i0 + obs_chunk] = np.sum(
+            G * alpha * g.mass * (np.exp(-mu * dist_zv) / dist_zv
+                                  - np.exp(-mu * dist_z0) / dist_z0),
+            axis=1,
+        )
     return accel, phi
 
 

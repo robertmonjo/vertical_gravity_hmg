@@ -186,9 +186,15 @@ def main() -> None:
         _plot_data = outputs_dir.parent / "data"
         _plot_data.mkdir(exist_ok=True)
         for _fname in ("baryon_band.csv", "baryonic_target_band.csv"):
-            _src = ROOT / "data" / _fname
-            if _src.exists() and not (_plot_data / _fname).exists():
-                shutil.copy(_src, _plot_data / _fname)
+            # Prefer the nbar-specific band (e.g. baryon_band_nbar4.csv in outputs/nbar4/)
+            # over data/baryon_band.csv, which may reflect a different nbar run.
+            _nbar_src = outputs_dir / f"baryon_band_{outputs_dir.name}.csv"
+            if _fname == "baryon_band.csv" and _nbar_src.exists():
+                shutil.copy(_nbar_src, _plot_data / _fname)
+            else:
+                _src = ROOT / "data" / _fname
+                if _src.exists() and not (_plot_data / _fname).exists():
+                    shutil.copy(_src, _plot_data / _fname)
         obs_path = ROOT / "data" / "fig2_observational_data.csv"
         fig_path = FIGS / f"fig2_{outputs_dir.name}.png"
         try:

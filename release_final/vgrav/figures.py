@@ -292,7 +292,7 @@ def plot_fig2(
         _h1_med = gaussian_filter1d(_pct(hmg_1fam_data["r_draws"], 50), sigma=4)
         _h1_p16 = gaussian_filter1d(_pct(hmg_1fam_data["r_draws"], 16), sigma=4)
         _h1_p84 = gaussian_filter1d(_pct(hmg_1fam_data["r_draws"], 84), sigma=4)
-        _h1_color = "#4de028"
+        _h1_color = "#1a7a10"  # darker green to contrast with nbar4 HMG solid curve
         ax_top.fill_between(hmg_1fam_data["r_coords"], _h1_p16, _h1_p84,
                             color=_h1_color, alpha=0.08, lw=0)
         _h1_chi2_sfx = ""
@@ -307,7 +307,7 @@ def plot_fig2(
                 if _h1_vals:
                     _h1_chi2_sfx = f" ($\\chi^2_{{\\nu}}={float(np.median(_h1_vals)):.2f}$)"
         h1, = ax_top.plot(hmg_1fam_data["r_coords"], _h1_med,
-                          color=_h1_color, ls="--", lw=2.8,
+                          color=_h1_color, ls="-", lw=1.6,
                           label="HMG+Imig (This Work)" + _h1_chi2_sfx, zorder=4, alpha=0.92)
         model_handles.append(h1)
 
@@ -497,7 +497,7 @@ def plot_fig2(
                     phi_h1_interp = PchipInterpolator(
                         np.r_[0.0, zh1_s], np.r_[0.0, phi50_h1], extrapolate=True
                     )(zd)
-                    axp.plot(zd, phi_h1_interp, color="#4de028", ls="--", lw=2.8, alpha=0.92)
+                    axp.plot(zd, phi_h1_interp, color="#1a7a10", ls="-", lw=1.6, alpha=0.92)
 
         axp.set_title(rf"$R={R:.2f}$ kpc", pad=2, fontsize=11.5)
         axp.set_xlim(0, 1.12)

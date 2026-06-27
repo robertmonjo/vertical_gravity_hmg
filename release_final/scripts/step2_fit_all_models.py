@@ -59,6 +59,8 @@ from vgrav.models import (
     predict_mond_proxy,
     predict_qumond_solver,
     predict_stvg,
+    stvg_disk_accel_and_phi,
+    stvg_bulge_yukawa_resolved,
     predict_hmg_common_s,
     predict_cdm_nfw_per_draw, predict_cdm_einasto_per_draw,
 )
@@ -316,18 +318,33 @@ def _fit_stvg(
     r_grid, vc_n, phi_n, rv_obs, zv_obs, comp_grid, rr, vv, ss, phi_obs, sig_phi, sig_z,
     mu0: float = 0.0678,
 ):
-    """Fit STVG (alpha, mu) per draw by minimising chi2_total.  k=2."""
+    """Fit STVG (alpha, mu) per draw by minimising chi2_total.  k=2.
+
+    During optimization, STVG accel is evaluated only at the observed radial
+    positions (len(rr) ≈ 152) instead of the full r_grid (448), which is ~3×
+    cheaper and avoids the interpolation step.  The final curve is evaluated on
+    the full r_grid for CSV output.
+    """
+    # Pre-interpolate Newton quantities at observed radial positions.
+    vc_n_at_rr = np.interp(rr, r_grid, vc_n)
+    g_n_at_rr  = vc_n_at_rr ** 2 / np.maximum(rr, 1e-8)
 
     def score(t):
         log_alpha, log_mu = t
         alpha = math.exp(log_alpha)
-        mu = math.exp(log_mu)
+        mu    = math.exp(log_mu)
         try:
-            vc_m, phi_m = predict_stvg(r_grid, vc_n, phi_n, rv_obs, zv_obs, comp_grid, alpha, mu)
+            a_y, ph_y         = stvg_disk_accel_and_phi(rr, rv_obs, zv_obs, comp_grid, alpha, mu)
+            a_yb, ph_yb       = stvg_bulge_yukawa_resolved(rr, rv_obs, zv_obs, alpha, mu)
+            vc2               = rr * ((1.0 + alpha) * g_n_at_rr - a_y - a_yb)
+            vc_m_at_rr        = np.sqrt(np.maximum(vc2, 0.0))
+            chi_r             = float(np.sum(((vc_m_at_rr - vv) / ss) ** 2))
+            phi_m             = (1.0 + alpha) * phi_n + ph_y + ph_yb
+            chi_z             = chi2_vertical(
+                phi_m, rv_obs, zv_obs, rv_obs, zv_obs, phi_obs, sig_phi, sig_z
+            )
         except Exception:
             return 1e30
-        chi_r = chi2_radial(vc_m, r_grid, rr, vv, ss)
-        chi_z = chi2_vertical(phi_m, rv_obs, zv_obs, rv_obs, zv_obs, phi_obs, sig_phi, sig_z)
         return chi_r + chi_z
 
     starts = [
@@ -339,13 +356,13 @@ def _fit_stvg(
     for x0 in starts:
         try:
             r = minimize(score, x0, method="Nelder-Mead",
-                         options={"maxiter": 2000, "xatol": 1e-4, "fatol": 1e-4})
+                         options={"maxiter": 500, "xatol": 1e-3, "fatol": 1e-3})
             if best is None or r.fun < best.fun:
                 best = r
         except Exception:
             pass
     alpha_opt = math.exp(best.x[0]) if best is not None else math.exp(starts[0][0])
-    mu_opt = math.exp(best.x[1]) if best is not None else mu0
+    mu_opt    = math.exp(best.x[1]) if best is not None else mu0
     vc_out, phi_out = predict_stvg(r_grid, vc_n, phi_n, rv_obs, zv_obs, comp_grid, alpha_opt, mu_opt)
     return vc_out, phi_out, (alpha_opt, mu_opt)
 
@@ -498,8 +515,12 @@ def _run_full(
                 )
 
             elif tag == "stvg":
+                # Full grid (2.7M cells) for accuracy; ~25 min/draw sequentially.
+                # For faster parallel execution use step2_stvg_parallel.py instead.
                 rho_disc_i = disc_rho_from_weights(weights_i, precomp_c)
-                comp_grid = build_component_grid_from_rho_cyl(rho_disc_i, cyl_grid_c)
+                comp_grid = build_component_grid_from_rho_cyl(
+                    rho_disc_i, cyl_grid_c, nr=190, nz=90, nphi=80
+                )
                 vc_m, phi_m, theta = _fit_stvg(
                     r_grid, vc_n, phi_n, rv_obs, zv_obs, comp_grid,
                     rr, vv, ss, phi_obs, sig_phi, sig_z,
