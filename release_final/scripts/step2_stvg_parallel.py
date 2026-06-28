@@ -108,8 +108,6 @@ def _fit_stvg_worker(
     zv_obs: np.ndarray,
     comp_grid_opt,
     comp_grid_fine,
-    ws_opt,
-    ws_fine,
     rr: np.ndarray,
     vv: np.ndarray,
     ss: np.ndarray,
@@ -122,11 +120,19 @@ def _fit_stvg_worker(
     """Fit STVG (alpha, mu) for one draw by minimising chi2_total (k=2).
 
     Two-level grid strategy:
-      • Optimizer score() uses comp_grid_opt (coarse, ~12 k cells) with ws_opt
-        workspace → no mmap allocation per call, fast Nelder-Mead convergence.
-      • Final curve prediction uses comp_grid_fine (full res) with ws_fine
-        workspace → pre-allocated buffers eliminate repeated large mmap calls.
+      • Optimizer score() uses comp_grid_opt (coarse, non-zero cells only) with
+        a per-draw workspace → no mmap per score() call.
+      • Final curve prediction uses comp_grid_fine (full res) with ws_fine.
+
+    Workspaces are built here (once per draw) using actual non-zero cell counts,
+    because build_component_grid_from_rho_cyl filters zero-mass cells so the
+    real cell count differs from nr*nz*nphi.
     """
+    n_obs_score = len(rr) + len(rv_obs)
+    ws_opt  = make_stvg_workspace(n_obs_score, comp_grid_opt.mass.size)
+    obs_chunk_fine = max(1, 300_000_000 // (comp_grid_fine.mass.size * 8))
+    ws_fine = make_stvg_workspace(obs_chunk_fine, comp_grid_fine.mass.size)
+
     vc_n_at_rr = np.interp(rr, r_grid, vc_n)
     g_n_at_rr = vc_n_at_rr ** 2 / np.maximum(rr, 1e-8)
 
@@ -200,7 +206,6 @@ def _process_draw(
             g["r_grid"], vc_n, phi_n,
             g["rv_obs"], g["zv_obs"],
             comp_grid_opt, comp_grid_fine,
-            g["ws_opt"], g["ws_fine"],
             g["rr"], g["vv"], g["ss"],
             g["phi_obs"], g["sig_phi"], g["sig_z"],
             g["maxiter"],
@@ -378,7 +383,8 @@ def main() -> None:
     n_cells_fine = args.nr * args.nz * args.nphi
     n_cells_opt  = args.nr_opt * args.nz_opt * args.nphi_opt
     # Each worker holds 2 ComponentGrids + 2 workspaces (5 buffers each).
-    # Coarse workspace obs_chunk covers all obs in 1 chunk; fine uses obs_chunk=2.
+    # Workspaces are allocated per-draw using actual non-zero cell counts.
+    # These estimates use the upper-bound cell counts for RAM planning only.
     n_obs_total = 200  # conservative upper bound for rr + rv_obs
     ws_opt_mb  = 5 * n_obs_total * n_cells_opt  * 8 / 1e6
     ws_fine_mb = 5 * 2           * n_cells_fine * 8 / 1e6
@@ -462,16 +468,10 @@ def main() -> None:
         _write_results(outdir, r_grid, rz_grid, results, n_draws)
         return
 
-    # ── Workspaces: pre-allocate once, reused across all NM iterations ───────────
-    # Coarse workspace: all optimizer obs (~200) fit in 1 chunk → no mmap per call
-    n_obs_opt = len(rr) + len(rv_obs)  # total obs for optimizer score()
-    ws_opt  = make_stvg_workspace(n_obs_opt, n_cells_opt)
-    # Fine workspace: obs_chunk=2 keeps each buffer at ~22 MB → no mmap per chunk
-    ws_fine = make_stvg_workspace(2, n_cells_fine)
-    print(f"  Workspaces  : opt={5*n_obs_opt*n_cells_opt*8/1e6:.0f} MB, "
-          f"fine={5*2*n_cells_fine*8/1e6:.0f} MB per worker", flush=True)
-
     # ── Shared worker state ────────────────────────────────────────────────────
+    # Workspaces are created per-draw in _fit_stvg_worker using actual non-zero
+    # cell counts (build_component_grid filters zero-mass cells, so mass.size !=
+    # nr_opt*nz_opt*nphi_opt and pre-allocated workspaces would never match).
     state = dict(
         precomp_c=precomp_c,
         cyl_grid_c=cyl_grid_c,
@@ -491,8 +491,6 @@ def main() -> None:
         nz_opt=args.nz_opt,
         nphi_opt=args.nphi_opt,
         maxiter=args.maxiter,
-        ws_opt=ws_opt,
-        ws_fine=ws_fine,
     )
 
     # Populate global BEFORE Pool creation so fork-children inherit it with
