@@ -23,19 +23,27 @@ Usage
     python scripts/step2_stvg_parallel.py --outdir outputs/$nbar &
   done
 
-Grid resolution guide
----------------------
-  nr=190, nz=90, nphi=80  [default] : 2.7M cells, accurate,  ~25 min/draw
-  nr=90,  nz=50, nphi=48            :  648k cells, good,       ~6 min/draw
-  nr=60,  nz=40, nphi=40            :  192k cells, moderate,   ~3 min/draw  ← laptop
-  nr=30,  nz=20, nphi=24            :   29k cells, coarse,    ~0.5 min/draw
-  nr=15,  nz=10, nphi=10            :    3k cells, testing only (inaccurate)
+Two-level grid strategy (default)
+----------------------------------
+  The optimizer (Nelder-Mead) runs on a COARSE grid (--nr-opt × --nz-opt × --nphi-opt,
+  default 30×20×20 = 12 k cells).  All ~200 optimizer obs fit in one chunk → no mmap
+  allocation per score() call → very fast convergence (~4 s per draw).
 
-Estimated RAM per worker (peak during Yukawa summation)
--------------------------------------------------------
-  Full grid  (2.7M cells)  : ~900 MB/worker  → 16 workers × 900 MB = 14 GB
-  Good       (648k cells)  : ~250 MB/worker  → 16 workers × 250 MB = 4 GB
-  Moderate   (192k cells)  : ~100 MB/worker  →  4 workers × 100 MB = 0.4 GB
+  The final rotation-curve prediction uses the FINE grid (--nr × --nz × --nphi,
+  default 190×90×80 = 1.37 M cells) with pre-allocated workspace buffers (--ws-fine)
+  to eliminate mmap overhead.  Only 1 fine-grid call per draw → ~2 s per draw.
+
+  Total wall-clock: ~6–10 s/draw on Granizo with 6 workers → ~2 min for 100 draws.
+
+Fine-grid resolution guide (--nr/--nz/--nphi)
+---------------------------------------------
+  nr=190, nz=90,  nphi=80  [default] : 1.37 M cells — accurate prediction
+  nr=90,  nz=50,  nphi=48            :  648 k cells — good
+  nr=60,  nz=40,  nphi=40            :  192 k cells — moderate (laptop)
+
+Estimated RAM per worker (5 buffers × obs_chunk × n_cells)
+-----------------------------------------------------------
+  Default (opt 12k, fine 1.37M, obs_chunk=2) : ~200 MB/worker — safe for any system
   n_workers × peak_RAM must fit within available system RAM.
 
 Resume after interruption
@@ -66,6 +74,7 @@ from vgrav.models import (
     predict_stvg,
     stvg_disk_accel_and_phi,
     stvg_bulge_yukawa_resolved,
+    make_stvg_workspace,
 )
 from vgrav.baryonic import (
     build_mc100_draws,
@@ -97,7 +106,10 @@ def _fit_stvg_worker(
     phi_n: np.ndarray,
     rv_obs: np.ndarray,
     zv_obs: np.ndarray,
-    comp_grid,
+    comp_grid_opt,
+    comp_grid_fine,
+    ws_opt,
+    ws_fine,
     rr: np.ndarray,
     vv: np.ndarray,
     ss: np.ndarray,
@@ -109,9 +121,11 @@ def _fit_stvg_worker(
 ) -> tuple[np.ndarray, np.ndarray, tuple[float, float]]:
     """Fit STVG (alpha, mu) for one draw by minimising chi2_total (k=2).
 
-    Evaluates the optimizer score at observed radial positions only (~152 pts)
-    rather than the full r_grid (448 pts) for a ~3x speedup.  Final curves are
-    evaluated on the full r_grid for CSV output.
+    Two-level grid strategy:
+      • Optimizer score() uses comp_grid_opt (coarse, ~12 k cells) with ws_opt
+        workspace → no mmap allocation per call, fast Nelder-Mead convergence.
+      • Final curve prediction uses comp_grid_fine (full res) with ws_fine
+        workspace → pre-allocated buffers eliminate repeated large mmap calls.
     """
     vc_n_at_rr = np.interp(rr, r_grid, vc_n)
     g_n_at_rr = vc_n_at_rr ** 2 / np.maximum(rr, 1e-8)
@@ -121,7 +135,9 @@ def _fit_stvg_worker(
         alpha = math.exp(log_alpha)
         mu = math.exp(log_mu)
         try:
-            a_y, ph_y = stvg_disk_accel_and_phi(rr, rv_obs, zv_obs, comp_grid, alpha, mu)
+            a_y, ph_y = stvg_disk_accel_and_phi(
+                rr, rv_obs, zv_obs, comp_grid_opt, alpha, mu, workspace=ws_opt
+            )
             a_yb, ph_yb = stvg_bulge_yukawa_resolved(rr, rv_obs, zv_obs, alpha, mu)
             vc2 = rr * ((1.0 + alpha) * g_n_at_rr - a_y - a_yb)
             vc_m = np.sqrt(np.maximum(vc2, 0.0))
@@ -154,7 +170,8 @@ def _fit_stvg_worker(
     alpha_opt = math.exp(best.x[0]) if best is not None else 10.68
     mu_opt = math.exp(best.x[1]) if best is not None else mu0
     vc_out, phi_out = predict_stvg(
-        r_grid, vc_n, phi_n, rv_obs, zv_obs, comp_grid, alpha_opt, mu_opt
+        r_grid, vc_n, phi_n, rv_obs, zv_obs, comp_grid_fine, alpha_opt, mu_opt,
+        workspace=ws_fine,
     )
     return vc_out, phi_out, (alpha_opt, mu_opt)
 
@@ -162,7 +179,7 @@ def _fit_stvg_worker(
 def _process_draw(
     task: tuple,
 ) -> tuple:
-    """Worker entry point: build ComponentGrid + fit STVG for one draw.
+    """Worker entry point: build ComponentGrids + fit STVG for one draw.
 
     Returns (draw_i, 'ok', vc_m, phi_m, theta, chi2_r, chi2_z)
          or (draw_i, error_str, None, None, None, None, None).
@@ -171,13 +188,19 @@ def _process_draw(
     g = _G
     try:
         rho_disc = disc_rho_from_weights(weights_i, g["precomp_c"])
-        comp_grid = build_component_grid_from_rho_cyl(
+        # Coarse grid for optimizer (fast score calls)
+        comp_grid_opt = build_component_grid_from_rho_cyl(
+            rho_disc, g["cyl_grid_c"], g["nr_opt"], g["nz_opt"], g["nphi_opt"]
+        )
+        # Fine grid for final prediction (accurate curves)
+        comp_grid_fine = build_component_grid_from_rho_cyl(
             rho_disc, g["cyl_grid_c"], g["nr"], g["nz"], g["nphi"]
         )
         vc_m, phi_m, theta = _fit_stvg_worker(
             g["r_grid"], vc_n, phi_n,
             g["rv_obs"], g["zv_obs"],
-            comp_grid,
+            comp_grid_opt, comp_grid_fine,
+            g["ws_opt"], g["ws_fine"],
             g["rr"], g["vv"], g["ss"],
             g["phi_obs"], g["sig_phi"], g["sig_z"],
             g["maxiter"],
@@ -302,15 +325,28 @@ def main() -> None:
     )
     parser.add_argument(
         "--nr", type=int, default=190, metavar="INT",
-        help="ComponentGrid radial cells (default: 190). Reduce for speed (laptop: 60).",
+        help="Fine-grid radial cells for final prediction (default: 190).",
     )
     parser.add_argument(
         "--nz", type=int, default=90, metavar="INT",
-        help="ComponentGrid vertical half-cells (default: 90). Reduce for speed (laptop: 40).",
+        help="Fine-grid vertical half-cells for final prediction (default: 90).",
     )
     parser.add_argument(
         "--nphi", type=int, default=80, metavar="INT",
-        help="ComponentGrid azimuthal cells (default: 80). Reduce for speed (laptop: 40).",
+        help="Fine-grid azimuthal cells for final prediction (default: 80).",
+    )
+    parser.add_argument(
+        "--nr-opt", type=int, default=30, metavar="INT",
+        help="Coarse-grid radial cells for Nelder-Mead optimizer (default: 30). "
+             "Smaller = faster score() calls; increase if optimizer diverges.",
+    )
+    parser.add_argument(
+        "--nz-opt", type=int, default=20, metavar="INT",
+        help="Coarse-grid vertical half-cells for optimizer (default: 20).",
+    )
+    parser.add_argument(
+        "--nphi-opt", type=int, default=20, metavar="INT",
+        help="Coarse-grid azimuthal cells for optimizer (default: 20).",
     )
     parser.add_argument(
         "--maxiter", type=int, default=500, metavar="N",
@@ -339,10 +375,14 @@ def main() -> None:
     ckpt_dir.mkdir(exist_ok=True)
 
     # ── Resource estimation ────────────────────────────────────────────────────
-    n_cells = args.nr * args.nz * args.nphi
-    # Peak memory per worker: Yukawa arrays at ~300 MB/batch + grid + Python
-    # Conservative estimate: 4 float64 arrays × n_cells + 300 MB overhead
-    mem_mb_est = max(100, n_cells * 4 * 8 / 1e6 + 300)
+    n_cells_fine = args.nr * args.nz * args.nphi
+    n_cells_opt  = args.nr_opt * args.nz_opt * args.nphi_opt
+    # Each worker holds 2 ComponentGrids + 2 workspaces (5 buffers each).
+    # Coarse workspace obs_chunk covers all obs in 1 chunk; fine uses obs_chunk=2.
+    n_obs_total = 200  # conservative upper bound for rr + rv_obs
+    ws_opt_mb  = 5 * n_obs_total * n_cells_opt  * 8 / 1e6
+    ws_fine_mb = 5 * 2           * n_cells_fine * 8 / 1e6
+    mem_mb_est = max(50, ws_opt_mb + ws_fine_mb + n_cells_fine * 4 * 8 / 1e6 + 50)
 
     cpu_avail = max(1, (mp.cpu_count() or 2) - 1)
     n_workers_req = args.n_workers if args.n_workers is not None else cpu_avail
@@ -351,8 +391,10 @@ def main() -> None:
     print(f"\nstep2_stvg_parallel.py")
     print(f"  outdir      : {outdir}")
     print(f"  baryon-band : {band_path}")
-    print(f"  grid        : nr={args.nr}, nz={args.nz}, nphi={args.nphi}"
-          f"  ({n_cells:,} cells)")
+    print(f"  fine grid   : nr={args.nr}, nz={args.nz}, nphi={args.nphi}"
+          f"  ({n_cells_fine:,} cells)  — prediction")
+    print(f"  opt  grid   : nr={args.nr_opt}, nz={args.nz_opt}, nphi={args.nphi_opt}"
+          f"  ({n_cells_opt:,} cells) — optimizer")
     print(f"  n_workers   : {n_workers}  (CPUs available: {cpu_avail})")
     print(f"  RAM/worker  : ~{mem_mb_est:.0f} MB  "
           f"(peak ≈ {n_workers * mem_mb_est / 1024:.1f} GB total)")
@@ -420,6 +462,15 @@ def main() -> None:
         _write_results(outdir, r_grid, rz_grid, results, n_draws)
         return
 
+    # ── Workspaces: pre-allocate once, reused across all NM iterations ───────────
+    # Coarse workspace: all optimizer obs (~200) fit in 1 chunk → no mmap per call
+    n_obs_opt = len(rr) + len(rv_obs)  # total obs for optimizer score()
+    ws_opt  = make_stvg_workspace(n_obs_opt, n_cells_opt)
+    # Fine workspace: obs_chunk=2 keeps each buffer at ~22 MB → no mmap per chunk
+    ws_fine = make_stvg_workspace(2, n_cells_fine)
+    print(f"  Workspaces  : opt={5*n_obs_opt*n_cells_opt*8/1e6:.0f} MB, "
+          f"fine={5*2*n_cells_fine*8/1e6:.0f} MB per worker", flush=True)
+
     # ── Shared worker state ────────────────────────────────────────────────────
     state = dict(
         precomp_c=precomp_c,
@@ -436,7 +487,12 @@ def main() -> None:
         nr=args.nr,
         nz=args.nz,
         nphi=args.nphi,
+        nr_opt=args.nr_opt,
+        nz_opt=args.nz_opt,
+        nphi_opt=args.nphi_opt,
         maxiter=args.maxiter,
+        ws_opt=ws_opt,
+        ws_fine=ws_fine,
     )
 
     # Populate global BEFORE Pool creation so fork-children inherit it with
