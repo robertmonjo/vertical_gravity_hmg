@@ -1,0 +1,4 @@
+  File "C:\Users\rober\OneDrive\Documents\Codex_Portatil\vertical_gravity_hmg\release_final2\scripts\fig_from_table2_curves.py", line 543
+    predictions = {}
+    ^^^^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 542

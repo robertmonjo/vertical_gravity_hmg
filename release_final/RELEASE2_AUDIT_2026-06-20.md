@@ -28,7 +28,7 @@ This document records the reproducibility audit performed after the first
    factor.**
    - Old behaviour: `release2` used the Poisson-smoothed `vc_N` curve as the
      HMG radial input and applied `v_c^2 = (1 + extra/g_N) v_N^2`.
-   - Correct behaviour: the common-s HMG fit follows the canonical script:
+   - Correct behaviour: the common-s HMG fit follows the default script:
      the radial branch uses the smooth baryonic target `target_v` while the
      vertical branch uses the 3D Poisson Newtonian quantities.  The radial
      factor is `f_R = sqrt(1 + extra/g_N)`, with
