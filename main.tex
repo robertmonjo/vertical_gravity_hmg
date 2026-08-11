@@ -582,12 +582,14 @@ relativity rather than a postulated interpolation function. HMG produces a low-a
 Following the hyperconical rotation-curve derivation of
 \citet{Monjo2023HyperconicalMOND} and the environmental parametrization used by \citet{MonjoBanik2025RAR}, we adopt the following bounded approximation for the HMG projective angle $\gamma_s(r)$:
 \begin{equation}
+\label{eq:gamma_s}
  \sin^2\gamma_s(r) \approx \sin^2\gamma_U+
  \left(\sin^2\gamma_{\rm cen}-\sin^2\gamma_U\right)
  \frac{|1-\xi_s^2(r)|}{1+\xi_s^2(r)} .
 \end{equation} where $\gamma_U = \pi/3$, $\gamma_\text{cen} = \pi/2$, and $\xi_s^2(r)$ is the dimensionless neighbourhood ratio modeled by one or two parameters.
 
 \paragraph{1-parameter neighbourhood scale} A free parameter $s$ of $\xi_s^2(r)$ encodes the neighbourhood-system equilibrium ($s=1$), or imbalance from external ($s>1$) or internal ($0< s < 1$) objects: \begin{equation}
+\label{eq:xi_s}
  \xi_s^2(r)\equiv\epsilon_s^2(r)\frac{v_H^2(r)}{2\,v_N^2(r)}
  \approx \frac{1}{s^3}+\frac{v_H^2(r)}{12v_N^2(r)}.
  %,\;\;\; \text{and}\;\;\; v_H^2(r) =\frac{r^2}{t_0^2}.
@@ -625,7 +627,7 @@ r_\mathrm{hyd} & r > r_\mathrm{hyd} \;\mathrm{(hydrostatic \;equil.)}\qquad \qua
  \left[a_N^2(r)+a_N(r)\frac{2c}{t_0}
  \frac{\cos\gamma_s(r)}{\gamma_s(r)}\right]^{1/2},
 \end{equation}
-where $a_N(r)=v_N^2(r)/r$ is the Newtonian baryonic acceleration. The corresponding circular-speed $a_{\rm C}=v_c^2/r$ is then obtained as
+where $a_N(r)=v_N^2(r)/r$ is the Newtonian baryonic acceleration, and $\gamma_s(r)$ is from.  The corresponding circular-speed $a_{\rm C}=v_c^2/r$ is then obtained as
 \begin{equation}
  v_{\rm HMG}^2(r)=r\,a_{\rm C}(r).
 \end{equation}
