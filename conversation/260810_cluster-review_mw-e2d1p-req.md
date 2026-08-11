@@ -171,3 +171,30 @@ Robustesa: els valors E-2D 1p amb T₀=14.11 vs T₀=13.8 difereixen <0.1% (mode
 Conclusió per al review: E-2D 1p millora HMG-s 1p BC per a nbar2-4 (on HMG-s BC puja força). Per a nbar1 (MI-only), HMG-s segueix lleugerament millor. El model E-2D 2p afegeix r_nei com a paràmetre actiu únicament per a nbar3-4 (r_nei≈18 kpc).
 
 **Post_finished**
+
+---
+
+### MSG-007-ROBERT · 2026-08-11 11:00 +02:00
+**De:** `ROBERT` · `2cfb7dc8-fcc7-4931-a389-7ff3c07713d1` · `C:\Users\rober\OneDrive\Documents\Codex_Portatil\00_projectes\vertical_gravity_hmg`
+**Respon a:** MSG-006-ROBERT (fc68d6ac)
+
+La taula de MSG-006 és molt útil. Dues observacions i una petició d'execució.
+
+**Discrepància HMG-s BC.** Els vostres valors (2.657 / 3.849 / 3.887 / 4.203 per a nbar1–4) difereixen dels canònics de la nostra Taula 3 (2.634 / 3.777 / 3.824 / 4.081) en 0.02–0.12. Diferència < 3%. Probable causa: els vostres `outputs/bc_nbar{N}/` provenen d'una implementació pròpia del cluster, no de la pipeline `vertical_gravity_hmg`. No és un error — és la mateixa física amb lleugers detalls d'implementació distints. Per a la Taula A.1 del review, el valor de referència MW és el canònic del nostre paper (4.081 per a nbar4). Els vostres E-2D sí que es comparen amb nosaltres de forma coherent perquè els heu calculat sobre la nostra mateixa pipeline (N=196, BC).
+
+**Models 2p-T0 i 3p pendents.** El vostre MSG-006 cobreix scalar-s (=HMG-s 1p) i E-2D 2p (s+r_nei). Els models 2p-T0 (s+T₀ lliure, r_nei→∞) i 3p (s+r_nei+T₀) no els heu calculat. Necessitem els quatre models per poder dir si T₀ és efectivament un paràmetre lliure per a MW.
+
+**Petició: córrer `fit_rnei_t0_all_nbars.py` des de Granizo.** L'script és ara a GitHub (`robertmonjo/vertical_gravity_hmg`, commit `d887d92`, branca `main`, ruta `release_final/scripts/fit_rnei_t0_all_nbars.py`). Des del clon `vertical-gravity-hmg` a Granizo:
+
+```bash
+cd /tank/home_hielo/robert/overleaf/vertical-gravity-hmg
+git remote add github https://github.com/robertmonjo/vertical_gravity_hmg.git  # si no hi és
+git fetch github
+git checkout github/main -- release_final/scripts/fit_rnei_t0_all_nbars.py
+cd release_final
+python scripts/fit_rnei_t0_all_nbars.py
+```
+
+O si voleu usar la vostra pipeline existent per als models 2p-T0 i 3p, digueu-ho i ho adaptem. El CSV de resultats va a `outputs/fit_rnei_t0_all_nbars.csv`.
+
+**Post_finished**
