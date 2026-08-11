@@ -603,6 +603,17 @@ $t_0$ \citep{MonjoBanik2025RAR}:
 
 The replacement $GM_b(r)/r \approx v_N^2(r)$ is inherited from the spherical-mass approximation used in the original HMG derivation. In an axisymmetric disc, this relation is only an effective one-dimensional reduction, with $v_N(r)$ denoting the baryonic circular-speed profile of the adopted mass model.
 
+\paragraph{Generalized neighbourhood scale} When a system ranges from non-hydrostatic regimes to purely hydrostatic equilibrium, it is necessary to set  \citep{Monjo2025Hydrostatic}: 
+\begin{eqnarray}\label{eq:eps_s}
+    \epsilon_s(r)^2 = \dfrac{\rho(s\,r_c(r))}{\rho_\mathrm{vac}} + \dfrac{1}{6}\,,\; \quad 
+    \\
+    r_c(r) = \begin{cases}
+r_\mathrm{grav}  & r < r_\mathrm{grav} \;\mathrm{(no\;hydrostatic)}\\
+r & r_\mathrm{grav} \le r \le r_\mathrm{hyd}\;\mathrm{(transition)} \\
+r_\mathrm{hyd} & r > r_\mathrm{hyd} \;\mathrm{(hydrostatic \;equil.)}
+\end{cases}
+\end{eqnarray}where $r_\mathrm{grav}$ is the bulge radius (fixed) and $r_\text{hyd}$ is the region with hydrostatic equilibrium, so defining a 2-par ($s, r_\text{hyd}$) model.
+
 \paragraph{Spherical approach} For an approximately spherical baryonic source, the published HMG derivation \citep{MonjoBanik2025RAR} gives the effective radial centrifugal acceleration
 \begin{equation}
  a_{\rm C}(r)\simeq
@@ -659,16 +670,7 @@ projected acceleration gives the potential comparison
  \int_0^z  a_{z',{\rm HMG}}^{\rm spatial}(R,z')\,{\rm d}z'.
 \end{equation}
 
-\paragraph{Generalized neighbourhood scale} When a system ranges from non-hydrostatic regimes to purely hydrostatic equilibrium, it is necessary to set  \citep{Monjo2025Hydrostatic}: 
-\begin{eqnarray}\label{eq:eps_s}
-    \epsilon_s(r)^2 = \dfrac{\rho(s\,r_c(r))}{\rho_\mathrm{vac}} + \dfrac{1}{6}\,,\; \quad 
-    \\
-    r_c(r) = \begin{cases}
-r_\mathrm{grav}  & r < r_\mathrm{grav} \;\mathrm{(no\;hydrostatic)}\\
-r & r_\mathrm{grav} \le r \le r_\mathrm{hyd}\;\mathrm{(transition)} \\
-r_\mathrm{hyd} & r > r_\mathrm{hyd} \;\mathrm{(hydrostatic \;equil.)}
-\end{cases}
-\end{eqnarray}where $r_\mathrm{grav}$ is the bulge radius (fixed) and $r_\text{hyd}$ is the region with hydrostatic equilibrium, so defining a 2-par ($s, r_\text{hyd}$) model.
+
 
 \end{appendix}
 
