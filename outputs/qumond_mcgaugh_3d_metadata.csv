@@ -1,7 +1,0 @@
-quantity,value
-baryonic_mass_Msun,7.3617705e+10
-rms_vN_vs_fig3_hybrid_1_60_kms,4.015956
-inner_source,McGaugh_MW2018modelWSD_literal
-outer_source,Wang_Lian_3D_baseline
-blend_kpc,25_to_45_Hermite
-vertical_closure,Wang_Lian_component_shapes_column_normalized

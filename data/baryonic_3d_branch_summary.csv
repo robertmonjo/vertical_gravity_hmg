@@ -1,6 +1,0 @@
-branch,baryonic_mass_Msun,Sigma_total_Rsun_Msun_pc2,rms_vN_vs_adopted_hybrid_1_20_kms,rms_vN_vs_adopted_hybrid_5_20_kms
-A_imig_literal_gaussian_bulge,8.5723841e+10,42.306949,46.589027,18.466901
-B_imig_lian2022_wang2026_reweighted_gaussian_bulge,5.1876621e+10,56.302555,35.408749,41.667954
-C_imig_lian2022_wang2026_reweighted_sormani_bar,4.8856924e+10,56.348152,37.9314,44.827753
-D_imig_lian2025norm_reweighted_gaussian_bulge,4.6539073e+10,43.840555,39.771836,48.690628
-E_imig_lian2025norm_reweighted_sormani_bar,4.3519376e+10,43.886152,42.475293,52.139231

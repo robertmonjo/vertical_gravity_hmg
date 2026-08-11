@@ -1,7 +1,0 @@
-model,chi2,parameters
-Simple MOND,410.0592,fixed_a0
-Standard MOND,5773.0766,fixed_a0
-RAR MOND,344.12494,fixed_a0
-STVG,788.64631,alpha=8.0318454;mu_fixed=0.0678
-CDM NFW,343.48796,logrho=-0.50259653;logrs=1.3622454
-CDM Einasto,320.53117,logrho=-0.47060588;logrs=1.0804157;alpha=0.50208427

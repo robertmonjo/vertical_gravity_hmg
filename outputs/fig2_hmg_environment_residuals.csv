@@ -1,5 +1,0 @@
-label,R_kpc,vc_obs,sigma,pred,pull
-halo-star M(<100 kpc),100,161.57527,16.560359,168.78068,0.43509979
-satellite virial scale,220,151.23842,15.545897,170.90891,1.265317
-weak-lensing analogue low,100,190,20,168.78068,-1.0609661
-weak-lensing analogue high,500,190,25,224.05556,1.3622223
