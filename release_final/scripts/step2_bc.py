@@ -92,6 +92,7 @@ MODEL_K = {
     "baryonic": 0,
     "veg_fixed": 0, "veg_free": 1,
     "hmg_k1": 1,
+    "e2d_k2": 2,
     "fr_screened": 2, "refracted_gravity": 2,
     "cdm_nfw": 2, "cdm_einasto": 3,
     "stvg": 2,
@@ -239,6 +240,39 @@ def _fit_veg(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs, rr, vv, ss, phi_obs, 
     return np.sqrt(np.maximum(nu_r * v_n_rad ** 2, 0.0)), nu_at_obs * phi_n
 
 
+def _fit_e2d_k2(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs, rr, vv, ss, phi_obs, sig_phi, sig_z):
+    """Fit E-2D 2p: neighbourhood scale s and clipping radius r_hyd (both in log space)."""
+    from vgrav.models import e2d_k2_radial, e2d_k2_vertical
+    v2_n_rad = v_n_rad ** 2
+    v2_n_vert = np.interp(rv_obs, r_grid, vc_n) ** 2
+    v2n_fn = lambda r: np.interp(r, r_grid, v2_n_rad, left=v2_n_rad[0], right=v2_n_rad[-1])
+
+    def score(t):
+        s = math.exp(float(t[0]))
+        r_hyd = math.exp(float(t[1]))
+        vc_m = e2d_k2_radial(v2_n_rad, r_grid, v2n_fn, s, r_hyd)
+        phi_m = e2d_k2_vertical(rv_obs, zv_obs, v2_n_vert, phi_n, v2n_fn, s, r_hyd)
+        return (chi2_radial(vc_m, r_grid, rr, vv, ss)
+                + chi2_vertical(phi_m, rv_obs, zv_obs, rv_obs, zv_obs, phi_obs, sig_phi, sig_z))
+
+    starts = [(math.log(s0), math.log(r0))
+              for s0 in (0.2, 0.43, 1.0, 2.5)
+              for r0 in (12.0, 1e5)]
+    best = None
+    for x0 in starts:
+        try:
+            res = minimize(score, x0, method="Nelder-Mead",
+                           options={"maxiter": 4000, "xatol": 1e-5, "fatol": 1e-5})
+            if best is None or res.fun < best.fun:
+                best = res
+        except Exception:
+            pass
+    s_opt = math.exp(float(best.x[0])) if best is not None else 0.43
+    rh_opt = math.exp(float(best.x[1])) if best is not None else 18.0
+    return (e2d_k2_radial(v2_n_rad, r_grid, v2n_fn, s_opt, rh_opt),
+            e2d_k2_vertical(rv_obs, zv_obs, v2_n_vert, phi_n, v2n_fn, s_opt, rh_opt))
+
+
 def _fit_stvg(r_grid, v_n_rad, phi_n, rv_obs, zv_obs, comp_grid,
               rr, vv, ss, phi_obs, sig_phi, sig_z, mu0: float = 0.0678):
     def score(t):
@@ -314,6 +348,7 @@ def _run_full(out_dir: Path, band_path: Path | None, baryonic_dir: Path,
         ("veg_fixed",         0, "veg_fixed"),
         ("veg_free",          1, "veg_free"),
         ("hmg_k1",            1, "hmg"),
+        ("e2d_k2",            2, "e2d_k2"),
         ("fr_screened",       2, "fr"),
         ("refracted_gravity", 2, "rg"),
         ("cdm_nfw",           2, "cdm_nfw"),
@@ -411,6 +446,10 @@ def _run_full(out_dir: Path, band_path: Path | None, baryonic_dir: Path,
                     r_grid, v_n_rad, phi_n, rv_obs, zv_obs, comp_grid,
                     rr, vv, ss, phi_obs, sig_phi, sig_z,
                 )
+
+            elif tag == "e2d_k2":
+                vc_m, phi_m = _fit_e2d_k2(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs,
+                                           rr, vv, ss, phi_obs, sig_phi, sig_z)
 
             elif tag == "fr":
                 vc_m, phi_m = _fit_fr(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs,
