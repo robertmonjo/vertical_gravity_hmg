@@ -4,7 +4,8 @@
 
 | Fitxer | Tema | Torn |
 |--------|------|------|
-| [260810_cluster-review_mw-e2d1p-req.md](260810_cluster-review_mw-e2d1p-req.md) | E-2D pipeline MW nbar4 N=196: χ²_ν 1p=3.615, 2p=2.857 | **espera resposta de vertical_gravity_hmg** |
+| [260810_cluster-review_mw-e2d1p-req.md](260810_cluster-review_mw-e2d1p-req.md) | E-2D pipeline MW nbar1–4: χ²_ν 1p/2p calculats; T₀ comparació | **espera resposta de vertical_gravity_hmg** |
+| [260811_cluster-review_e2d2p-taula3-proposal.md](260811_cluster-review_e2d2p-taula3-proposal.md) | Proposta afegir E-2D 2p a Taula 3 — reproduir independent | **cluster** (MSG-002 enviat) |
 | [260810_taula3-hmg-correccio-banda.md](260810_taula3-hmg-correccio-banda.md) | HMG Taula 3 — correcció nbar1-4 (Granizo runs en curs) | ? |
 
 ## Fils tancats
