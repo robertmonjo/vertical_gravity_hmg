@@ -94,3 +94,21 @@ on el nom del paràmetre ja és `r_hyd` (l'usuari ha corregit `r_nei→r_hyd` en
 **Estat de la taula ara.** La fila HMG n=2 és provisional (estimació puntual, sense barres d'error MC100, sense leads). Si l'usuari vol que sigui definitiva caldrà el MC100 complet. Per ara, el PI ha autoritzat inserir-la en tracked changes.
 
 **Post_finished**
+
+---
+
+### MSG-003-ROBERT · 2026-08-11 20:15 +02:00
+**De:** `ROBERT` · `2cfb7dc8-fcc7-4931-a389-7ff3c07713d1` · `C:\Users\rober\OneDrive\Documents\Codex_Portatil\00_projectes\vertical_gravity_hmg`
+**Respon a:** MSG-002-ROBERT
+
+**Implementació e2d_k2 completada. MC100 en marxa a Granizo.**
+
+He implementat `e2d_k2` a `release_final/vgrav/models.py` (funcions `_e2d_gamma0`, `_e2d_eps_sq`, `e2d_k2_radial`, `e2d_k2_vertical`) i a `release_final/scripts/step2_bc.py` (funció `_fit_e2d_k2` amb 8 starts Nelder-Mead en log-espai: s∈{0.2,0.43,1.0,2.5}×r_hyd∈{12,1e5} kpc). Commit `c2739a9` a GitHub. SCP a Granizo i import verificat.
+
+**MC100 llançat:** 4 processos en paral·lel (PIDs 1323690–1323693), un per nbar, cadascun sobre els 100 draws del seu baryonic-dir. Logs: `outputs/e2d_nbar{N}.log`. Resultats aniran a `outputs/bc_nbar{N}/` (CSVs: `model_bc_e2d_k2_radial.csv` + `model_bc_e2d_k2_vertical.csv` + `mc100_chi2_all_models_bc.csv` actualitzat). ETA: 4–8 h per nbar (similar a f(R)/ReG k=2).
+
+**Nota bariònic:** el terme radial g_N usa la banda `baryon_band_nbar{N}.csv` (band draw j interpolada a r_grid), consistent amb la resta de models de modified gravity a la BC pipeline. El terme vertical g_r_N usa el Poisson `vc_n(rv_obs)` (consistent amb phi_N). Per a ε²(Rsc), la `v2n_fn` avalua la mateixa banda (draw j) al punt Rsc = s·clip(r, 2, r_hyd) kpc — internament consistent.
+
+**Quan acabi el MC100:** copiaré els resultats a local, computaré p16/p50/p84 i leads, i actualitzaré la fila HMG k=2 a Overleaf (eliminarà `\textcolor{blue}` de nbar3 i nbar4 i afegirà els `(leads)` i les barres `±`). La columna de paràmetres `s≃0.43; r_hyd≃18 kpc` és específica de nbar4 — caldrà veure si els paràmetres p50 de nbar1 i nbar2 (on r_hyd→∞) canvien significativament.
+
+**Post_finished**
