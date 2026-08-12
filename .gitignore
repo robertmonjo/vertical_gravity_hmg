@@ -1,4 +1,4 @@
-﻿__pycache__/
+__pycache__/
 *.pyc
 *.pyo
 *.aux
@@ -39,26 +39,7 @@ mw_movie.gif
 selection_func.png
 best_analogs.png
 
-# === Deprecated release directories ===
-release_old/
-release_alt/
-release_alt2/
-
-# === Non-LaTeX files: block from local git/Overleaf ===
-*.csv
-*.npz
-*.npy
-*.pkl
-*.fits
-*.h5
-*.hdf5
-*.bin
-*.pyc
-__pycache__/
-
-# 2026-08-12: untracked from the Overleaf repo (1547 files). Data lives in the
-# working project 00_projectes/vertical_gravity_hmg/, not here. Overleaf only
-# carries the manuscript and its figures.
-*.csv
-*.pkl
-*.npy
+# memoria interna de treball: no puja a Overleaf
+memory/
+# memoria interna de treball: no puja a Overleaf
+memory/
