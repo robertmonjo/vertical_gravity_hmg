@@ -75,6 +75,7 @@ from vgrav.models import (
     predict_qumond_solver,
     predict_stvg,
     predict_hmg_common_s,
+    hmg_radial, e2d_k2_vertical,
     predict_cdm_nfw_per_draw, predict_cdm_einasto_per_draw,
 )
 from vgrav.baryonic import (
@@ -92,6 +93,7 @@ MODEL_K = {
     "baryonic": 0,
     "veg_fixed": 0, "veg_free": 1,
     "hmg_k1": 1,
+    "hmg_sr": 1,
     "e2d_k2": 2,
     "fr_screened": 2, "refracted_gravity": 2,
     "cdm_nfw": 2, "cdm_einasto": 3,
@@ -240,6 +242,35 @@ def _fit_veg(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs, rr, vv, ss, phi_obs, 
     return np.sqrt(np.maximum(nu_r * v_n_rad ** 2, 0.0)), nu_at_obs * phi_n
 
 
+def _fit_hmg_sr(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs, rr, vv, ss, phi_obs, sig_phi, sig_z):
+    """Fit s-HMG: HMG radial (Eq.37) + E-2D vertical with r_hyd→∞ (clip disabled). k=1.
+
+    Uses the E-2D vertical form with r_hyd set to 1e9 kpc so the clipping radius
+    never activates (all MW vertical data are at r3d < 11 kpc).
+    NOTE: predict_hmg_common_s (s_p-HMG) uses Eq.27 vertical — a different functional
+    form that assumes a point-mass density distribution. This version (s-HMG) uses the
+    E-2D extended-disc vertical form, which is the standard single-parameter model.
+    """
+    v2_n_rad = v_n_rad ** 2
+    v2_n_vert = np.interp(rv_obs, r_grid, vc_n) ** 2
+    v2n_fn = lambda r: np.interp(r, r_grid, v2_n_rad, left=v2_n_rad[0], right=v2_n_rad[-1])
+    R_HYD_INF = 1e9
+
+    def score(log_s):
+        s = math.exp(float(log_s))
+        vc_m = hmg_radial(v2_n_rad, r_grid, s)
+        phi_m = e2d_k2_vertical(rv_obs, zv_obs, v2_n_vert, phi_n, v2n_fn, s, R_HYD_INF)
+        return (chi2_radial(vc_m, r_grid, rr, vv, ss)
+                + chi2_vertical(phi_m, rv_obs, zv_obs, rv_obs, zv_obs, phi_obs, sig_phi, sig_z))
+
+    from scipy.optimize import minimize_scalar
+    res = minimize_scalar(score, bounds=(math.log(0.05), math.log(20.0)), method="bounded")
+    s_opt = math.exp(float(res.x)) if res is not None else 0.43
+    return (hmg_radial(v2_n_rad, r_grid, s_opt),
+            e2d_k2_vertical(rv_obs, zv_obs, v2_n_vert, phi_n, v2n_fn, s_opt, R_HYD_INF),
+            s_opt)
+
+
 def _fit_e2d_k2(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs, rr, vv, ss, phi_obs, sig_phi, sig_z):
     """Fit E-2D 2p: neighbourhood scale s and clipping radius r_hyd (both in log space)."""
     from vgrav.models import e2d_k2_radial, e2d_k2_vertical
@@ -270,7 +301,8 @@ def _fit_e2d_k2(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs, rr, vv, ss, phi_ob
     s_opt = math.exp(float(best.x[0])) if best is not None else 0.43
     rh_opt = math.exp(float(best.x[1])) if best is not None else 18.0
     return (e2d_k2_radial(v2_n_rad, r_grid, v2n_fn, s_opt, rh_opt),
-            e2d_k2_vertical(rv_obs, zv_obs, v2_n_vert, phi_n, v2n_fn, s_opt, rh_opt))
+            e2d_k2_vertical(rv_obs, zv_obs, v2_n_vert, phi_n, v2n_fn, s_opt, rh_opt),
+            s_opt, rh_opt)
 
 
 def _fit_stvg(r_grid, v_n_rad, phi_n, rv_obs, zv_obs, comp_grid,
@@ -347,7 +379,8 @@ def _run_full(out_dir: Path, band_path: Path | None, baryonic_dir: Path,
         ("mond_rar",          0, "mond_rar"),
         ("veg_fixed",         0, "veg_fixed"),
         ("veg_free",          1, "veg_free"),
-        ("hmg_k1",            1, "hmg"),
+        ("hmg_k1",            1, "hmg_sp"),   # s_p-HMG (point-mass approx., not standard)
+        ("hmg_sr",            1, "hmg_sr"),   # s-HMG (standard, E-2D vertical)
         ("e2d_k2",            2, "e2d_k2"),
         ("fr_screened",       2, "fr"),
         ("refracted_gravity", 2, "rg"),
@@ -365,6 +398,7 @@ def _run_full(out_dir: Path, band_path: Path | None, baryonic_dir: Path,
     for key, k_val, tag in model_specs:
         print(f"\n  --- {key} (k={k_val}) ---", flush=True)
         rad_out, vert_out, chi2_r_list, chi2_z_list = [], [], [], []
+        params_list: list[dict] = []
 
         for i in range(n_draws):
             vc_n = rad_bary[i]                                # Poisson vc_n — for vertical only
@@ -414,8 +448,9 @@ def _run_full(out_dir: Path, band_path: Path | None, baryonic_dir: Path,
                 vc_m, phi_m = _fit_veg(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs,
                                        rr, vv, ss, phi_obs, sig_phi, sig_z)
 
-            elif tag == "hmg":
-                # HMG: band for v2_n_rad (on r_line); Poisson for v2_n_vert (consistent with phi_n).
+            elif tag == "hmg_sp":
+                # s_p-HMG (point-mass approx.): Eq.37 radial + Eq.27 vertical via predict_hmg_common_s.
+                # Not the standard model — kept for reference. See hmg_sr (s-HMG) for the standard.
                 v2_n_rad = target_v ** 2
                 v2_n_vert = np.interp(rv_obs, r_grid, vc_n) ** 2  # Poisson at obs
                 vc_m_rline, phi_m, _ = predict_hmg_common_s(
@@ -423,6 +458,12 @@ def _run_full(out_dir: Path, band_path: Path | None, baryonic_dir: Path,
                     rv_obs, zv_obs, rr, vv, ss, phi_obs, sig_phi, sig_z,
                 )
                 vc_m = np.interp(r_grid, r_line, vc_m_rline)
+
+            elif tag == "hmg_sr":
+                # s-HMG (standard, k=1): HMG radial (Eq.37) + E-2D vertical (r_hyd→∞).
+                vc_m, phi_m, _s = _fit_hmg_sr(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs,
+                                               rr, vv, ss, phi_obs, sig_phi, sig_z)
+                params_list.append({"draw_id": i + 1, "draw_label": f"b{i+1}", "s": _s})
 
             elif tag == "cdm_nfw":
                 # CDM: vc_total² = vc_baryon² + vc_halo². Baryonic input IS the
@@ -448,8 +489,9 @@ def _run_full(out_dir: Path, band_path: Path | None, baryonic_dir: Path,
                 )
 
             elif tag == "e2d_k2":
-                vc_m, phi_m = _fit_e2d_k2(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs,
-                                           rr, vv, ss, phi_obs, sig_phi, sig_z)
+                vc_m, phi_m, _s, _rh = _fit_e2d_k2(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs,
+                                                     rr, vv, ss, phi_obs, sig_phi, sig_z)
+                params_list.append({"draw_id": i + 1, "draw_label": f"b{i+1}", "s": _s, "r_hyd": _rh})
 
             elif tag == "fr":
                 vc_m, phi_m = _fit_fr(r_grid, v_n_rad, vc_n, phi_n, rv_obs, zv_obs,
@@ -482,6 +524,29 @@ def _run_full(out_dir: Path, band_path: Path | None, baryonic_dir: Path,
         print(f"    >>> {key}: chi2_nu p50={chi2_med / max(N_PRIMARY - k_val, 1):.3f}", flush=True)
         _write_model_csvs(out_dir, key, r_grid, rz_grid, rad_out, vert_out,
                           chi2_r_list, chi2_z_list)
+        if params_list:
+            params_path = out_dir / f"model_bc_{key}_params.csv"
+            with open(params_path, "w", newline="", encoding="utf-8") as _fh:
+                _w = csv.DictWriter(_fh, fieldnames=list(params_list[0].keys()))
+                _w.writeheader()
+                _w.writerows({k: f"{v:.6g}" if isinstance(v, float) else v
+                              for k, v in row.items()} for row in params_list)
+            p0 = params_list[0]
+            if "s" in p0 and "r_hyd" in p0:
+                _sv = [r["s"] for r in params_list]
+                _rv = [r["r_hyd"] for r in params_list]
+                _ps, _pr = np.percentile(_sv, [16, 50, 84]), np.percentile(_rv, [16, 50, 84])
+                print(f"    params: s={_ps[1]:.3f} +{_ps[2]-_ps[1]:.3f}/-{_ps[1]-_ps[0]:.3f}"
+                      f"  r_hyd={_pr[1]:.2f} +{_pr[2]-_pr[1]:.2f}/-{_pr[1]-_pr[0]:.2f} kpc"
+                      f"  -> {params_path.name}", flush=True)
+            else:
+                param_keys = [k for k in p0 if k not in ("draw_id", "draw_label")]
+                parts = []
+                for pk in param_keys:
+                    vals = [r[pk] for r in params_list]
+                    pp = np.percentile(vals, [16, 50, 84])
+                    parts.append(f"{pk}={pp[1]:.3f} +{pp[2]-pp[1]:.3f}/-{pp[1]-pp[0]:.3f}")
+                print(f"    params: {' '.join(parts)}  -> {params_path.name}", flush=True)
 
     # Summary chi2 CSV
     chi2_path = out_dir / "mc100_chi2_all_models_bc.csv"
