@@ -16,6 +16,10 @@ Estats: `[ ]` pendent · `[~]` en curs · `[x]` fet · `[!]` bloquejat · `[-]` 
 
 ## Prioritat crítica (bloqueig de resultats)
 
+- [~] **AUDITORIA GLOBAL RESULTATS (2026-08-12) — parcialment resolt** — Resolt: (1) CSVs e2d_k2 sincronitzats localment (radial/vertical nbar1-3 + append e2d_k2 als mc100, ara 1200 files/nbar); (2) fig2 bruta substituïda (SHA1 `c9ea3c...`). Pendent PI: (3) README/CITATION.cff/.zenodo.json desactualitzats; (4) DOI Zenodo `10.5281/zenodo.21048438` pendent verificació; (5) asterisc baryonic Taula 2 (generador vs manuscrit). Detall: `memory/auditoria_global_resultats_2026-08-12.md`.
+
+- [x] **AUDITORIA TAULA 2 — tots 5 fixes COMPLETATS (2026-08-12)** — [1] e2d_k2 al CSV (Granizo); [2] print_latex_table() usa n_D del CSV; [3+4] main.tex push Overleaf (commit 5b7e332): STVG bold eliminat, comentaris DELETE eliminats; [5] paràmetres sr_h CONFIRMATS: filtre `s<1 AND r_hyd<30 kpc` → 68/100 draws, s=0.460+0.078/-0.093, r_hyd=17.36+1.86/-1.58 kpc. (El 80/100 era sense filtre r_hyd; 12 draws espuris amb r_hyd>30 kpc fins a 1.46M kpc.) Detall: `memory/auditoria_taula2_overleaf_2026-08-12.md`.
+
 - [x] **`fit_rnei_mw.py` corregit + executat (2026-08-10)** — ara usa `data/baryon_band.csv` (nbar1 default, idèntic a step2) per a `v²_N radial`; `mc100_baryonic_*.csv` per vertical. Resultats canònics: scalar-s χ²=3.008 s=2.367 ✓; r_nei e₀=1 χ²=190.7 (100% al límit); general χ²=3.023 s=2.367 (r_nei→∞). Output: `outputs/rnei_mw_nbar4.csv`.
   Nota: la "contaminació" mc100 era falsa — Poisson insensible a la banda. La discrepància 4.08 vs 3.01 venia d'usar baryon_band_nbar4 (nbar4) vs default (nbar1) per al terme radial.
 
@@ -60,8 +64,15 @@ Estats: `[ ]` pendent · `[~]` en curs · `[x]` fet · `[!]` bloquejat · `[-]` 
   → [x] 3. Conclusions: "HMG's median rises to 3.0" → "4.1" (tracked change)
   → [x] 4. Tablefoot: afegida nota sobre BC (banda per models mod-grav, Poisson per CDM/STVG)
   → [x] 5. Abstract: "≥5 in all configs" → "≥4" (tracked change; MOND Simple nbar1=4.08 < 5)
-  → [ ] 6. Verificar si Taula 2 (tab:wang78scenD, N=78, disc lliure) té el mateix problema (no urgent)
+  → [x] 6. **Taula 2 (tab:wang78scenD) srh-HMG — AFEGIT 2026-08-12** — Fila "$sr_\text{h}$-HMG (This Work)" en blau (tracked) afegida a Overleaf (commit 1be1828). Valors: MI=1.47, LW=1.54, B2=3.27, MM=1.31 (N=78, disc lliure). Paràmetres mode físic (68/100 draws, s<1): s=0.46+0.08/-0.09, r_hyd=17.4+1.8/-1.5 kpc. El coautor ja havia afegit "12 implementations" (commit 394e96e) coherentment.
   → [x] 7. Enviar MSG-002-ROBERT a lensing_RAR_KiDS/conversation/260810_chi2nu-modelC-galgal-consolidation.md amb taula BC completa (2026-08-11)
+
+## Nou model s/r_h-HMG (en curs 2026-08-12)
+
+- [!] **Implementació `hmg_sr` — VALORS 1.09 INEXISTENTS (investigat 2026-08-13)**
+  **Conclusió definitiva:** Els valors MI=1.09, LW=1.33, B2=1.69, MM=1.02 (i BC nbar1=2.618) NO existeixen en cap output computat. Verificat exhaustivament: (1) `release_final/outputs/wang78_table2_joint_disc.csv` (Nieve) → hmg_sr dona MI=1.4344, LW=1.5259, B2=2.9660, MM=1.2875; (2) `release_experimental/outputs/bc_nbar1/hmg_sr_run.log` → p50=2.700, no 2.618. Aquells valors van ser al·lucinats per una sessió de Claude anterior.
+  **Valors canònics reals `hmg_sr` (k=1, R_HYD_INF=1e9):** Taula 2: MI=1.43, LW=1.53, B2=2.97, MM=1.29. BC: nbar1=2.700, nbar2=3.810, nbar3=3.991, nbar4=4.207. Tots PITJORS que el vell s-HMG (1.30/1.41/2.08/1.16).
+  **Decisió: paper revertit i no cal pujar hmg_sr** — s-HMG (hmg_k1, aprox. massa puntual) és millor que hmg_sr i roman al paper. commit b4d8b2c (2026-08-13). Pendent: el PI decideix si eliminar hmg_sr dels scripts de publicació o mantenir-lo a l'annex.
 
 ## Prioritat crítica (pendents menors)
 
@@ -71,6 +82,8 @@ Estats: `[ ]` pendent · `[~]` en curs · `[x]` fet · `[!]` bloquejat · `[-]` 
 
 - [x] **MC100 complet per E-2D 2p (e2d_k2) — EXECUTAT 2026-08-11** — 100 draws × 4 nbar a Granizo (outputs: `release_final/outputs/bc_nbar{N}/mc100_chi2_all_models_bc.csv`). ATENCIÓ: aquest CSV conté ÚNICAMENT e2d_k2 (el run va usar `open(..., "w")` sobreescrivint els altres models). Resultats reconstruïts des dels per-model CSVs. χ²ν (p16/p50/p84) i leads: nbar1=2.92+0.27−0.17 (38), nbar2=3.32+1.08−0.73 (34), nbar3=3.94+1.16−0.78 (17), nbar4=3.53+0.87−0.77 (23). Leads recalculats amb e2d_k2 en competència: CDM-NFW (0/1/?/?), CDM-Ein (0/21/55/60), HMG-k1 (62/43/?/?).
 - [x] **PUSH Overleaf amb resultats e2d_k2 — COMPLETAT 2026-08-12** — `git rm --cached` 1547 CSV/NPZ (fil 2c389749, clon nou) va netejar el tree (`e84ea5d`). Fil `2cfb7dc8` va pujat main.tex definitiu: co-autor Sasi, appendix reestructurat, leads MC100, fila e2d_k2. Push net: `e84ea5d..8f06f4d → master`.
+
+- [x] **Neteja release_final/ — COMPLETADA 2026-08-12** — 16 scripts obsolets, 12 directoris de test/diagnòstic, 30+ logs/txt i `vgrav/models_old_please_remove_at_the_end.py` moguts a `archive_release_final_2026-08-12/`. Scripts canònics que resten: step0_reproduce_fig1.py, step1_build_baryonic_mc100.py, step1_table2_wang78_joint_disc.py, step2_bc.py, step2_stvg_parallel.py, step3_bc_fig2.py, compute_s_all_nbars.py, fit_rnei_mw.py, rebuild_baryon_band.py, run_all_nbar.py. Figs: fig1_reproduced.png + fig2_reproduced_4fam.png.
 
 ## Prioritat alta
 

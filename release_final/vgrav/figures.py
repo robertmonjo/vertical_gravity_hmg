@@ -261,8 +261,8 @@ def plot_fig2(
     # Load HMG 1-fam overlay (release_alt / self-consistent Imig) if provided
     hmg_1fam_data: Optional[dict] = None
     if hmg_1fam_outputs_dir is not None:
-        _h1r = Path(hmg_1fam_outputs_dir) / "model_hmg_sr_radial.csv"
-        _h1v = Path(hmg_1fam_outputs_dir) / "model_hmg_sr_vertical.csv"
+        _h1r = Path(hmg_1fam_outputs_dir) / "model_hmg_sp_radial.csv"
+        _h1v = Path(hmg_1fam_outputs_dir) / "model_hmg_sp_vertical.csv"
         if _h1r.exists() and _h1v.exists():
             _r1c, _r1d, _r1chi2 = _read_draw_csv(_h1r)
             _v1c, _v1d, _v1chi2 = _read_draw_csv(_h1v)
@@ -298,13 +298,13 @@ def plot_fig2(
         ax_top.fill_between(hmg_1fam_data["r_coords"], _h1_p16, _h1_p84,
                             color=_h1_color, alpha=0.08, lw=0)
         _h1_chi2_sfx = ""
-        if "hmg_sr" in _chi2_med:
+        if "hmg_sp" in _chi2_med:
             _h1_chi2_csv = Path(hmg_1fam_outputs_dir) / "mc100_chi2_all_models.csv"
             if _h1_chi2_csv.exists():
                 _h1_vals = []
                 with open(_h1_chi2_csv, newline="", encoding="utf-8") as _fh:
                     for _row in csv.DictReader(_fh):
-                        if _row["model_key"] == "hmg_sr":
+                        if _row["model_key"] == "hmg_sp":
                             _h1_vals.append(float(_row["chi2_nu"]))
                 if _h1_vals:
                     _h1_chi2_sfx = f" ($\\chi^2_{{\\nu}}={float(np.median(_h1_vals)):.2f}$)"
