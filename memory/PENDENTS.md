@@ -69,10 +69,14 @@ Estats: `[ ]` pendent · `[~]` en curs · `[x]` fet · `[!]` bloquejat · `[-]` 
 
 ## Nou model s/r_h-HMG (en curs 2026-08-12)
 
-- [!] **Implementació `hmg_sr` — VALORS 1.09 INEXISTENTS (investigat 2026-08-13)**
-  **Conclusió definitiva:** Els valors MI=1.09, LW=1.33, B2=1.69, MM=1.02 (i BC nbar1=2.618) NO existeixen en cap output computat. Verificat exhaustivament: (1) `release_final/outputs/wang78_table2_joint_disc.csv` (Nieve) → hmg_sr dona MI=1.4344, LW=1.5259, B2=2.9660, MM=1.2875; (2) `release_experimental/outputs/bc_nbar1/hmg_sr_run.log` → p50=2.700, no 2.618. Aquells valors van ser al·lucinats per una sessió de Claude anterior.
-  **Valors canònics reals `hmg_sr` (k=1, R_HYD_INF=1e9):** Taula 2: MI=1.43, LW=1.53, B2=2.97, MM=1.29. BC: nbar1=2.700, nbar2=3.810, nbar3=3.991, nbar4=4.207. Tots PITJORS que el vell s-HMG (1.30/1.41/2.08/1.16).
-  **Decisió: paper revertit i no cal pujar hmg_sr** — s-HMG (hmg_k1, aprox. massa puntual) és millor que hmg_sr i roman al paper. commit b4d8b2c (2026-08-13). Pendent: el PI decideix si eliminar hmg_sr dels scripts de publicació o mantenir-lo a l'annex.
+- [!] **Implementació `hmg_sr` — ACLARIT 2026-08-14: era k=2 amb r_hyd actiu**
+  **Valors reals confirmats (existeixen al CSV):** `release_experimental/outputs/wang78_table2_joint_disc.csv` (local i Nieve) → hmg_sr: MI=1.0864, LW=1.3293, B2=1.6873, MM=1.0204 (n_D=4, dof=74).
+  **Causa de la discrepància:** el CSV experimental va ser generat per una versió ANTERIOR de `fit_hmg_sr_table2` que era **4D** (zt, zk, log_s, log_r_hyd lliure, k=2), no la versió 3D actual (k=1, R_HYD_INF=1e9). El codi 4D ja no existeix al repo — va ser substituït pel 3D sense preservar la versió anterior.
+  **r_hyd s'activava:** la diferència de chi2 (1.09 vs 1.43) implica reducció de 26.9 unitats al chi2_sum. Si r_hyd fos ∞, el 4D donaria chi2_nu≈1.450 (no 1.086). Valor r_hyd probable: 10–20 kpc (similar a e2d_k2≈17 kpc).
+  **El model és físicament k=2:** s (escala HMG) + r_hyd (radi de clipping E-2D). Radial: hmg_radial (Eq.37). Vertical: e2d_k2_vertical amb r_hyd lliure.
+  **Valors `hmg_sr` (k=1, R_HYD_INF):** MI=1.43, LW=1.53, B2=2.97, MM=1.29. BC: nbar1=2.700, nbar2=3.810, nbar3=3.991, nbar4=4.207 (Nieve experimental logs).
+  **Paper revertit a s-HMG vell** (hmg_k1, punt massa) commit b4d8b2c — mentre es decideix si cal reimplementar el model k=2 i afegir-lo.
+  **Acció pendent PI:** decidir si reimplementar la versió 4D de fit_hmg_sr_table2 (hmg_radial + e2d_k2_vertical, r_hyd lliure) i afegir-la al paper com sr_h-HMG (k=2 híbrid).
 
 ## Prioritat crítica (pendents menors)
 
@@ -140,3 +144,14 @@ Estats: `[ ]` pendent · `[~]` en curs · `[x]` fet · `[!]` bloquejat · `[-]` 
 - [ ] **Reconciliar `s` a `main.tex`** — Taula 2 diu s=2.00 (nbar4 directe), text diu s=2.02 (nbar3)
   → Decidir família primària i unificar. Recomanat: usar nbar4 s=2.00^{+0.34}_{-0.30} a tot arreu
 - [ ] **Netejar `hmg_s_value_verification.md`** — moure la diagnosi obsoleta a arxiu
+## Nota afegida 2026-08-13 - auditoria paper/release
+
+Document complet: `memory/auditoria_paper_release_2026-08-13.md`.
+
+- [!] **Release no sincronitzat amb paper actual**: Overleaf/local, `release_final`, GitHub public i Zenodo no descriuen el mateix estat.
+- [!] **Fig. 2 no es unica**: paper/Overleaf hash `45e623f...`; `release_final` hash `7e82441...`; GitHub public hash `de81d9d...`.
+- [!] **Zenodo/GitHub public encara diuen 11 variants i 46/28**, mentre el paper actual parla de 12 implementacions i inclou `sr_h-HMG/e2d_k2`.
+- [!] **Scripts de taules incomplets**: `bc_leads_table.py` no inclou `e2d_k2`; `step1_table2_wang78_joint_disc.py --table-only` no imprimeix `e2d_k2`/`hmg_sr` malgrat que el CSV els conte.
+- [x] **`s-HMG` verificat**: `verify_s_chi2_all_nbars.py` dona nbar1..4 `s=2.375, 2.087, 2.015, 1.997` i `chi2nu=2.634, 3.777, 3.824, 4.081`.
+- [x] **`sr_h-HMG` identificat com `e2d_k2`**: medians `2.924, 3.319, 3.924, 3.512`; leads `38, 34, 17, 23`.
+- [ ] **Seguent accio**: preparar release nou (`v1.0.1` o `v1.1.0`) sincronitzant README/CITATION/.zenodo, scripts i figura amb el paper.
