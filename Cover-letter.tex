@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm]{geometry}
+\usepackage{microtype}
+
+\address{Robert Monjo\\
+Department of Quantitative Methods\\
+CUNEF Universidad\\
+Calle Almansa 101, 28040 Madrid, Spain\\
+\texttt{robert.monjo@cunef.edu}}
+
+\date{\today}
+
+\begin{document}
+
+\begin{letter}{The Editorial Board\\
+\textit{Astronomy \& Astrophysics}}
+
+\opening{Dear Editor,}
+
+We submit for consideration by \textit{Astronomy \& Astrophysics} the
+manuscript \textbf{``Radial--vertical gravity decoupling in the Milky Way:
+modified gravity and dark matter tests using Gaia~DR3''} by
+R.~Monjo and A.~E.~Sasi.
+
+Testing theories of gravity against galactic kinematics requires not only
+observational data but a controlled treatment of baryonic uncertainty.
+Galaxy rotation curves have long been used to discriminate between cold dark
+matter haloes and modified-gravity prescriptions, yet any smooth rotation
+profile can be matched by several theories once the baryonic baseline is
+free to vary. The vertical gravitational potential, now measurable at
+multiple Galactic radii through the Gaia~DR3 phase-space spiral, provides
+an independent and orthogonal constraint that breaks much of this
+degeneracy---but only if baryonic uncertainties are propagated consistently
+across both observables. Without such propagation, a comparison that favours
+or disfavours a given theory may be attributable entirely to the choice of
+baryonic model rather than to the gravity prescription itself.
+
+To address this, we construct a mass-constrained stochastic ensemble of 100
+baryonic realizations drawn from four independent Milky Way reconstructions
+(McGaugh--Imig, Wang--Lian, McMillan, and de~Salas et al.), and evaluate
+twelve implementations of seven gravity frameworks---CDM (NFW and Einasto),
+QUMOND, STVG, Verlinde emergent gravity, $f(\mathcal{R})$ screened gravity,
+refracted gravity, and hyperconical modified gravity (HMG)---on the same
+196-point radial--vertical data vector under the same ensemble. The reported
+uncertainties therefore quantify sensitivity to the baryonic reconstruction,
+not merely parameter posteriors.
+
+The principal results are: (i)~fitting the Milky Way rotation curve is
+insufficient---models that match the radial profile can fail the vertical
+constraint by an order of magnitude in reduced chi-squared; (ii)~CDM-Einasto
+(three free parameters) and the single-parameter $s$-HMG achieve comparable
+performance across the ensemble, with $s$-HMG leading under the
+maximum-likelihood baryonic configuration and CDM-Einasto leading when all
+four reconstructions are combined; (iii)~QUMOND, STVG, and the remaining
+modified-gravity prescriptions are significantly disfavoured on the joint
+radial--vertical vector under a fixed baryonic input. The full pipeline is
+archived at Zenodo (\texttt{doi:10.5281/zenodo.21048438}) and mirrored on
+GitHub, enabling independent reproduction of all figures and tables.
+
+We believe this work is well suited to \textit{Astronomy \& Astrophysics}
+given its focus on Galactic dynamics, modified gravity, and the
+methodological challenge of baryonic systematics in gravity tests.
+The manuscript has not been submitted elsewhere and all authors declare
+no conflicts of interest.
+
+We suggest the following potential reviewers, who have no conflict of
+interest with the authors:
+\begin{itemize}
+  \item Dong Zhang (Universit\"at Bonn; \texttt{dzhang@astro.uni-bonn.de})
+  \item Akram Hasani Zonoozi (IASBS Zanjan; \texttt{a.hasani@iasbs.ac.ir})
+  \item Sangjun Cha (Yonsei University; \texttt{sang6199@yonsei.ac.kr})
+  \item Hyungjin Joo (Yonsei University; \texttt{gudwls4478@yonsei.ac.kr})
+  \item Harry Desmond (University of Portsmouth; \texttt{harry.desmond@port.ac.uk})
+\end{itemize}
+
+\closing{Yours sincerely,}
+
+\end{letter}
+\end{document}
