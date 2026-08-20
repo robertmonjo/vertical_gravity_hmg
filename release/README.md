@@ -3,7 +3,7 @@
 Reproducibility package for the paper:
 
 > **Radial–vertical gravity decoupling in the Milky Way: modified gravity and dark matter tests using Gaia DR3**
-> Monjo & Banik (2026, submitted)
+> Monjo & Sasi (2026, submitted)
 
 This package contains the full analysis pipeline and pre-computed outputs
 for testing 12 gravity model variants (from 7 frameworks) against Gaia DR3
@@ -75,7 +75,7 @@ Refracted Gravity                  2    7.353   8.942  11.453
 * uses old stochastic ensemble
 ```
 
-Note: the paper (Monjo & Banik 2026) reports baryonic chi2_nu ~ 194.7 using radius-dependent
+Note: the paper (Monjo & Sasi 2026) reports baryonic chi2_nu ~ 194.7 using radius-dependent
 Gaussian weights on the MC100 ensemble; step3 uses unweighted percentiles (p50 ~ 183).
 All other models agree with the paper to better than 1%.
 
@@ -248,7 +248,8 @@ total mass variation.  Seed: 20260607.
 | `stvg` | STVG | 2 | Yukawa extra force, α, μ free |
 | `cdm_nfw` | CDM NFW | 2 | NFW halo, local DM density fit |
 | `cdm_einasto` | CDM Einasto | 3 | Einasto halo, α, ρ_s, r_s free |
-| `hmg_k1` | HMG (This Work) | 1 | f_R = √(1+β·extra/g_N), anisotropic |
+| `hmg_k1` | s-HMG (This Work) | 1 | single neighbourhood scale s; radial+vertical |
+| `e2d_k2` | sr_h-HMG E-2D (This Work) | 2 | s + hydrostatic radius r_h; radial+vertical |
 | `fr_screened` | f(R) screened | 2 | ν = 1 + δ·exp(−x/xc) |
 | `refracted_gravity` | Refracted Gravity | 2 | ε(x) screening function |
 
@@ -261,8 +262,8 @@ Here x = |g_N|/a₀, a₀ = 1.2×10⁻¹⁰ m/s², k = number of free parameters
 If you use this package, please cite:
 
 ```bibtex
-@article{monjobanik2026vertical,
-  author  = {Monjo, Robert and Banik, Indranil},
+@article{monjosasi2026vertical,
+  author  = {Monjo, Robert and Sasi, A. E.},
   title   = {Radial--vertical gravity decoupling in the {Milky Way}:
              modified gravity and dark matter tests using {Gaia DR3}},
   journal = {Astronomy \& Astrophysics},
