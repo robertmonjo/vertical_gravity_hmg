@@ -1,6 +1,6 @@
 # Final reproduction criteria for the vertical-gravity HMG paper
 
-This document is the canonical checklist for `release2`.  Its purpose is to
+This document is the default checklist for `release2`.  Its purpose is to
 prevent the release pipeline from drifting away from the manuscript analysis.
 
 ## Primary rule

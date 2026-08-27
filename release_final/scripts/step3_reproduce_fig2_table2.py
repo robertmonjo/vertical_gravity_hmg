@@ -12,7 +12,7 @@ Usage
 Expected outputs
 ----------------
   outputs/mc100_chi2_all_models.csv  — rows per draw per model
-  figures/fig2_reproduced.png        — reproduction of Fig. 2
+  figs/fig2_{outputs_dir.name}.png   — reproduction of Fig. 2
 
 Verification
 ------------
@@ -20,7 +20,7 @@ Expected chi^2_nu values (p16/p50/p84, MC100 baryonic ensemble, seed=20260607):
   Baryonic Newtonian      (k=0): 132.8 / 183.0 / 294.2  (unweighted; paper uses weighted ~194.7)
   QUMOND simple           (k=0):   3.8 /   7.7 /  26.3
   QUMOND standard         (k=0):  20.4 /  47.0 / 106.6
-  QUMOND MLS/RAR          (k=0):   4.6 /   7.7 /  37.0   (* old stochastic draws)
+  QUMOND MLS/RAR          (k=0):   4.6 /   7.7 /  37.0
   VEG original            (k=0):   9.1 /  26.4 /  49.9
   VEG free a_EG           (k=1):   6.7 /   7.7 /   8.8
   STVG                    (k=2):   2.9 /   7.0 /  25.7
@@ -60,7 +60,7 @@ MODEL_SPECS = [
     ("baryonic",          "Baryonic Newtonian",                        0, "qcopula"),
     ("qumond_simple",     "QUMOND simple",                             0, "qcopula"),
     ("qumond_standard",   "QUMOND standard",                           0, "qcopula"),
-    ("qumond_mls",        "QUMOND MLS/RAR",                            0, "old_stochastic"),
+    ("qumond_mls",        "QUMOND MLS/RAR",                            0, "qcopula"),
     ("veg_fixed",         "VEG original",                              0, "precomputed"),
     ("veg_free",           "VEG free a_EG",                             1, "precomputed"),
     ("stvg",              "STVG",                                      2, "qcopula"),
@@ -150,10 +150,8 @@ def _print_table2(rows: list[dict]) -> None:
             continue
         arr = np.array(model_chi2[key])
         p16, p50, p84 = np.percentile(arr, [16, 50, 84])
-        note = " *" if MODEL_SPECS[[s[0] for s in MODEL_SPECS].index(key)][3] == "old_stochastic" else ""
-        print(f"  {model_name[key]+note:<32} {model_k[key]:>3}  {p16:7.3f} {p50:7.3f} {p84:7.3f}")
+        print(f"  {model_name[key]:<32} {model_k[key]:>3}  {p16:7.3f} {p50:7.3f} {p84:7.3f}")
     print("-" * 68)
-    print("  * uses old stochastic ensemble (not qcopula)")
     print("=" * 68 + "\n")
 
 

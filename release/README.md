@@ -1,13 +1,11 @@
-# vgrav — Vertical Gravity Milky Way benchmark
+# vgrav — Radial–vertical gravity decoupling in the Milky Way: a multi-model test
 
 Reproducibility package for the paper:
 
 > **Radial–vertical gravity decoupling in the Milky Way: modified gravity and dark matter tests using Gaia DR3**
 > Monjo & Sasi (2026, submitted)
 
-This package contains the full analysis pipeline and pre-computed outputs
-for testing 12 gravity model variants (from 7 frameworks) against Gaia DR3
-rotation-curve and vertical-potential data from Wang+2026 and Lian+2022.
+This package contains the full analysis chain and pre-computed outputs for testing 12 gravity model variants (from 7 theories) against Gaia DR3 rotation-curve and vertical-potential data from Wang+2026 and Lian+2022.
 
 ---
 
@@ -62,7 +60,7 @@ Model                              k      p16     p50     p84
 Baryonic Newtonian                 0  132.823 182.953 294.224
 QUMOND simple                      0    3.833   7.698  26.286
 QUMOND standard                    0   20.363  46.953 106.555
-QUMOND MLS/RAR *                   0    4.572   7.652  36.995
+QUMOND MLS/RAR                     0    4.572   7.652  36.995
 VEG original                       0    9.076  26.435  49.909
 VEG free a_EG                      1    6.732   7.748   8.844
 STVG                               2    2.944   6.997  25.692
@@ -72,7 +70,6 @@ HMG (This Work)                    1    2.327   2.898   7.208
 f(R) screened                      2    7.323   8.282   9.682
 Refracted Gravity                  2    7.353   8.942  11.453
 --------------------------------------------------------------
-* uses old stochastic ensemble
 ```
 
 Note: the paper (Monjo & Sasi 2026) reports baryonic chi2_nu ~ 194.7 using radius-dependent
@@ -81,20 +78,19 @@ All other models agree with the paper to better than 1%.
 
 The large chi2_nu for Baryonic Newtonian (~183-195) reflects the well-known
 missing-mass problem: baryons alone cannot explain the observed Milky Way
-rotation curve.  CDM halos and HMG anisotropic give the best fits (chi2_nu ~ 2.5-3.1).
+rotation curve.  CDM-Einasto and s-HMG give the best fits (chi2_nu ~ 2.5-3.1).
 
-### Mode 2 — HMG competitive analysis
+### Mode 2 — Model comparison analysis
 
 ```bash
 python scripts/step4_analyze_hmg.py
 ```
 
-Reads `outputs/mc100_chi2_all_models.csv` and reports which of the 100
-baryonic realizations are competitive between HMG and CDM Einasto.
+Reads `outputs/mc100_chi2_all_models.csv` and identifies the baryonic realizations in which s-HMG outperforms CDM-Einasto by reduced chi².
 
 ---
 
-## Full pipeline (from scratch)
+## Full run (from scratch)
 
 The four step scripts reproduce everything from the raw ingredients:
 
@@ -102,7 +98,7 @@ The four step scripts reproduce everything from the raw ingredients:
 # Step 1: Generate 100 MC100 baryonic draws
 python scripts/step1_build_baryonic_mc100.py --full
 
-# Step 2: Fit all 11 gravity models
+# Step 2: Fit 11 gravity models (STVG runs via step2_stvg_parallel.py)
 python scripts/step2_fit_all_models.py --full
 
 # Step 3: Chi² summary + Fig. 2
@@ -128,7 +124,7 @@ release/
 ├── data/                   Bundled observational and model data
 │   ├── wang2026_rotation_curve.csv      152 radial data points
 │   ├── wang2026_vertical_potential.csv  44 vertical potential points
-│   ├── baryon_band.csv                  Hybrid baryonic band (5 families, centers)
+│   ├── baryon_band.csv                  Hybrid baryonic band (5 reconstructions, centers)
 │   ├── baryonic_target_band.csv         Smoothed target band percentiles (Fig. 2)
 │   ├── fig2_observational_catalog.csv   Full radial observation catalog (262 rows)
 │   ├── feng2026_cepheid_rotation_curve.csv  Cepheid RC context points
@@ -137,7 +133,7 @@ release/
 │
 ├── outputs/                Pre-computed results (fast-mode)
 │   ├── mc100_baryonic_{radial,vertical}.csv    100 baryonic draws
-│   ├── model_{key}_{radial,vertical}.csv       22 files (11 models × 2 grids)
+│   ├── model_{key}_{radial,vertical}.csv       24 files (12 models × 2 grids)
 │   ├── mc100_chi2_all_models.csv               1100 chi² rows
 │   ├── fig2_observational_data.csv             Observational data catalog
 │   └── hmg_competitive_analysis.csv            HMG per-draw comparison
@@ -148,7 +144,7 @@ release/
 │   ├── observations.py     Load Wang+2026 data from CSV
 │   ├── solver.py           Cylindrical Poisson solver (CylGrid)
 │   ├── baryonic.py         Parametric density + MC100 qcopula
-│   ├── models.py           All 11 gravity model equations
+│   ├── models.py           All 12 gravity model equations
 │   ├── chi2.py             Chi-squared and reduced chi-squared
 │   └── figures.py          Fig. 2 renderer + Table 2 printer
 │
@@ -174,7 +170,7 @@ from vgrav import (
     predict_cdm_nfw,          # CDM NFW: vc + phi from baryonic curves
     predict_cdm_einasto,      # CDM Einasto
     predict_mond_proxy,       # MOND proxy: vc = sqrt(nu)*vc_N
-    predict_hmg_proxy,        # HMG anisotropic proxy
+    predict_hmg_proxy,        # s-HMG proxy (radial+vertical)
     chi2_radial,              # Radial chi-squared
     chi2_vertical,            # Vertical chi-squared (Kz-corrected)
     chi2_nu,                  # Reduced chi-squared
@@ -242,14 +238,13 @@ total mass variation.  Seed: 20260607.
 | `baryonic` | Baryonic Newtonian | 0 | Reference: disc+gas+bulge only |
 | `qumond_simple` | QUMOND simple | 0 | ν = 0.5 + √(0.25 + 1/x) |
 | `qumond_standard` | QUMOND standard | 0 | ν = √(0.5 + √(0.25 + 1/x²)) |
-| `qumond_mls` | QUMOND MLS/RAR | 0 | ν = 1/(1 − exp(−√x)); old stochastic draws |
+| `qumond_mls` | QUMOND MLS/RAR | 0 | ν = 1/(1 − exp(−√x)) |
 | `veg_original` | VEG original | 0 | ν = 1 + √(a_EG/g_N), fixed a_EG=cH₀/6 |
 | `emergent_gravity` | VEG free a_EG | 1 | ν = 1 + √(a_EG/g_N), a_EG free |
 | `stvg` | STVG | 2 | Yukawa extra force, α, μ free |
 | `cdm_nfw` | CDM NFW | 2 | NFW halo, local DM density fit |
 | `cdm_einasto` | CDM Einasto | 3 | Einasto halo, α, ρ_s, r_s free |
 | `hmg_k1` | s-HMG (This Work) | 1 | single neighbourhood scale s; radial+vertical |
-| `e2d_k2` | sr_h-HMG E-2D (This Work) | 2 | s + hydrostatic radius r_h; radial+vertical |
 | `fr_screened` | f(R) screened | 2 | ν = 1 + δ·exp(−x/xc) |
 | `refracted_gravity` | Refracted Gravity | 2 | ε(x) screening function |
 

@@ -67,16 +67,20 @@ Estats: `[ ]` pendent · `[~]` en curs · `[x]` fet · `[!]` bloquejat · `[-]` 
   → [x] 6. **Taula 2 (tab:wang78scenD) srh-HMG — AFEGIT 2026-08-12** — Fila "$sr_\text{h}$-HMG (This Work)" en blau (tracked) afegida a Overleaf (commit 1be1828). Valors: MI=1.47, LW=1.54, B2=3.27, MM=1.31 (N=78, disc lliure). Paràmetres mode físic (68/100 draws, s<1): s=0.46+0.08/-0.09, r_hyd=17.4+1.8/-1.5 kpc. El coautor ja havia afegit "12 implementations" (commit 394e96e) coherentment.
   → [x] 7. Enviar MSG-002-ROBERT a lensing_RAR_KiDS/conversation/260810_chi2nu-modelC-galgal-consolidation.md amb taula BC completa (2026-08-11)
 
-## Nou model s/r_h-HMG (en curs 2026-08-12)
+## Nou model hmg_sk2 s/r_h-HMG (IMPLEMENTAT 2026-08-14)
 
-- [!] **Implementació `hmg_sr` — ACLARIT 2026-08-14: era k=2 amb r_hyd actiu**
-  **Valors reals confirmats (existeixen al CSV):** `release_experimental/outputs/wang78_table2_joint_disc.csv` (local i Nieve) → hmg_sr: MI=1.0864, LW=1.3293, B2=1.6873, MM=1.0204 (n_D=4, dof=74).
-  **Causa de la discrepància:** el CSV experimental va ser generat per una versió ANTERIOR de `fit_hmg_sr_table2` que era **4D** (zt, zk, log_s, log_r_hyd lliure, k=2), no la versió 3D actual (k=1, R_HYD_INF=1e9). El codi 4D ja no existeix al repo — va ser substituït pel 3D sense preservar la versió anterior.
-  **r_hyd s'activava:** la diferència de chi2 (1.09 vs 1.43) implica reducció de 26.9 unitats al chi2_sum. Si r_hyd fos ∞, el 4D donaria chi2_nu≈1.450 (no 1.086). Valor r_hyd probable: 10–20 kpc (similar a e2d_k2≈17 kpc).
-  **El model és físicament k=2:** s (escala HMG) + r_hyd (radi de clipping E-2D). Radial: hmg_radial (Eq.37). Vertical: e2d_k2_vertical amb r_hyd lliure.
-  **Valors `hmg_sr` (k=1, R_HYD_INF):** MI=1.43, LW=1.53, B2=2.97, MM=1.29. BC: nbar1=2.700, nbar2=3.810, nbar3=3.991, nbar4=4.207 (Nieve experimental logs).
-  **Paper revertit a s-HMG vell** (hmg_k1, punt massa) commit b4d8b2c — mentre es decideix si cal reimplementar el model k=2 i afegir-lo.
-  **Acció pendent PI:** decidir si reimplementar la versió 4D de fit_hmg_sr_table2 (hmg_radial + e2d_k2_vertical, r_hyd lliure) i afegir-la al paper com sr_h-HMG (k=2 híbrid).
+- [x] **Implementació `hmg_sk2` — COMPLETADA 2026-08-14**
+  **Model:** hmg_radial (Eq.37, puntual) per al radial + e2d_k2_vertical (no-puntual, r_hyd lliure) per al vertical. **Mateix `s`** per als dos. k=2 (s + r_hyd). 4D Nelder-Mead (zt, zk, log_s, log_r_hyd).
+  **Taula 2 (step1, reproduce l'antic CSV):** MI=1.0864, LW=1.3293, B2=1.6873, MM=1.0204 — reprodueix exactament els valors antics. r_hyd ajustat: 5.31/6.18/4.40/6.06 kpc per MI/LW/B2/MM.
+  **Taula 3 (step2_bc, 100 draws):** nbar1=2.567, nbar2=3.282, nbar3=3.376, nbar4=3.720.
+  **Leads (substitució e2d_k2→hmg_sk2):** nbar1=83/100, nbar4=26/100.
+  **Detall complet:** `memory/reference_experimental_paths.md` secció "Model hmg_sk2".
+  **Scripts patchejats a Nieve:** `release_experimental/scripts/step1_table2_wang78_joint_disc.py` i `step2_bc.py`.
+
+- [ ] **DECISIÓ PI: afegir hmg_sk2 al paper?**
+  Pros: millor chi2_nu a Taula 2 (MI=1.09 vs 1.30 s-HMG, 1.47 sr_h-HMG), millors leads nbar1 (83/100 vs 62 s-HMG, 38 sr_h-HMG).
+  Contras: p50 nbar4=3.720 pitjor que e2d_k2 (3.512); fixar r_hyd=const no té base bibliogràfica (Kalberla & Dedes 2008 no dona cap "radi d'equilibri hidrostàtic" estàndard). Com a model k=2, afegeix un paràmetre respecte a s-HMG (k=1).
+  Valors anteriors `hmg_sr` (k=1, R_HYD_INF): MI=1.43, LW=1.53, B2=2.97, MM=1.29. BC: nbar1=2.700, nbar2=3.810, nbar3=3.991, nbar4=4.207.
 
 ## Prioritat crítica (pendents menors)
 
@@ -155,3 +159,7 @@ Document complet: `memory/auditoria_paper_release_2026-08-13.md`.
 - [x] **`s-HMG` verificat**: `verify_s_chi2_all_nbars.py` dona nbar1..4 `s=2.375, 2.087, 2.015, 1.997` i `chi2nu=2.634, 3.777, 3.824, 4.081`.
 - [x] **`sr_h-HMG` identificat com `e2d_k2`**: medians `2.924, 3.319, 3.924, 3.512`; leads `38, 34, 17, 23`.
 - [ ] **Seguent accio**: preparar release nou (`v1.0.1` o `v1.1.0`) sincronitzant README/CITATION/.zenodo, scripts i figura amb el paper.
+
+## Nota afegida 2026-08-27 - auditoria release_check
+
+- [~] **Auditoria `release_check` (2026-08-27)** � Fig. 1 reproduida (`release_check/figs/fig1_reproduced.png`) i Table 2 Wang-78 reproduida parcialment (11/12 models; falta STVG) en `release_check/outputs/wang78_table2_joint_disc.csv`. Fig. 2/Table 3 no reproduides perqu� falten outputs MC100 `outputs/nbar*` i `outputs/bc_nbar*`. Detall: `memory/release_check_audit_2026-08-27.md` i `release_check/AUDIT_REPRODUCTION_2026-08-27.md`.

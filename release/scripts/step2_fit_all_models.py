@@ -1,4 +1,4 @@
-"""Step 2 of 4 — Fit all 11 gravity models to the 100 baryonic draws.
+"""Step 2 of 4 — Fit 11 gravity models to the 100 baryonic draws (STVG via step2_stvg_parallel.py).
 
 Two execution modes:
 
@@ -285,7 +285,7 @@ def _fit_hmg(r_grid, vc_n, phi_n, rv_obs, rr, vv, ss, phi_obs, sig_phi, sig_z):
 
 
 def _run_full() -> None:
-    print("Step 2 — Fitting all 11 gravity models (full mode)")
+    print("Step 2 — Fitting 11 gravity models (full mode; STVG via step2_stvg_parallel.py)")
     rot, vert = load_observations()
     rr, vv, ss = radial_fit_arrays(rot=rot)
     rv_obs, zv_obs, phi_obs, sig_phi, sig_z = vertical_arrays(vert=vert)

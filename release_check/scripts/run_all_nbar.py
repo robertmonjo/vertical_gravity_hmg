@@ -6,8 +6,8 @@ Each variant's outputs go to outputs/nbar{N}/ to avoid overwriting.
 Baryonic reconstruction progression (--nbar N activates the first N reconstructions):
   nbar=1  McGaugh/Imig only        (uniform weight=1)
   nbar=2  + Wang/Lian              (kernel-weighted)
-  nbar=3  + deSalas B2             (kernel-weighted) — canonical release
-  nbar=4  + McMillan               (kernel-weighted)
+  nbar=3  + deSalas B2             (kernel-weighted)
+  nbar=4  + McMillan               (kernel-weighted)  [four-source result used in Fig. 2]
 
 Execution modes (--mode):
   sequential   One process at a time: nbar=1 fully completes before nbar=2 starts.
@@ -51,7 +51,7 @@ Output layout
 -------------
   outputs/nbar1/   mc100_baryonic_*.csv + model_*.csv + mc100_chi2_all_models.csv
   outputs/nbar2/   idem
-  outputs/nbar3/   idem  (canonical 3-family result)
+  outputs/nbar3/   idem
   outputs/nbar4/   idem
   outputs/table2_all_nbar.txt   Combined Table 2 for all variants
 

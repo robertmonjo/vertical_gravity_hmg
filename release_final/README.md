@@ -1,7 +1,7 @@
 # vgrav release_final
 
 Reproducibility workspace for the vertical-gravity Milky Way benchmark in
-Monjo & Banik (2026, manuscript in preparation).
+Monjo & Sasi (2026, manuscript in preparation).
 
 The governing rule is simple: the default release path must reproduce the
 analysis described in `../main.tex`.  If a calculation differs from the

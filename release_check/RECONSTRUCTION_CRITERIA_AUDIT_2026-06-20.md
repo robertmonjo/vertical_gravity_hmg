@@ -52,7 +52,7 @@ these two layers.
 
 Concrete comparison at selected radii:
 
-| R [kpc] | canonical fig2 p50 | release2 target-band p50 | release2 raw hybrid centre |
+| R [kpc] | default fig2 p50 | release2 target-band p50 | release2 raw hybrid centre |
 |---:|---:|---:|---:|
 | 5  | 196.66 | 197.68 | 196.61 |
 | 8  | 187.29 | 186.67 | 186.71 |
@@ -79,15 +79,15 @@ The generated release2 baryonic MC100 radial curve has:
 | 20 | 111.82 | 121.82 | 130.91 |
 | 50 | 98.33  | 101.81 | 105.02 |
 
-This is inconsistent with the canonical figure products at large radius:
+This is inconsistent with the default figure products at large radius:
 
-| R [kpc] | canonical p16 | canonical p50 | canonical p84 |
+| R [kpc] | default p16 | default p50 | default p84 |
 |---:|---:|---:|---:|
 | 50 | 75.12 | 77.48 | 80.78 |
 
 The problem is not a small rounding difference.  At `R ~ 50 kpc`, the
 release2 reconstructed three-dimensional density predicts a baryonic
-Newtonian circular speed about `24 km/s` higher than the canonical baryonic
+Newtonian circular speed about `24 km/s` higher than the default baryonic
 curve.
 
 Likely technical cause:

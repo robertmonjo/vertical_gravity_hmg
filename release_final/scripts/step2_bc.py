@@ -35,16 +35,19 @@ band draw j by step1.
 Usage
 -----
   # nbar1 (MI only, default band):
-  python scripts/step2_bc.py --full --no-stvg
+  python scripts/step2_bc.py --full --no-stvg \
+      --baryonic-dir outputs/nbar1 \
+      --outdir outputs/bc_nbar1
 
   # nbar4 (MI+LW+B2+MM):
-  python scripts/step2_bc.py --full --no-stvg \\
-      --baryon-band outputs/nbar4/baryon_band_nbar4.csv \\
-      --baryonic-dir outputs/nbar4 \\
-      --outdir outputs/nbar4/bc
+  python scripts/step2_bc.py --full --no-stvg \
+      --baryon-band outputs/nbar4/baryon_band_nbar4.csv \
+      --baryonic-dir outputs/nbar4 \
+      --outdir outputs/bc_nbar4
 
   # Quick validation (5 draws):
-  python scripts/step2_bc.py --full --no-stvg --n-draws 5 --outdir outputs/bc_test
+  python scripts/step2_bc.py --full --no-stvg --n-draws 5 \
+      --baryonic-dir outputs/nbar1 --outdir outputs/bc_test
 
 Outputs
 -------
@@ -584,7 +587,9 @@ def main() -> None:
     parser.add_argument("--baryon-band", default=None, metavar="PATH",
                         help="Band CSV (default: data/baryon_band.csv = nbar1)")
     parser.add_argument("--baryonic-dir", default=None, metavar="DIR",
-                        help="Directory with mc100_baryonic_*.csv (default: outputs/)")
+                        help="Directory with mc100_baryonic_*.csv "
+                             "(e.g. outputs/nbar1 for the MI reconstruction). "
+                             "No usable default — must be specified explicitly.")
     parser.add_argument("--outdir", default=None, metavar="DIR",
                         help="Output directory (default: outputs/bc)")
     args = parser.parse_args()

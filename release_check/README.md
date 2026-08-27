@@ -90,6 +90,19 @@ python scripts/step4_analyze_hmg.py
 Characterizes the 100 baryonic realizations by the HMG/Einasto chi²_nu
 ratio and identifies the realizations in which HMG leads.
 
+### Extra — s/r_h-HMG hybrid (not shown in paper)
+
+Reproduces the χ²_ν = 1.02–1.69 range cited in the paper text for the
+hybrid model (s-HMG radial formula + sr_h-HMG E-2D vertical formula, k=2
+free parameters).  Not included in Table 2 or Table 3 of the manuscript.
+
+```bash
+python scripts/extras/hmg_hybrid_table2_extra.py
+```
+
+Output: `outputs/extras/hmg_hybrid_table2_extra.csv`
+Runtime: ~5–10 min (same Poisson precompute as Step 1b).
+
 ### Full multi-nbar run
 
 ```bash

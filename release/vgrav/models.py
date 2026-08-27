@@ -1,4 +1,4 @@
-"""Gravity model equations for 11 models tested against Wang+2026 data.
+"""Gravity model equations for 12 models tested against Wang+2026 data.
 
 All functions work in kpc / (km/s)^2 units throughout.
 

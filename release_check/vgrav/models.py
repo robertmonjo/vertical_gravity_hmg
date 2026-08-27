@@ -237,7 +237,7 @@ def predict_hmg_common_s(
 ) -> tuple[np.ndarray, np.ndarray, float]:
     """Fit HMG with a single common neighbourhood scale s (k=1).
 
-    Replicates the canonical fit_hmg_common_s_mc100.py pipeline:
+    Replicates the default fit_hmg_common_s_mc100.py pipeline:
     one scalar s governs both Eq. 37 (radial) and Eq. 27 (vertical).
     Optimised via bounded 1-D search (minimize_scalar).
 
@@ -602,6 +602,20 @@ def predict_cdm_einasto(
 # STVG direct summation (midplane acceleration + potential)
 # ═══════════════════════════════════════════════════════════════════════════════
 
+def make_stvg_workspace(obs_per_chunk: int, n_cells: int) -> dict:
+    """Pre-allocate 5 reusable buffers for stvg_disk_accel_and_phi.
+
+    Pass the returned dict as `workspace=` to stvg_disk_accel_and_phi and
+    predict_stvg to eliminate repeated large-array allocations (mmap overhead)
+    that otherwise dominate runtime for grids with many cells.
+
+    obs_per_chunk : rows per iteration (e.g. 2 for fine grid, all_obs for coarse grid)
+    n_cells       : number of ComponentGrid cells (nr × nz × nphi)
+    """
+    shape = (obs_per_chunk, n_cells)
+    return {k: np.empty(shape, dtype=np.float64) for k in "abcde"}
+
+
 def stvg_disk_accel_and_phi(
     Rrot: np.ndarray,
     Rv: np.ndarray,
@@ -611,6 +625,7 @@ def stvg_disk_accel_and_phi(
     mu: float = 0.07,
     chunk: int = 350_000,
     eps: float = 0.03,
+    workspace: dict | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """STVG Yukawa extra force for disc component.
 
@@ -619,35 +634,110 @@ def stvg_disk_accel_and_phi(
     component_grid : ComponentGrid from baryonic.build_component_grid()
     alpha, mu      : STVG coupling and screening length [1/kpc]
     eps            : gravitational softening [kpc]
+    workspace      : optional pre-allocated buffer dict from make_stvg_workspace().
+                     Eliminates repeated large-array (mmap) allocations on repeated
+                     calls with the same grid.  Ignored if shape mismatches.
     """
     g = component_grid
-    accel = np.zeros(len(Rrot))
-    for k_i, rr in enumerate(Rrot):
-        total = 0.0
-        for s in range(0, g.mass.size, chunk):
-            dx = rr - g.x[s: s + chunk]
-            dy = -g.y[s: s + chunk]
-            dz = -g.z[s: s + chunk]
-            dist2 = dx * dx + dy * dy + dz * dz + eps ** 2
-            dist = np.sqrt(dist2)
-            total += float(np.sum(
-                G * alpha * g.mass[s: s + chunk] * dx * np.exp(-mu * dist) * (1.0 + mu * dist) / (dist2 * dist)
-            ))
-        accel[k_i] = total
+    n_cells = g.mass.size
 
-    phi = np.zeros(len(Rv))
-    for k_i, (R, z) in enumerate(zip(Rv, zv)):
-        vals = []
-        for zz in (z, 0.0):
-            total = 0.0
-            for s in range(0, g.mass.size, chunk):
-                dx = R - g.x[s: s + chunk]
-                dy = -g.y[s: s + chunk]
-                dz = zz - g.z[s: s + chunk]
-                dist = np.sqrt(dx * dx + dy * dy + dz * dz + eps ** 2)
-                total += float(np.sum(G * alpha * g.mass[s: s + chunk] * np.exp(-mu * dist) / dist))
-            vals.append(total)
-        phi[k_i] = vals[0] - vals[1]
+    # Determine obs_chunk and whether to use pre-allocated workspace
+    _ws_ok = (
+        workspace is not None
+        and all(k in workspace for k in "abcde")
+        and workspace["a"].ndim == 2
+        and workspace["a"].shape[1] == n_cells
+    )
+    if _ws_ok:
+        obs_chunk = workspace["a"].shape[0]
+        ba, bb, bc, bd, be = (workspace[k] for k in "abcde")
+    else:
+        obs_chunk = max(1, 300_000_000 // (n_cells * 8))
+
+    # Static 1-D terms (no obs dependence)
+    _static_a = g.y * g.y + g.z * g.z + eps * eps  # accel: dy²+dz²+eps²
+    _gy2      = g.y * g.y                           # phi  : gy²
+    _gz2_eps2 = g.z * g.z + eps * eps               # phi  : gz²+eps²
+    _mcst     = g.mass * (G * alpha)                # G·α·m per cell
+
+    # ── Accel (midplane obs points at z=0) ────────────────────────────────
+    Rrot = np.asarray(Rrot, dtype=np.float64)
+    accel = np.empty(len(Rrot))
+
+    if _ws_ok:
+        for i0 in range(0, len(Rrot), obs_chunk):
+            i1 = min(i0 + obs_chunk, len(Rrot))
+            b = i1 - i0
+            np.subtract(Rrot[i0:i1, None], g.x, out=ba[:b])   # dx
+            np.multiply(ba[:b], ba[:b], out=bb[:b])            # dx²
+            bb[:b] += _static_a                                  # dist²
+            np.sqrt(bb[:b], out=bc[:b])                         # r
+            np.multiply(bb[:b], bc[:b], out=bb[:b])             # r³ = dist²·r
+            np.multiply(mu, bc[:b], out=bd[:b])                 # μr
+            bd[:b] += 1.0                                        # 1+μr
+            bc[:b] *= -mu                                        # −μr (overwrite r)
+            np.exp(bc[:b], out=bc[:b])                          # e^{−μr}
+            np.multiply(ba[:b], bc[:b], out=ba[:b])             # dx·e^{−μr}
+            np.multiply(ba[:b], bd[:b], out=ba[:b])             # ·(1+μr)
+            np.divide(ba[:b], bb[:b], out=ba[:b])               # /r³
+            ba[:b] *= _mcst                                      # ·G·α·m
+            np.sum(ba[:b], axis=1, out=accel[i0:i1])
+    else:
+        for i0 in range(0, len(Rrot), obs_chunk):
+            rr = Rrot[i0: i0 + obs_chunk, None]
+            dx = rr - g.x
+            dist2 = dx * dx + _static_a
+            dist = np.sqrt(dist2)
+            accel[i0: i0 + obs_chunk] = np.sum(
+                _mcst * dx * np.exp(-mu * dist) * (1.0 + mu * dist) / (dist2 * dist),
+                axis=1,
+            )
+
+    # ── Phi (vertical obs points: Φ(R,z) − Φ(R,0)) ───────────────────────
+    Rv = np.asarray(Rv, dtype=np.float64)
+    zv = np.asarray(zv, dtype=np.float64)
+    phi = np.empty(len(Rv))
+
+    if _ws_ok:
+        for i0 in range(0, len(Rv), obs_chunk):
+            i1 = min(i0 + obs_chunk, len(Rv))
+            b = i1 - i0
+            np.subtract(Rv[i0:i1, None], g.x, out=ba[:b])     # dx_v
+            np.multiply(ba[:b], ba[:b], out=bb[:b])            # dx_v²
+            bb[:b] += _gy2                                       # dx_v²+gy²
+            # (z−gz)² → be[:b]
+            np.subtract(zv[i0:i1, None], g.z, out=be[:b])
+            np.multiply(be[:b], be[:b], out=be[:b])
+            # dist_zv² = bb + be + eps² → bc[:b]
+            np.add(bb[:b], be[:b], out=bc[:b])
+            bc[:b] += eps * eps
+            np.sqrt(bc[:b], out=bc[:b])                         # dist_zv
+            # dist_z0² = bb + gz²+eps² → bd[:b]
+            np.add(bb[:b], _gz2_eps2, out=bd[:b])
+            np.sqrt(bd[:b], out=bd[:b])                         # dist_z0
+            # bb[:b] = e^{−μ·dist_zv}/dist_zv
+            np.multiply(-mu, bc[:b], out=bb[:b])
+            np.exp(bb[:b], out=bb[:b])
+            bb[:b] /= bc[:b]
+            # be[:b] = e^{−μ·dist_z0}/dist_z0
+            np.multiply(-mu, bd[:b], out=be[:b])
+            np.exp(be[:b], out=be[:b])
+            be[:b] /= bd[:b]
+            bb[:b] -= be[:b]                                     # term1−term2
+            bb[:b] *= _mcst
+            np.sum(bb[:b], axis=1, out=phi[i0:i1])
+    else:
+        for i0 in range(0, len(Rv), obs_chunk):
+            R = Rv[i0: i0 + obs_chunk, None]
+            z = zv[i0: i0 + obs_chunk, None]
+            dx_v = R - g.x
+            dist_zv = np.sqrt(dx_v * dx_v + _gy2 + (z - g.z) ** 2 + eps * eps)
+            dist_z0 = np.sqrt(dx_v * dx_v + _gz2_eps2)
+            phi[i0: i0 + obs_chunk] = np.sum(
+                _mcst * (np.exp(-mu * dist_zv) / dist_zv
+                         - np.exp(-mu * dist_z0) / dist_z0),
+                axis=1,
+            )
     return accel, phi
 
 
@@ -744,13 +834,19 @@ def predict_stvg(
     component_grid,
     alpha: float = 10.68,
     mu: float = 0.07,
+    workspace: dict | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """STVG total prediction (Newton + Yukawa extra).
 
     v_c^2 = (1 + alpha) * v_N^2 - R * (a_Y_disk + a_Y_bulge)
     phi   = (1 + alpha) * phi_N + phi_Y_disk + phi_Y_bulge
+
+    workspace : optional pre-allocated buffer dict from make_stvg_workspace().
+                Passed through to stvg_disk_accel_and_phi to avoid mmap overhead.
     """
-    a_y_disk, ph_y_disk = stvg_disk_accel_and_phi(r_grid, rv_obs, zv_obs, component_grid, alpha, mu)
+    a_y_disk, ph_y_disk = stvg_disk_accel_and_phi(
+        r_grid, rv_obs, zv_obs, component_grid, alpha, mu, workspace=workspace
+    )
     a_y_bulge, ph_y_bulge = stvg_bulge_yukawa_resolved(r_grid, rv_obs, zv_obs, alpha, mu)
     g_n = vc_n ** 2 / np.maximum(r_grid, 1e-8)
     vc_out = np.sqrt(np.maximum(r_grid * ((1.0 + alpha) * g_n - a_y_disk - a_y_bulge), 0.0))
@@ -952,7 +1048,7 @@ def predict_cdm_einasto_per_draw(
         return val
 
     starts = [
-        (-0.27, 0.99, 0.97),   # canonical MAP
+        (-0.27, 0.99, 0.97),   # default MAP
         (-0.41, 0.98, 0.63),   # alternative
         (-0.5,  1.3,  0.5),
         (-0.1,  1.5,  1.5),
@@ -974,3 +1070,102 @@ def predict_cdm_einasto_per_draw(
         lambda r: einasto_mass(r, rho_s, rs, al),
     )
     return vc_out, phi_out, tuple(res.x)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# E-2D 2p (Monjo 2024 lensing-paper variant with neighbourhood clipping r_hyd)
+# Reference: Monjo (2024/2025) RAR/KiDS paper; see also cluster MSG-001 2026-08-11
+# ═══════════════════════════════════════════════════════════════════════════════
+
+_E2D_R_GRAV = 2.0   # kpc — inner clipping floor for Rc
+
+
+def _e2d_gamma0(q: np.ndarray) -> np.ndarray:
+    """E-2D angular factor γ₀(q) = φ/cos(φ), φ = arcsin(√(3/4 + q/4)).
+
+    Minimum at q=0: 2π/3.  Diverges as q→1 (clipped at q < 1-ε).
+    """
+    q = np.clip(np.asarray(q, dtype=float), 0.0, 1.0 - 1e-9)
+    phi = np.arcsin(np.sqrt(np.clip(0.75 + 0.25 * q, 0.0, 1.0)))
+    return phi / np.maximum(np.cos(phi), 1e-12)
+
+
+def _e2d_eps_sq(v2_n_at_rsc: np.ndarray, rsc: np.ndarray) -> np.ndarray:
+    """E-2D ε²(Rsc) = 1/6 + 2·vc_N(Rsc)²·T₀²/Rsc²  (dimensionless)."""
+    rsc = np.maximum(np.asarray(rsc, dtype=float), 1e-9)
+    return 1.0 / 6.0 + 2.0 * np.asarray(v2_n_at_rsc, dtype=float) * T0_KPC_PER_KMS ** 2 / rsc ** 2
+
+
+def e2d_k2_radial(
+    v2_n_rad: np.ndarray,
+    radius: np.ndarray,
+    v2_n_interp_func,
+    s: float,
+    r_hyd: float,
+) -> np.ndarray:
+    """E-2D 2p circular speed (midplane, k=2 free parameters).
+
+    g_model = √(g_N² + 2·g_N·c/T₀/γ₀(q));  vc = √(g_model·R)
+
+    Parameters
+    ----------
+    v2_n_rad         : baryonic v²_N on radius grid [(km/s)²]
+    radius           : radii [kpc]
+    v2_n_interp_func : callable(r) → band v²_N(r), used to evaluate ε²(Rsc)
+    s                : neighbourhood scale (free parameter)
+    r_hyd            : clipping radius [kpc] (free parameter)
+    """
+    radius = np.asarray(radius, dtype=float)
+    v2_n_rad = np.asarray(v2_n_rad, dtype=float)
+    rc = np.clip(radius, _E2D_R_GRAV, float(r_hyd))
+    rsc = s * rc
+    eps_sq = _e2d_eps_sq(v2_n_interp_func(rsc), rsc)
+    g_n = np.maximum(v2_n_rad / np.maximum(radius, 1e-9), 1e-12)
+    ve2 = 2.0 * v2_n_rad                           # = 2·g_N·R on midplane
+    vh2 = (radius / T0_KPC_PER_KMS) ** 2
+    q = np.abs(ve2 - vh2 * eps_sq) / np.maximum(vh2 * eps_sq + ve2, 1e-12)
+    g_model = np.sqrt(np.maximum(
+        g_n ** 2 + 2.0 * g_n * C_KMS / T0_KPC_PER_KMS / _e2d_gamma0(q), 0.0
+    ))
+    return np.sqrt(np.maximum(g_model * radius, 0.0))
+
+
+def e2d_k2_vertical(
+    rv: np.ndarray,
+    zv: np.ndarray,
+    v2_n_vert: np.ndarray,
+    phi_n: np.ndarray,
+    v2_n_interp_func,
+    s: float,
+    r_hyd: float,
+) -> np.ndarray:
+    """E-2D 2p vertical potential Φ(R,z) − Φ(R,0).
+
+    Computes ΔK_z = Δg_3d · z/r at each obs point and integrates over z.
+
+    Parameters
+    ----------
+    rv, zv           : obs (R, z) coordinates [kpc]
+    v2_n_vert        : Poisson v²_N(R) at rv [(km/s)²], used for g_r_N
+    phi_n            : Poisson Φ(R,z)−Φ(R,0) at obs points [(km/s)²]
+    v2_n_interp_func : callable(r) → band v²_N(r), for ε²(Rsc_3d)
+    s, r_hyd         : model parameters
+    """
+    from vgrav.chi2 import vertical_force_from_phi
+    rv = np.asarray(rv, dtype=float)
+    zv = np.asarray(zv, dtype=float)
+    r3d = np.sqrt(rv * rv + zv * zv)
+    rc = np.clip(r3d, _E2D_R_GRAV, float(r_hyd))
+    rsc = s * rc
+    eps_sq = _e2d_eps_sq(v2_n_interp_func(rsc), rsc)
+    k_z_n = vertical_force_from_phi(phi_n, rv, zv)
+    g_r_n = np.maximum(v2_n_vert / np.maximum(rv, 1e-9), 1e-12)
+    g_n_3d = np.sqrt(g_r_n ** 2 + k_z_n ** 2)
+    ve2 = 2.0 * g_n_3d * np.maximum(r3d, 1e-9)
+    vh2 = (r3d / T0_KPC_PER_KMS) ** 2
+    q = np.abs(ve2 - vh2 * eps_sq) / np.maximum(vh2 * eps_sq + ve2, 1e-12)
+    g_3d_model = np.sqrt(np.maximum(
+        g_n_3d ** 2 + 2.0 * g_n_3d * C_KMS / T0_KPC_PER_KMS / _e2d_gamma0(q), 0.0
+    ))
+    delta_k = (g_3d_model - g_n_3d) * zv / np.maximum(r3d, 1e-12)
+    return phi_n + integrate_delta_force(delta_k, rv, zv)
