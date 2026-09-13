@@ -66,6 +66,6 @@ __pycache__/
 !release_final/data/*.csv
 !release_final/data/*.npz
 
-# Bústia de diàleg entre fils. Com memory/, viatja amb el projecte (OneDrive)
-# i no ha d'arribar a Overleaf: són notes de treball, no manuscrit.
+# Notes internes de treball: no pugen a Overleaf
+memory/
 conversation/

@@ -1,4 +1,0 @@
-branch,N_stellar_populations,stellar_mass_Msun,baryonic_mass_Msun,rms_vN_1_60_kms,rms_vN_5_20_kms
-literal_extrapolation,186,5.2703386e+10,8.5753374e+10,49.370235,23.472586
-outer_taper_20_30,186,5.2703386e+10,8.5753374e+10,49.3703,23.472665
-radial_weight_regularized,186,5.2703386e+10,7.1007998e+10,6.0761703,4.4305806

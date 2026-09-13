@@ -1,9 +1,0 @@
-family,label,R_kpc,vc_obs,sigma,pred,pull
-s_R,halo-star M(<100 kpc),100,161.57527,16.560359,162.43543,0.05194111
-s_R,satellite virial scale,220,151.23842,15.545897,175.38786,1.5534283
-s_R,weak-lensing analogue low,100,190,20,162.43543,-1.3782283
-s_R,weak-lensing analogue high,500,190,25,223.63727,1.3454909
-epsilon_H,halo-star M(<100 kpc),100,161.57527,16.560359,179.53571,1.084544
-epsilon_H,satellite virial scale,220,151.23842,15.545897,137.95322,-0.85457904
-epsilon_H,weak-lensing analogue low,100,190,20,179.53571,-0.52321461
-epsilon_H,weak-lensing analogue high,500,190,25,122.35468,-2.7058129

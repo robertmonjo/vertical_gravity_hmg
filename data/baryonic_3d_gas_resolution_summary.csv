@@ -1,4 +1,0 @@
-nz,dz_kpc,grid_gas_mass_Msun,analytic_gas_mass_Msun,fractional_mass_bias,max_abs_delta_Phi_z_vs_previous_kms2,rms_delta_Phi_z_vs_previous_kms2
-321,0.125,1.1926542e+10,1.1896837e+10,0.0024968959,nan,nan
-641,0.0625,1.1897008e+10,1.1896837e+10,1.4417465e-05,4.4133478,2.8614293
-1281,0.03125,1.1896961e+10,1.1896837e+10,1.0462573e-05,0.61560688,0.49513211

@@ -1,7 +1,0 @@
-component,mass_Msun,Sigma_Rsun_Msun_pc2
-stellar_imig_literal,5.2703386e+10,30.029395
-stellar_imig_lian2022_wang2026_reweighted,1.8856166e+10,44.025
-stellar_imig_lian2025norm_reweighted,1.3518618e+10,31.563
-gas_mcmillan,1.1897008e+10,12.277502
-bulge_wang_gaussian,2.1123447e+10,5.2742797e-05
-bar_sormani_axisymmetric,1.810375e+10,0.045650386
